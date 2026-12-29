@@ -41,7 +41,7 @@ export function Elevation({ height, length, readings, onPlace, onEdit }: Props) 
     <View onLayout={(e) => setMeasured(e.nativeEvent.layout.width || undefined)}>
       <View style={{ height: drawn, marginVertical: space.xl }}>
         <View pointerEvents="none" style={StyleSheet.absoluteFill}>
-          <Svg width={card} height={drawn} style={styles.visible}>
+          <Svg width={card} height={drawn + space.md} style={styles.visible}>
             <Rect x={ruler} y={0} width={width} height={drawn} fill={colors.sunken} />
             {marks.map((m) => (
               <Line key={m} x1={ruler - space.sm} y1={y(m)} x2={card} y2={y(m)} stroke={colors.separator} />

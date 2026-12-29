@@ -57,6 +57,8 @@ export function fakeDevice(root: string) {
     micPermission: 'ok' as 'ok' | 'denied' | 'blocked',
     recording: false,
     seconds: 4,
+    /** Runs while the phone is asking for the microphone. */
+    whileAsking: null as (() => void) | null,
     picker: null as unknown as Picker,
     imaging: null as unknown as Imaging,
     recorder: null as unknown as Recorder,
@@ -84,7 +86,10 @@ export function fakeDevice(root: string) {
     },
   }
   device.recorder = {
-    permission: async () => device.micPermission,
+    async permission() {
+      device.whileAsking?.()
+      return device.micPermission
+    },
     start: async () => void (device.recording = true),
     poll: () => ({ seconds: device.seconds, level: 0.5 }),
     async stop() {

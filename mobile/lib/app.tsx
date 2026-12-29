@@ -5,7 +5,7 @@ import * as Network from 'expo-network'
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { AppState, Pressable, Text, View } from 'react-native'
 import { readConfig } from './config'
-import { createConnectivity, type Connectivity } from './connectivity'
+import { createConnectivity, createSyncSoon, type Connectivity } from './connectivity'
 import { NewerDatabaseError, openExpoDb, type Db } from './db'
 import { createLock, type Lock } from './lock'
 import { createMedia, UNDO_MS, type Media } from './media'
@@ -81,12 +81,8 @@ const boot = () =>
     throw err
   }))
 
-let soon: ReturnType<typeof setTimeout> | undefined
-/** One send after a burst of edits. Offline, the reconnect trigger does it instead. */
-function syncSoon({ sync, connectivity }: Pick<Services, 'sync' | 'connectivity'>) {
-  clearTimeout(soon)
-  if (connectivity.online() !== false) soon = setTimeout(() => void sync.run(), SAVE_SYNC_DELAY_MS)
-}
+const soon = createSyncSoon(SAVE_SYNC_DELAY_MS)
+const syncSoon = ({ sync, connectivity }: Pick<Services, 'sync' | 'connectivity'>) => soon(sync, connectivity)
 
 const Context = createContext<Services | null>(null)
 

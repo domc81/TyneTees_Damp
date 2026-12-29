@@ -99,7 +99,13 @@ export function createVoice({ db, files, recorder, now, uuid, epoch, changed, qu
     queued()
   }
 
-  const stop = () => lock(() => finish(true))
+  /**
+   * Only what is being recorded now. Asking for the microphone sends the app to the background
+   * for a moment, and a stop from that must not wait in line and end the recording it precedes.
+   */
+  const stop = async () => {
+    if (active) await lock(() => finish(true))
+  }
 
   return {
     subscribe: emitter.subscribe,

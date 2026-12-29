@@ -1,6 +1,6 @@
 import { Mic, Square } from 'lucide-react-native'
 import { useState } from 'react'
-import { Linking, TextInput, View } from 'react-native'
+import { Alert, Linking, TextInput, View } from 'react-native'
 import { Button, Text, useToast } from '@/components/ui'
 import { useVoice } from '@/lib/app'
 import type { VoiceTarget } from '@/lib/types'
@@ -62,6 +62,13 @@ function Voice({ surveyId, target, testID }: { surveyId: string; target: VoiceTa
       toast.show({ message: 'That could not be saved. Check the phone has free space.', tone: 'error' })
     )
 
+  // Without this, a recording the server never accepts would hold the survey up for good.
+  const remove = (id: string) =>
+    Alert.alert('Remove this recording?', 'What you said in it will be lost.', [
+      { text: 'Keep it', style: 'cancel' },
+      { text: 'Remove', style: 'destructive', onPress: () => guard(discard(id)) },
+    ])
+
   const talk = async () => {
     const result = await start().catch(() => 'failed' as const)
     setBlocked(result === 'blocked' || result === 'denied' ? result : undefined)
@@ -108,16 +115,19 @@ function Voice({ surveyId, target, testID }: { surveyId: string; target: VoiceTa
         </View>
       ) : null}
       {notes.map((note) => (
-        <View key={note.id} style={{ flexDirection: 'row', alignItems: 'center', gap: space.sm }}>
-          <Text variant="label" color="inkMuted" style={{ flex: 1 }}>
+        <View key={note.id} style={{ gap: space.xs }}>
+          <Text variant="label" color="inkMuted">
             {note.status === 'failed'
-              ? 'Could not be typed up'
+              ? 'A recording could not be typed up. It is still on this phone.'
               : note.status === 'empty'
-                ? 'Nothing was heard'
+                ? 'Nothing was heard in this recording'
                 : 'Saved. It will be typed up when there is signal.'}
           </Text>
           {note.status === 'failed' ? (
-            <Button label="Try again" variant="quiet" size={48} onPress={() => guard(retry(note.id))} />
+            <View style={{ flexDirection: 'row', gap: space.sm }}>
+              <Button label="Try again" variant="secondary" size={48} onPress={() => guard(retry(note.id))} />
+              <Button label="Remove" variant="quiet" size={48} onPress={() => remove(note.id)} />
+            </View>
           ) : note.status === 'empty' ? (
             <Button label="Remove" variant="quiet" size={48} onPress={() => guard(discard(note.id))} />
           ) : null}

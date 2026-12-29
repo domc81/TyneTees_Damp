@@ -78,6 +78,17 @@ test('permission results, cancel, and the five minute limit', async () => {
   expect(await app.voice.notes('s1', external)).toHaveLength(1)
 })
 
+test('the app going to the background while it asks for the microphone does not end the recording', async () => {
+  const app = await readyApp()
+  app.device.whileAsking = () => void app.voice.stop()
+  expect(await app.voice.start('s1', external)).toBe('ok')
+  await new Promise((r) => setTimeout(r, 50))
+  expect(app.device.recording).toBe(true)
+  expect(await app.voice.notes('s1', external)).toEqual([])
+  await app.voice.stop()
+  expect(await app.voice.notes('s1', external)).toHaveLength(1)
+})
+
 test('text for a room that has gone is kept in the survey comments', () => {
   const capture: CaptureV2 = { ...blank(), comments: 'earlier' }
   const out = applyTranscript(capture, { kind: 'room', roomId: 'gone' }, 'wet floor', 'Kitchen')

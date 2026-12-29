@@ -1,6 +1,7 @@
 // The native side of the injectable interfaces.
 import {
   AudioQuality,
+  getRecordingPermissionsAsync,
   IOSOutputFormat,
   requestRecordingPermissionsAsync,
   setAudioModeAsync,
@@ -163,7 +164,9 @@ let active: NativeRecorder | null = null
 
 export const recorder: Recorder = {
   async permission() {
-    const p = await requestRecordingPermissionsAsync()
+    // Asking again, even when allowed, takes the app to the background for a moment.
+    let p = await getRecordingPermissionsAsync()
+    if (!p.granted) p = await requestRecordingPermissionsAsync()
     return p.granted ? 'ok' : p.canAskAgain ? 'denied' : 'blocked'
   },
   async start() {

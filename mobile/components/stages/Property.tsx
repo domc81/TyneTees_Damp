@@ -71,8 +71,8 @@ export function Property({ id }: { id: string }) {
       <Icon size={size.icon.lg} color={colors.ink} />
     </Pressable>
   )
-  // 0 with no weather is the untouched default, not a reading
-  const temperature = site.temperature_c === 0 && !site.weather ? undefined : site.temperature_c
+  // 0 is the untouched default, and the report leaves it out as not recorded
+  const temperature = site.temperature_c || undefined
   const era = site.approx_build_year
   const eras = !era || BUILD_ERAS.some((o) => o.value === era) ? BUILD_ERAS : [...BUILD_ERAS, { value: era, label: era }]
   const floor = Number.parseInt(site.flat_floor_number ?? '', 10)

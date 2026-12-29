@@ -14,7 +14,7 @@ import { useTheme } from '@/theme'
 
 function leftText(room: CaptureRoom, stage: Stage | undefined): string {
   const mine = stage?.outstanding.filter((c) => c.roomId === room.id) ?? []
-  if (!mine.length) return 'Nothing outstanding'
+  if (!mine.length) return room.issues?.length ? 'Nothing outstanding' : 'No problems marked'
   const first = mine[0].message.replace(`${room.name}: `, '')
   const sentence = first.charAt(0).toUpperCase() + first.slice(1)
   return mine.length > 1 ? `${sentence} And ${mine.length - 1} more.` : sentence

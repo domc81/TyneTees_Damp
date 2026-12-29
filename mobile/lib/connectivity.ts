@@ -65,3 +65,19 @@ export function createConnectivity() {
 }
 
 export type Connectivity = ReturnType<typeof createConnectivity>
+
+/**
+ * One send after a burst of changes. Whether there is signal is judged when the delay ends:
+ * coming back from the camera the phone still reads as offline, and a sync already running
+ * marks it online without any "regained", so skipping early would leave the photo behind.
+ */
+export function createSyncSoon(delayMs: number) {
+  let timer: ReturnType<typeof setTimeout> | undefined
+  return (sync: { run(): Promise<void>; isRunning(): boolean }, connectivity: Pick<Connectivity, 'online'>) => {
+    clearTimeout(timer)
+    timer = setTimeout(() => {
+      // Offline, the reconnect trigger does it instead.
+      if (sync.isRunning() || connectivity.online() !== false) void sync.run()
+    }, delayMs)
+  }
+}
