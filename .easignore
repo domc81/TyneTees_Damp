@@ -1,0 +1,27 @@
+# EAS Build upload: the mobile app plus the two web folders it shares.
+# This file REPLACES .gitignore for uploads, so secrets are excluded here too.
+/*
+!/mobile
+!/survey-system
+/survey-system/*
+!/survey-system/src
+/survey-system/src/*
+!/survey-system/src/lib
+/survey-system/src/lib/*
+!/survey-system/src/lib/survey-core
+!/survey-system/src/types
+
+node_modules/
+.expo/
+dist/
+/mobile/ios/
+/mobile/android/
+.env*
+*.log
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+credentials.json
+credentials/

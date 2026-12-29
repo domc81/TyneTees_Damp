@@ -467,33 +467,9 @@ export interface TimberRoomData {
   // Lift/relay explicit quantities (workbook R79/R81) — override the toggles
   lifting_area?: number
   relaying_area?: number
-  // Full woodworm-workbook coverage (v26) — prep (rows 21-24)
-  radiator_count?: number
-  socket_count?: number
-  skirting_length?: number
-  wallpaper_area?: number
-  // Strip-out (rows 29-33)
-  wall_plaster_removal_area?: number
-  stud_walls_removal_area?: number
+  // Woodworm-workbook (v26) only
   lath_ceilings_area?: number // plaster & lath removal + de-nail (R31)
-  timber_floor_strip_area?: number
-  scrape_subfloor_area?: number
-  // Plastering (rows 39-41)
-  stud_wall_area?: number
-  plasterboard_area?: number
-  skim_area?: number
-  // Joists/timbers + flooring (rows 50-67)
-  joist_entries?: JoistEntry[]
-  endwrap_joists_lm?: number
-  wall_plate_lm?: number
-  bower_beams_count?: number
-  flitch_plates_count?: number
-  flooring_type?: FlooringType
-  flooring_area?: number
   suspended_floor_insulation_area?: number
-  // Treatment extras (rows 72-73)
-  clear_sub_floor_debris_area?: number
-  protective_treatment_area?: number
 }
 
 export interface JoistEntry {

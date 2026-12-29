@@ -1,0 +1,121 @@
+{
+  "expo": {
+    "name": "Tyne Tees Surveys",
+    "slug": "ttdp-surveys",
+    "scheme": "ttdpsurveys",
+    "owner": "dominic_clauzel",
+    "version": "1.0.0",
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "orientation": "default",
+    "userInterfaceStyle": "automatic",
+    "icon": "./assets/icon.png",
+    "runtimeVersion": {
+      "policy": "fingerprint"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "uk.co.tyneteesdampproofing.survey",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "uk.co.tyneteesdampproofing.survey",
+      "allowBackup": false,
+      "predictiveBackGestureEnabled": false,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-foreground.png",
+        "monochromeImage": "./assets/adaptive-monochrome.png",
+        "backgroundColor": "#0c8ce9"
+      },
+      "permissions": [
+        "android.permission.USE_BIOMETRIC",
+        "android.permission.USE_FINGERPRINT",
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+        "android.permission.USE_BIOMETRIC",
+        "android.permission.USE_FINGERPRINT",
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      "expo-font",
+      "expo-image",
+      "expo-status-bar",
+      [
+        "expo-secure-store",
+        {
+          "configureAndroidBackup": true
+        }
+      ],
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Unlock Tyne Tees Surveys so customer details stay private."
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Photograph the property, defects and meter readings for the survey.",
+          "recordAudioAndroid": false,
+          "microphonePermission": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Attach photos you have already taken to the survey.",
+          "cameraPermission": "Photograph the property, defects and meter readings for the survey."
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Record spoken survey notes, which are turned into text."
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash.png",
+          "imageWidth": 220,
+          "resizeMode": "contain",
+          "backgroundColor": "#F3F5F8",
+          "dark": {
+            "image": "./assets/splash-dark.png",
+            "backgroundColor": "#0B0F15"
+          }
+        }
+      ],
+      "expo-asset"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "apiBaseUrl": "https://ttdp.dc81.io",
+      "supabaseUrl": "https://api.ttdp.dc81.io",
+      "supabaseAnonKey": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJzdXBhYmFzZSIsImlhdCI6MTc3MjAyMzM4MCwiZXhwIjo0OTI3Njk2OTgwLCJyb2xlIjoiYW5vbiJ9.lNeE_zhrTas43ArfK_5omPTvzOd2h8yHwKVRJAO3W4g",
+      "router": {},
+      "eas": {
+        "projectId": "d4629e77-8977-46a7-b6ba-2dc7d6ad12b7"
+      }
+    },
+    "updates": {
+      "url": "https://u.expo.dev/d4629e77-8977-46a7-b6ba-2dc7d6ad12b7"
+    }
+  }
+}
