@@ -406,8 +406,8 @@ async function recoverPhotosFromStorage(surveyId: string): Promise<SurveyPhoto[]
       }
 
       for (const file of files) {
-        // Skip non-image files
-        if (!file.name.endsWith('.jpg') && !file.name.endsWith('.jpeg')) {
+        // Skip non-image files, and the un-annotated originals kept beside mobile photos
+        if ((!file.name.endsWith('.jpg') && !file.name.endsWith('.jpeg')) || file.name.endsWith('.orig.jpg')) {
           continue
         }
 

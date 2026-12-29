@@ -20,7 +20,7 @@ import {
 import { PLAN_BUCKET, planFolder } from '@/lib/survey-plan-storage'
 import { deriveSurveyTags } from '@/lib/survey-tags'
 import type { UserProfile } from '@/types/database.types'
-import type { SurveyPhoto } from '@/types/survey-photo.types'
+import type { PhotoStep, SurveyPhoto } from '@/types/survey-photo.types'
 
 const PHOTO_BUCKET = 'survey-photos'
 const PAGE = 1000
@@ -426,21 +426,46 @@ export type NewPhoto = Omit<
 
 const STEP_CONFLICT = 'A photo with this id already exists in a different step'
 
-export async function appendPhoto(service: SupabaseClient, survey: Json, photo: NewPhoto, file: Buffer) {
-  const clash = (p?: SurveyPhoto) => {
-    if (p && p.step !== photo.step) throw new MobileError(409, STEP_CONFLICT)
-    return p
-  }
-  clash(photosOf(survey).find((p) => p.id === photo.id))
+// Re-annotation replaces the object at the same public URL, so caches must expire quickly.
+const PHOTO_CACHE_SECONDS = '60'
+const PHOTO_ID_RE = /^[A-Za-z0-9_-]{8,80}$/
+const PHOTO_STEPS: PhotoStep[] = ['site_details', 'external_inspection', 'room_inspection']
+/** The un-annotated copy sits beside the photo. It has no metadata row. */
+const originalPath = (path: string) => path.replace(/\.jpe?g$/i, '.orig.jpg')
 
-  const path = `${survey.id}/${photo.step}/${photo.id}.jpg`
+type StoredPhoto = SurveyPhoto & { updated_at?: string }
+
+function assertSameStep(photo: SurveyPhoto | undefined, step: PhotoStep) {
+  if (photo && photo.step !== step) throw new MobileError(409, STEP_CONFLICT)
+}
+
+async function storePhoto(service: SupabaseClient, path: string, file: Buffer) {
   const { error } = await service.storage
     .from(PHOTO_BUCKET)
-    .upload(path, file, { contentType: 'image/jpeg', cacheControl: '3600', upsert: true })
+    .upload(path, file, { contentType: 'image/jpeg', cacheControl: PHOTO_CACHE_SECONDS, upsert: true })
   if (error) {
     console.error('[mobile] photo upload failed:', error.message)
     throw new MobileError(502, 'Photo upload failed', { retryable: true })
   }
+}
+
+export async function storeOriginal(
+  service: SupabaseClient,
+  survey: Json,
+  { id, step }: { id: string; step: PhotoStep },
+  file: Buffer
+) {
+  assertSameStep(photosOf(survey).find((p) => p.id === id), step)
+  const path = originalPath(`${survey.id}/${step}/${id}.jpg`)
+  await storePhoto(service, path, file)
+  return { original_path: path }
+}
+
+export async function appendPhoto(service: SupabaseClient, survey: Json, photo: NewPhoto, file: Buffer) {
+  assertSameStep(photosOf(survey).find((p) => p.id === photo.id), photo.step)
+
+  const path = `${survey.id}/${photo.step}/${photo.id}.jpg`
+  await storePhoto(service, path, file)
 
   const row: SurveyPhoto = {
     ...photo,
@@ -451,29 +476,74 @@ export async function appendPhoto(service: SupabaseClient, survey: Json, photo: 
     mime_type: 'image/jpeg',
     created_at: new Date().toISOString(),
   }
-  let existing: SurveyPhoto | undefined
+  let existing: StoredPhoto | undefined
   await updateSurveyRow(service, survey.id, (current) => {
     const photos = photosOf(current)
-    existing = clash(photos.find((p) => p.id === photo.id))
-    if (existing) return null
-    return { survey_data: { ...(current.survey_data ?? {}), photos: [...photos, row] } }
+    const found: StoredPhoto | undefined = photos.find((p) => p.id === photo.id)
+    assertSameStep(found, photo.step)
+    if (!found) {
+      existing = undefined
+      return { survey_data: { ...(current.survey_data ?? {}), photos: [...photos, row] } }
+    }
+    // A re-upload replaced the file: keep the first metadata, record the new content.
+    const replaced: StoredPhoto = {
+      ...found,
+      file_size: file.length,
+      width: photo.width,
+      height: photo.height,
+      updated_at: new Date().toISOString(),
+    }
+    existing = replaced
+    return {
+      survey_data: { ...(current.survey_data ?? {}), photos: photos.map((p) => (p.id === photo.id ? replaced : p)) },
+    }
   })
   return { photo: existing ?? row, duplicate: !!existing }
 }
 
+export async function updatePhoto(
+  service: SupabaseClient,
+  survey: Json,
+  photoId: string,
+  changes: Partial<Pick<SurveyPhoto, 'description' | 'visibility' | 'category'>>
+) {
+  let photo: SurveyPhoto | undefined
+  await updateSurveyRow(service, survey.id, (current) => {
+    const photos = photosOf(current)
+    const found = photos.find((p) => p.id === photoId)
+    if (!found) throw new MobileError(404, 'Photo not found')
+    photo = { ...found, ...changes }
+    if (!Object.keys(changes).length) return null
+    return {
+      survey_data: { ...(current.survey_data ?? {}), photos: photos.map((p) => (p.id === photoId ? photo : p)) },
+    }
+  })
+  return { photo }
+}
+
+async function removeObjects(service: SupabaseClient, paths: string[]) {
+  const { error } = await service.storage.from(PHOTO_BUCKET).remove(paths)
+  if (error) {
+    console.error('[mobile] photo removal failed:', error.message)
+    throw new MobileError(502, 'Photo removal failed', { retryable: true })
+  }
+}
+
 export async function removePhoto(service: SupabaseClient, survey: Json, photoId: string) {
   const photo = photosOf(survey).find((p) => p.id === photoId)
-  if (!photo) return { deleted: false }
+  if (!photo) {
+    // An original can exist without a row if the main upload never arrived.
+    if (PHOTO_ID_RE.test(photoId)) {
+      await removeObjects(service, PHOTO_STEPS.map((step) => `${survey.id}/${step}/${photoId}.orig.jpg`))
+    }
+    return { deleted: false }
+  }
   const path = photo.storage_path
   if (!path?.startsWith(`${survey.id}/`) || path.split('/').includes('..')) {
     throw new MobileError(400, 'Photo is not stored under this survey')
   }
   // Storage first: an empty metadata list is rebuilt from whatever files remain.
-  const { error } = await service.storage.from(PHOTO_BUCKET).remove([path])
-  if (error) {
-    console.error('[mobile] photo removal failed:', error.message)
-    throw new MobileError(502, 'Photo removal failed', { retryable: true })
-  }
+  await removeObjects(service, Array.from(new Set([path, originalPath(path)])))
   await updateSurveyRow(service, survey.id, (current) => {
     const photos = photosOf(current)
     const kept = photos.filter((p) => p.id !== photoId)

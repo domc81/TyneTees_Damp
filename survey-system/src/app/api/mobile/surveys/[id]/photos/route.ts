@@ -1,5 +1,5 @@
 import { MobileError, mobileRoute } from '@/lib/mobile-auth'
-import { appendPhoto, requireSurvey, UUID_RE, type NewPhoto } from '@/lib/mobile-surveys'
+import { appendPhoto, requireSurvey, storeOriginal, UUID_RE, type NewPhoto } from '@/lib/mobile-surveys'
 import { PHOTO_VISIBILITY_OPTIONS, type PhotoStep, type PhotoVisibility } from '@/types/survey-photo.types'
 
 export const dynamic = 'force-dynamic'
@@ -48,6 +48,23 @@ export const POST = mobileRoute<{ id: string }>(async (request, { service, profi
   if (!photoId || !/^[A-Za-z0-9_-]{8,80}$/.test(photoId)) throw invalid('id')
   const step = text('step') as PhotoStep
   if (!STEPS.includes(step)) throw invalid('step')
+  const variant = text('variant') ?? 'main'
+  if (variant !== 'main' && variant !== 'original') throw invalid('variant')
+
+  const readJpeg = async () => {
+    const upload = form.get('file')
+    if (!upload || typeof upload === 'string' || upload.size === 0) throw new MobileError(400, 'No file provided')
+    if (upload.size > MAX_BYTES) throw tooLarge
+    const file = Buffer.from(await upload.arrayBuffer())
+    if (file[0] !== 0xff || file[1] !== 0xd8 || file[2] !== 0xff) {
+      throw new MobileError(415, 'Only JPEG photos are accepted')
+    }
+    return file
+  }
+  if (variant === 'original') {
+    return storeOriginal(service, survey, { id: photoId, step }, await readJpeg())
+  }
+
   const category = text('category')?.trim()
   if (!category) throw invalid('category')
   const roomId = text('room_id')
@@ -57,13 +74,7 @@ export const POST = mobileRoute<{ id: string }>(async (request, { service, profi
   const takenAt = text('taken_at') ?? new Date().toISOString()
   if (Number.isNaN(Date.parse(takenAt))) throw invalid('taken_at')
 
-  const upload = form.get('file')
-  if (!upload || typeof upload === 'string' || upload.size === 0) throw new MobileError(400, 'No file provided')
-  if (upload.size > MAX_BYTES) throw tooLarge
-  const file = Buffer.from(await upload.arrayBuffer())
-  if (file[0] !== 0xff || file[1] !== 0xd8 || file[2] !== 0xff) {
-    throw new MobileError(415, 'Only JPEG photos are accepted')
-  }
+  const file = await readJpeg()
 
   const size = jpegSize(file)
   const latitude = number('latitude')

@@ -3,7 +3,8 @@
 
 import type { IssueType } from '../../types/survey-wizard.types'
 import { CATALOGUE, getItem, type WorkItem } from './catalogue'
-import type { CaptureRoom, CaptureV2, CaptureWall } from './types'
+import { dimension as num, removedSides, roomSize, SIDE_LABELS, sideLines, wallSide } from './rooms'
+import type { CaptureRoom, CaptureV2, CaptureWall, WallSide } from './types'
 
 export interface PlanOptions {
   variant?: 'internal' | 'customer'
@@ -17,14 +18,12 @@ const ISSUES: Record<IssueType, { label: string; colour: string; dash: string }>
 }
 const INK = '#111827'
 const MUTED = '#6b7280'
-const SIDES = ['Front', 'Right', 'Rear', 'Left']
 
 const MAX_DRAW = 360 // px for the longest dimension in the capture
 const BLOCK_W = 620
 const PAD = 40
 const LINE_H = 16
 const DEFAULT_LENGTH = 4
-const DEFAULT_WIDTH = 3
 
 const NUMBER = '\\d+(?:[.,]\\d+)?'
 const UNITS = 'mm|cm|m²|m2|m3|metres?|meters?|mtrs?|sq\\.?\\s*m|ft|feet|foot|inches|inch|m'
@@ -59,9 +58,6 @@ function esc(text: string): string {
     .replace(/'/g, '&#39;')
 }
 
-const num = (v: number | undefined): number | undefined =>
-  typeof v === 'number' && Number.isFinite(v) && v > 0 && v < 1000 ? v : undefined
-
 const px = (v: number): string => String(Math.round(v * 10) / 10)
 
 const fixed = (v: number): string => v.toFixed(2)
@@ -83,25 +79,6 @@ function wrap(line: string, width = 88): string[] {
   }
   if (current) out.push(current)
   return out
-}
-
-/** Rectangle sides in metres: `across` = Front/Rear, `down` = Right/Left. */
-function roomSize(room: CaptureRoom): { across: number; down: number } {
-  const length = num(room.shape?.length_m)
-  const width = num(room.shape?.width_m)
-  const wall = (i: number) => num(room.walls?.[i]?.length_m)
-  const front = wall(0) ?? wall(2)
-  const side = wall(1) ?? wall(3)
-  // Lay the room out so the front wall runs along whichever dimension it matches.
-  const swapped =
-    front !== undefined &&
-    length !== undefined &&
-    width !== undefined &&
-    Math.abs(front - width) < Math.abs(front - length)
-  return {
-    across: (swapped ? width : length) ?? front ?? DEFAULT_LENGTH,
-    down: (swapped ? length : width) ?? side ?? DEFAULT_WIDTH,
-  }
 }
 
 const shortLabel = (item: WorkItem): string => item.label.replace(/\s*\([^)]*\)/g, '')
@@ -200,12 +177,21 @@ function renderRoom(
       `stroke="#d1d5db" stroke-width="1"/>`
   )
 
-  const sides: Segment[] = [
-    { x1: left, y1: top + h, x2: left + w, y2: top + h, keyX: left + w / 2, keyY: top + h - 14 },
-    { x1: left + w, y1: top + h, x2: left + w, y2: top, keyX: left + w - 13, keyY: top + h / 2 },
-    { x1: left + w, y1: top, x2: left, y2: top, keyX: left + w / 2, keyY: top + 18 },
-    { x1: left, y1: top, x2: left, y2: top + h, keyX: left + 13, keyY: top + h / 2 },
-  ]
+  // Where each side's wall number sits, just inside the rectangle.
+  const keys: Record<WallSide, { keyX: number; keyY: number }> = {
+    front: { keyX: left + w / 2, keyY: top + h - 14 },
+    right: { keyX: left + w - 13, keyY: top + h / 2 },
+    rear: { keyX: left + w / 2, keyY: top + 18 },
+    left: { keyX: left + 13, keyY: top + h / 2 },
+  }
+  const sides = sideLines(left, top, w, h)
+  for (const side of removedSides(room)) {
+    const s = sides[side]
+    out.push(
+      `<line class="open-side" data-side="${side}" x1="${px(s.x1)}" y1="${px(s.y1)}" ` +
+        `x2="${px(s.x2)}" y2="${px(s.y2)}" stroke="#9ca3af" stroke-width="1" stroke-dasharray="4 4"/>`
+    )
+  }
 
   // A customer-facing id must not read as a measurement either.
   const ids = walls.map((wall, i) => {
@@ -216,8 +202,9 @@ function renderRoom(
   let y = top + h + 24
   walls.forEach((wall, i) => {
     let segment: Segment
-    if (i < 4) {
-      segment = sides[i]
+    const side = wallSide(room, i)
+    if (side) {
+      segment = { ...sides[side], ...keys[side] }
     } else {
       const length = (num(wall.length_m) ?? 1) * scale
       segment = { x1: left + 24, y1: y, x2: left + 24 + length, y2: y, keyX: left + 8, keyY: y }
@@ -233,7 +220,8 @@ function renderRoom(
 
   const lines: string[] = []
   walls.forEach((wall, i) => {
-    const name = clean(wall.label, customer, i < 4 ? SIDES[i] : 'Wall')
+    const side = wallSide(room, i)
+    const name = clean(wall.label, customer, side ? SIDE_LABELS[side] : 'Wall')
     const parts: string[] = []
     if (!customer) {
       const length = num(wall.length_m)
@@ -278,7 +266,9 @@ export function renderPlanSvg(target: CaptureRoom | CaptureV2, opts: PlanOptions
   for (const room of rooms) {
     const size = roomSize(room)
     longest = Math.max(longest, size.across, size.down)
-    for (const wall of (room.walls ?? []).slice(4)) longest = Math.max(longest, num(wall.length_m) ?? 1)
+    ;(room.walls ?? []).forEach((wall, i) => {
+      if (!wallSide(room, i)) longest = Math.max(longest, num(wall.length_m) ?? 1)
+    })
   }
   const scale = MAX_DRAW / (longest || DEFAULT_LENGTH)
 

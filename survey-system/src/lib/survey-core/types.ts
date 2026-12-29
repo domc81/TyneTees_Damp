@@ -81,8 +81,11 @@ export interface CaptureReading {
   passthrough?: ReadingPassthrough
 }
 
+export type WallSide = 'front' | 'right' | 'rear' | 'left'
+
 export interface CaptureWall {
   id: string
+  side?: WallSide // absent on imported walls and extra walls
   label: string
   length_m: number
   height_m?: number // undefined = room height
@@ -99,6 +102,8 @@ export interface RoomShape {
   length_m?: number
   width_m?: number
   height_m?: number
+  walls_made?: boolean // sides are explicit; a removed wall is never recreated
+  cleared?: { length_m?: number; width_m?: number } // last value of an emptied dimension
 }
 
 export interface CaptureRoom {

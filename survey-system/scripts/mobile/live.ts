@@ -6,7 +6,7 @@
  * the API's own answer. Each comparison helper is shown to fail on a wrong input.
  */
 import assert from 'node:assert/strict'
-import { randomUUID } from 'node:crypto'
+import { createHash, randomUUID } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
 import * as fs from 'fs'
 import * as os from 'os'
@@ -125,6 +125,12 @@ function photo(id: string, step: string, category: string, extra: Record<string,
   for (const [k, v] of Object.entries({ id, step, category, description: 'ZZTEST photo', ...extra })) f.set(k, v)
   return f
 }
+const hash = (b: Buffer) => createHash('sha256').update(b).digest('hex')
+const differ = (a: Buffer, b: Buffer) => assert.notEqual(hash(a), hash(b), 'the two files are identical')
+/** Bytes after the end-of-image marker: still the same JPEG, a different file. */
+const ANNOTATED = Buffer.concat([JPEG, Buffer.from('ZZTEST annotated')])
+const stored = async (p: string) => Buffer.from(await must(await db.storage.from('survey-photos').download(p))!.arrayBuffer())
+
 async function listFiles(bucket: string, folder: string): Promise<string[]> {
   return (must(await db.storage.from(bucket).list(folder, { limit: 100 })) ?? []).map((f) => `${folder}/${f.name}`)
 }
@@ -198,6 +204,7 @@ const steps: [string, () => Promise<string | void>][] = [
       ['GET', 'me'], ['GET', 'jobs'], ['GET', `surveys/${MINE}`], ['PUT', `surveys/${MINE}`, { capture: capture() }],
       ['POST', `surveys/${MINE}/photos`, photo('photo_noauth_1', 'site_details', 'general')],
       ['DELETE', `surveys/${MINE}/photos/photo_noauth_1`], ['POST', `surveys/${MINE}/submit`, {}],
+      ['PATCH', `surveys/${MINE}/photos/photo_noauth_1`, { description: 'x' }],
       ['POST', 'transcribe', photo('x', 'x', 'x')],
     ]
     for (const [m, u, b] of routes)
@@ -241,6 +248,7 @@ const steps: [string, () => Promise<string | void>][] = [
       ['GET', `surveys/${OTHER}`], ['PUT', `surveys/${OTHER}`, { capture: capture() }],
       ['POST', `surveys/${OTHER}/photos`, photo('photo_denied_1', 'site_details', 'property_front')],
       ['DELETE', `surveys/${OTHER}/photos/photo_denied_1`], ['POST', `surveys/${OTHER}/submit`, {}],
+      ['PATCH', `surveys/${OTHER}/photos/photo_denied_1`, { description: 'x' }],
     ] as [string, string, any?][]) assert.equal((await call(m, u, b)).status, 403, `${m} ${u}`)
     same(await survey(OTHER), before)
     assert.equal((await rooms(OTHER)).length, 0)
@@ -386,6 +394,40 @@ const steps: [string, () => Promise<string | void>][] = [
     assert.equal((await call('DELETE', `surveys/${MINE}/photos/photo_zz_race_1`)).body.deleted, false)
     same((await survey()).survey_data.photos.map((p: any) => p.id), ['photo_zz_room_1'])
     assert.equal((await listFiles('survey-photos', `${MINE}/room_inspection`)).length, 1)
+  }],
+  ['original copy, re-annotation, edit and delete of one photo', async () => {
+    const id = 'photo_zz_annot_1'
+    const main = `${MINE}/room_inspection/${id}.jpg`
+    const orig = `${MINE}/room_inspection/${id}.orig.jpg`
+    const url = `surveys/${MINE}/photos`
+    const row = async () => (await survey()).survey_data.photos.filter((p: any) => p.id === id)
+    const files = async () => (await listFiles('survey-photos', `${MINE}/room_inspection`)).filter((f) => f.includes(id)).sort()
+
+    assert.equal((await call('POST', url, photo(id, 'room_inspection', 'general'))).status, 200)
+    const o = await call('POST', url, photo(id, 'room_inspection', 'general', { variant: 'original' }))
+    same([o.status, o.body.original_path], [200, orig])
+    same(await files(), [main, orig].sort())
+    same((await row()).length, 1)
+
+    assert.throws(() => differ(JPEG, JPEG)) // control: the comparison can fail
+    assert.equal((await call('POST', url, photo(id, 'room_inspection', 'general', {}, ANNOTATED))).status, 200)
+    differ(await stored(main), await stored(orig))
+    assert.equal(hash(await stored(main)), hash(ANNOTATED))
+    const replaced = await row()
+    same([replaced.length, replaced[0].file_size], [1, ANNOTATED.length])
+    assert.ok(replaced[0].updated_at)
+
+    const patched = await call('PATCH', `${url}/${id}`, { description: '  Tide mark  ', visibility: 'office' })
+    assert.equal(patched.status, 200, JSON.stringify(patched.body))
+    same((await row())[0], { ...replaced[0], description: 'Tide mark', visibility: 'office' })
+    assert.equal((await call('PATCH', `${url}/${id}`, { category: ' ' })).status, 400)
+    assert.equal((await call('PATCH', `${url}/${id}`, { description: 'a'.repeat(501) })).status, 400)
+    assert.equal((await call('PATCH', `${url}/photo_zz_missing`, { description: 'x' })).status, 404)
+
+    assert.equal((await call('DELETE', `${url}/${id}`)).body.deleted, true)
+    same(await files(), [])
+    same(await row(), [])
+    assert.equal((await call('DELETE', `${url}/${id}`)).body.deleted, false)
   }],
   ['plan SVG in storage, customer variant', async () => {
     assert.equal((await call('PUT', `surveys/${MINE}`, { capture: capture() })).status, 200)
