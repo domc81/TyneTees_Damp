@@ -786,6 +786,7 @@ export default function EnquiryDrawer({
   const [resendPrompt, setResendPrompt] = useState<{ lastSentAt?: string; lastSentTo?: string } | null>(null)
   // Preflight for Approve & Send: null = checking, false = not ready, true = ready
   const [reportReady, setReportReady] = useState<boolean | null>(null)
+  const [quotationReady, setQuotationReady] = useState<boolean | null>(null)
   const [createError, setCreateError] = useState<string | null>(null)
   const [createFieldErrors, setCreateFieldErrors] = useState<Record<string, string>>({})
 
@@ -1119,10 +1120,21 @@ export default function EnquiryDrawer({
       .limit(1)
       .maybeSingle()
     setReportReady(!!data && data.status === 'published' && !!data.publish_token)
+    // The API also requires a quotation with a share token — check it here so
+    // the panel explains the gap instead of failing after the click.
+    const { data: quote } = await supabase
+      .from('quotations')
+      .select('share_token')
+      .eq('survey_id', linkedSurveys[0].id)
+      .order('created_at', { ascending: false })
+      .limit(1)
+      .maybeSingle()
+    setQuotationReady(!!quote?.share_token)
   }, [enquiry?.id, enquiry?.status, linkedSurveys])
 
   useEffect(() => {
     setReportReady(null)
+    setQuotationReady(null)
     setApproveSendError(null)
     if (enquiry?.status === 'survey_complete' && linkedSurveys.length > 0) {
       checkReportReady()
@@ -1556,7 +1568,26 @@ export default function EnquiryDrawer({
         setLinkedLoaded(false)
       }
 
-      toast.success(updated.payment_type === 'deposit' ? 'Deposit marked as paid' : 'Survey fee marked as paid')
+      // Same customer email as the calendar's mark-paid path (idempotent
+      // server-side) — the office must not need to know which screen emails.
+      let confirmationSent = false
+      if (updated.payment_type === 'survey_fee') {
+        try {
+          const res = await fetch(`/api/payments/${paymentId}/send-confirmation`, { method: 'POST' })
+          const data = await res.json().catch(() => null)
+          confirmationSent = data?.result === 'sent'
+        } catch (err) {
+          console.error('Booking confirmation email failed:', err)
+        }
+      }
+
+      toast.success(
+        updated.payment_type === 'deposit'
+          ? 'Deposit marked as paid'
+          : confirmationSent
+            ? 'Survey fee marked as paid — booking confirmation emailed to the customer'
+            : 'Survey fee marked as paid'
+      )
     } catch (err) {
       console.error('Failed to mark payment:', err)
       toast.error('Failed to mark payment as paid')
@@ -2330,9 +2361,26 @@ export default function EnquiryDrawer({
                         </button>
                       </div>
                     )}
+                    {quotationReady === false && (
+                      <div className="rounded-lg border border-amber-400/25 bg-amber-500/10 px-3 py-2 text-xs text-amber-300/90">
+                        No quotation yet —{' '}
+                        <a
+                          href={`/survey/${linkedSurveys[0].id}/costing`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="underline underline-offset-2 hover:text-amber-100"
+                        >
+                          open the costing
+                        </a>{' '}
+                        and press Generate Quotation, then come back here.{' '}
+                        <button onClick={checkReportReady} className="underline underline-offset-2 hover:text-amber-100">
+                          Re-check
+                        </button>
+                      </div>
+                    )}
                     <button
                       onClick={() => handleApproveAndSend()}
-                      disabled={approveSending || reportReady === false}
+                      disabled={approveSending || reportReady === false || quotationReady === false}
                       className="btn-primary w-full py-2 text-sm flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       {approveSending ? (
@@ -3419,7 +3467,7 @@ export default function EnquiryDrawer({
                       <div className="flex items-center gap-2 mb-3">
                         <CheckCircle2 className="w-4 h-4 text-emerald-400/60" />
                         <h4 className="text-sm font-semibold text-emerald-300/80">
-                          {enquiry.won_at ? 'Won' : 'Won — Collect Deposit'}
+                          {depositPayment?.status === 'pending' ? 'Won — deposit not yet recorded' : 'Won'}
                         </h4>
                       </div>
 
@@ -3432,7 +3480,7 @@ export default function EnquiryDrawer({
                               £{Number(depositPayment.amount).toFixed(2)}
                             </p>
                           </div>
-                          {depositPayment.status === 'pending' && !enquiry.won_at && (
+                          {depositPayment.status === 'pending' && (
                             <>
                               {showPaymentForm === depositPayment.id ? (
                                 <div className="space-y-2">

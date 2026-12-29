@@ -1,7 +1,7 @@
 // =============================================================================
 // Approve & Send — POST /api/surveys/[id]/approve-and-send
 //
-// Combined action: finalise the report, generate quotation if needed, send a
+// Combined action: finalise the report, require an existing quotation, send a
 // single branded email to the customer containing links to both the report and
 // quotation, and transition the enquiry to 'sent'.
 //

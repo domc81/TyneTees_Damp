@@ -1319,6 +1319,15 @@ export default function EnquiriesPage() {
       setDrawerCreateMode(true)
       window.history.replaceState(null, '', '/enquiries')
     }
+    // Deep link: /enquiries?highlight=<id> (dashboard activity rows) opens
+    // that lead's drawer.
+    const highlight = params.get('highlight')
+    if (highlight) {
+      setDrawerCreateMode(false)
+      setDrawerConvertFlow(false)
+      setSelectedEnquiryId(highlight)
+      window.history.replaceState(null, '', '/enquiries')
+    }
   }, [])
 
   // Preload on-hold templates

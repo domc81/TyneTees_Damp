@@ -39,7 +39,7 @@ const navItems: { icon: typeof LayoutDashboard; label: string; href: string; rol
   { icon: Calendar, label: 'Calendar', href: '/calendar' },
   { icon: BarChart3, label: 'Workload', href: '/admin/workload', roles: ['admin', 'office'] },
   { icon: Package, label: 'Materials', href: '/materials' },
-  { icon: Users, label: 'Team', href: '/admin/team' },
+  { icon: Users, label: 'Team', href: '/admin/team', roles: ['admin'] },
   { icon: BookOpen, label: 'Training', href: '/training' },
   { icon: Settings, label: 'Settings', href: '/settings' },
 ]
