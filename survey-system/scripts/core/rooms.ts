@@ -108,6 +108,20 @@ const tests: [string, () => void][] = [
     const tall = planGeometry(shape(empty, 1, 12), { width: 360, height: 360, minSide: 96 })
     assert.deepEqual([tall.width, tall.height], [96, 360])
   }],
+  ['plan: marks of an issue turned off are kept but not drawn', () => {
+    const made = shape(empty, 4, 3)
+    const on: CaptureRoom = {
+      ...made,
+      issues: ['damp'],
+      walls: made.walls.map((w, i) => (i ? w : { ...w, affected: ['damp'] })),
+      work: { 'damp.membrane': { on: true, wall_ids: [made.walls[0].id], values: {}, source: {} } },
+    }
+    const off: CaptureRoom = { ...on, issues: [] }
+    const drawn = renderPlanSvg(on)
+    assert.match(drawn, /issue-damp[\s\S]*Affected: Damp[\s\S]*Work: /)
+    assert.doesNotMatch(renderPlanSvg(off), /issue-damp|Affected: Damp|Work: /)
+    assert.equal(renderPlanSvg({ ...off, issues: ['damp'] }), drawn)
+  }],
 ]
 
 let failed = 0

@@ -2,9 +2,32 @@ import { applyDerivations, type CaptureV2 } from '@core'
 import { kvGet, kvSet, type Db, type Tx } from './db'
 import { dayKey, tomorrowKey } from './dates'
 import { merge3 } from './merge'
-import { CAPTURE_PUT, hasOutbox, insertCapturePut, type OutboxRow, type Repo } from './repo'
+import { dropPhoto, QUEUE_STATUS, UNDO_MS } from './media'
+import { mediaHandlers, reconcilePhotos, type Outcome } from './media-sync'
+import {
+  CAPTURE_PUT,
+  hasOutbox,
+  insertCapturePut,
+  LIVE,
+  PHOTO_DELETE,
+  PHOTO_ORIGINAL,
+  PHOTO_PUT,
+  VOICE_SEND,
+  type OutboxRow,
+  type PhotoRow,
+  type Repo,
+} from './repo'
 import type { Session } from './session'
-import { AuthError, NetworkError, type Config, type FetchLike, type FetchResponse, type Job, type SurveyResponse } from './types'
+import {
+  AuthError,
+  NetworkError,
+  type Config,
+  type FetchLike,
+  type FetchResponse,
+  type Job,
+  type MediaFiles,
+  type SurveyResponse,
+} from './types'
 import { createEmitter, stable } from './util'
 
 export interface SyncDeps {
@@ -16,6 +39,7 @@ export interface SyncDeps {
   random: () => number
   uuid: () => string
   config: Config
+  files: MediaFiles
 }
 
 const BASE_DELAY = 2_000
@@ -29,8 +53,6 @@ export function backoffDelay(attempts: number, random: number): number {
 
 /** A wait far longer than we ever set means the device clock moved back. */
 const isDue = (row: OutboxRow, now: number) => row.next_attempt_at <= now || row.next_attempt_at - now > MAX_DELAY
-
-type Outcome = 'next' | 'stop'
 
 class ApiError extends Error {
   constructor(public status: number) {
@@ -64,7 +86,7 @@ function blockedReason(status: number, data: any): string {
   return `The server would not accept this survey: ${data?.error ?? `error ${status}`}${detail}`
 }
 
-export function createSync({ db, repo, session, fetch, now, random, uuid, config }: SyncDeps) {
+export function createSync({ db, repo, session, fetch, now, random, uuid, config, files }: SyncDeps) {
   const emitter = createEmitter()
   let running: Promise<void> | null = null
   let again = false
@@ -113,10 +135,12 @@ export function createSync({ db, repo, session, fetch, now, random, uuid, config
   async function downloadSurvey(id: string): Promise<void> {
     const epoch = session.epoch()
     const before = await snapshot(db, id)
+    const fetchedAt = now()
     const data = await getSurvey(id)
     await write(epoch, async (tx) => {
       const current = await snapshot(tx, id)
       await upsertJob(tx, data.survey)
+      await reconcilePhotos(tx, id, data.photos ?? [], fetchedAt)
       // An edit, or a send that finished while we were fetching, makes this response stale.
       const stale = (await hasOutbox(tx, id)) || (current?.version ?? null) !== (before?.version ?? null)
       if (stale) {
@@ -137,12 +161,15 @@ export function createSync({ db, repo, session, fetch, now, random, uuid, config
     write(epoch, (tx) => tx.run('UPDATE outbox SET blocked_reason = ? WHERE seq = ?', [reason, row.seq]))
 
   const retryLater = (epoch: number, row: OutboxRow) =>
-    write(epoch, (tx) =>
-      tx.run('UPDATE outbox SET next_attempt_at = ? WHERE seq = ?', [
+    write(epoch, async (tx) => {
+      await tx.run('UPDATE outbox SET next_attempt_at = ? WHERE seq = ?', [
         now() + backoffDelay(row.attempts, random()),
         row.seq,
       ])
-    )
+      if (!row.subject) return
+      await tx.run("UPDATE photos SET status = 'waiting' WHERE id = ? AND status = 'uploading'", [row.subject])
+      await tx.run("UPDATE voice SET status = 'waiting' WHERE id = ? AND status = 'sending'", [row.subject])
+    })
 
   async function applySaved(epoch: number, row: OutboxRow, server: CaptureV2, version: string) {
     const sent = (JSON.parse(row.payload) as { capture: CaptureV2 }).capture
@@ -196,6 +223,7 @@ export function createSync({ db, repo, session, fetch, now, random, uuid, config
     string,
     (epoch: number, row: OutboxRow, version: string | null, conflicts: Map<string, number>) => Promise<Outcome>
   > = {
+    ...mediaHandlers({ files, now, uuid, request, write, expire, retryLater }),
     async [CAPTURE_PUT](epoch, row, version, conflicts) {
       const res = await request(`surveys/${row.survey_id}`, {
         method: 'PUT',
@@ -232,18 +260,35 @@ export function createSync({ db, repo, session, fetch, now, random, uuid, config
     },
   }
 
-  /** The oldest due row among each survey's head rows. */
+  /** A removal waits out the undo period, judged from when it was made. */
+  async function ready(tx: Tx, row: OutboxRow) {
+    if (row.kind !== PHOTO_DELETE) return true
+    const photo = await tx.first<{ at: number | null }>('SELECT deleted_at AS at FROM photos WHERE id = ?', [
+      row.subject,
+    ])
+    const age = now() - (photo?.at ?? 0)
+    return age >= UNDO_MS || age < -UNDO_MS // or the clock moved back
+  }
+
+  /** The oldest due row among the head of each lane; captures go first. */
   async function claim(epoch: number) {
     return write(epoch, async (tx) => {
       const heads = await tx.all<OutboxRow>(
-        'SELECT * FROM outbox WHERE seq IN (SELECT MIN(seq) FROM outbox GROUP BY survey_id) ORDER BY seq'
+        `SELECT * FROM outbox WHERE seq IN (SELECT MIN(seq) FROM outbox WHERE ${LIVE} GROUP BY survey_id, subject)
+         ORDER BY subject IS NOT NULL, seq`
       )
-      const row = heads.find((r) => !r.blocked_reason && handlers[r.kind] && isDue(r, now()))
-      if (!row) return null
-      // Persisted before sending: from here the key and payload are frozen.
-      await tx.run('UPDATE outbox SET attempts = attempts + 1, next_attempt_at = 0 WHERE seq = ?', [row.seq])
-      const survey = await snapshot(tx, row.survey_id)
-      return { row: { ...row, attempts: row.attempts + 1 }, version: survey?.version ?? null }
+      for (const row of heads) {
+        if (row.blocked_reason || !handlers[row.kind] || !isDue(row, now()) || !(await ready(tx, row))) continue
+        // Persisted before sending: from here the key and payload are frozen.
+        await tx.run('UPDATE outbox SET attempts = attempts + 1, next_attempt_at = 0 WHERE seq = ?', [row.seq])
+        if (row.kind === PHOTO_PUT || row.kind === PHOTO_ORIGINAL) {
+          await tx.run("UPDATE photos SET status = 'uploading', sent = 1 WHERE id = ?", [row.subject])
+        }
+        if (row.kind === VOICE_SEND) await tx.run("UPDATE voice SET status = 'sending' WHERE id = ?", [row.subject])
+        const survey = await snapshot(tx, row.survey_id)
+        return { row: { ...row, attempts: row.attempts + 1 }, version: survey?.version ?? null }
+      }
+      return null
     })
   }
 
@@ -254,6 +299,7 @@ export function createSync({ db, repo, session, fetch, now, random, uuid, config
       const claimed = await claim(epoch)
       if (!claimed) return true
       const { row, version } = claimed
+      if (row.subject) repo.changed()
       let outcome: Outcome
       try {
         outcome = await handlers[row.kind](epoch, row, version, conflicts)
@@ -278,19 +324,25 @@ export function createSync({ db, repo, session, fetch, now, random, uuid, config
   async function pull(epoch: number) {
     const { jobs } = await getJson('jobs')
     if (!Array.isArray(jobs)) throw new ApiError(200)
-    await write(epoch, async (tx) => {
+    const names = await write(epoch, async (tx) => {
       for (const job of jobs as Job[]) await upsertJob(tx, job)
       const listed = new Set((jobs as Job[]).map((j) => j.id))
       const gone = await tx.all<{ id: string }>(
         `SELECT id FROM surveys s WHERE NOT EXISTS (SELECT 1 FROM outbox o WHERE o.survey_id = s.id)
-           AND NOT EXISTS (SELECT 1 FROM photos p WHERE p.survey_id = s.id AND p.status <> 'uploaded')`
+           AND NOT EXISTS (SELECT 1 FROM photos p WHERE p.survey_id = s.id AND p.status <> 'uploaded')
+           AND NOT EXISTS (SELECT 1 FROM voice v WHERE v.survey_id = s.id)`
       )
+      const dropped: string[] = []
       for (const { id } of gone.filter((s) => !listed.has(s.id))) {
+        for (const photo of await tx.all<PhotoRow>('SELECT * FROM photos WHERE survey_id = ?', [id])) {
+          dropped.push(...(await dropPhoto(tx, photo)))
+        }
         await tx.run('DELETE FROM surveys WHERE id = ?', [id])
-        await tx.run('DELETE FROM photos WHERE survey_id = ?', [id])
       }
       await kvSet(tx, 'last_synced_at', String(now()))
+      return dropped
     })
+    for (const name of names ?? []) await files.remove('photos', name).catch(() => {})
     repo.changed()
 
     const days = [dayKey(new Date(now())), tomorrowKey(new Date(now()))]
@@ -349,6 +401,10 @@ export function createSync({ db, repo, session, fetch, now, random, uuid, config
     /** For manual sync, app foreground and connectivity regained. */
     async syncNow({ retryBlocked = false } = {}) {
       await db.run(`UPDATE outbox SET next_attempt_at = 0${retryBlocked ? ', blocked_reason = NULL' : ''}`)
+      if (retryBlocked) {
+        await db.run(`UPDATE photos SET error = NULL, status = ${QUEUE_STATUS} WHERE status = 'failed'`)
+        await db.run("UPDATE voice SET status = 'waiting', error = NULL WHERE status = 'failed'")
+      }
       await run()
     },
     isRunning: () => !!running,

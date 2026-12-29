@@ -3,8 +3,8 @@
 
 import type { IssueType } from '../../types/survey-wizard.types'
 import { CATALOGUE, getItem, type WorkItem } from './catalogue'
-import { dimension as num, removedSides, roomSize, SIDE_LABELS, sideLines, wallSide } from './rooms'
-import type { CaptureRoom, CaptureV2, CaptureWall, WallSide } from './types'
+import { dimension as num, removedSides, roomSize, SIDE_LABELS, sideLines, wallIssues, wallSide } from './rooms'
+import type { CaptureRoom, CaptureV2, WallSide } from './types'
 
 export interface PlanOptions {
   variant?: 'internal' | 'customer'
@@ -84,6 +84,7 @@ function wrap(line: string, width = 88): string[] {
 const shortLabel = (item: WorkItem): string => item.label.replace(/\s*\([^)]*\)/g, '')
 
 function isActive(room: CaptureRoom, item: WorkItem): boolean {
+  if (item.issue !== 'property' && !(room.issues ?? []).includes(item.issue)) return false
   if (item.companionOf) {
     // No switch of its own: show it only once it holds an accepted quantity, so a
     // plan never shows work that will not be priced.
@@ -131,8 +132,8 @@ interface Segment {
   keyY: number
 }
 
-function wallLine(wall: CaptureWall, id: string, s: Segment): string {
-  const issues = (wall.affected ?? []).filter((i) => ISSUES[i])
+function wallLine(affected: IssueType[], id: string, s: Segment): string {
+  const issues = affected.filter((i) => ISSUES[i])
   const first = issues.length ? ISSUES[issues[0]] : undefined
   const classes = ['wall'].concat(issues.map((i) => `issue-${i}`)).join(' ')
   return (
@@ -210,7 +211,7 @@ function renderRoom(
       segment = { x1: left + 24, y1: y, x2: left + 24 + length, y2: y, keyX: left + 8, keyY: y }
       y += 22
     }
-    out.push(wallLine(wall, ids[i], segment))
+    out.push(wallLine(wallIssues(room, wall), ids[i], segment))
     out.push(text(segment.keyX, segment.keyY + 4, String(i + 1), `text-anchor="middle" font-weight="bold" fill="${INK}"`))
   })
 
@@ -234,7 +235,7 @@ function renderRoom(
         )
       }
     }
-    const issues = (wall.affected ?? []).filter((x) => ISSUES[x]).map((x) => ISSUES[x].label)
+    const issues = wallIssues(room, wall).filter((x) => ISSUES[x]).map((x) => ISSUES[x].label)
     if (issues.length) parts.push(`Affected: ${issues.join(', ')}`)
     const work = treatments(room, wall.id)
     if (work.length) parts.push(`Work: ${work.join(', ')}`)

@@ -71,13 +71,14 @@
         {
           "cameraPermission": "Photograph the property, defects and meter readings for the survey.",
           "recordAudioAndroid": false,
-          "microphonePermission": false
+          "microphonePermission": "Record spoken survey notes, which are turned into text."
         }
       ],
       [
         "expo-image-picker",
         {
           "photosPermission": "Attach photos you have already taken to the survey.",
+          "microphonePermission": "Record spoken survey notes, which are turned into text.",
           "cameraPermission": "Photograph the property, defects and meter readings for the survey."
         }
       ],

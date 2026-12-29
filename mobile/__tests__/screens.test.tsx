@@ -80,6 +80,8 @@ jest.mock('@/lib/app', () => {
       const s = useMock()
       return { state: s.sync, waiting: s.pending, blocked: [], syncNow: mockSyncNow }
     },
+    usePhotos: () => ({ photos: [], addFromCamera: jest.fn(), addFromLibrary: jest.fn() }),
+    useVoice: () => ({ recording: false, seconds: 0, level: 0, notes: [] }),
     useLock: () => {
       const s = useMock()
       return { locked: s.locked, enabled: true, available: true, unlock: mockUnlock, setEnabled: jest.fn() }

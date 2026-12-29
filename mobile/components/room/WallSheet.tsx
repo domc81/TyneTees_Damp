@@ -1,0 +1,263 @@
+// Everything about one wall: what affects it, the meter readings, then the detail.
+import { updateWall, wallIssues, wallSide, type CaptureReading, type CaptureRoom, type CaptureWall } from '@core'
+import { ChevronDown, ChevronUp, Trash2 } from 'lucide-react-native'
+import { useState } from 'react'
+import { Pressable, StyleSheet, View } from 'react-native'
+import { Field, NumberField, Stepper, useDraft } from '@/components/capture'
+import { TextField } from '@/components/TextField'
+import { Button, Chip, ChipGroup, haptics, NumberPad, Sheet, SwitchCard, Text, useToast } from '@/components/ui'
+import { useTheme } from '@/theme'
+import { changeReadings, setWallIssues, takeWall } from './edits'
+import { Elevation } from './Elevation'
+import { formatNumber, ISSUES, wallName } from './model'
+import type { EditRoom } from './useRoom'
+
+const PRESETS = [0.1, 0.3, 0.5, 1.0, 1.5]
+const ASSUMED_HEIGHT = 2.4
+
+type Pad = { height: number } | { index: number }
+
+const whereText = (r: CaptureReading) =>
+  r.height_m > 0 ? `At ${formatNumber(r.height_m)} m` : r.location || 'Height not recorded'
+
+export function WallSheet(props: { room: CaptureRoom; wallId?: string; onClose: () => void; edit: EditRoom }) {
+  const { room, wallId, onClose, edit } = props
+  const index = room.walls.findIndex((w) => w.id === wallId)
+  const wall = room.walls[index]
+  // Keeps the last wall drawn while the sheet slides away
+  const [last, setLast] = useState<{ wall: CaptureWall; name: string }>()
+  const name = wall ? wallName(wall, wallSide(room, index)) : ''
+  if (wall && (last?.wall !== wall || last.name !== name)) setLast({ wall, name })
+  const shown = wall ? { wall, name } : last
+  return (
+    <Sheet visible={!!wall} onClose={onClose} title={shown?.name ?? 'Wall'} testID="wall-sheet">
+      {shown ? <Body key={shown.wall.id} room={room} wall={shown.wall} edit={edit} onClose={onClose} /> : null}
+    </Sheet>
+  )
+}
+
+function Body({ room, wall, edit, onClose }: { room: CaptureRoom; wall: CaptureWall; edit: EditRoom; onClose: () => void }) {
+  const { colors, radius, space, size, gap } = useTheme()
+  const toast = useToast()
+  const [pad, setPad] = useState<Pad>()
+  const [adding, setAdding] = useState(false)
+  const [removed, setRemoved] = useState<{ reading: CaptureReading; index: number }>()
+  const [details, setDetails] = useState(false)
+  const id = wall.id
+  const marked = wallIssues(room, wall)
+  const patch = (change: Partial<CaptureWall>) => edit((r) => updateWall(r, id, change))
+  const height = wall.height_m ?? room.shape.height_m
+  const drawnHeight = height || ASSUMED_HEIGHT
+
+  const editing = pad && 'index' in pad ? wall.readings[pad.index] : undefined
+  const commit = (value: number | undefined) => {
+    if (!pad) return
+    if ('height' in pad) {
+      if (value === undefined) return
+      const reading = { height_m: pad.height, value }
+      edit((r) => changeReadings(r, id, (all) => [...all, reading]))
+    } else if (value === undefined) remove(pad.index)
+    else edit((r) => changeReadings(r, id, (all) => all.map((x, i) => (i === pad.index ? { ...x, value } : x))))
+    setAdding(false)
+  }
+  const remove = (index: number) => {
+    setRemoved({ reading: wall.readings[index], index })
+    edit((r) => changeReadings(r, id, (all) => all.filter((_, i) => i !== index)))
+  }
+  // Inside the sheet: a snackbar would be hidden behind it
+  const undo = () => {
+    if (!removed) return
+    const { reading, index } = removed
+    edit((r) => changeReadings(r, id, (all) => [...all.slice(0, index), reading, ...all.slice(index)]))
+    setRemoved(undefined)
+  }
+
+  const removeThisWall = () => {
+    const taken = takeWall(room, id)
+    onClose()
+    edit(taken.remove)
+    toast.show({
+      message: `${taken.wall.label} removed`,
+      actionLabel: 'Undo',
+      onAction: () => edit(taken.restore),
+    })
+  }
+
+  return (
+    <>
+      <Field label="What affects this wall?">
+        <ChipGroup
+          multiple
+          testID="wall-issues"
+          options={ISSUES.map((i) => ({ value: i.key, label: i.label, icon: i.icon, tone: i.key }))}
+          value={marked}
+          onChange={(next) => edit((r) => setWallIssues(r, id, next))}
+        />
+      </Field>
+
+      <Field label="Meter readings" help="Tap the wall where the meter touched">
+        <Elevation
+          height={drawnHeight}
+          length={wall.length_m}
+          readings={wall.readings}
+          onPlace={(h) => setPad({ height: h })}
+          onEdit={(index) => setPad({ index })}
+        />
+        {height ? null : (
+          <Text variant="caption" color="inkMuted">
+            Wall height not measured yet, so it is drawn at {formatNumber(ASSUMED_HEIGHT)} m.
+          </Text>
+        )}
+        {wall.readings.map((reading, i) => (
+          <View key={i} style={[styles.row, { gap: space.sm }]}>
+            <Pressable
+              testID={`reading-${i}`}
+              accessibilityRole="button"
+              accessibilityLabel={`${whereText(reading)}, ${formatNumber(reading.value)} % WME, change`}
+              onPress={() => {
+                haptics.tap()
+                setPad({ index: i })
+              }}
+              style={({ pressed }) => [
+                styles.row,
+                styles.grow,
+                {
+                  justifyContent: 'space-between',
+                  gap: space.md,
+                  minHeight: size.targetSm,
+                  borderRadius: radius.md,
+                  paddingHorizontal: space.md,
+                  backgroundColor: pressed ? colors.accentSoft : colors.sunken,
+                },
+              ]}
+            >
+              <Text style={styles.grow}>{whereText(reading)}</Text>
+              <Text variant="numeralSmall">{formatNumber(reading.value)}% WME</Text>
+            </Pressable>
+            <Pressable
+              testID={`reading-remove-${i}`}
+              accessibilityRole="button"
+              accessibilityLabel={`Remove reading ${whereText(reading)}`}
+              onPress={() => {
+                haptics.tap()
+                remove(i)
+              }}
+              style={[styles.centre, { width: size.targetSm, height: size.targetSm }]}
+            >
+              <Trash2 size={size.icon.md} color={colors.inkMuted} />
+            </Pressable>
+          </View>
+        ))}
+        {removed ? (
+          <View style={[styles.row, { gap: space.sm }]}>
+            <Text variant="label" color="inkMuted" style={styles.grow}>
+              Reading removed
+            </Text>
+            <Button label="Undo" variant="quiet" size={48} onPress={undo} testID="reading-undo" />
+          </View>
+        ) : null}
+        {adding ? (
+          <View style={[styles.wrap, { gap: gap.row }]}>
+            {PRESETS.filter((h) => h <= drawnHeight).map((h) => (
+              <Chip
+                key={h}
+                testID={`preset-${h}`}
+                label={`${formatNumber(h)} m`}
+                selected={false}
+                onPress={() => setPad({ height: h })}
+              />
+            ))}
+          </View>
+        ) : (
+          <Button label="Add a reading" variant="secondary" size={48} onPress={() => setAdding(true)} testID="add-reading" />
+        )}
+        {wall.readings.length && !marked.includes('damp') ? (
+          <Chip
+            testID="mark-damp"
+            label="Mark this wall as damp?"
+            tone="damp"
+            selected={false}
+            onPress={() => edit((r) => setWallIssues(r, id, [...marked, 'damp']))}
+          />
+        ) : null}
+      </Field>
+
+      <Button
+        label="Wall details"
+        variant="quiet"
+        size={48}
+        icon={details ? ChevronUp : ChevronDown}
+        onPress={() => setDetails(!details)}
+        testID="wall-details"
+      />
+      {details ? (
+        <>
+          <NumberField
+            testID="wall-length"
+            label="Length"
+            unit="m"
+            value={wall.length_m || undefined}
+            min={0.1}
+            max={50}
+            onChange={(v) => v !== undefined && patch({ length_m: v })}
+          />
+          <NumberField
+            testID="wall-height"
+            label="Height"
+            unit="m"
+            value={wall.height_m}
+            placeholder={room.shape.height_m ? formatNumber(room.shape.height_m) : undefined}
+            min={0.5}
+            max={10}
+            onChange={(v) => patch({ height_m: v })}
+          />
+          <SwitchCard
+            testID="wall-wallpaper"
+            title="Wallpaper on this wall"
+            value={wall.has_wallpaper}
+            onValueChange={(v) => patch({ has_wallpaper: v })}
+          />
+          <Stepper testID="wall-radiators" label="Radiators" value={wall.radiators} onChange={(v) => patch({ radiators: v })} />
+          <Stepper testID="wall-sockets" label="Sockets" value={wall.sockets} onChange={(v) => patch({ sockets: v })} />
+          <NumberField
+            testID="wall-skirting"
+            label="Skirting length"
+            unit="m"
+            value={wall.skirting_length}
+            placeholder={formatNumber(wall.length_m)}
+            min={0}
+            max={50}
+            onChange={(v) => patch({ skirting_length: v })}
+          />
+          <WallNameField value={wall.label} onChange={(label) => label.trim() && patch({ label })} />
+          <Button label="Remove wall" variant="danger" size={48} onPress={removeThisWall} testID="wall-remove" />
+        </>
+      ) : null}
+
+      <NumberPad
+        testID="reading-pad"
+        visible={!!pad}
+        title={pad && 'height' in pad ? `Reading at ${formatNumber(pad.height)} m` : editing ? whereText(editing) : 'Reading'}
+        unit="%"
+        value={editing?.value}
+        decimals={1}
+        min={0}
+        max={100}
+        onCommit={commit}
+        onClose={() => setPad(undefined)}
+      />
+    </>
+  )
+}
+
+function WallNameField({ value, onChange }: { value: string; onChange: (value: string) => void }) {
+  const { text, setText, flush } = useDraft(value, onChange)
+  return <TextField label="Wall name" testID="wall-name" value={text} onChangeText={setText} onBlur={flush} />
+}
+
+const styles = StyleSheet.create({
+  row: { flexDirection: 'row', alignItems: 'center' },
+  wrap: { flexDirection: 'row', flexWrap: 'wrap' },
+  centre: { alignItems: 'center', justifyContent: 'center' },
+  grow: { flex: 1 },
+})

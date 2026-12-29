@@ -75,3 +75,10 @@ export const palette: Record<Scheme, Colors> = {
     },
   },
 }
+
+/** Drawing inks for photo mark-up; stored with the strokes, so the same in both themes. */
+export const markupInk = [
+  { name: 'Red', value: '#FF3B30' },
+  { name: 'Yellow', value: '#FFD60A' },
+  { name: 'White', value: '#FFFFFF' },
+] as const

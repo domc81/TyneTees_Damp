@@ -175,6 +175,17 @@ While checking the existing `platform_settings` table I ran `select *`, which pr
 ### Not proven
 - Biometric unlock on a device (tested in jest only), a real phone, and anything on iOS beyond the export.
 
+## S4 — Capture: IN PROGRESS
+
+### Server and core half: committed `0e4d64f`, live in `es4ws4gosc4g84gkosk4c008-20261229T222719`
+- Core: coverage, rooms, options PASS; round trip 15/15; fixtures 31/31. Parity ALL SCENARIOS PASS via capture, then on the normal engine run.
+- Web: filtered tsc empty; build exit 0; lint exit 0 with 18 warnings, none in a file this commit touches. (The relint of HEAD in a clean worktree failed on missing env, so this is by file, not by diff.)
+- Live: `live.ts` 24/24, then reset. `/login` 200, `/` 200, `/api/mobile/me` 401. Container log: no errors. The authenticated web wizard probe is still to do.
+- Safety at 23:28: comms 0, chaser false, `pricing_change_log` 2, rows 40/38/36/41.
+
+### Mobile half: not committed
+- Media, voice and sync library written and its diff read by the orchestrator; the capture and room screens are being built. No mobile gate step has been run by the orchestrator yet.
+
 ## ZZTEST manifest
 
 Machine-readable copy: `survey-system/scripts/mobile/zztest-manifest.json`. Storage to purge too: `survey-photos/{survey_id}/`, `company-assets/survey-plans/{survey_id}/`. Rows hanging off these (rooms, activity, notifications, reports, bookings) go with them.

@@ -2,7 +2,7 @@
 
 Offline-first app for damp surveyors: today's bookings, survey home with five stages, capture, send to the office. Expo SDK 57, expo-router, TypeScript strict. A standalone npm project inside the web app's repository. Spec and build contract: `../docs/specs/zero-training*.md`.
 
-Stage screens are read-only for now (they list what is outstanding); capture is the next sprint.
+Property, Outside and Rooms capture answers, photos and voice notes. Works and Review still only list what is outstanding.
 
 ## Layout
 
@@ -10,6 +10,8 @@ Stage screens are read-only for now (they list what is outstanding); capture is 
 |---|---|
 | `app/` | Routes: `index` (Today), `surveys`, `survey/[id]`, `survey/[id]/[stage]`, `account`, `sign-in`, `lock`. Guards in `_layout.tsx` |
 | `components/ui/` | Design system primitives |
+| `components/capture/` | Shared capture fields, photos, mark-up, voice notes |
+| `components/stages/`, `components/room/` | Stage screens; the room plan, walls and findings |
 | `components/`, `components/survey/` | Screen pieces; job, name and address helpers in `survey/job.ts` |
 | `theme/` | Colours, type, spacing. No literal colours or sizes elsewhere |
 | `lib/` | Session, lock, SQLite repository, sync, React hooks (`app.tsx`) |
@@ -56,6 +58,10 @@ export EXPO_TOKEN="$(grep '^EXPO_TOKEN=' ~/.credentials/.expo-eas | cut -d= -f2-
 - The account screen shows the app version and the running update id.
 
 **Sync.** SQLite on the phone is what the screens read. Saving a survey writes the capture and an outbox row in one transaction, and never waits for the network. Sync sends the outbox first (each write carries an idempotency key and `If-Match`), then pulls the job list and downloads today's and tomorrow's surveys. It runs after edits, when the app comes forward, when the connection returns, and periodically while work is pending. A write the server refuses is marked blocked and shows as "needs attention". Sign-out wipes all local data, after warning if anything is unsent.
+
+**Photos and voice notes.** Files live on the phone and each photo or note has its own queue in the outbox (`subject`), so a stuck upload never holds back the answers. Captures go first. A removed photo is deleted from the server only after the undo period. Marking up a photo uploads the untouched picture as `<id>.orig.jpg` and the marked one as `<id>.jpg`. The strokes stay on the phone that drew them. A voice note becomes text in its notes field once it has been sent; if that fails, the recording is kept and can be retried.
+
+Skia (used to flatten mark-up) is native code: builds made before it was added cannot take these updates.
 
 ## Database migrations
 

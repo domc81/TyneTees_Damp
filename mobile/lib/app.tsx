@@ -8,12 +8,26 @@ import { readConfig } from './config'
 import { createConnectivity, type Connectivity } from './connectivity'
 import { NewerDatabaseError, openExpoDb, type Db } from './db'
 import { createLock, type Lock } from './lock'
-import { photoFiles, secureStore } from './platform'
+import { createMedia, UNDO_MS, type Media } from './media'
+import { imaging, mediaFiles, picker, recorder, secureStore } from './platform'
 import { createRepo, type Blocked, type JobEntry, type Repo, type SurveyRecord } from './repo'
 import { createSession, type Session, type SessionState, type SignInResult } from './session'
 import { surveyStages, type Stage } from './stages'
 import { createSync, errorMessage, type Sync } from './sync'
-import type { FetchLike, Job, Photo, Profile } from './types'
+import type {
+  AddResult,
+  FetchLike,
+  Job,
+  PhotoTarget,
+  PhotoView,
+  Profile,
+  Stroke,
+  Visibility,
+  VoiceNote,
+  VoiceTarget,
+} from './types'
+import { stable } from './util'
+import { createVoice, type Voice } from './voice'
 
 export interface Services {
   db: Db
@@ -22,9 +36,12 @@ export interface Services {
   sync: Sync
   lock: Lock
   connectivity: Connectivity
+  media: Media
+  voice: Voice
 }
 
 const REQUEST_TIMEOUT_MS = 45_000
+const UPLOAD_TIMEOUT_MS = 180_000
 const SAVE_SYNC_DELAY_MS = 1_500
 
 async function createServices(): Promise<Services> {
@@ -35,18 +52,25 @@ async function createServices(): Promise<Services> {
     // Android has no default timeout, so one dead request would stall sync for good.
     // The timer is left running to cover reading the body as well.
     const abort = new AbortController()
-    setTimeout(() => abort.abort(), REQUEST_TIMEOUT_MS)
+    const upload = typeof init?.body === 'object'
+    setTimeout(() => abort.abort(), upload ? UPLOAD_TIMEOUT_MS : REQUEST_TIMEOUT_MS)
     return fetch(url, { ...init, signal: abort.signal }) as ReturnType<FetchLike>
   })
   const now = () => Date.now()
   const uuid = () => randomUUID().toLowerCase()
-  const repo = createRepo({ db, now, uuid })
-  const session = createSession({ db, store: secureStore, files: photoFiles, fetch: fetchImpl, now, config })
-  const sync = createSync({ db, repo, session, fetch: fetchImpl, now, random: Math.random, uuid, config })
+  const repo = createRepo({ db, now, uuid, mediaUri: mediaFiles.uri, supabaseUrl: config.supabaseUrl })
+  const session = createSession({ db, store: secureStore, files: mediaFiles, fetch: fetchImpl, now, config })
+  const sync = createSync({ db, repo, session, fetch: fetchImpl, now, random: Math.random, uuid, config, files: mediaFiles })
+  const local = { db, files: mediaFiles, now, uuid, epoch: session.epoch, changed: repo.changed }
+  const media = createMedia({ ...local, picker, imaging, supabaseUrl: config.supabaseUrl })
+  const voice = createVoice({ ...local, recorder, queued: () => syncSoon({ sync, connectivity }) })
   const lock = createLock({ db, auth: LocalAuthentication, now })
   await session.load()
   await lock.load(session.state().status !== 'signed_out')
-  return { db, repo, session, sync, lock, connectivity }
+  // Tidying must never stop the app opening.
+  await media.startup().catch(() => {})
+  if (session.state().status !== 'signed_out') void media.recoverCamera().catch(() => {})
+  return { db, repo, session, sync, lock, connectivity, media, voice }
 }
 
 // One database connection per process, however often the provider mounts.
@@ -59,7 +83,7 @@ const boot = () =>
 
 let soon: ReturnType<typeof setTimeout> | undefined
 /** One send after a burst of edits. Offline, the reconnect trigger does it instead. */
-function syncSoon({ sync, connectivity }: Services) {
+function syncSoon({ sync, connectivity }: Pick<Services, 'sync' | 'connectivity'>) {
   clearTimeout(soon)
   if (connectivity.online() !== false) soon = setTimeout(() => void sync.run(), SAVE_SYNC_DELAY_MS)
 }
@@ -96,7 +120,7 @@ export function AppProvider({
 
   useEffect(() => {
     if (!app) return
-    const { session, sync, lock, connectivity, repo } = app
+    const { session, sync, lock, connectivity, repo, voice } = app
     const hasData = () => session.state().status !== 'signed_out'
     const stopWatching = connectivity.watch(Network)
     const stopRegained = connectivity.onRegained(() => void sync.syncNow())
@@ -111,6 +135,8 @@ export function AppProvider({
     })
     const appState = AppState.addEventListener('change', (next) => {
       void lock.appStateChanged(next, hasData())
+      // Never leave the microphone on behind the user's back.
+      if (next === 'background') void voice.stop().catch(() => {})
       if (next === 'active') void sync.syncNow()
     })
     const timer = setInterval(async () => {
@@ -203,6 +229,7 @@ export function useSession(): SessionState & {
       [app]
     ),
     signOut: useCallback(async () => {
+      await app?.voice.cancel().catch(() => {})
       await app?.session.signOut()
       app?.repo.changed()
     }, [app]),
@@ -243,7 +270,7 @@ export function useJobs() {
 export function useSurvey(id: string): {
   job: Job | null
   capture: CaptureV2 | null
-  photos: Photo[]
+  photos: PhotoView[]
   stages: Stage[]
   downloaded: boolean
   loading: boolean
@@ -341,5 +368,111 @@ export function useLock() {
     ...state,
     unlock: useCallback(async () => (await app?.lock.unlock()) ?? false, [app]),
     setEnabled: useCallback(async (enabled: boolean) => app?.lock.setEnabled(enabled), [app]),
+  }
+}
+
+type PhotoPatch = { description?: string; visibility?: Visibility; category?: string }
+
+export function usePhotos(surveyId: string): {
+  photos: PhotoView[]
+  addFromCamera(t: PhotoTarget): Promise<AddResult>
+  addFromLibrary(t: PhotoTarget): Promise<AddResult>
+  update(id: string, patch: PhotoPatch): Promise<void>
+  annotate(id: string, strokes: Stroke[]): Promise<{ ok: true } | { ok: false; message: string }>
+  remove(id: string): Promise<void>
+  restore(id: string): Promise<void>
+  retry(id: string): Promise<void>
+} {
+  const app = useServices()
+  const load = useMemo(() => app && (() => app.repo.getSurvey(surveyId)), [app, surveyId])
+  const { data } = useLive<SurveyRecord | null>(load, app ? [app.repo.subscribe] : [])
+  const actions = useMemo(() => {
+    const ready = () => {
+      if (!app) throw new Error('The app is still starting')
+      return app
+    }
+    async function then<T>(work: (a: Services) => Promise<T>) {
+      const a = ready()
+      const result = await work(a)
+      syncSoon(a)
+      return result
+    }
+    return {
+      addFromCamera: (t: PhotoTarget) => then((a) => a.media.add(surveyId, t, 'camera')),
+      addFromLibrary: (t: PhotoTarget) => then((a) => a.media.add(surveyId, t, 'library')),
+      update: (id: string, patch: PhotoPatch) => then((a) => a.media.update(surveyId, id, patch)),
+      annotate: (id: string, strokes: Stroke[]) => then((a) => a.media.annotate(surveyId, id, strokes)),
+      async remove(id: string) {
+        const { media, sync } = ready()
+        await media.remove(surveyId, id)
+        // Outlives the screen, so the removal is sent once undo has passed.
+        setTimeout(
+          () =>
+            void media
+              .purge()
+              .then(() => sync.run())
+              .catch(() => {}),
+          UNDO_MS + 200
+        )
+      },
+      restore: (id: string) => ready().media.restore(id),
+      retry: (id: string) => then((a) => a.media.retry(id)),
+    }
+  }, [app, surveyId])
+  return { photos: data?.photos ?? [], ...actions }
+}
+
+export function useVoice(
+  surveyId: string,
+  target: VoiceTarget
+): {
+  recording: boolean
+  seconds: number
+  level: number
+  start(): Promise<'ok' | 'denied' | 'blocked' | 'failed'>
+  stop(): Promise<void>
+  cancel(): Promise<void>
+  notes: VoiceNote[]
+  retry(id: string): Promise<void>
+  discard(id: string): Promise<void>
+} {
+  const app = useServices()
+  // Callers may pass a new object each render.
+  const key = stable(target)
+  const load = useMemo(
+    () =>
+      app &&
+      (async () => ({
+        notes: await app.voice.notes(surveyId, JSON.parse(key) as VoiceTarget),
+        active: app.voice.active(),
+      })),
+    [app, surveyId, key]
+  )
+  const { data } = useLive(load, app ? [app.repo.subscribe, app.voice.subscribe] : [])
+  const active = data?.active
+  const mine = !!active && active.surveyId === surveyId && stable(active.target) === key
+
+  // Leaving the screen saves what was said.
+  useEffect(
+    () => () => {
+      const now = app?.voice.active()
+      if (app && now && now.surveyId === surveyId && stable(now.target) === key) void app.voice.stop().catch(() => {})
+    },
+    [app, surveyId, key]
+  )
+
+  return {
+    recording: mine,
+    seconds: mine ? active.seconds : 0,
+    level: mine ? active.level : 0,
+    notes: data?.notes ?? [],
+    start: useCallback(
+      async () => (app ? app.voice.start(surveyId, JSON.parse(key) as VoiceTarget) : 'failed'),
+      [app, surveyId, key]
+    ),
+    stop: useCallback(async () => app?.voice.stop(), [app]),
+    cancel: useCallback(async () => app?.voice.cancel(), [app]),
+    retry: useCallback(async (id: string) => app?.voice.retry(id), [app]),
+    discard: useCallback(async (id: string) => app?.voice.discard(id), [app]),
   }
 }

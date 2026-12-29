@@ -80,6 +80,32 @@ export const MIGRATIONS: string[] = [
      status TEXT NOT NULL DEFAULT 'pending'
    );
    CREATE TABLE kv (key TEXT PRIMARY KEY, value TEXT NOT NULL);`,
+  // photos.local_uri holds a file name ('' when the photo is only on the server).
+  // outbox.subject is the photo or voice note id; NULL for captures.
+  `ALTER TABLE outbox ADD COLUMN subject TEXT;
+   ALTER TABLE photos ADD COLUMN description TEXT NOT NULL DEFAULT '';
+   ALTER TABLE photos ADD COLUMN visibility TEXT NOT NULL DEFAULT 'customer';
+   ALTER TABLE photos ADD COLUMN original_name TEXT;
+   ALTER TABLE photos ADD COLUMN storage_path TEXT;
+   ALTER TABLE photos ADD COLUMN width INTEGER NOT NULL DEFAULT 0;
+   ALTER TABLE photos ADD COLUMN height INTEGER NOT NULL DEFAULT 0;
+   ALTER TABLE photos ADD COLUMN taken_at TEXT;
+   ALTER TABLE photos ADD COLUMN strokes TEXT;
+   ALTER TABLE photos ADD COLUMN sent INTEGER NOT NULL DEFAULT 0;
+   ALTER TABLE photos ADD COLUMN meta_dirty INTEGER NOT NULL DEFAULT 0;
+   ALTER TABLE photos ADD COLUMN error TEXT;
+   ALTER TABLE photos ADD COLUMN deleted_at INTEGER;
+   ALTER TABLE photos ADD COLUMN uploaded_at INTEGER;
+   CREATE TABLE voice (
+     id TEXT PRIMARY KEY,
+     survey_id TEXT NOT NULL,
+     target TEXT NOT NULL,
+     label TEXT,
+     file TEXT NOT NULL,
+     seconds INTEGER NOT NULL,
+     status TEXT NOT NULL DEFAULT 'waiting',
+     error TEXT
+   );`,
 ]
 
 export class NewerDatabaseError extends Error {

@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { scheduleOnRN } from 'react-native-worklets'
 import { useTheme } from '@/theme'
 import { Text } from './Text'
+import { ToastHost } from './Toast'
 
 export type SheetProps = {
   visible: boolean
@@ -23,6 +24,7 @@ export function Sheet({ visible, onClose, title, children, footer, testID }: She
   const insets = useSafeAreaInsets()
   const { height } = useWindowDimensions()
   const [mounted, setMounted] = useState(visible)
+  const [footerHeight, setFooterHeight] = useState(0)
   const y = useSharedValue(height)
   if (visible && !mounted) setMounted(true)
 
@@ -123,6 +125,7 @@ export function Sheet({ visible, onClose, title, children, footer, testID }: She
             </ScrollView>
             {footer ? (
               <View
+                onLayout={(e) => setFooterHeight(e.nativeEvent.layout.height)}
                 style={{
                   paddingHorizontal: space.xl,
                   paddingTop: space.sm,
@@ -135,6 +138,7 @@ export function Sheet({ visible, onClose, title, children, footer, testID }: She
             ) : null}
           </Animated.View>
         </KeyboardAvoidingView>
+        {visible ? <ToastHost footer={footer ? footerHeight : 0} /> : null}
       </GestureHandlerRootView>
     </Modal>
   )

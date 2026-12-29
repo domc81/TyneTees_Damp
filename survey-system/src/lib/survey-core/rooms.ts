@@ -2,6 +2,7 @@
 // Shared by the app and the report plan so they agree on which wall is where.
 // PURE and immutable: ids come from the caller.
 
+import type { IssueType } from '../../types/survey-wizard.types'
 import type { CaptureRoom, CaptureWall, RoomShape, WallSide } from './types'
 
 /** In drawing order, which is also the meaning of wall 1 to 4 in imported rooms. */
@@ -26,6 +27,11 @@ export function wallSide(room: CaptureRoom, index: number): WallSide | undefined
   const wall = room.walls?.[index]
   if (!wall) return undefined
   return wall.side ?? (sidesAreExplicit(room) ? undefined : WALL_SIDES[index])
+}
+
+/** The wall's marks for issues that are on. Marks of an issue turned off are kept, not shown. */
+export function wallIssues(room: CaptureRoom, wall: CaptureWall): IssueType[] {
+  return (wall.affected ?? []).filter((issue) => room.issues?.includes(issue))
 }
 
 /** Sides with no wall because it was removed. */

@@ -23,6 +23,20 @@ const ToastContext = createContext<ToastApi | null>(null)
 /** Screens with a pinned footer report its height so the snackbar sits above it. */
 export const ToastInsetContext = createContext<((height: number) => () => void) | null>(null)
 
+type Host = { toast?: ToastOptions & { id: number }; top?: object; act: () => void; dismiss: () => void }
+const HostContext = createContext<Host | null>(null)
+const RegisterHostContext = createContext<((host: object) => () => void) | null>(null)
+
+/** A Modal covers the provider's snackbar, so anything modal renders this as its last child. */
+export function ToastHost({ footer = 0 }: { footer?: number }) {
+  const host = useContext(HostContext)
+  const register = useContext(RegisterHostContext)
+  const [me] = useState(() => ({}))
+  useEffect(() => register?.(me), [register, me])
+  if (!host?.toast || host.top !== me) return null
+  return <Snackbar key={host.toast.id} toast={host.toast} footer={footer} onAction={host.act} onDismiss={host.dismiss} />
+}
+
 export function useToast() {
   const api = useContext(ToastContext)
   if (!api) throw new Error('useToast needs a ToastProvider')
@@ -32,6 +46,7 @@ export function useToast() {
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [toast, setToast] = useState<ToastOptions & { id: number }>()
   const [footers, setFooters] = useState<{ height: number }[]>([])
+  const [hosts, setHosts] = useState<object[]>([])
   const nextId = useRef(0)
   const acted = useRef(0)
 
@@ -54,6 +69,11 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     return () => setFooters((all) => all.filter((f) => f !== entry))
   }, [])
 
+  const registerHost = useCallback((host: object) => {
+    setHosts((all) => [...all, host])
+    return () => setHosts((all) => all.filter((h) => h !== host))
+  }, [])
+
   useEffect(() => {
     if (!toast) return
     const timer = setTimeout(dismiss, toast.actionLabel ? 6000 : 3000)
@@ -72,8 +92,12 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     <GestureHandlerRootView style={styles.fill}>
       <ToastContext.Provider value={api}>
         <ToastInsetContext.Provider value={registerInset}>
-          {children}
-          {toast ? (
+          <RegisterHostContext.Provider value={registerHost}>
+            <HostContext.Provider value={{ toast, top: hosts[hosts.length - 1], act, dismiss }}>
+              {children}
+            </HostContext.Provider>
+          </RegisterHostContext.Provider>
+          {toast && !hosts.length ? (
             <Snackbar
               key={toast.id}
               toast={toast}

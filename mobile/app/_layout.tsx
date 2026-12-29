@@ -97,6 +97,8 @@ function Navigator() {
           <Stack.Screen name="surveys" />
           <Stack.Screen name="survey/[id]/index" />
           <Stack.Screen name="survey/[id]/[stage]" />
+          <Stack.Screen name="survey/[id]/room/[roomId]" />
+          <Stack.Screen name="survey/[id]/photo/[photoId]" />
           <Stack.Screen name="account" options={{ presentation: 'modal' }} />
         </Stack.Protected>
         <Stack.Protected guard={status === 'signed_out' || (status === 'expired' && !isLocked)}>

@@ -66,7 +66,7 @@ export interface FetchResponse {
 
 export type FetchLike = (
   url: string,
-  init?: { method?: string; headers?: Record<string, string>; body?: string; signal?: AbortSignal }
+  init?: { method?: string; headers?: Record<string, string>; body?: string | FormData; signal?: AbortSignal }
 ) => Promise<FetchResponse>
 
 export interface SecureStore {
@@ -76,8 +76,112 @@ export interface SecureStore {
 }
 
 export interface PhotoFiles {
-  remove(uri: string): Promise<void>
   wipeAll(): Promise<void>
+}
+
+export type MediaKind = 'photos' | 'voice'
+
+/** Files are known by name only: iOS moves the app's folder on update. */
+export interface MediaFiles extends PhotoFiles {
+  uri(kind: MediaKind, name: string): string
+  exists(kind: MediaKind, name: string): boolean
+  /** Copies into our folder; throws if it cannot be written, leaving nothing behind. */
+  save(kind: MediaKind, name: string, sourceUri: string): Promise<void>
+  remove(kind: MediaKind, name: string): Promise<void>
+  list(kind: MediaKind): Promise<string[]>
+  /** Deletes a temporary copy made by the camera, picker, resizer or recorder. */
+  discard(uri: string): Promise<void>
+  download(url: string, name: string): Promise<void>
+  append(form: FormData, field: string, kind: MediaKind, name: string, filename: string, type: string): void
+}
+
+export interface PickedAsset {
+  uri: string
+  takenAt?: string
+}
+
+export type PickResult =
+  | { status: 'picked'; assets: PickedAsset[] }
+  | { status: 'cancelled' }
+  | { status: 'denied'; canAskAgain: boolean }
+
+export interface Picker {
+  camera(): Promise<PickResult>
+  library(): Promise<PickResult>
+  /** What the camera returned after Android killed the app, if anything. */
+  pending(): Promise<PickedAsset[]>
+}
+
+export interface RenderedImage {
+  uri: string
+  width: number
+  height: number
+}
+
+export interface Imaging {
+  compress(uri: string): Promise<RenderedImage>
+  flatten(originalUri: string, strokes: Stroke[]): Promise<RenderedImage>
+}
+
+export interface Recorder {
+  permission(): Promise<'ok' | 'denied' | 'blocked'>
+  start(): Promise<void>
+  poll(): { seconds: number; level: number }
+  stop(): Promise<{ uri: string; seconds: number }>
+}
+
+export type PhotoStep = 'site_details' | 'external_inspection' | 'room_inspection'
+export type Visibility = 'customer' | 'technician' | 'office'
+
+export interface PhotoTarget {
+  step: PhotoStep
+  category: string
+  room_id?: string
+  description?: string
+}
+
+export interface Stroke {
+  tool: 'arrow' | 'circle' | 'pen'
+  colour: string
+  /** x, y and width are fractions of the original image's width. */
+  width: number
+  points: { x: number; y: number }[]
+}
+
+export interface PhotoView {
+  id: string
+  step: string
+  category: string
+  room_id?: string
+  description: string
+  visibility: Visibility
+  uri: string
+  originalUri: string
+  width: number
+  height: number
+  taken_at?: string
+  strokes: Stroke[]
+  status: 'waiting' | 'uploading' | 'uploaded' | 'failed'
+  error?: string
+}
+
+export type AddResult =
+  | { status: 'added'; ids: string[] }
+  | { status: 'cancelled' }
+  | { status: 'denied'; canAskAgain: boolean }
+  | { status: 'failed'; message: string }
+
+export type VoiceTarget =
+  | { kind: 'room'; roomId: string }
+  | { kind: 'external' }
+  | { kind: 'custom_defect'; defectId: string }
+
+export interface VoiceNote {
+  id: string
+  target: VoiceTarget
+  seconds: number
+  status: 'waiting' | 'sending' | 'failed' | 'empty'
+  error?: string
 }
 
 export class NetworkError extends Error {

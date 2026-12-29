@@ -53,9 +53,7 @@ interface Tokens {
 
 /** Removes every local trace of the account's data. */
 export async function wipeLocalData(db: Db, files: PhotoFiles) {
-  const photos = await db.all<{ local_uri: string }>('SELECT local_uri FROM photos')
-  // Files first: if this is interrupted, the rows that name them still exist.
-  for (const p of photos) await files.remove(p.local_uri).catch(() => {})
+  // Files first: an interrupted wipe is finished at the next launch.
   await files.wipeAll().catch(() => {})
   await db.transaction(async (tx) => {
     const tables = await tx.all<{ name: string }>("SELECT name FROM sqlite_master WHERE type = 'table'")

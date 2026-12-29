@@ -23,7 +23,10 @@ jest.mock('../lib/platform', () => ({
     set: async (k: string, v: string) => void mockStore.set(k, v),
     remove: async (k: string) => void mockStore.delete(k),
   },
-  photoFiles: { remove: async () => {}, wipeAll: async () => {} },
+  mediaFiles: { uri: (_k: string, n: string) => n, list: async () => [], wipeAll: async () => {} },
+  picker: { pending: async () => [] },
+  imaging: {},
+  recorder: {},
 }))
 
 test('a database that will not open shows an error, not a blank screen', async () => {

@@ -31,6 +31,17 @@ interface Stored {
   keys: string[]
 }
 
+export interface ServerPhoto {
+  meta: Record<string, any>
+  file: string
+  original?: string
+}
+
+/** RN's FormData keeps `_parts`; the standard one has `entries`. */
+function fields(form: any): Record<string, string> {
+  return Object.fromEntries(form._parts ?? [...form.entries()])
+}
+
 const reply = (status: number, data: unknown) => ({ status, json: async () => JSON.parse(JSON.stringify(data)) })
 
 /** Implements the mobile API's replay and If-Match rules, and counts applied writes. */
@@ -42,6 +53,14 @@ export function fakeServer() {
     surveys,
     user: profile(),
     applied: 0,
+    photos: new Map<string, ServerPhoto>(),
+    /** Every photo request that reached the server, e.g. 'original p1'. */
+    log: [] as string[],
+    transcribed: 0,
+    transcript: 'damp by the window',
+    /** Force a status for photo requests or transcription. */
+    failPhotos: 0,
+    failVoice: 0,
     refreshes: 0,
     puts: [] as { id: string; key?: string; ifMatch?: string }[],
     offline: false,
@@ -75,12 +94,12 @@ export function fakeServer() {
 
       if (url.startsWith(config.supabaseUrl)) {
         if (url.includes('grant_type=password')) {
-          return JSON.parse(init.body!).password === 'right' ? reply(200, tokens()) : reply(400, { error: 'invalid_grant' })
+          return JSON.parse(init.body as string).password === 'right' ? reply(200, tokens()) : reply(400, { error: 'invalid_grant' })
         }
         if (url.includes('grant_type=refresh_token')) {
           server.refreshes++
           if (server.refreshMode === 'network') throw new TypeError('Network request failed')
-          const stale = JSON.parse(init.body!).refresh_token !== `refresh-${refresh}`
+          const stale = JSON.parse(init.body as string).refresh_token !== `refresh-${refresh}`
           if (server.refreshMode === 'revoked' || stale) return reply(400, { error: 'invalid_grant' })
           access++
           refresh++
@@ -96,11 +115,45 @@ export function fakeServer() {
       if (path === 'me') return reply(200, { profile: server.user })
       if (path === 'jobs') return reply(200, { jobs: [...surveys.values()].map((s) => s.job) })
 
-      const id = path.split('/')[1]
+      if (path === 'transcribe') {
+        if (server.failVoice) return reply(server.failVoice, { error: 'Refused' })
+        server.transcribed++
+        return reply(200, { text: server.transcript })
+      }
+      const [, id, sub, photoId] = path.split('/')
       const s = surveys.get(id)
       if (!s) return reply(404, { error: 'Survey not found' })
+      if (sub === 'photos') {
+        if (server.failPhotos) return reply(server.failPhotos, { error: 'Refused' })
+        if (method === 'POST') {
+          const form = fields(init.body)
+          const { file, variant, ...meta } = form
+          const data = JSON.parse(file).data as string
+          const old = server.photos.get(meta.id)
+          server.log.push(`${variant ?? 'main'} ${meta.id}`)
+          if (variant === 'original') {
+            server.photos.set(meta.id, { file: '', ...old, meta: old?.meta ?? {}, original: data })
+            return reply(200, { original_path: `${id}/${meta.step}/${meta.id}.orig.jpg` })
+          }
+          const kept = old?.meta.id
+            ? old.meta
+            : { ...meta, survey_id: id, storage_path: `${id}/${meta.step}/${meta.id}.jpg` }
+          server.photos.set(meta.id, { ...old, meta: kept, file: data })
+          return reply(200, { photo: kept, duplicate: !!old?.meta.id })
+        }
+        server.log.push(`${method} ${photoId}`)
+        const photo = server.photos.get(photoId)
+        if (method === 'DELETE') {
+          server.photos.delete(photoId)
+          return reply(200, { deleted: !!photo })
+        }
+        if (!photo?.meta.id) return reply(404, { error: 'Photo not found' })
+        Object.assign(photo.meta, JSON.parse(init.body as string))
+        return reply(200, { photo: photo.meta })
+      }
       if (method === 'GET') {
-        return reply(200, { survey: s.job, capture: s.capture, updated_at: `v${s.version}`, photos: [] })
+        const photos = [...server.photos.values()].map((p) => p.meta).filter((m) => m.survey_id === id)
+        return reply(200, { survey: s.job, capture: s.capture, updated_at: `v${s.version}`, photos })
       }
       const key = headers['Idempotency-Key']
       const ifMatch = headers['If-Match']
@@ -110,7 +163,7 @@ export function fakeServer() {
         if (ifMatch && ifMatch !== `v${s.version}`) {
           return reply(409, { error: 'Changed', updated_at: `v${s.version}` })
         }
-        s.capture = JSON.parse(init.body!).capture
+        s.capture = JSON.parse(init.body as string).capture
         s.version++
         if (key) s.keys = [...s.keys, key].slice(-20)
         server.applied++

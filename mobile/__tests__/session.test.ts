@@ -61,17 +61,18 @@ const rowCounts = async (app: Awaited<ReturnType<typeof readyApp>>) => {
 test('sign-out leaves zero rows in every table, and no tokens or photo files', async () => {
   const app = await readyApp()
   await app.repo.saveCapture('s1', (c) => ({ ...c, comments: 'x' }))
-  await app.db.run(
-    "INSERT INTO photos (id, survey_id, step, category, local_uri) VALUES ('p1', 's1', 'site_details', 'property_front', 'file:///p1.jpg')"
-  )
+  await app.media.add('s1', { step: 'site_details', category: 'property_front' }, 'camera')
+  await app.voice.start('s1', { kind: 'external' })
+  await app.voice.stop()
+  app.device.temp('left behind')
   const before = await rowCounts(app)
-  expect(Object.keys(before).sort()).toEqual(['kv', 'outbox', 'photos', 'sqlite_sequence', 'surveys'])
+  expect(Object.keys(before).sort()).toEqual(['kv', 'outbox', 'photos', 'sqlite_sequence', 'surveys', 'voice'])
   for (const n of Object.values(before)) expect(n).toBeGreaterThan(0)
 
   await app.session.signOut()
   for (const n of Object.values(await rowCounts(app))) expect(n).toBe(0)
   expect(app.store.values.size).toBe(0)
-  expect(app.removed).toEqual(['file:///p1.jpg'])
+  expect(app.device.all()).toEqual([])
 })
 
 test.each(['jobs', 'surveys/s1', 'grant_type=refresh_token'])(

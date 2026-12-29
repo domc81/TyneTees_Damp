@@ -1,8 +1,11 @@
 import { randomUUID } from 'crypto'
+import { createMedia } from '../../lib/media'
 import { createRepo } from '../../lib/repo'
 import { createSession } from '../../lib/session'
 import { createSync } from '../../lib/sync'
 import type { FetchLike, SecureStore } from '../../lib/types'
+import { createVoice } from '../../lib/voice'
+import { fakeDevice, tempDir } from './media'
 import { config, fakeServer } from './server'
 import { openNodeDb, tempDbPath } from './sqlite'
 
@@ -23,18 +26,24 @@ export async function startApp({
   store = memoryStore(),
   clock = { now: new Date(2026, 11, 29, 8).getTime() },
   fetch = server.fetch as FetchLike,
+  root = tempDir(),
 } = {}) {
   const db = await openNodeDb(file)
   const now = () => clock.now
-  const removed: string[] = []
-  const files = { remove: async (uri: string) => void removed.push(uri), wipeAll: async () => {} }
-  const repo = createRepo({ db, now, uuid: randomUUID })
+  const device = fakeDevice(root)
+  const { files } = device
+  const repo = createRepo({ db, now, uuid: randomUUID, mediaUri: files.uri, supabaseUrl: config.supabaseUrl })
   const session = createSession({ db, store, files, fetch, now, config })
-  const sync = createSync({ db, repo, session, fetch, now, random: () => 0.5, uuid: randomUUID, config })
+  const sync = createSync({ db, repo, session, fetch, now, random: () => 0.5, uuid: randomUUID, config, files })
+  const local = { db, files, now, uuid: randomUUID, epoch: session.epoch, changed: repo.changed }
+  const media = createMedia({ ...local, ...device, files, supabaseUrl: config.supabaseUrl })
+  const voice = createVoice({ ...local, recorder: device.recorder, queued: () => {} })
+  await media.startup()
   await session.load()
   const signIn = (options?: { discardOther?: boolean }) => session.signIn('a@example.test', 'right', options)
   const outbox = () => db.all<any>('SELECT * FROM outbox ORDER BY seq')
-  return { server, file, store, clock, db, repo, session, sync, signIn, outbox, removed }
+  const photos = async (id = 's1') => (await repo.getSurvey(id))!.photos
+  return { server, file, store, clock, db, repo, session, sync, signIn, outbox, root, device, media, voice, photos }
 }
 
 export type TestApp = Awaited<ReturnType<typeof startApp>>
