@@ -77,7 +77,7 @@ function Body({ room, wall, edit, onClose }: { room: CaptureRoom; wall: CaptureW
     onClose()
     edit(taken.remove)
     toast.show({
-      message: `${taken.wall.label} removed`,
+      message: `${wallName(taken.wall, wallSide(room, room.walls.findIndex((w) => w.id === id)))} removed`,
       actionLabel: 'Undo',
       onAction: () => edit(taken.restore),
     })

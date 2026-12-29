@@ -202,7 +202,7 @@ function Thumbnail({ room }: { room: CaptureRoom }) {
 }
 
 function FullPlan({ room, onWall, onRestore, children }: RoomPlanProps) {
-  const { colors, space, size } = useTheme()
+  const { colors, radius, space, size } = useTheme()
   const window = useWindowDimensions().width
   const [measured, setMeasured] = useState<number>()
   // Screen gutters and card padding, until the card has been laid out
@@ -287,9 +287,12 @@ function FullPlan({ room, onWall, onRestore, children }: RoomPlanProps) {
               onPress={() => onRestore?.(side)}
               style={[styles.fill, styles.centre]}
             >
-              <Text variant="caption" color="accentInk" maxFontSizeMultiplier={1.3}>
-                Put back
-              </Text>
+              {/* Its own ground, so the dotted line does not run through the words */}
+              <View style={{ backgroundColor: colors.surface, borderRadius: radius.sm, paddingHorizontal: space.xs }}>
+                <Text variant="caption" color="accentInk" maxFontSizeMultiplier={1.3}>
+                  Put back
+                </Text>
+              </View>
             </Pressable>
           </Area>
         ))}
