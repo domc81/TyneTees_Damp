@@ -2,11 +2,22 @@
 
 ## RESUME
 
-- **S2 COMPLETE. Next: S3.** S2 code commit `8061ebf01445429e27ad48a8caf48d214c56bad3`, proven live in `es4ws4gosc4g84gkosk4c008-20261229T203825`. The close-out docs commit also rebuilds: re-read the container name before pushing.
-- **Run start:** 2026-12-29T20:02:39Z at `63fa9e0` (use this timestamp for the comms assertion).
-- **Safety numbers after S2:** comms since run start 0; `quote_chaser_enabled` false; `pricing_change_log` 2; rows = baseline plus ZZTEST (enquiries 40, surveys 38, customers 36, survey_bookings 41, rest unchanged).
-- **ZZTEST:** two jobs, ids in the manifest below. TT-2026-0037 is reset: booked, nothing captured, assigned to the UX surveyor. Keep both.
-- **Owner actions outstanding:** rotate the platform Resend API key (S2, "Secret exposure"); optional admin test account.
+- **S3 COMPLETE. Next: S4.** S3 code commit `5850d774dd537a0c1c7ef71c28637f1c5fed6b17`, live web container `es4ws4gosc4g84gkosk4c008-20261229T214528` (the close-out docs commit rebuilds again: re-read the name before pushing).
+- **Run start:** 2026-12-29T20:02:39Z at `63fa9e0` (comms assertion timestamp).
+- **Safety numbers after S3:** comms 0; `quote_chaser_enabled` false; `pricing_change_log` 2; enquiries 40, surveys 38, customers 36, survey_bookings 41.
+- **ZZTEST TT-2026-0037** is booked for 2026-12-29 and nothing is captured. Today only shows it on that date: **move the booking and survey date to the test day first**. Ids in the manifest.
+- **Owner actions outstanding:** rotate the platform Resend API key (S2); App Store Connect record for TestFlight; how surveyors will be given the APK; optional admin test account.
+
+### The app (`mobile/`, read `mobile/README.md`)
+- EAS project `@dominic_clauzel/ttdp-surveys`, id `d4629e77-8977-46a7-b6ba-2dc7d6ad12b7`, channel `preview`. Android build `f61ea2af-aa66-4fc9-ba47-6238b4cc0212`.
+- JS-only changes: `eas update --channel preview --platform android --environment preview`. The app fetches on one launch and runs it on the next, so relaunch twice. Camera, picker and audio modules are already in the build, so S4 to S6 need a new build only for other native modules.
+- Drive the cloud device with `npx agent-device` using the connection from `eas simulator:get --json` (keep it in a mode-600 scratch file). It can set airplane mode, dark mode and text size, and it keeps the password out of the transcript. Redact all output on sign-in.
+- S4 replaces `app/survey/[id]/[stage].tsx`. Save as the user types: locking rebuilds the stack.
+- Photos: files under `photosDirectory()`, new handlers in `handlers` (`lib/sync.ts`), adjust `countPending` so they are not counted twice, wipe the camera and picker caches on sign-out, and allow longer than the 45 s request timeout.
+- **Never toggle `opacity`, `transform` or a background on a plain `View` around a screen change without `collapsable={false}`** (S3 defect 1).
+- Not yet seen on a device: NumberPad, SwitchCard, Chips, TrafficLight, Sheet drag, lock screen. Toasts do not draw above an open sheet.
+- A survey with no rooms returns no checks from `runChecks`; S5 must block submitting it. Outside counts as done only once its urgency is set.
+- `MIGRATIONS` in `lib/db.ts` is append only.
 
 ### Mobile API (`/api/mobile/`, Bearer = Supabase access token)
 | Route | Notes |
@@ -22,7 +33,7 @@
 
 Errors: 401 sign in again, 403 not assigned or inactive, 404, 400 with `issues[].path`, 409 with current `updated_at`, 413/415 photo, 502 and 503 retry.
 
-### Binding on S3 and S4
+### API and core rules binding on S4
 1. `updated_at` is the capture version. Store it from each PUT and send it as `If-Match`. On an imported survey, a photo uploaded before the first PUT changes it: save first, or re-fetch on 409.
 2. The server returns the derived capture and lower-cases room ids. Generate lower-case UUIDs on the device.
 3. Photos: JPEG only, 10 MB or less, id matching `[A-Za-z0-9_-]{8,80}`. Re-uploading an id replaces the file but keeps the first metadata, so captions cannot be edited that way. `.orig.jpg` for annotations (D20) is not built.
@@ -32,11 +43,12 @@ Errors: 401 sign in again, 403 not assigned or inactive, 404, 400 with `issues[]
 
 ### Gate commands (from `survey-system/` unless noted)
 ```
+(cd ../mobile && npx tsc --noEmit && npm run lint && npm test)   # 75 tests; plus expo export for android and ios
 npx tsx scripts/mobile/live.ts              # 23 steps on live; then --reset
 npx tsx scripts/core/coverage.ts ; npx tsx scripts/core/roundtrip.ts ; npx tsx scripts/core/fixtures.ts
 npx tsx scripts/parity/run-engine.ts --all --via-capture && (cd .. && python3 parity/compare.py --all)
 (cd .. && python3 parity/oracle/run_oracle.py --all) && npx tsx scripts/parity/run-engine.ts --all && (cd .. && python3 parity/compare.py --all)
-npx tsc --noEmit | grep -E 'survey-core|scripts/(core|parity|mobile)|mobile'   # empty; 194 pre-existing errors elsewhere
+npx tsc --noEmit | grep -E 'survey-core|scripts/(core|parity|mobile)|mobile'   # empty; 154 pre-existing errors elsewhere
 npm run lint ; npm run build
 ```
 - Always finish with the normal engine run: both modes write the same result files.
@@ -132,6 +144,36 @@ While checking the existing `platform_settings` table I ran `select *`, which pr
 ### Known limits
 - The web wizard's photo append is not version-checked, so it could race an app save on the same survey.
 - A blocked legacy edit to a native survey shows only "Sync problem — tap to retry".
+
+## S3 — App foundation: COMPLETE
+
+| Criterion | Evidence |
+|---|---|
+| Mobile gate | tsc and lint clean; 75/75 tests; android and ios exports succeed; expo-doctor 21/21 |
+| `@core` | `__tests__/core.test.ts` runs `toLegacy` on the full-coverage damp fixture |
+| APK | EAS build `f61ea2af-aa66-4fc9-ba47-6238b4cc0212` (version code 3, commit `5850d77`) finished: https://expo.dev/artifacts/eas/8kCa3hvcYR_dp4MeCiZQ-U3DmQcEe5SCxoqvEv2KydM.apk . Installed on the cloud device: 6 of 6 sign-ins good |
+| Device | Cloud Android: UX surveyor signs in, Today shows TT-2026-0037 from live. Screenshots `/home/dominic/app-dc81/logs/ttdp-mobile/s3-*.png` |
+| Offline | Jest with real SQLite: queued change survives a reload and is sent once; without the idempotency key it is sent twice. On the device, a cold start in airplane mode shows Today and the survey |
+| Sign-out | Zero rows in every local table (jest) |
+| Errors | Wrong password seen on the device; no network, refresh failure, 401 and 409 in jest |
+| Web | Build 0; lint identical to S2; parity 15/15 both modes; `/login` 200, `/` 200, `/api/mobile/me` 401; non-native wizard page and chunk 200, signed-in 1 row, anonymous 0 |
+| Safety | Comms 0, chaser false, `pricing_change_log` 2 |
+
+### Defects found and fixed
+1. **Sign-in left a blank, dead app in about 4 of 10 attempts.** Only the device showed it. `Button` set its label row's opacity to 0 while loading; back at 1, the renderer removes that view and re-parents the label, and if the screen is leaving at that moment Android throws and React Native shuts down. Two earlier guesses (skeleton animation, screen transition) were tested and ruled out before the log named the view. Fixed with `collapsable={false}`; 14 of 14 sign-ins then worked, and a test fails without the fix.
+2. The skeleton's Reanimated loop flooded the Android log with exceptions on every screen change. It now uses the native driver.
+3. The Property stage showed as done with required answers missing.
+4. The sync layer had no request timeout, waited 60 s after a save, and could not retry a refused change.
+5. Exact-duplicate members of `TimberRoomData` broke the shared type check. Removed from the web types: web type errors 194 to 154, no behaviour change.
+
+### Judgement calls
+1. Conflicts merge field by field; where both sides changed the same field, the phone wins.
+2. The app locks after 15 minutes away, only if the phone has a passcode or biometric. Users who must change their password are sent to the web.
+3. Signing out with unsent work needs a deliberate confirmation, because it deletes it.
+4. The app-switcher preview is covered by a brand screen, but Android may capture it first. A guaranteed fix needs a native module.
+
+### Not proven
+- Biometric unlock on a device (tested in jest only), a real phone, and anything on iOS beyond the export.
 
 ## ZZTEST manifest
 
