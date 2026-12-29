@@ -221,20 +221,21 @@ export default function PhotoScreen() {
                 />
               </View>
             ) : null}
-            <Details
-              key={photo.id}
-              photo={photo}
-              defect={defectName(photo, capture)}
-              onChange={(patch) => void update(photoId, patch).catch(failed)}
-            />
             <Button
-              label="Mark up"
+              label="Draw on this photo"
               icon={Pencil}
+              variant="secondary"
               onPress={() => {
                 setError(undefined)
                 setStrokes(photo.strokes)
               }}
               testID="photo-markup"
+            />
+            <Details
+              key={photo.id}
+              photo={photo}
+              defect={defectName(photo, capture)}
+              onChange={(patch) => void update(photoId, patch).catch(failed)}
             />
             <Button
               label="Delete photo"

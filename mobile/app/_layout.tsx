@@ -88,6 +88,7 @@ function Navigator() {
           headerStyle: { backgroundColor: colors.ground },
           headerShadowVisible: false,
           headerTintColor: colors.accentInk,
+          headerTitleStyle: { color: colors.ink },
           headerBackButtonDisplayMode: 'minimal',
           contentStyle: { backgroundColor: colors.ground },
         }}
