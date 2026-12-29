@@ -78,6 +78,20 @@ For database rollbacks, there are no down-migrations. Restore from the daily Pos
 4. Navigate to Surveys — confirm the survey list loads
 5. Check the Coolify deployment log for any build warnings or errors
 
+## Live verification facts
+
+Read by the feature-build-run orchestration skill (see app-dc81/docs/FEATURE_DEV_STANDARD.md §8).
+
+- **Deploy verification:** Coolify rebuild on push to `main`. Before push record `docker ps --format '{{.Names}}' | grep es4ws4gosc4g84gkosk4c008`; after push poll ≤12 min at 20s until the container-name suffix (a timestamp) changes; timeout = deploy FAILED, check the Coolify deployment log. Docs-only pushes also rebuild.
+- **URL probes:** `https://ttdp.dc81.io/login` → 200; `https://ttdp.dc81.io/` → 200 or 307 to `/login`; `https://ttdp.dc81.io/api/mobile/me` without a token → 401 (once it exists).
+- **Log check:** `docker logs --since 5m $(docker ps --format '{{.Names}}' | grep es4ws4gosc4g84gkosk4c008)` | grep -iE 'error|unhandled|fatal' → nothing new.
+- **DB access:** `docker exec -i supabase-db-y04kk0wwoswogw0oowcs04gw psql -U supabase_admin -d postgres` (always `-i` for heredocs). Schema changes are repo migrations in `survey-system/supabase/migrations/`, applied manually with the same command.
+- **Authenticated probes:** UX-audit office and surveyor accounts in `~/.credentials/.ux-audit-credentials` (`UX_TTDP_*`); obtain a JWT from `https://api.ttdp.dc81.io/auth/v1/token?grant_type=password` with the anon key from `~/.credentials/.ttdp-supabase-credentials`. Never print tokens.
+- **Outbound-comms test allowlist:** `delivered@resend.dev` only (Resend sandbox sink). Assert on stored `communication_log.recipient_email` rows, never on a send function's return value.
+- **Safety toggles:** `platform_settings.quote_chaser_enabled` (required `false` during builds; activation is the owner's). Pricing tables are admin-RLS-gated and trigger-audited — `pricing_change_log` row count must not move during a build.
+- **Project checks:** in `survey-system/`: `npm run build`, `npm run lint` (warnings exist on clean HEAD — zero-delta by stash-and-relint); parity: `python3 parity/oracle/run_oracle.py --all` → `cd survey-system && npx tsx scripts/parity/run-engine.ts --all` → `python3 parity/compare.py --all` (15/15). In `mobile/` (once it exists): `npx tsc --noEmit`, `npm run lint`, `npm test`.
+- **Scheduled tasks:** Coolify scheduled tasks on the app; commands must use `wget` against `http://0.0.0.0:3000` (the image has no curl).
+
 ## References
 
 - Server-wide deployment playbook: `/home/dominic/app-dc81/docs/DEPLOYMENT_PLAYBOOK.md`
