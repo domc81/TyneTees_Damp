@@ -2,58 +2,45 @@
 
 ## RESUME
 
-- **S3 COMPLETE. Next: S4.** S3 code commit `5850d774dd537a0c1c7ef71c28637f1c5fed6b17`, live web container `es4ws4gosc4g84gkosk4c008-20261229T214528` (the close-out docs commit rebuilds again: re-read the name before pushing).
+- **S4 COMPLETE. Next: S5.** S4 code HEAD `84efdf5`, live in `es4ws4gosc4g84gkosk4c008-20261229T234010` (the close-out docs commit rebuilds again: re-read the name before pushing).
 - **Run start:** 2026-12-29T20:02:39Z at `63fa9e0` (comms assertion timestamp).
-- **Safety numbers after S3:** comms 0; `quote_chaser_enabled` false; `pricing_change_log` 2; enquiries 40, surveys 38, customers 36, survey_bookings 41.
-- **ZZTEST TT-2026-0037** is booked for 2026-12-29 and nothing is captured. Today only shows it on that date: **move the booking and survey date to the test day first**. Ids in the manifest.
-- **Owner actions outstanding:** rotate the platform Resend API key (S2); App Store Connect record for TestFlight; how surveyors will be given the APK; optional admin test account.
+- **Safety numbers after S4:** comms 0; `quote_chaser_enabled` false; `pricing_change_log` 2; enquiries 40, surveys 38, customers 36, survey_bookings 41.
+- **ZZTEST TT-2026-0037** is booked for 2026-12-29 and reset (nothing captured, no files). Today only shows it on that date: move booking and survey date to the device's date (GMT) first. Ids in the manifest.
+- **`docs/specs/zero-training-design.md` (design v2) is untracked and was not written by S4.** It appeared at 00:26 during the run. The planner decides whether it is committed and whether S5 follows it.
+- **Owner actions outstanding:** rotate the platform Resend API key (S2); App Store Connect record; how surveyors get the APK; optional admin test account; accept or change public photo originals (S4 judgement 2).
 
 ### The app (`mobile/`, read `mobile/README.md`)
-- EAS project `@dominic_clauzel/ttdp-surveys`, id `d4629e77-8977-46a7-b6ba-2dc7d6ad12b7`, channel `preview`. Android build `f61ea2af-aa66-4fc9-ba47-6238b4cc0212`.
-- JS-only changes: `eas update --channel preview --platform android --environment preview`. The app fetches on one launch and runs it on the next, so relaunch twice. Camera, picker and audio modules are already in the build, so S4 to S6 need a new build only for other native modules.
-- Drive the cloud device with `npx agent-device` using the connection from `eas simulator:get --json` (keep it in a mode-600 scratch file). It can set airplane mode, dark mode and text size, and it keeps the password out of the transcript. Redact all output on sign-in.
-- S4 replaces `app/survey/[id]/[stage].tsx`. Save as the user types: locking rebuilds the stack.
-- Photos: files under `photosDirectory()`, new handlers in `handlers` (`lib/sync.ts`), adjust `countPending` so they are not counted twice, wipe the camera and picker caches on sign-out, and allow longer than the 45 s request timeout.
-- **Never toggle `opacity`, `transform` or a background on a plain `View` around a screen change without `collapsable={false}`** (S3 defect 1).
-- Not yet seen on a device: NumberPad, SwitchCard, Chips, TrafficLight, Sheet drag, lock screen. Toasts do not draw above an open sheet.
-- A survey with no rooms returns no checks from `runChecks`; S5 must block submitting it. Outside counts as done only once its urgency is set.
+- EAS project `@dominic_clauzel/ttdp-surveys`, channel `preview`. **Android build `f57d2085-8723-4c71-ae10-b6affb25b694`** (version code 4): https://expo.dev/artifacts/eas/zvu9H_jvxIq7QY8-asILQU7HMPhmpVKx0AHwSKWzGKs.apk
+- **Update on top: group `93ceed8a-581f-40ce-843b-40e7c02adfbb`, Android `01a2c42d-a6f9-76ec-bc5d-2c45768745c2`**, from `84efdf5`. Relaunch twice to pick it up. S5's contract asks for a new build.
+- **TRAP: the runtime version is a fingerprint, and `mobile/.gitignore` is part of it.** Changing it or any native input cuts installed phones off from updates without an error. After each `eas update`, "Runtime version" must equal the build's: `b6624dce87470e9df9bf1143f42181d235ff793f`.
+- Never toggle `opacity`, `transform` or a background on a plain `View` around a screen change without `collapsable={false}` (S3 defect 1).
+- Asking for a permission or opening the camera briefly backgrounds the app: background handlers must not cancel work that is starting, and connectivity can read offline on return (S4 defects 5 and 6).
+- Device: `npx agent-device`, always from the repo root. Changing the locale restarts the app. The emulator camera works; for library picks, take a photo in the stock camera app first.
 - `MIGRATIONS` in `lib/db.ts` is append only.
 
+### Binding on S5
+1. Membrane or tanking, and active or passive extraction, are either/or per room. Findings do not imply either.
+2. Block submitting a survey with no rooms: `runChecks` returns nothing for it.
+3. An issue turned off keeps its data. Use core `wallIssues` for what affects a wall, never `wall.affected` directly.
+4. Wall ids are stable across shape edits. Shared geometry is in core `rooms.ts`. A removed wall is not recreated (`walls_made`); a work item may still reference it.
+5. A photo or voice note has its own outbox lane, and captures go first. Submit must wait for all of them.
+6. An imported mould area that was never entered keeps its severity-band charge while shown as an unaccepted suggestion (S1 note 8).
+7. **S7:** `platform_settings.value` is text; parse it as JSON. Never `select *` from that table.
+
 ### Mobile API (`/api/mobile/`, Bearer = Supabase access token)
-| Route | Notes |
-|---|---|
-| `GET me` | `{profile}` with role, `must_change_password` |
-| `GET jobs` | `{jobs}` with `customer`, `booking`; assigned only, except admins see all (office role: assigned only) |
-| `GET surveys/:id` | `{survey, capture, capture_source, updated_at, photos}`; imports legacy surveys on the fly |
-| `PUT surveys/:id` | body `{capture}`; headers `Idempotency-Key`, `If-Match: <updated_at>`; returns `{updated_at, capture, rooms, replayed, plan_svg_path}` |
-| `POST surveys/:id/photos` | multipart `file`, `id`, `step`, `category`, optional `room_id`, `description`, `visibility`, `taken_at`, `width`, `height`, `latitude`, `longitude` |
-| `DELETE surveys/:id/photos/:photoId` | repeat is harmless |
-| `POST surveys/:id/submit` | 422 `{checks}` if blocked; repeat is harmless |
-| `POST transcribe` | multipart `audio`; m4a/aac/mp4 accepted |
+`GET me`, `GET jobs`, `GET/PUT surveys/:id` (PUT `{capture}` with `Idempotency-Key` and `If-Match: <updated_at>`), `POST surveys/:id/photos`, `PATCH/DELETE surveys/:id/photos/:photoId`, `POST surveys/:id/submit` (422 `{checks}` if blocked), `POST transcribe`. S4 added `variant=original` on the photo POST (stores `{photoId}.orig.jpg`) and PATCH for caption, category and visibility. Re-uploading an id replaces the file and keeps its metadata. Errors: 401, 403, 404, 400 with `issues[].path`, 409 with current `updated_at`, 413/415, 502/503 retry. Use lower-case UUIDs.
 
-Errors: 401 sign in again, 403 not assigned or inactive, 404, 400 with `issues[].path`, 409 with current `updated_at`, 413/415 photo, 502 and 503 retry.
-
-### API and core rules binding on S4
-1. `updated_at` is the capture version. Store it from each PUT and send it as `If-Match`. On an imported survey, a photo uploaded before the first PUT changes it: save first, or re-fetch on 409.
-2. The server returns the derived capture and lower-cases room ids. Generate lower-case UUIDs on the device.
-3. Photos: JPEG only, 10 MB or less, id matching `[A-Za-z0-9_-]{8,80}`. Re-uploading an id replaces the file but keeps the first metadata, so captions cannot be edited that way. `.orig.jpg` for annotations (D20) is not built.
-4. An empty transcript returns 200 with `text: ""`.
-5. PUT and photo upload still work after submit and do not un-complete the survey.
-6. S1 notes 7 and 8 (either/or treatments, imported mould area) still bind S4. **S7:** `platform_settings.value` is text; parse it as JSON.
-
-### Gate commands (from `survey-system/` unless noted)
+### Gate commands (from `survey-system/`)
 ```
-(cd ../mobile && npx tsc --noEmit && npm run lint && npm test)   # 75 tests; plus expo export for android and ios
-npx tsx scripts/mobile/live.ts              # 23 steps on live; then --reset
-npx tsx scripts/core/coverage.ts ; npx tsx scripts/core/roundtrip.ts ; npx tsx scripts/core/fixtures.ts
+(cd ../mobile && npx tsc --noEmit && npm run lint && npm test)   # 133 tests; plus expo export for android and ios
+npx tsx scripts/mobile/live.ts              # 24 steps on live; then --reset
+for s in coverage roundtrip fixtures rooms options; do npx tsx scripts/core/$s.ts; done
 npx tsx scripts/parity/run-engine.ts --all --via-capture && (cd .. && python3 parity/compare.py --all)
-(cd .. && python3 parity/oracle/run_oracle.py --all) && npx tsx scripts/parity/run-engine.ts --all && (cd .. && python3 parity/compare.py --all)
-npx tsc --noEmit | grep -E 'survey-core|scripts/(core|parity|mobile)|mobile'   # empty; 154 pre-existing errors elsewhere
-npm run lint ; npm run build
+(cd .. && python3 parity/oracle/run_oracle.py --all) && npx tsx scripts/parity/run-engine.ts --all && (cd .. && python3 parity/compare.py --all)   # always finish with this one
+npx tsc --noEmit | grep -E 'survey-core|scripts/(core|parity|mobile)|mobile'   # empty
+npm run lint ; npm run build                # lint: 18 warnings
 ```
-- Always finish with the normal engine run: both modes write the same result files.
-- Comms: `communication_log.recipient_email`, `created_at >= run start`, distinct from `delivered@resend.dev` = 0.
-- Never `select *` from `platform_settings`.
+Comms: `communication_log.created_at >= run start`, recipients other than `delivered@resend.dev` = 0.
 
 ## Baseline at run start (2026-12-29T20:03Z)
 
@@ -175,16 +162,49 @@ While checking the existing `platform_settings` table I ran `select *`, which pr
 ### Not proven
 - Biometric unlock on a device (tested in jest only), a real phone, and anything on iOS beyond the export.
 
-## S4 — Capture: IN PROGRESS
+## S4 — Capture: COMPLETE
 
-### Server and core half: committed `0e4d64f`, live in `es4ws4gosc4g84gkosk4c008-20261229T222719`
-- Core: coverage, rooms, options PASS; round trip 15/15; fixtures 31/31. Parity ALL SCENARIOS PASS via capture, then on the normal engine run.
-- Web: filtered tsc empty; build exit 0; lint exit 0 with 18 warnings, none in a file this commit touches. (The relint of HEAD in a clean worktree failed on missing env, so this is by file, not by diff.)
-- Live: `live.ts` 24/24, then reset. `/login` 200, `/` 200, `/api/mobile/me` 401. Container log: no errors. The authenticated web wizard probe is still to do.
-- Safety at 23:28: comms 0, chaser false, `pricing_change_log` 2, rows 40/38/36/41.
+Commits `0e4d64f`, `9441cd4`, `0069d44`, `10a5358`, `6f4559a`, `84efdf5`. No criterion needed a formal retry; the defects below were found in review and on the device.
 
-### Mobile half: not committed
-- Media, voice and sync library written and its diff read by the orchestrator; the capture and room screens are being built. No mobile gate step has been run by the orchestrator yet.
+| Criterion | Evidence |
+|---|---|
+| 1. Room shape | `rooms.test.tsx` against the real store: 4, 3, 2.4 gives walls 4/3/4/3 and four wall paths; editing a wall updates dependent values. Same result on the device |
+| 2. Findings | `rooms.test.tsx`: every catalogue findings field of all four issue types renders and writes its legacy key |
+| 3. Device to live DB | Cloud Android. SQL: wall Front in `damp.walls` with readings 28 at 0.3 m and 19 at 1.05 m; one `damp_evidence` photo row for the room, `f3f42227-3139-45eb-9c4c-631d4c4be7e8`, picked from the library |
+| 4. Mark-up | Same photo: `.jpg` 46106 bytes (sha256 `bd668155…`), `.orig.jpg` 32310 (`3c97f1f5…`). An earlier camera photo's two files were also downloaded and compared by eye: arrow and circle on one, clean original |
+| 5. Issue off and on | `rooms.test.tsx`: findings restored |
+| 6. Gate | Mobile tsc and lint clean, 133/133 tests, both exports 0. Core scripts, both parity modes, web build and lint (18 warnings) passed on `9441cd4`; only `mobile/` and the root `.gitignore` changed after it. Normal parity re-run on `84efdf5`: ALL SCENARIOS PASS |
+| Deploy | Image tag = `84efdf5`; `/login` 200, `/` 200, `/api/mobile/me` 401; no error lines; `live.ts` 24/24, then reset; web wizard page and chunk 200, signed-in 1 row, anonymous 0 |
+| Safety | Comms 0, chaser false, `pricing_change_log` 2, rows 40/38/36/41 |
+
+Errors and bug-hunt: camera refusal explained inline with Open settings (device). Decimal comma typed under fr-FR, stored as 2.6 (device). Mark-up drawn in airplane mode queued and was sent about 3 s after signal returned (device). A removed wall can be put back after leaving the room (device). Wall-id stability and long thin rooms: `plan.test.tsx`. New screens reviewed on the device in light and dark, except that Add a wall and the custom-defect, temperature and photo-source sheets were not opened in dark. Screenshots: `/home/dominic/app-dc81/logs/ttdp-mobile/s4-*.png`.
+
+### Defects found and fixed
+1. The camera plugin stripped the iOS microphone permission text.
+2. Turning an issue off left its wall marks in the app and on the report plan.
+3. The report plan still listed work for an issue that was off.
+4. A room photo given another category vanished from the room screen (no test).
+5. **A camera photo could wait 60 s to send**, because the app still read as offline on return from the camera. Device only.
+6. **Voice notes never worked on Android**: the permission prompt backgrounds the app, and the background handler ended the recording as it began. Device only.
+7. A failed voice note could not be removed, so the survey always needed attention.
+8. Unset temperature showed as 0 °C; the 0 m label was clipped; an untouched room said "Nothing outstanding".
+9. **Orchestrator's own:** a line added to `mobile/.gitignore` changed the fingerprint, so the first update (group `7b645227`) reached no phone. Reverted.
+10. Drawing on a photo was hidden below every category chip; it is now first. "Put back" ran through the dotted wall line, and a removed wall was announced as "Left removed".
+
+### Judgement calls
+1. Strokes stay on the phone that drew them; another phone starts again from the original.
+2. Originals sit in the same public bucket, at an address that can be worked out from the photo's. Owner to accept or change.
+3. One sync pass runs at a time, so a slow upload (up to 180 s) can delay later answers.
+4. Removed walls are not recreated when the room is re-measured. The lists of building eras and room names are ours.
+5. 0 °C means not recorded, as in the web wizard. The web's external `defect_urgency` is omitted. Options that cannot be priced are hidden unless an imported survey holds one.
+6. Leaving the drawing screen saves the drawing. Turning an issue back on restores all its wall marks.
+7. A room with no issues and no measurements counts as complete.
+8. The recorder uses an internal import, `expo-audio/build/AudioModule`. Check `FOREGROUND_SERVICE_MEDIA_PLAYBACK` before a Play Store release.
+
+### Not proven
+- A spoken transcript: the emulator microphone is silent, so the device run returned "Nothing was heard".
+- Anything on iOS beyond the export, a real phone, memory with large photos on a low-end phone, plan animation smoothness, and screen readers.
+- Another viewer may see the old picture for up to 60 s after a photo is redrawn (cache).
 
 ## ZZTEST manifest
 
