@@ -41,6 +41,8 @@ import {
   computeDampPurchaseQuantities,
   dampPurchaseSourceLines,
 } from '../../src/lib/material-purchase-list'
+import { asNative } from '../core/native'
+import { toLegacy } from '../../src/lib/survey-core/legacy'
 
 const REPO_ROOT = path.resolve(__dirname, '../../..')
 const PARITY = path.join(REPO_ROOT, 'parity')
@@ -125,9 +127,19 @@ function loadTemplateKeyMap(): Record<string, string> {
   return map
 }
 
-async function runScenario(scenario: Scenario, config: Record<string, number>, sectionMeta: Record<string, SectionMeta>) {
-  const wizardData = buildWizardData(scenario)
-  const rooms = buildRooms(scenario)
+/** --via-capture: the same survey rebuilt from survey-core work items (see core/native.ts). */
+function throughCapture(wizardData: any, rooms: any[]) {
+  return toLegacy(asNative(wizardData, rooms))
+}
+
+async function runScenario(scenario: Scenario, config: Record<string, number>, sectionMeta: Record<string, SectionMeta>, viaCapture: boolean) {
+  let wizardData = buildWizardData(scenario)
+  let rooms = buildRooms(scenario)
+  if (viaCapture) {
+    const out = throughCapture(wizardData, rooms)
+    wizardData = out.survey_data
+    rooms = out.rooms
+  }
   const templateKey = loadTemplateKeyMap()
 
   const results: Record<string, CalculationResult> = await generateCostingFromSurvey(
@@ -234,13 +246,14 @@ const round6 = (n: number) => Math.round(n * 1e6) / 1e6
 async function main() {
   const args = process.argv.slice(2)
   const all = args.includes('--all')
-  const ids = args.filter((a) => a !== '--all')
+  const viaCapture = args.includes('--via-capture')
+  const ids = args.filter((a) => a !== '--all' && a !== '--via-capture')
   const scenariosDir = path.join(PARITY, 'scenarios')
   const files = all
     ? fs.readdirSync(scenariosDir).filter((f) => f.endsWith('.json')).sort()
     : ids.map((i) => `${i}.json`)
   if (files.length === 0) {
-    console.error('usage: npx tsx scripts/parity/run-engine.ts [--all | scenario-id ...]')
+    console.error('usage: npx tsx scripts/parity/run-engine.ts [--via-capture] [--all | scenario-id ...]')
     process.exit(2)
   }
 
@@ -256,10 +269,12 @@ async function main() {
   const outDir = path.join(PARITY, 'results', 'actual')
   fs.mkdirSync(outDir, { recursive: true })
 
+  if (viaCapture) console.log('engine path: survey-core capture (rebuilt from work items, original data removed)')
+
   for (const file of files) {
     const scenario: Scenario = JSON.parse(fs.readFileSync(path.join(scenariosDir, file), 'utf8'))
     console.log(`engine: ${scenario.id}`)
-    const result = await runScenario(scenario, config, sectionMeta)
+    const result = await runScenario(scenario, config, sectionMeta, viaCapture)
     const outPath = path.join(outDir, `${scenario.id}.json`)
     fs.writeFileSync(outPath, JSON.stringify(result, null, 2))
     const t = result.totals
