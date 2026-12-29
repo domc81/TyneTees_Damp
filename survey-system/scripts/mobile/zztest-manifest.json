@@ -1,0 +1,16 @@
+{
+  "mine": {
+    "enquiry_id": "bfb1ca0e-bb7e-4c0f-b276-03fa91500ef0",
+    "survey_id": "ccf94dea-2a5d-4e78-aa9d-23efbd9b97ce",
+    "customer_id": "9bfa3c25-35d7-4410-a601-fe26fd1da1a4",
+    "project_number": "TT-2026-0037",
+    "booking_id": "5365e692-fc2d-4e52-aa79-e5d15bd34cec"
+  },
+  "other": {
+    "enquiry_id": "a4577a4d-9226-4e93-bb9a-118252f38c58",
+    "survey_id": "3d97f4f0-7c39-4873-947f-51097093244a",
+    "customer_id": "9bfa3c25-35d7-4410-a601-fe26fd1da1a4",
+    "project_number": "TT-2026-0038",
+    "booking_id": "eff7fc83-b182-4b57-ae31-61a056108f7d"
+  }
+}

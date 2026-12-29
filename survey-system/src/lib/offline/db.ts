@@ -42,6 +42,7 @@ export interface LocalSurvey {
   wizardData: SurveyWizardData // NEVER contains the `photos` key (stripped on write)
   rooms: SurveyRoomRow[] // complete array; temp ids keep `room-` prefix until flushed
   surveyCompleted: boolean
+  captureSource?: 'native' | 'web' | null
   mirroredAt: number // last server fetch
   localUpdatedAt: number // last local edit; 0 if clean
 }

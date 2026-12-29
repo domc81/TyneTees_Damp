@@ -44,6 +44,7 @@ import {
 } from '@/lib/report-data'
 import { publishReport, unpublishReport } from '@/lib/report-publish'
 import { validateReportCompleteness, ValidationWarning } from '@/lib/report-validation'
+import { planPublicUrl } from '@/lib/survey-plan-storage'
 import { getPhotoUrl } from '@/lib/survey-photo-service'
 import { serializeWrite } from '@/lib/write-queue'
 import type {
@@ -644,7 +645,7 @@ export default function ReportEditorPage() {
       {/* Completeness Validation Panel */}
       {report.status !== 'published' && (() => {
         const warnings: { message: string; severity: 'critical' | 'warning' }[] = []
-        const hasSketch = report.sections.some(s => s.key === 'sketch_plan' && s.photos?.length > 0)
+        const hasSketch = report.sections.some(s => s.key === 'sketch_plan' && (s.photos?.length > 0 || !!s.data?.plan_svg_path))
         const hasFrontPhoto = photos.some(p => p.step === 'site_details' && (p.category === 'property_front' || p.category === 'building_exterior' || p.category === 'street_view'))
         const roomSections = report.sections.find(s => s.key === 'room_findings')?.sub_sections || []
 
@@ -1827,6 +1828,11 @@ function SketchUpload({
   const fileInputRef = useRef<HTMLInputElement>(null)
 
   const sketchPhotos = photos.filter((p) => section.photos.includes(p.id))
+  const planPath = section.data?.plan_svg_path
+  const generatedPlanUrl =
+    sketchPhotos.length === 0 && typeof planPath === 'string' && planPath
+      ? planPublicUrl(planPath)
+      : null
 
   async function handleFileSelect(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0]
@@ -2032,6 +2038,18 @@ function SketchUpload({
         </div>
       )}
 
+      {generatedPlanUrl && (
+        <figure className="rounded-lg overflow-hidden border border-white/10 bg-white/5">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={generatedPlanUrl}
+            alt="Sketch plan generated from the survey"
+            className="w-full max-h-[600px] object-contain bg-[#fff]"
+          />
+          <figcaption className="px-3 py-2 text-xs text-white/50">Generated from the survey</figcaption>
+        </figure>
+      )}
+
       {/* Upload area */}
       {!isFinalised && (
         <>
@@ -2065,7 +2083,7 @@ function SketchUpload({
       )}
 
       {/* Empty state when finalised with no sketches */}
-      {isFinalised && sketchPhotos.length === 0 && (
+      {isFinalised && sketchPhotos.length === 0 && !generatedPlanUrl && (
         <div className="text-center py-8 border-2 border-dashed border-white/10 rounded-lg">
           <ImageIcon className="w-8 h-8 text-white/20 mx-auto mb-2" />
           <p className="text-white/30 text-sm">No sketch uploaded</p>

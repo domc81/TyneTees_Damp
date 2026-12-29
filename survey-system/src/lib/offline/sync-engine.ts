@@ -230,15 +230,49 @@ interface FlushSurveyResult {
   superseded: boolean
 }
 
+// Ops that would overwrite a survey now owned by the mobile app. Photos and
+// audio are additive and still go.
+const NATIVE_BLOCKED: OutboxType[] = [
+  'rooms',
+  'wizard_data',
+  'tags',
+  'enquiry_transition',
+  'notify_complete',
+]
+const NATIVE_BLOCKED_MESSAGE =
+  'This survey is now being edited in the mobile app. The offline changes on this device were not sent.'
+
+/** Throws when the server cannot be asked. */
+export async function fetchCaptureSource(surveyId: string, timeoutMs = TIMEOUT_MS) {
+  const supabase = getSupabase()
+  if (!supabase) throw new Error('Supabase client not available')
+  const { data, error } = await supabase
+    .from('surveys')
+    .select('capture_source')
+    .eq('id', surveyId)
+    .abortSignal(timeoutSignal(timeoutMs))
+    .single()
+  if (error) throw new Error(`capture source fetch failed: ${error.message}`)
+  return (data as unknown as { capture_source: 'native' | 'web' | null }).capture_source
+}
+
 async function flushSurvey(surveyId: string): Promise<FlushSurveyResult> {
   const ops = reorderOps(await getPendingOpsForSurvey(surveyId))
   let anySuccess = false
   let superseded = false
+  let captureSource: 'native' | 'web' | null | undefined
 
   for (const op of ops) {
     if (op.id == null) continue
     const versionAtStart = op.updatedAt
     try {
+      if (NATIVE_BLOCKED.includes(op.type)) {
+        if (captureSource === undefined) captureSource = await fetchCaptureSource(surveyId)
+        if (captureSource === 'native') {
+          await markOpFailed(op.id, NATIVE_BLOCKED_MESSAGE)
+          continue
+        }
+      }
       await executeOp(surveyId, op)
       // Conditional delete: if the op was coalesced (superseded by a fresh
       // local save) DURING its own flush, leave it pending so we don't lose the

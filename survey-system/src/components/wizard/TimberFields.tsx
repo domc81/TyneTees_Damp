@@ -1,6 +1,7 @@
 'use client'
 
-import { useState } from 'react'
+import { useContext, useState } from 'react'
+import { WizardReadOnlyContext } from './read-only'
 import {
   TimberRoomData,
   TimberFloorType,
@@ -52,10 +53,11 @@ const JOIST_SIZES: { key: string; label: string }[] = [
 
 export default function TimberFields({ data, onChange }: TimberFieldsProps) {
   // Collapsible section state
+  const readOnly = useContext(WizardReadOnlyContext)
   const [expandedSections, setExpandedSections] = useState({
     floorInspection: true,
     fungalFindings: true,
-    timberReplacement: data.timber_replacement_needed || false,
+    timberReplacement: readOnly || data.timber_replacement_needed || false,
   })
 
   const toggleSection = (section: keyof typeof expandedSections) => {

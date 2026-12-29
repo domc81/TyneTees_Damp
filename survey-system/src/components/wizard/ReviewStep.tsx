@@ -1,6 +1,7 @@
 'use client'
 
-import { useState } from 'react'
+import { useContext, useState } from 'react'
+import { WizardReadOnlyContext } from './read-only'
 import {
   SurveyWizardData,
   SurveyRoomRow,
@@ -43,6 +44,7 @@ const ISSUE_ICONS = {
 }
 
 export default function ReviewStep({ wizardData, rooms, surveyId, onCommentsChange, onProposalItemsChange, onProposalCommentsChange, onLimitationsChange }: ReviewStepProps) {
+  const readOnly = useContext(WizardReadOnlyContext)
   // Voice note + polish state for the additional comments field (mirrors Room Observations)
   const [isPolishing, setIsPolishing] = useState(false)
   const [polishError, setPolishError] = useState<string | null>(null)
@@ -554,7 +556,7 @@ export default function ReviewStep({ wizardData, rooms, surveyId, onCommentsChan
       </div>
 
       {/* Completion Status */}
-      <div className="glass-card p-6 bg-brand-500/10 border-brand-400/30">
+      {!readOnly && <div className="glass-card p-6 bg-brand-500/10 border-brand-400/30">
         <div className="flex items-center gap-4">
           <CheckCircle className="w-8 h-8 text-green-400" />
           <div>
@@ -564,7 +566,7 @@ export default function ReviewStep({ wizardData, rooms, surveyId, onCommentsChan
             </p>
           </div>
         </div>
-      </div>
+      </div>}
     </div>
   )
 }

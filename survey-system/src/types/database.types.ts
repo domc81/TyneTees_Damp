@@ -172,6 +172,9 @@ export interface Survey {
   submitted_at?: string | null
   office_notes?: string | null
   cf_project_reference?: string | null  // Contractor Foreman project ID, created manually in CF
+  capture_data?: Record<string, any> | null  // CaptureV2 plus a server-only `_sync` key
+  capture_source?: 'native' | 'web' | null  // 'native' = edited in the app; the web wizard is read-only
+  plan_svg_path?: string | null  // see lib/survey-plan-storage.ts
   created_at: string
   updated_at: string
   // Joined data (populated by queries with joins, not stored in DB)

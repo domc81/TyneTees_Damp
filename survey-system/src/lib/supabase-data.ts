@@ -1,6 +1,7 @@
 // Supabase Data Layer — canonical query functions for all tables
 // Replaces localStorage with real database operations
 
+import type { SupabaseClient } from '@supabase/supabase-js'
 import { getSupabase } from './supabase-client'
 import type {
   Customer,
@@ -610,9 +611,10 @@ export async function logEnquiryActivity(
   title: string,
   userId?: string | null,
   description?: string | null,
-  metadata?: Record<string, unknown>
+  metadata?: Record<string, unknown>,
+  client?: SupabaseClient
 ): Promise<EnquiryActivity | null> {
-  const supabase = getSupabase()
+  const supabase = client ?? getSupabase()
   if (!supabase) return null
 
   const { data, error } = await supabase
@@ -803,9 +805,10 @@ export async function updateEnquiryStatus(
     holdReason?: OnHoldReason
     holdReasonNote?: string
     lossReason?: string
-  }
+  },
+  client?: SupabaseClient
 ): Promise<Enquiry> {
-  const supabase = getSupabase()
+  const supabase = client ?? getSupabase()
   if (!supabase) throw new Error('Supabase client not available')
 
   // Fetch current enquiry to capture old status for the activity log
@@ -868,7 +871,8 @@ export async function updateEnquiryStatus(
     `Status changed from ${oldStatus} to ${newStatus}`,
     userId,
     null,
-    activityMeta
+    activityMeta,
+    client
   )
 
   return updated
@@ -928,9 +932,10 @@ export function shouldAutoTransition(
 export async function autoTransitionEnquiryStatus(
   enquiryId: string,
   targetStatus: EnquiryStatus,
-  userId: string | null
+  userId: string | null,
+  client?: SupabaseClient
 ): Promise<void> {
-  const supabase = getSupabase()
+  const supabase = client ?? getSupabase()
   if (!supabase) return
 
   const { data: enquiry, error } = await supabase
@@ -940,6 +945,8 @@ export async function autoTransitionEnquiryStatus(
     .single()
 
   if (error || !enquiry) {
+    // A server caller must know the transition did not happen, so it can retry.
+    if (client) throw new Error(`Auto-transition: failed to fetch enquiry: ${error?.message}`)
     console.error('Auto-transition: failed to fetch enquiry:', error?.message)
     return
   }
@@ -948,7 +955,7 @@ export async function autoTransitionEnquiryStatus(
     return
   }
 
-  await updateEnquiryStatus(enquiryId, targetStatus, userId)
+  await updateEnquiryStatus(enquiryId, targetStatus, userId, undefined, client)
 }
 
 // ---------------------------------------------------------------------------

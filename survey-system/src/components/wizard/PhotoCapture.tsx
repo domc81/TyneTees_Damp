@@ -1,6 +1,7 @@
 'use client'
 
-import { useState, useRef } from 'react'
+import { useContext, useState, useRef } from 'react'
+import { WizardReadOnlyContext } from './read-only'
 import { Camera, Upload, X, Trash2, MapPin, Calendar, Loader2, Check } from 'lucide-react'
 import type { SurveyPhoto, PhotoCapture as PhotoCaptureType, PhotoVisibility } from '@/types/survey-photo.types'
 import { PHOTO_VISIBILITY_OPTIONS } from '@/types/survey-photo.types'
@@ -61,6 +62,7 @@ export default function PhotoCapture({
   onPhotosChange,
   autoDescription,
 }: PhotoCaptureProps) {
+  const readOnly = useContext(WizardReadOnlyContext)
   const [isUploading, setIsUploading] = useState(false)
   const [uploadProgress, setUploadProgress] = useState(0)
   const [error, setError] = useState<string | null>(null)
@@ -193,6 +195,7 @@ export default function PhotoCapture({
   }
 
   const openEditModal = (photo: SurveyPhoto) => {
+    if (readOnly) return // the thumbnail is a div, which a disabled fieldset does not stop
     setEditingPhoto(photo)
     setEditDescription(photo.description || '')
     setEditVisibility(photo.visibility || 'customer')

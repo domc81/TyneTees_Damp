@@ -45,6 +45,7 @@ import { TreatmentMethodologySection } from '@/components/report/TreatmentMethod
 import { WoodwormTreatmentSection } from '@/components/report/WoodwormTreatmentSection'
 import { PhotoLightbox } from '@/components/report/PhotoLightbox'
 import { ReportViewTracker } from './client'
+import { planPublicUrl } from '@/lib/survey-plan-storage'
 
 // =============================================================================
 // Cached company profile — deduplicated across generateMetadata + page render
@@ -421,7 +422,12 @@ function renderSection(
 
     case 'sketch_plan': {
       const validSketchIds = section.photos.filter((id) => !!photoUrls[id])
-      if (validSketchIds.length === 0) return null
+      const planPath = section.data?.plan_svg_path
+      const planUrl =
+        validSketchIds.length === 0 && typeof planPath === 'string' && planPath
+          ? planPublicUrl(planPath)
+          : null
+      if (validSketchIds.length === 0 && !planUrl) return null
       return (
         <section
           key={section.key}
@@ -435,8 +441,8 @@ function renderSection(
             <p className="text-sm text-[#374151] leading-relaxed mb-4">{section.content}</p>
           )}
           <div className="space-y-4">
-            {validSketchIds.map((photoId) => {
-              const url = photoUrls[photoId]
+            {(planUrl ? ['generated-plan'] : validSketchIds).map((photoId) => {
+              const url = planUrl ?? photoUrls[photoId]
               const mime = photoMimeTypes[photoId] || ''
               const isPdf = mime === 'application/pdf' || url.toLowerCase().endsWith('.pdf')
 

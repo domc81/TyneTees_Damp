@@ -1,6 +1,7 @@
 'use client'
 
-import { useState } from 'react'
+import { useContext, useState } from 'react'
+import { WizardReadOnlyContext } from './read-only'
 import {
   DampRoomData,
   DampWall,
@@ -51,13 +52,14 @@ const JOIST_SIZES: { key: string; label: string }[] = [
 
 export default function DampFields({ data, onChange, surveyId, roomId, photos, onPhotosChange }: DampFieldsProps) {
   // Collapsible section state
+  const readOnly = useContext(WizardReadOnlyContext)
   const [expandedSections, setExpandedSections] = useState({
     walls: true,
     dpc: true,
-    stripOut: false,
+    stripOut: readOnly,
     wallTreatment: true,
-    floorTreatment: false,
-    plastering: false,
+    floorTreatment: readOnly,
+    plastering: readOnly,
   })
 
   const toggleSection = (section: keyof typeof expandedSections) => {

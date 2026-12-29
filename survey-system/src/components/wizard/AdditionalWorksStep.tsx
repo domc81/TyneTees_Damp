@@ -1,6 +1,7 @@
 'use client'
 
-import { useState } from 'react'
+import { useContext, useState } from 'react'
+import { WizardReadOnlyContext } from './read-only'
 import { AdditionalWorks, CondensationPIV, DuctingComponent, DuctingType } from '@/types/survey-wizard.types'
 import {
   Package,
@@ -46,12 +47,13 @@ export default function AdditionalWorksStep({
   hasDampTimberOrWoodworm,
 }: AdditionalWorksStepProps) {
   // Collapsible section state
+  const readOnly = useContext(WizardReadOnlyContext)
   const [expandedSections, setExpandedSections] = useState({
-    condensation: hasCondensation,
+    condensation: readOnly || hasCondensation,
     plastering: true,
-    airbricks: false,
-    spray: false,
-    optional: false,
+    airbricks: readOnly,
+    spray: readOnly,
+    optional: readOnly,
     logistics: true,
   })
 

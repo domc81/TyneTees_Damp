@@ -10,7 +10,7 @@
 import { getDB, isOfflineDbAvailable, type LocalSurvey, type LocalPhoto, type SurveyContext } from './db'
 import { enqueue } from './outbox'
 import { isOnline, timeoutSignal } from './connectivity'
-import { requestFlush } from './sync-engine'
+import { requestFlush, fetchCaptureSource } from './sync-engine'
 import { getSupabase } from '@/lib/supabase-client'
 import { loadWizardData } from '@/lib/survey-wizard-data'
 import { loadSurveyPhotos } from '@/lib/survey-photo-service'
@@ -35,6 +35,8 @@ export interface WizardLoadResult {
   enquiryId: string | null
   /** Read-only job context for the wizard header (review pt 10) */
   surveyContext: SurveyContext | null
+  /** 'native' means the mobile app owns the survey: show it read-only */
+  captureSource: Survey['capture_source']
 }
 
 export type { SurveyContext }
@@ -126,6 +128,7 @@ async function fromMirror(mirror: LocalSurvey): Promise<WizardLoadResult> {
     projectNumber: mirror.projectNumber,
     enquiryId: mirror.enquiryId,
     surveyContext: mirror.surveyContext ?? null,
+    captureSource: mirror.captureSource ?? null,
   }
 }
 
@@ -139,6 +142,7 @@ async function fetchFromServer(surveyId: string): Promise<{
   enquiryId: string | null
   surveyCompleted: boolean
   surveyContext: SurveyContext | null
+  captureSource: Survey['capture_source']
 }> {
   const supabase = getSupabase()
   if (!supabase) throw new Error('Supabase client not available')
@@ -149,7 +153,7 @@ async function fetchFromServer(surveyId: string): Promise<{
   const { data: row, error } = await supabase
     .from('surveys')
     .select(
-      'project_number, enquiry_id, survey_completed, client_name, notes, ' +
+      'project_number, enquiry_id, survey_completed, client_name, notes, capture_source, ' +
       'reported_problem, reported_problem_override, ' +
       'site_address, site_address_line2, site_city, site_county, site_postcode, ' +
       'customer:customers(address_line1, address_line2, city, county, postcode)'
@@ -165,6 +169,7 @@ async function fetchFromServer(surveyId: string): Promise<{
     survey_completed: boolean
     client_name: string | null
     notes: string | null
+    capture_source: Survey['capture_source']
     reported_problem: string | null
     reported_problem_override: string | null
     site_address: string | null
@@ -246,6 +251,7 @@ async function fetchFromServer(surveyId: string): Promise<{
     enquiryId: meta.enquiry_id ?? null,
     surveyCompleted: !!meta.survey_completed,
     surveyContext,
+    captureSource: meta.capture_source ?? null,
   }
 }
 
@@ -266,6 +272,7 @@ async function upsertMirrorFromServer(
       wizardData: stripPhotos(fresh.wizardData),
       rooms: fresh.rooms,
       surveyCompleted: fresh.surveyCompleted,
+      captureSource: fresh.captureSource,
       mirroredAt: Date.now(),
       localUpdatedAt: 0,
     }
@@ -292,6 +299,7 @@ export async function loadWizardDataLocalFirst(surveyId: string): Promise<Wizard
       projectNumber: fresh.projectNumber,
       enquiryId: fresh.enquiryId,
       surveyContext: fresh.surveyContext,
+      captureSource: fresh.captureSource,
     }
   }
 
@@ -300,7 +308,25 @@ export async function loadWizardDataLocalFirst(surveyId: string): Promise<Wizard
   const pending = await hasPendingOps(surveyId)
 
   if (mirror && (pending || mirror.localUpdatedAt > mirror.mirroredAt)) {
-    return fromMirror(mirror)
+    const local = await fromMirror(mirror)
+    if (!isOnline()) return local
+
+    let source: Survey['capture_source']
+    try {
+      source = await withTimeout(fetchCaptureSource(surveyId, 4_000), 4_000)
+    } catch {
+      return local
+    }
+    // Flag only: the local edits and outbox are left as they are.
+    await db.surveys.update(surveyId, { captureSource: source })
+    if (source !== 'native') return { ...local, captureSource: source }
+
+    try {
+      const fresh = await withTimeout(fetchFromServer(surveyId), LOAD_TIMEOUT_MS)
+      return { ...fresh, wizardData: stripPhotos(fresh.wizardData), photos: sortPhotos(fresh.photos) }
+    } catch {
+      return { ...local, captureSource: source }
+    }
   }
 
   if (isOnline()) {
@@ -314,6 +340,7 @@ export async function loadWizardDataLocalFirst(surveyId: string): Promise<Wizard
         projectNumber: fresh.projectNumber,
         enquiryId: fresh.enquiryId,
         surveyContext: fresh.surveyContext,
+        captureSource: fresh.captureSource,
       }
     } catch (err) {
       if (mirror) return fromMirror(mirror)
@@ -392,6 +419,7 @@ export async function saveWizardLocal(
       wizardData: strippedWizard,
       rooms,
       surveyCompleted: !!wizardData.wizard_completed || existing?.surveyCompleted || false,
+      captureSource: existing?.captureSource,
       mirroredAt: existing?.mirroredAt ?? 0,
       localUpdatedAt: now,
     }

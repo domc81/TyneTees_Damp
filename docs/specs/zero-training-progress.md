@@ -80,6 +80,17 @@ Round trip also now checks that editing any visible imported quantity reaches it
 11. `spray_treatment_area` is mapped once per type on jobs mixing damp with timber or woodworm. Existing mapping behaviour, read in code, not run.
 12. Calculated fields that were blank on an imported survey are only suggested, so opening a survey never changes its price.
 
+## S2 — Mobile API: IN PROGRESS
+
+Migrations 1 to 3 applied live 2026-12-29T20:28Z.
+
 ## ZZTEST manifest
 
-(none)
+Machine-readable copy: `survey-system/scripts/mobile/zztest-manifest.json`. Storage to purge too: `survey-photos/{survey_id}/`, `company-assets/survey-plans/{survey_id}/`. Rows hanging off these (rooms, activity, notifications, reports, bookings) go with them.
+
+| Job | enquiry | survey | booking |
+|---|---|---|---|
+| ZZTEST Mobile Damp, TT-2026-0037, UX surveyor | `bfb1ca0e-bb7e-4c0f-b276-03fa91500ef0` | `ccf94dea-2a5d-4e78-aa9d-23efbd9b97ce` | `5365e692-fc2d-4e52-aa79-e5d15bd34cec` |
+| ZZTEST Mobile Other, TT-2026-0038, DC81 profile (must stay unreachable to the UX surveyor) | `a4577a4d-9226-4e93-bb9a-118252f38c58` | `3d97f4f0-7c39-4873-947f-51097093244a` | `eff7fc83-b182-4b57-ae31-61a056108f7d` |
+
+Customer (shared): `9bfa3c25-35d7-4410-a601-fe26fd1da1a4`

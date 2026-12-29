@@ -14,6 +14,7 @@ import ExternalInspectionStep from '@/components/wizard/ExternalInspectionStep'
 import RoomInspectionStep from '@/components/wizard/RoomInspectionStep'
 import AdditionalWorksStep from '@/components/wizard/AdditionalWorksStep'
 import ReviewStep from '@/components/wizard/ReviewStep'
+import { WizardReadOnlyContext } from '@/components/wizard/read-only'
 import {
   SurveyWizardData,
   SiteDetails,
@@ -68,6 +69,10 @@ export default function SurveyWizardPage() {
   // survey-complete transition without a live lookup.
   const enquiryIdRef = useRef<string | null>(null)
 
+  // Mobile-owned survey: nothing is saved. The ref serves callbacks and timers.
+  const [readOnly, setReadOnly] = useState(false)
+  const readOnlyRef = useRef(false)
+
   // Survey data state
   const [wizardData, setWizardData] = useState<SurveyWizardData>({
     wizard_step: 0,
@@ -103,8 +108,11 @@ export default function SurveyWizardPage() {
       setNotAvailableOffline(false)
 
       try {
-        const { wizardData, rooms, photos, projectNumber, enquiryId, surveyContext } =
+        const { wizardData, rooms, photos, projectNumber, enquiryId, surveyContext, captureSource } =
           await loadWizardDataLocalFirst(projectId)
+
+        readOnlyRef.current = captureSource === 'native'
+        setReadOnly(readOnlyRef.current)
 
         setWizardData(wizardData)
         setRooms(rooms)
@@ -162,7 +170,7 @@ export default function SurveyWizardPage() {
   // sync engine (onRemoteIdsMapped patches state when rooms flush). A throw here
   // means a device storage/quota error, not a network error.
   const handleAutoSave = useCallback(async () => {
-    if (isSaving) return // Prevent concurrent saves
+    if (readOnlyRef.current || isSaving) return // Prevent concurrent saves
 
     setIsSaving(true)
 
@@ -178,6 +186,7 @@ export default function SurveyWizardPage() {
 
   // Debounced auto-save (2 seconds)
   const triggerDebouncedSave = useCallback(() => {
+    if (readOnlyRef.current) return
     if (saveTimerRef.current) {
       clearTimeout(saveTimerRef.current)
     }
@@ -198,6 +207,7 @@ export default function SurveyWizardPage() {
 
   // Step validation
   const canProceedToNextStep = () => {
+    if (readOnly) return true // nothing to fill in, only to read
     switch (currentStep) {
       case 0: // Site Details
         return (
@@ -255,6 +265,7 @@ export default function SurveyWizardPage() {
   // wizard_completed:true (flips mirror + surveys.status on flush) and enqueues
   // the enquiry transition + completion notification as durable ops.
   const handleCompleteSurvey = async () => {
+    if (readOnlyRef.current) return
     setIsSaving(true)
     setError(null)
 
@@ -342,6 +353,8 @@ export default function SurveyWizardPage() {
 
   // Room update handler (with debounced auto-save)
   const handleRoomsChange = (updatedRooms: SurveyRoomRow[]) => {
+    // Read-only renders one editor per room, so an update would drop the others
+    if (readOnlyRef.current) return
     setRooms(updatedRooms)
     triggerDebouncedSave()
   }
@@ -385,16 +398,24 @@ export default function SurveyWizardPage() {
             onPhotosChange={handlePhotosChange}
           />
         )
-      case 2:
+      case 2: {
+        // Read-only disables the room tabs, so every room is laid out in turn
+        const groups = readOnly && rooms.length > 0 ? rooms.map((room) => [room]) : [rooms]
         return (
-          <RoomInspectionStep
-            rooms={rooms}
-            onRoomsChange={handleRoomsChange}
-            surveyId={projectId}
-            photos={photos}
-            onPhotosChange={handlePhotosChange}
-          />
+          <div className="space-y-10">
+            {groups.map((group, index) => (
+              <RoomInspectionStep
+                key={readOnly ? group[0]?.id ?? index : 'rooms'}
+                rooms={group}
+                onRoomsChange={handleRoomsChange}
+                surveyId={projectId}
+                photos={photos}
+                onPhotosChange={handlePhotosChange}
+              />
+            ))}
+          </div>
         )
+      }
       case 3:
         return (
           <AdditionalWorksStep
@@ -514,7 +535,7 @@ export default function SurveyWizardPage() {
             </div>
             <div className="flex items-center gap-3">
               <SyncStatusPill surveyId={projectId} />
-              <button
+              {!readOnly && <button
                 onClick={async () => {
                   await handleAutoSave()
                   void syncNow()
@@ -524,9 +545,19 @@ export default function SurveyWizardPage() {
               >
                 {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                 {isSaving ? 'Saving...' : 'Save'}
-              </button>
+              </button>}
             </div>
           </div>
+
+          {readOnly && (
+            <div className="flex items-start gap-2 px-4 py-3 rounded-lg bg-amber-500/10 border border-amber-400/30">
+              <AlertCircle className="w-4 h-4 text-amber-300 mt-0.5 flex-shrink-0" />
+              <p className="text-sm text-amber-300">
+                This survey is being edited in the mobile app, so it is read-only here. Make any
+                changes in the app.
+              </p>
+            </div>
+          )}
 
           {/* Job context — client, addresses, booking, admin notes (review pt 10).
               Expanded on the first step; slim strip on later steps. */}
@@ -554,10 +585,18 @@ export default function SurveyWizardPage() {
         </div>
 
         {/* Step content */}
-        <div className="mb-8">{renderStepContent()}</div>
+        <div className="mb-8">
+          <WizardReadOnlyContext.Provider value={readOnly}>
+            {readOnly ? (
+              <fieldset disabled className="contents">{renderStepContent()}</fieldset>
+            ) : (
+              renderStepContent()
+            )}
+          </WizardReadOnlyContext.Provider>
+        </div>
 
         {/* Pending voice-note warning on the Review step */}
-        {currentStep === WIZARD_STEPS.length - 1 && syncStatus.pendingAudio > 0 && (
+        {!readOnly && currentStep === WIZARD_STEPS.length - 1 && syncStatus.pendingAudio > 0 && (
           <div className="mb-6 p-4 rounded-xl bg-amber-500/10 border border-amber-400/30 flex items-start gap-2">
             <AlertCircle className="w-4 h-4 text-amber-300 mt-0.5 flex-shrink-0" />
             <p className="text-sm text-amber-300">
@@ -594,6 +633,8 @@ export default function SurveyWizardPage() {
               Next
               <ArrowRight className="w-4 h-4" />
             </Button>
+          ) : readOnly ? (
+            <span />
           ) : (
             <Button
               variant="primary"

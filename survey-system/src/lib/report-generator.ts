@@ -2119,10 +2119,13 @@ export async function generateReport(
       'Sketch Plan',
       'sketch',
       'surveyor_input',
-      sketchPhotos.length === 0
+      sketchPhotos.length === 0 && !survey.plan_svg_path
         ? 'Sketch plan to be provided by surveyor'
         : 'Sketch plan attached.',
-      {},
+      // Snapshot of the generated plan; an uploaded sketch wins over it
+      sketchPhotos.length === 0 && survey.plan_svg_path
+        ? { plan_svg_path: survey.plan_svg_path }
+        : {},
       sketchPhotos
     )
   )

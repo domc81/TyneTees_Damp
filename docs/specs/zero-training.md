@@ -101,14 +101,10 @@ ALTER TABLE surveys ADD COLUMN IF NOT EXISTS capture_source text;         -- 'na
 ALTER TABLE surveys ADD COLUMN IF NOT EXISTS plan_svg_path text;          -- storage path of the generated sketch plan
 
 -- migration 20261229000002_platform_settings.sql
-CREATE TABLE IF NOT EXISTS platform_settings (
-  key text PRIMARY KEY, value jsonb NOT NULL, updated_at timestamptz DEFAULT now(), updated_by uuid REFERENCES user_profiles(id)
-);
-ALTER TABLE platform_settings ENABLE ROW LEVEL SECURITY;   -- service-role only; read/write via API
-INSERT INTO platform_settings(key, value) VALUES
-  ('quote_chaser_enabled', 'false'), ('quote_chaser_days', '[3,7]'),
-  ('auto_documents_enabled', 'true')
-ON CONFLICT DO NOTHING;
+-- Corrected in S2: the table already existed (20260302000007) with its own id and a TEXT value,
+-- and it also holds live API keys. The migration only adds updated_by and three rows; parse the text as JSON.
+ALTER TABLE platform_settings ADD COLUMN IF NOT EXISTS updated_by uuid REFERENCES user_profiles(id);
+-- rows: quote_chaser_enabled 'false', quote_chaser_days '[3,7]', auto_documents_enabled 'true'
 
 -- migration 20261229000003_job_tasks.sql  (dismiss/snooze state for the Today list)
 CREATE TABLE IF NOT EXISTS job_task_state (
