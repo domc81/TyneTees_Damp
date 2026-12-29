@@ -39,3 +39,7 @@ supabase/.temp/
 
 # Claude Code local settings (may contain credentials in permission rules)
 .claude/
+
+# EAS simulator session token. Kept here because mobile/.gitignore is part of the native fingerprint:
+# changing it stops installed apps receiving updates.
+mobile/.env.eas-simulator

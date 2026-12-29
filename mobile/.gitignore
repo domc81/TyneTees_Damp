@@ -21,4 +21,3 @@ credentials/
 credentials.json
 *.cer
 *.csr
-.env.eas-simulator
