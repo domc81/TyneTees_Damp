@@ -3,6 +3,7 @@
 // Loads pricing data from database and provides high-level calculation functions.
 // =============================================================================
 
+import type { SupabaseClient } from '@supabase/supabase-js'
 import { getSupabase } from './supabase-client'
 import {
   PricingConfig,
@@ -97,8 +98,8 @@ export interface CalculationResult {
  *
  * @returns PricingConfig map of config keys to numeric values
  */
-export async function loadPricingConfig(): Promise<PricingConfig> {
-  const supabase = getSupabase()
+export async function loadPricingConfig(client: SupabaseClient<any, any, any> = getSupabase()): Promise<PricingConfig> {
+  const supabase = client
   if (!supabase) {
     console.error('Supabase client not available')
     return {}
@@ -209,8 +210,8 @@ export async function updatePricingConfigBatch(
  *
  * @returns MaterialLookup map of product keys to unit costs
  */
-export async function loadMaterialLookup(): Promise<MaterialLookup> {
-  const supabase = getSupabase()
+export async function loadMaterialLookup(client: SupabaseClient<any, any, any> = getSupabase()): Promise<MaterialLookup> {
+  const supabase = client
   if (!supabase) {
     console.error('Supabase client not available')
     return {}
@@ -253,9 +254,10 @@ export async function loadMaterialLookup(): Promise<MaterialLookup> {
  * @returns Object containing array of sections with their templates
  */
 export async function loadSectionTemplates(
-  surveyType: string
+  surveyType: string,
+  client: SupabaseClient<any, any, any> = getSupabase()
 ): Promise<{ sections: SectionWithTemplates[] }> {
-  const supabase = getSupabase()
+  const supabase = client
   if (!supabase) {
     console.error('Supabase client not available')
     return { sections: [] }
@@ -352,9 +354,10 @@ export async function loadSectionTemplates(
  * adjustments override these; the dial starts where the workbook starts.
  */
 export async function loadSectionDefaultAdjustments(
-  surveyTypes: string[]
+  surveyTypes: string[],
+  client: SupabaseClient<any, any, any> = getSupabase()
 ): Promise<Record<string, number>> {
-  const supabase = getSupabase()
+  const supabase = client
   if (!supabase) return {}
   const { data, error } = await supabase
     .from('costing_sections')
@@ -368,9 +371,10 @@ export async function loadSectionDefaultAdjustments(
 }
 
 export async function loadSectionAdjustments(
-  surveyId: string
+  surveyId: string,
+  client: SupabaseClient<any, any, any> = getSupabase()
 ): Promise<Record<string, number>> {
-  const supabase = getSupabase()
+  const supabase = client
   if (!supabase) {
     console.error('Supabase client not available')
     return {}
@@ -416,9 +420,10 @@ export async function saveSectionAdjustment(
   surveyId: string,
   sectionKey: string,
   surveyType: string,
-  adjustmentPct: number
+  adjustmentPct: number,
+  client: SupabaseClient<any, any, any> = getSupabase()
 ): Promise<void> {
-  const supabase = getSupabase()
+  const supabase = client
   if (!supabase) {
     console.error('Supabase client not available')
     return
@@ -464,9 +469,10 @@ export async function saveSectionInclusion(
   surveyId: string,
   sectionKey: string,
   surveyType: string,
-  isIncluded: boolean
+  isIncluded: boolean,
+  client: SupabaseClient<any, any, any> = getSupabase()
 ): Promise<void> {
-  const supabase = getSupabase()
+  const supabase = client
   if (!supabase) {
     console.error('Supabase client not available')
     return
@@ -507,9 +513,10 @@ export async function saveSectionInclusion(
  * @returns Map of section_key → boolean (true = included)
  */
 export async function loadSectionInclusions(
-  surveyId: string
+  surveyId: string,
+  client: SupabaseClient<any, any, any> = getSupabase()
 ): Promise<Record<string, boolean>> {
-  const supabase = getSupabase()
+  const supabase = client
   if (!supabase) {
     console.error('Supabase client not available')
     return {}
@@ -551,9 +558,10 @@ export async function loadSectionInclusions(
  * @returns Map of section_key → boolean (true = optional)
  */
 export async function loadSectionOptionalFlags(
-  surveyTypes: string[]
+  surveyTypes: string[],
+  client: SupabaseClient<any, any, any> = getSupabase()
 ): Promise<Record<string, boolean>> {
-  const supabase = getSupabase()
+  const supabase = client
   if (!supabase) {
     console.error('Supabase client not available')
     return {}
@@ -777,13 +785,14 @@ export async function loadMaterialNamesMap(): Promise<
  */
 export async function calculateSurveyCosting(
   surveyType: string,
-  lineInputs: LineInput[]
+  lineInputs: LineInput[],
+  client: SupabaseClient<any, any, any> = getSupabase()
 ): Promise<CalculationResult> {
   // Load all required data in parallel
   const [config, materials, { sections }] = await Promise.all([
-    loadPricingConfig(),
-    loadMaterialLookup(),
-    loadSectionTemplates(surveyType)
+    loadPricingConfig(client),
+    loadMaterialLookup(client),
+    loadSectionTemplates(surveyType, client)
   ])
 
   // Build lookup maps for templates

@@ -201,7 +201,7 @@ export default function RatesAdminPage() {
               <h2 className="text-xl font-bold text-white mb-2">Admin Access Required</h2>
               <p className="text-white/60 mb-4">Only administrators can modify pricing configuration.</p>
               <Link href="/" className="text-blue-400 hover:text-blue-300 text-sm">
-                Back to Dashboard
+                Back to home
               </Link>
             </div>
           </div>

@@ -4,6 +4,7 @@
 import { createHash } from 'crypto'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { canAccessSurvey, MobileError } from '@/lib/mobile-auth'
+import { startDocuments } from '@/lib/auto-documents'
 import { isNotificationEnabled } from '@/lib/notification-preferences'
 import { notifySurveyCompleted } from '@/lib/notifications-server'
 import { autoTransitionEnquiryStatus } from '@/lib/supabase-data'
@@ -604,6 +605,9 @@ export async function submitSurvey(service: SupabaseClient, survey: Json, profil
   if (survey.enquiry_id && (patch || !(await isOnHold(service, survey.enquiry_id)))) {
     await autoTransitionEnquiryStatus(survey.enquiry_id, 'survey_complete', profile.id, service)
   }
+
+  // Also on repeat submits, so a retry heals. Not awaited.
+  startDocuments(survey.id)
 
   return { completed: true, already_completed: !patch, warnings: checks.filter((c) => c.severity === 'warn') }
 }

@@ -5,6 +5,7 @@
 // Storage bucket: "survey-photos"
 // =============================================================================
 
+import type { SupabaseClient } from '@supabase/supabase-js'
 import { getSupabase } from './supabase-client'
 import type { SurveyPhoto, PhotoCapture, PhotoVisibility } from '@/types/survey-photo.types'
 
@@ -318,8 +319,8 @@ export async function appendPhotoMetadata(surveyId: string, photo: SurveyPhoto):
  * Returns photos sorted by taken_at (newest first)
  * If metadata is missing, attempts to reconstruct from storage files
  */
-export async function loadSurveyPhotos(surveyId: string): Promise<SurveyPhoto[]> {
-  const supabase = getSupabase()
+export async function loadSurveyPhotos(surveyId: string, client: SupabaseClient<any, any, any> = getSupabase()): Promise<SurveyPhoto[]> {
+  const supabase = client
   if (!supabase) {
     throw new Error('Supabase not initialized')
   }
@@ -339,7 +340,7 @@ export async function loadSurveyPhotos(surveyId: string): Promise<SurveyPhoto[]>
 
     // If no metadata exists, try to reconstruct from storage
     if (photos.length === 0) {
-      photos = await recoverPhotosFromStorage(surveyId)
+      photos = await recoverPhotosFromStorage(surveyId, client)
 
       // If photos were recovered, save them back to survey_data
       if (photos.length > 0) {
@@ -369,8 +370,8 @@ export async function loadSurveyPhotos(surveyId: string): Promise<SurveyPhoto[]>
  * Recover photo metadata from storage files when metadata is missing
  * This is a recovery mechanism for photos uploaded before the bug fix
  */
-async function recoverPhotosFromStorage(surveyId: string): Promise<SurveyPhoto[]> {
-  const supabase = getSupabase()
+async function recoverPhotosFromStorage(surveyId: string, client: SupabaseClient<any, any, any> = getSupabase()): Promise<SurveyPhoto[]> {
+  const supabase = client
   if (!supabase) {
     return []
   }

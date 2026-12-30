@@ -4,6 +4,7 @@
 // This is the bridge between survey data collection and cost calculation.
 // =============================================================================
 
+import type { SupabaseClient } from '@supabase/supabase-js'
 import { getSupabase } from './supabase-client'
 import type { LineInput, CalculationResult } from './pricing-engine'
 import type {
@@ -55,8 +56,8 @@ interface TemplateLookupCache {
  * @param surveyType - The survey type (damp, condensation, timber, woodworm)
  * @returns Map of template lookup keys to template IDs
  */
-export async function loadTemplateLookup(surveyType: string): Promise<TemplateLookup> {
-  const supabase = getSupabase()
+export async function loadTemplateLookup(surveyType: string, client: SupabaseClient<any, any, any> = getSupabase()): Promise<TemplateLookup> {
+  const supabase = client
   if (!supabase) {
     console.error('Supabase client not available')
     return new Map()
@@ -101,13 +102,15 @@ export async function loadTemplateLookup(surveyType: string): Promise<TemplateLo
  * Load all template lookups for all survey types
  * Caches the results for efficient reuse
  */
-export async function loadAllTemplateLookups(): Promise<TemplateLookupCache> {
+export async function loadAllTemplateLookups(
+  client: SupabaseClient<any, any, any> = getSupabase()
+): Promise<TemplateLookupCache> {
   const [damp, condensation, timber, woodworm, site_preparation] = await Promise.all([
-    loadTemplateLookup('damp'),
-    loadTemplateLookup('condensation'),
-    loadTemplateLookup('timber'),
-    loadTemplateLookup('woodworm'),
-    loadTemplateLookup('site_preparation')
+    loadTemplateLookup('damp', client),
+    loadTemplateLookup('condensation', client),
+    loadTemplateLookup('timber', client),
+    loadTemplateLookup('woodworm', client),
+    loadTemplateLookup('site_preparation', client)
   ])
 
   return { damp, condensation, timber, woodworm, site_preparation }
@@ -1995,23 +1998,25 @@ export function mapSurveyToLineInputs(
 export async function generateCostingFromSurvey(
   surveyId: string,
   wizardData: SurveyWizardData,
-  rooms: SurveyRoomRow[]
+  rooms: SurveyRoomRow[],
+  options?: { client?: SupabaseClient<any, any, any>; missing?: string[] }
 ): Promise<Record<string, CalculationResult>> {
-  // Clear previous run's warnings
-  _missingTemplates = []
+  const client = options?.client ?? getSupabase()
 
   // Load all template lookups
-  const lookupCache = await loadAllTemplateLookups()
+  const lookupCache = await loadAllTemplateLookups(client)
 
-  // Map survey data to line inputs by survey type
+  // Reset, map and read with no await between, so a concurrent run cannot mix warnings in
+  _missingTemplates = []
   const lineInputsByType = mapSurveyToLineInputs(wizardData, rooms, lookupCache)
+  options?.missing?.push(..._missingTemplates)
 
   // Calculate costs for each survey type
   const results: Record<string, CalculationResult> = {}
 
   for (const [surveyType, lineInputs] of Object.entries(lineInputsByType)) {
     if (lineInputs.length > 0) {
-      const result = await calculateSurveyCosting(surveyType, lineInputs)
+      const result = await calculateSurveyCosting(surveyType, lineInputs, client)
       results[surveyType] = result
     }
   }

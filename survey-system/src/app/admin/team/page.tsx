@@ -130,7 +130,7 @@ export default function AdminTeamPage() {
               <h2 className="text-xl font-bold text-white mb-2">Admin Access Required</h2>
               <p className="text-white/50">You need administrator privileges to manage team members.</p>
               <Link href="/" className="btn-primary inline-flex items-center gap-2 mt-6">
-                Back to Dashboard
+                Back to home
               </Link>
             </div>
           </div>

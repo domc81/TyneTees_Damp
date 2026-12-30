@@ -20,7 +20,7 @@ import {
   type CalculationResult,
   type CalculatedLine,
 } from '@/lib/pricing-data'
-import { calculateTravelOverhead, type TravelOverheadResult } from '@/lib/travel-overhead'
+import { buildQuotationTotals, formatSectionName } from '@/lib/costing-summary'
 import { generateCFCSV } from '@/lib/cf-csv-export'
 import { getSupabase } from '@/lib/supabase-client'
 import { setCfExportedAt } from '@/lib/supabase-data'
@@ -51,13 +51,6 @@ function formatCurrency(value: number): string {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   }).format(value)
-}
-
-function formatSectionName(sectionKey: string): string {
-  return sectionKey
-    .split('_')
-    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(' ')
 }
 
 // ─────────────────────────────────────────────────
@@ -300,7 +293,8 @@ export default function CostingReviewPage() {
   const [missingTemplates, setMissingTemplates] = useState<string[]>([])
   const [costingResults, setCostingResults] = useState<Record<string, CalculationResult>>({})
   const [activeSurveyType, setActiveSurveyType] = useState<string>('')
-  const [travelOverhead, setTravelOverhead] = useState<TravelOverheadResult | null>(null)
+  // Set once costing has loaded; travel is derived from it
+  const [travelInputs, setTravelInputs] = useState<{ distanceFromOffice: number; numMenTravelling: number } | null>(null)
   const [sectionAdjustments, setSectionAdjustments] = useState<Record<string, number>>({})
   // is_optional flag per section_key (from costing_sections)
   const [sectionOptionalFlags, setSectionOptionalFlags] = useState<Record<string, boolean>>({})
@@ -372,26 +366,10 @@ export default function CostingReviewPage() {
         const loadedConfig = await loadPricingConfig()
         setPricingConfig(loadedConfig)
         const additionalWorks = wizardData.additional_works || {}
-        const distanceFromOffice = additionalWorks.distance_from_office || 0
-        const numMenTravelling = additionalWorks.num_men_travelling || 0
-
-        let combinedLabourHours = 0
-        for (const result of Object.values(results)) {
-          combinedLabourHours += result.lines.reduce(
-            (sum: number, line: CalculatedLine) => sum + line.result.labourHours, 0
-          )
-        }
-
-        const overhead = calculateTravelOverhead({
-          totalLabourHours: combinedLabourHours,
-          distanceFromOffice,
-          numMenTravelling,
-          hourlyLabourRate: loadedConfig['hourly_labour_rate'] ?? 30.63,
-          vehicleCostPerMile: loadedConfig['vehicle_cost_per_mile'] ?? 0.50,
-          productiveHoursPerDay: loadedConfig['productive_hours_per_day'] ?? 6.5,
-          travelSpeedMph: loadedConfig['travel_speed_mph'] ?? 30,
+        setTravelInputs({
+          distanceFromOffice: additionalWorks.distance_from_office || 0,
+          numMenTravelling: additionalWorks.num_men_travelling || 0,
         })
-        setTravelOverhead(overhead)
 
         // Load existing quotation (latest version) if any
         const supabase = getSupabase()
@@ -464,68 +442,10 @@ export default function CostingReviewPage() {
   async function handleGenerateQuotation() {
     setIsGenerating(true)
     try {
-      // Build section payloads from all costing results
-      const sectionPayloads: Array<{
-        surveyType: string; sectionKey: string; displayName: string;
-        displayOrder: number; materialTotal: number; labourTotal: number;
-        sectionTotal: number; isOptional: boolean; isIncluded: boolean;
-      }> = []
-
-      let displayOrder = 0
-
-      // Site preparation sections
-      if (sitePrepResult) {
-        for (const [key, totals] of Object.entries(sitePrepResult.sectionTotals)) {
-          const adjTotal = sectionAdjustedTotal(key, totals.sectionTotal)
-          const adjFactor = 1 + (sectionAdjustments[key] || 0) / 100
-          sectionPayloads.push({
-            surveyType: 'site_preparation',
-            sectionKey: key,
-            displayName: formatSectionName(key),
-            displayOrder: displayOrder++,
-            materialTotal: totals.materialTotal * adjFactor,
-            labourTotal: totals.labourTotal * adjFactor,
-            sectionTotal: adjTotal,
-            isOptional: sectionOptionalFlags[key] ?? false,
-            isIncluded: isSectionIncluded(key),
-          })
-        }
-      }
-
-      // Per-type sections
-      for (const [surveyType, result] of Object.entries(perTypeResults)) {
-        for (const [key, totals] of Object.entries(result.sectionTotals)) {
-          const adjTotal = sectionAdjustedTotal(key, totals.sectionTotal)
-          const adjFactor = 1 + (sectionAdjustments[key] || 0) / 100
-          sectionPayloads.push({
-            surveyType,
-            sectionKey: key,
-            displayName: formatSectionName(key),
-            displayOrder: displayOrder++,
-            materialTotal: totals.materialTotal * adjFactor,
-            labourTotal: totals.labourTotal * adjFactor,
-            sectionTotal: adjTotal,
-            isOptional: sectionOptionalFlags[key] ?? false,
-            isIncluded: isSectionIncluded(key),
-          })
-        }
-      }
-
       const res = await fetch(`/api/surveys/${projectId}/quotation`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          subtotalMandatory: mandatoryWorksTotal,
-          subtotalOptional: optionalIncludedTotal,
-          subtotalCombined: combinedWorksTotal,
-          psoTotal: overheadAmount,
-          vatRate: 0.20,
-          vatAmount: jobVAT,
-          totalInclVat: jobGrandTotalIncVAT,
-          depositPercentage: depositPct,
-          depositAmount,
-          sections: sectionPayloads,
-        }),
+        body: JSON.stringify(totals.payload),
       })
 
       if (!res.ok) {
@@ -625,61 +545,27 @@ export default function CostingReviewPage() {
   }, {} as Record<string, CalculatedLine[]>) || {}
   const sitePrepSortedSections = Object.keys(sitePrepLinesBySection).sort()
 
-  const overheadAmount = travelOverhead?.totalOverheadCost || 0
-
-  // ─── Job totals — split into mandatory and optional-included ───
-
-  // Mandatory: non-optional sections (all site_prep + mandatory per-type)
-  // Optional included: optional sections where isSectionIncluded() is true
-  let mandatoryWorksTotal = 0
-  let optionalIncludedTotal = 0
-
-  // Site preparation (all sections are non-optional)
-  if (sitePrepResult) {
-    for (const [key, totals] of Object.entries(sitePrepResult.sectionTotals)) {
-      mandatoryWorksTotal += sectionAdjustedTotal(key, totals.sectionTotal)
-    }
-  }
-
-  // Per-type sections
-  for (const result of Object.values(perTypeResults)) {
-    for (const [key, totals] of Object.entries(result.sectionTotals)) {
-      const contribution = sectionAdjustedTotal(key, totals.sectionTotal)
-      if (sectionOptionalFlags[key]) {
-        // Optional section — only count if included
-        if (isSectionIncluded(key)) {
-          optionalIncludedTotal += contribution
-        }
-      } else {
-        mandatoryWorksTotal += contribution
-      }
-    }
-  }
-
-  const combinedWorksTotal = mandatoryWorksTotal + optionalIncludedTotal
-  const jobSubtotal = combinedWorksTotal + overheadAmount
-  const jobVAT = jobSubtotal * (pricingConfig['vat_rate'] ?? 0.2) // workbook K143 rate, admin-editable
-  const jobGrandTotalIncVAT = jobSubtotal + jobVAT
-
-  // ─── Deposit calculation ───
-  // Deposit % keys in pricing_config: damp_deposit_pct, condensation_deposit_pct, etc.
-  // Use the HIGHEST deposit percentage among active survey types.
-  const DEPOSIT_CONFIG_KEYS: Record<string, string> = {
-    damp: 'damp_deposit_pct',
-    condensation: 'condensation_deposit_pct',
-    timber: 'timber_deposit_pct',
-    woodworm: 'woodworm_deposit_pct',
-  }
-
-  let depositPct = 0
-  for (const type of surveyTypes) {
-    const configKey = DEPOSIT_CONFIG_KEYS[type]
-    if (configKey && pricingConfig[configKey] != null) {
-      depositPct = Math.max(depositPct, pricingConfig[configKey])
-    }
-  }
-  // Deposit calculated from mandatory total only
-  const depositAmount = mandatoryWorksTotal * depositPct
+  const totals = buildQuotationTotals({
+    results: costingResults,
+    adjustments: sectionAdjustments,
+    inclusions: sectionInclusions,
+    optionalFlags: sectionOptionalFlags,
+    config: pricingConfig,
+    distanceFromOffice: travelInputs?.distanceFromOffice ?? 0,
+    numMenTravelling: travelInputs?.numMenTravelling ?? 0,
+  })
+  const travelOverhead = travelInputs ? totals.travelOverhead : null
+  const {
+    mandatoryWorksTotal,
+    optionalIncludedTotal,
+    combinedWorksTotal,
+    overheadAmount,
+    jobSubtotal,
+    jobVAT,
+    jobGrandTotalIncVAT,
+    depositPct,
+    depositAmount,
+  } = totals
 
   // Does this job have any optional sections that actually have line items?
   const hasOptionalSections = Object.keys(sectionOptionalFlags).some(

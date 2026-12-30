@@ -1017,3 +1017,42 @@ export async function onMyWayEmail(data: OnMyWayEmailData): Promise<EmailTemplat
 
   return { subject, html: wrapInBrandedLayout(body, branding) }
 }
+
+// ── Quotation reminder ────────────────────────────────────────────────────
+
+export interface QuoteReminderEmailData {
+  customerName: string
+  quotationUrl: string
+  /** YYYY-MM-DD */
+  validUntil: string
+  second: boolean
+}
+
+export async function quoteReminderEmail(data: QuoteReminderEmailData): Promise<EmailTemplate> {
+  const branding = await getCompanyBranding()
+  const subject = `A reminder about your quotation from ${branding.companyName}`
+  const validUntil = new Date(`${data.validUntil}T12:00:00Z`).toLocaleDateString('en-GB', {
+    day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London',
+  })
+  const opening = data.second
+    ? 'Just one more note about the quotation we sent you, in case it is still on your list.'
+    : 'Just a short note to check that the quotation we sent you arrived safely.'
+
+  const body = `
+    ${greeting(data.customerName)}
+
+    <p style="margin:0 0 16px 0;font-size:15px;color:#374151;line-height:1.6;">
+      ${opening} It is valid until <strong>${escapeHtml(validUntil)}</strong>.
+    </p>
+
+    ${ctaButton(data.quotationUrl, 'View your quotation')}
+
+    <p style="margin:20px 0 0 0;font-size:14px;color:#6b7280;line-height:1.6;">
+      There is no rush. If you have any questions, please get in touch.
+    </p>
+
+    ${signature(branding)}
+  `
+
+  return { subject, html: wrapInBrandedLayout(body, branding) }
+}

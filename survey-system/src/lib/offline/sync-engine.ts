@@ -444,6 +444,16 @@ async function execEnquiryTransition(op: OutboxOp): Promise<void> {
 
 async function execNotifyComplete(op: OutboxOp): Promise<void> {
   const { surveyId } = op.payload as { surveyId: string }
+  const docs = await fetch(`/api/surveys/${surveyId}/documents`, {
+    method: 'POST',
+    signal: timeoutSignal(TIMEOUT_MS),
+  })
+  if (!docs.ok) {
+    if (docs.status === 401 || docs.status === 429 || docs.status >= 500) {
+      throw new Error(`notify_complete documents retryable HTTP ${docs.status}`)
+    }
+    console.warn('[sync] documents non-retryable status', docs.status)
+  }
   const res = await fetch('/api/notifications/trigger', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

@@ -16,6 +16,7 @@ import {
   Inbox,
   BarChart3,
   BookOpen,
+  ListChecks,
   Sun,
   Moon,
 } from 'lucide-react'
@@ -33,10 +34,12 @@ import { clearOfflineDB } from '@/lib/offline/db'
 // get Surveys/Calendar on top while office gets Pipeline first): daily work
 // surfaces first, occasional reference mid, rare admin/onboarding last.
 const navItems: { icon: typeof LayoutDashboard; label: string; href: string; roles?: string[] }[] = [
-  { icon: LayoutDashboard, label: 'Dashboard', href: '/' },
+  { icon: ListChecks, label: 'Today', href: '/', roles: ['admin', 'office'] },
+  { icon: LayoutDashboard, label: 'Dashboard', href: '/', roles: ['surveyor'] },
   { icon: Inbox, label: 'Pipeline', href: '/enquiries', roles: ['admin', 'office'] },
   { icon: ClipboardList, label: 'Surveys', href: '/surveys' },
   { icon: Calendar, label: 'Calendar', href: '/calendar' },
+  { icon: LayoutDashboard, label: 'Overview', href: '/overview', roles: ['admin', 'office'] },
   { icon: BarChart3, label: 'Workload', href: '/admin/workload', roles: ['admin', 'office'] },
   { icon: Package, label: 'Materials', href: '/materials' },
   { icon: Users, label: 'Team', href: '/admin/team', roles: ['admin'] },

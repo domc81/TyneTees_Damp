@@ -21,6 +21,7 @@ import type {
 } from '@/types/survey-wizard.types'
 import { loadWizardData } from './survey-wizard-data'
 import { loadSurveyPhotos } from './survey-photo-service'
+import type { SupabaseClient } from '@supabase/supabase-js'
 import { getSupabase } from './supabase-client'
 import { primarySurveyTypeFromTags } from './survey-tags'
 
@@ -29,9 +30,10 @@ import { primarySurveyTypeFromTags } from './survey-tags'
 // =============================================================================
 
 export async function loadDefaultTemplate(
-  surveyType: string
+  surveyType: string,
+  client: SupabaseClient<any, any, any> = getSupabase()
 ): Promise<ReportTemplate | null> {
-  const supabase = getSupabase()
+  const supabase = client
   if (!supabase) {
     throw new Error('Supabase client not available')
   }
@@ -743,10 +745,34 @@ function buildSection(
 // Main Report Generation — Direct Field Mapping
 // =============================================================================
 
+export interface NarrativeRequest {
+  key: string
+  prompt: string
+  context: string
+}
+
+export type Narrate = (
+  surveyId: string,
+  sections: NarrativeRequest[]
+) => Promise<{ key: string; content: string; error?: string }[]>
+
+const narrateViaApi: Narrate = async (surveyId, sections) => {
+  // Relative URL: this runs in the browser; an absolute URL built from
+  // NEXT_PUBLIC_SITE_URL silently pointed at localhost:3000 when the env
+  // var was missing at build time, so the request never reached the app.
+  const response = await fetch(`/api/generate-report`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ surveyId, sections }),
+  })
+  if (!response.ok) return []
+  return (await response.json()).sections
+}
+
 export async function generateReport(
   surveyId: string,
   supabaseOverride?: any,
-  options?: { replaceReportId?: string }
+  options?: { replaceReportId?: string; narrate?: Narrate }
 ): Promise<SurveyReport> {
   const supabase = supabaseOverride || getSupabase()
   if (!supabase) {
@@ -771,7 +797,7 @@ export async function generateReport(
     .single()
   const profile = profileData as CompanyProfile | null
 
-  const { wizardData, rooms } = await loadWizardData(surveyId)
+  const { wizardData, rooms } = await loadWizardData(surveyId, supabase)
   const sd = wizardData.site_details
   const ext = wizardData.external_inspection
   const aw = wizardData.additional_works
@@ -813,7 +839,7 @@ export async function generateReport(
   const fallbackSurveyorName: string | null =
     !surveyor && sdAny?.surveyor_name ? (sdAny.surveyor_name as string) : null
 
-  const photos = await loadSurveyPhotos(surveyId)
+  const photos = await loadSurveyPhotos(surveyId, supabase)
 
   // Filter rooms by issue type
   const dampRooms = rooms.filter((r) => r.issues_identified?.includes('damp'))
@@ -829,7 +855,7 @@ export async function generateReport(
 
   // Load template ID for report record
   const surveyType = primarySurveyTypeFromTags(survey.survey_tags)
-  const template = await loadDefaultTemplate(surveyType)
+  const template = await loadDefaultTemplate(surveyType, supabase)
   const templateId = template?.id || 'no-template'
 
   // 2. RUN ROOMS LOOP EARLY — builds roomSubSections + llmContextParts
@@ -1162,41 +1188,26 @@ export async function generateReport(
   const polishedByKey = new Map<string, string>()
   if (llmContextParts.length > 0 || polishTargets.length > 0) {
     try {
-      // Relative URL — this runs in the browser; an absolute URL built from
-      // NEXT_PUBLIC_SITE_URL silently pointed at localhost:3000 when the env
-      // var was missing at build time, so the request never reached the app.
-      const response = await fetch(`/api/generate-report`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          surveyId,
-          sections: [
-            ...(llmContextParts.length > 0
-              ? [
-                  {
-                    key: 'executive_summary',
-                    prompt:
-                      'Write an executive summary for this survey report in 2 paragraphs. Paragraph 1: Briefly summarise the key findings — which rooms are affected, what issues were identified, and what treatment has been specified. Be specific with room names and treatments. Paragraph 2: Explain why these works should be carried out promptly — reference the risks of delay (further deterioration, increased repair costs, potential health risks from damp/mould). Keep the tone professional and authoritative but not alarmist. Do NOT quote any measurements, dimensions, areas, volumes, or linear metres in the text — this summary is customer-facing and company policy is to omit all quantities; describe the extent of the problem qualitatively instead. Moisture readings (% WME) may be quoted.',
-                    context: llmContext,
-                  },
-                ]
-              : []),
-            ...polishTargets.map((t) => ({
-              key: t.key,
-              prompt: POLISH_PROMPT,
-              context: t.raw,
-            })),
-          ],
-        }),
-      })
+      const narrate = options?.narrate ?? narrateViaApi
+      const generated = await narrate(surveyId, [
+        ...(llmContextParts.length > 0
+          ? [
+              {
+                key: 'executive_summary',
+                prompt:
+                  'Write an executive summary for this survey report in 2 paragraphs. Paragraph 1: Briefly summarise the key findings — which rooms are affected, what issues were identified, and what treatment has been specified. Be specific with room names and treatments. Paragraph 2: Explain why these works should be carried out promptly — reference the risks of delay (further deterioration, increased repair costs, potential health risks from damp/mould). Keep the tone professional and authoritative but not alarmist. Do NOT quote any measurements, dimensions, areas, volumes, or linear metres in the text — this summary is customer-facing and company policy is to omit all quantities; describe the extent of the problem qualitatively instead. Moisture readings (% WME) may be quoted.',
+                context: llmContext,
+              },
+            ]
+          : []),
+        ...polishTargets.map((t) => ({
+          key: t.key,
+          prompt: POLISH_PROMPT,
+          context: t.raw,
+        })),
+      ])
 
-      if (response.ok) {
-        const result = await response.json()
-        const generated = result.sections as Array<{
-          key: string
-          content: string
-          error?: string
-        }>
+      if (generated) {
         const match = generated?.find((s) => s.key === 'executive_summary')
         if (match && !match.error) {
           execSummaryLlmText = match.content
@@ -2200,8 +2211,12 @@ export async function generateReport(
  * report was generated. Preserves the report row's identity — publish token,
  * send history, created_at — and resets status to 'generated' for re-review.
  */
-export async function regenerateReport(reportId: string): Promise<SurveyReport> {
-  const supabase = getSupabase()
+export async function regenerateReport(
+  reportId: string,
+  client: SupabaseClient<any, any, any> = getSupabase(),
+  options?: { narrate?: Narrate }
+): Promise<SurveyReport> {
+  const supabase = client
   if (!supabase) {
     throw new Error('Supabase client not available')
   }
@@ -2216,7 +2231,7 @@ export async function regenerateReport(reportId: string): Promise<SurveyReport> 
     throw new Error(`Failed to load report: ${error?.message}`)
   }
 
-  return generateReport(existing.survey_id, undefined, { replaceReportId: reportId })
+  return generateReport(existing.survey_id, client, { replaceReportId: reportId, narrate: options?.narrate })
 }
 
 // =============================================================================

@@ -185,3 +185,159 @@ export function summarizeCosting(
     travel,
   }
 }
+
+// =============================================================================
+// Quotation totals: the costing page's summary and quotation POST body.
+// Differs from summarizeCosting on purpose (saved adjustments and inclusions
+// apply, num_men || 0), so keep the two separate.
+// =============================================================================
+
+export function formatSectionName(sectionKey: string): string {
+  return sectionKey
+    .split('_')
+    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ')
+}
+
+export interface QuotationSectionPayload {
+  surveyType: string
+  sectionKey: string
+  displayName: string
+  displayOrder: number
+  materialTotal: number
+  labourTotal: number
+  sectionTotal: number // after adjustment baked in
+  isOptional: boolean
+  isIncluded: boolean
+}
+
+export interface QuotationPayload {
+  subtotalMandatory: number
+  subtotalOptional: number
+  subtotalCombined: number
+  psoTotal: number
+  vatRate: number
+  vatAmount: number
+  totalInclVat: number
+  depositPercentage: number
+  depositAmount: number
+  sections: QuotationSectionPayload[]
+}
+
+export interface QuotationTotalsInput {
+  results: Record<string, CalculationResult>
+  /** Workbook defaults overlaid with surveyor-saved values */
+  adjustments: Record<string, number>
+  inclusions: Record<string, boolean>
+  optionalFlags: Record<string, boolean>
+  config: Record<string, number>
+  distanceFromOffice: number
+  numMenTravelling: number
+}
+
+export function buildQuotationTotals({
+  results,
+  adjustments,
+  inclusions,
+  optionalFlags,
+  config,
+  distanceFromOffice,
+  numMenTravelling,
+}: QuotationTotalsInput) {
+  let combinedLabourHours = 0
+  for (const result of Object.values(results)) {
+    combinedLabourHours += result.lines.reduce((sum, line) => sum + line.result.labourHours, 0)
+  }
+
+  const travelOverhead = calculateTravelOverhead({
+    totalLabourHours: combinedLabourHours,
+    distanceFromOffice,
+    numMenTravelling,
+    hourlyLabourRate: config['hourly_labour_rate'] ?? 30.63,
+    vehicleCostPerMile: config['vehicle_cost_per_mile'] ?? 0.50,
+    productiveHoursPerDay: config['productive_hours_per_day'] ?? 6.5,
+    travelSpeedMph: config['travel_speed_mph'] ?? 30,
+  })
+
+  const sitePrepResult = results['site_preparation'] || null
+  const perTypeResults = Object.entries(results).filter(([key]) => key !== 'site_preparation')
+
+  // Optional sections count unless explicitly excluded
+  const isIncluded = (key: string) => !optionalFlags[key] || inclusions[key] !== false
+  const factor = (key: string) => 1 + (adjustments[key] || 0) / 100
+
+  let mandatoryWorksTotal = 0
+  let optionalIncludedTotal = 0
+  const sections: QuotationSectionPayload[] = []
+
+  const ordered = sitePrepResult
+    ? [['site_preparation', sitePrepResult] as const, ...perTypeResults]
+    : perTypeResults
+
+  for (const [surveyType, result] of ordered) {
+    for (const [key, totals] of Object.entries(result.sectionTotals)) {
+      const sectionTotal = totals.sectionTotal * factor(key)
+      // Site preparation is always part of the mandatory total
+      if (surveyType !== 'site_preparation' && optionalFlags[key]) {
+        if (isIncluded(key)) optionalIncludedTotal += sectionTotal
+      } else {
+        mandatoryWorksTotal += sectionTotal
+      }
+      sections.push({
+        surveyType,
+        sectionKey: key,
+        displayName: formatSectionName(key),
+        displayOrder: sections.length,
+        materialTotal: totals.materialTotal * factor(key),
+        labourTotal: totals.labourTotal * factor(key),
+        sectionTotal,
+        isOptional: optionalFlags[key] ?? false,
+        isIncluded: isIncluded(key),
+      })
+    }
+  }
+
+  const overheadAmount = travelOverhead.totalOverheadCost || 0
+  const combinedWorksTotal = mandatoryWorksTotal + optionalIncludedTotal
+  const jobSubtotal = combinedWorksTotal + overheadAmount
+  const vatRate = config['vat_rate'] ?? 0.2 // workbook K143 rate, admin-editable
+  const jobVAT = jobSubtotal * vatRate
+  const jobGrandTotalIncVAT = jobSubtotal + jobVAT
+
+  // Highest deposit % among the survey types, taken on mandatory works only
+  let depositPct = 0
+  for (const [type] of perTypeResults) {
+    const pct = ['damp', 'condensation', 'timber', 'woodworm'].includes(type)
+      ? config[`${type}_deposit_pct`]
+      : undefined
+    if (pct != null) depositPct = Math.max(depositPct, pct)
+  }
+  const depositAmount = mandatoryWorksTotal * depositPct
+
+  const payload: QuotationPayload = {
+    subtotalMandatory: mandatoryWorksTotal,
+    subtotalOptional: optionalIncludedTotal,
+    subtotalCombined: combinedWorksTotal,
+    psoTotal: overheadAmount,
+    vatRate,
+    vatAmount: jobVAT,
+    totalInclVat: jobGrandTotalIncVAT,
+    depositPercentage: depositPct,
+    depositAmount,
+    sections,
+  }
+
+  return {
+    payload,
+    travelOverhead,
+    mandatoryWorksTotal,
+    optionalIncludedTotal,
+    combinedWorksTotal,
+    overheadAmount,
+    jobSubtotal,
+    jobVAT,
+    jobGrandTotalIncVAT,
+    depositPct,
+    depositAmount,
+  }
+}

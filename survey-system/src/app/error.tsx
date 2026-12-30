@@ -45,7 +45,7 @@ export default function Error({
             className="btn-secondary text-sm inline-flex items-center gap-2 justify-center"
           >
             <Home className="w-4 h-4" />
-            Go to Dashboard
+            Go to home page
           </Link>
         </div>
       </div>

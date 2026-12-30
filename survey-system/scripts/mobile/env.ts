@@ -82,7 +82,7 @@ export async function resetSurvey(db: SupabaseClient<any>, surveyId: string, enq
   if (photos.length) must(await db.storage.from('survey-photos').remove(photos))
   const plans = await listStored(db, 'company-assets', `survey-plans/${surveyId}`)
   if (plans.length) must(await db.storage.from('company-assets').remove(plans))
-  for (const t of ['survey_reports', 'survey_rooms', 'notifications']) must(await db.from(t).delete().eq('survey_id', surveyId))
+  for (const t of ['survey_documents', 'quotations', 'survey_reports', 'survey_rooms', 'notifications']) must(await db.from(t).delete().eq('survey_id', surveyId))
   must(
     await db
       .from('surveys')

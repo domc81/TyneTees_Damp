@@ -4,6 +4,7 @@
 // Created: 2026-02-19
 // =============================================================================
 
+import type { SupabaseClient } from '@supabase/supabase-js'
 import { getSupabase } from './supabase-client'
 import { serializeWrite } from './write-queue'
 import type {
@@ -23,9 +24,10 @@ import type { Survey } from '@/types/database.types'
  * @returns Combined wizard data and rooms array
  */
 export async function loadWizardData(
-  surveyId: string
+  surveyId: string,
+  client: SupabaseClient<any, any, any> = getSupabase()
 ): Promise<{ wizardData: SurveyWizardData; rooms: SurveyRoomRow[] }> {
-  const supabase = getSupabase()
+  const supabase = client
 
   if (!supabase) {
     console.error('Supabase client not available')

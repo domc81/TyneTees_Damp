@@ -42,7 +42,7 @@ export default function NotFound() {
             className="btn-primary text-sm inline-flex items-center gap-2 justify-center"
           >
             <Home className="w-4 h-4" />
-            Go to Dashboard
+            Go to home page
           </Link>
           <button
             onClick={() => router.back()}
