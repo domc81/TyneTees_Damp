@@ -65,8 +65,11 @@ test('sign-out leaves zero rows in every table, and no tokens or photo files', a
   await app.voice.start('s1', { kind: 'external' })
   await app.voice.stop()
   app.device.temp('left behind')
+  await app.db.run("INSERT INTO proposals VALUES ('p', 's1', NULL, 0, '{}', 0)")
   const before = await rowCounts(app)
-  expect(Object.keys(before).sort()).toEqual(['kv', 'outbox', 'photos', 'sqlite_sequence', 'surveys', 'voice'])
+  expect(Object.keys(before).sort()).toEqual(
+    ['kv', 'outbox', 'photos', 'proposals', 'sqlite_sequence', 'surveys', 'voice']
+  )
   for (const n of Object.values(before)) expect(n).toBeGreaterThan(0)
 
   await app.session.signOut()

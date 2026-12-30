@@ -90,6 +90,7 @@ function blockedReason(status: number, data: any): string {
 
 export function createSync({ db, repo, session, fetch, now, random, uuid, config, files }: SyncDeps) {
   const emitter = createEmitter()
+  const fallback = createEmitter()
   let running: Promise<void> | null = null
   let again = false
   let lastError: string | null = null
@@ -225,7 +226,7 @@ export function createSync({ db, repo, session, fetch, now, random, uuid, config
     string,
     (epoch: number, row: OutboxRow, version: string | null, conflicts: Map<string, number>) => Promise<Outcome>
   > = {
-    ...mediaHandlers({ files, now, uuid, request, write, expire, retryLater }),
+    ...mediaHandlers({ files, now, uuid, request, write, expire, retryLater, fellBack: fallback.emit }),
     async [CAPTURE_PUT](epoch, row, version, conflicts) {
       const res = await request(`surveys/${row.survey_id}`, {
         method: 'PUT',
@@ -271,6 +272,8 @@ export function createSync({ db, repo, session, fetch, now, random, uuid, config
           if (rejected) {
             await tx.run('UPDATE surveys SET submit_checks = ? WHERE id = ?', [JSON.stringify(data.checks), row.survey_id])
           } else {
+            // Kept until now so that withdrawing the submit brought them back.
+            await tx.run('DELETE FROM proposals WHERE survey_id = ?', [row.survey_id])
             await tx.run(
               `UPDATE surveys SET job = json_set(job, '$.survey_completed', json('true')), submit_checks = NULL
                WHERE id = ?`,
@@ -378,6 +381,7 @@ export function createSync({ db, repo, session, fetch, now, random, uuid, config
         for (const photo of await tx.all<PhotoRow>('SELECT * FROM photos WHERE survey_id = ?', [id])) {
           dropped.push(...(await dropPhoto(tx, photo)))
         }
+        await tx.run('DELETE FROM proposals WHERE survey_id = ?', [id])
         await tx.run('DELETE FROM surveys WHERE id = ?', [id])
       }
       await kvSet(tx, 'last_synced_at', String(now()))
@@ -437,6 +441,9 @@ export function createSync({ db, repo, session, fetch, now, random, uuid, config
 
   return {
     subscribe: emitter.subscribe,
+    onFallback: fallback.subscribe,
+    request,
+    expire,
     run,
     downloadSurvey,
     /** For manual sync, app foreground and connectivity regained. */

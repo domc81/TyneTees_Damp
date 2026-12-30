@@ -108,6 +108,16 @@ export const MIGRATIONS: string[] = [
    );`,
   // The server's reasons for refusing the last submit, until the next edit.
   `ALTER TABLE surveys ADD COLUMN submit_checks TEXT;`,
+  // Spoken notes that fill the form. Proposals stay here until accepted; room_id NULL = whole property.
+  `ALTER TABLE voice ADD COLUMN transcript TEXT;
+   CREATE TABLE proposals (
+     id TEXT PRIMARY KEY,
+     survey_id TEXT NOT NULL,
+     room_id TEXT,
+     position INTEGER NOT NULL,
+     body TEXT NOT NULL,
+     created_at INTEGER NOT NULL
+   );`,
 ]
 
 export class NewerDatabaseError extends Error {

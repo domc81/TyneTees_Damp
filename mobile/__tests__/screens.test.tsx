@@ -38,7 +38,7 @@ jest.mock('@/lib/app', () => {
     )
   return {
     AppProvider: ({ children }: { children: unknown }) => children,
-    useServices: () => ({ repo: { pendingCount: mockPending } }),
+    useServices: () => ({ repo: { pendingCount: mockPending }, sync: { onFallback: () => () => {} } }),
     useSession: () => {
       const s = useMock()
       return {

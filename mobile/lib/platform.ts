@@ -36,6 +36,11 @@ const drop = (target: File | Directory) => {
   if (target.exists) target.delete()
 }
 
+function appendFile(form: FormData, field: string, source: File, filename: string, type: string) {
+  // Expo's fetch reads `bytes`; React Native's reads `uri`.
+  form.append(field, { uri: source.uri, name: filename, type, bytes: () => source.bytes() } as unknown as Blob)
+}
+
 export const mediaFiles: MediaFiles = {
   uri: (kind, name) => file(kind, name).uri,
   exists: (kind, name) => file(kind, name).exists,
@@ -66,9 +71,10 @@ export const mediaFiles: MediaFiles = {
     await File.downloadFileAsync(url, file('photos', name), { idempotent: true })
   },
   append(form, field, kind, name, filename, type) {
-    // Expo's fetch reads `bytes`; React Native's reads `uri`.
-    const source = file(kind, name)
-    form.append(field, { uri: source.uri, name: filename, type, bytes: () => source.bytes() } as unknown as Blob)
+    appendFile(form, field, file(kind, name), filename, type)
+  },
+  appendTemp(form, field, uri, filename, type) {
+    appendFile(form, field, new File(uri), filename, type)
   },
   async wipeAll() {
     const all = [directory('photos'), directory('voice'), ...CACHES.map((c) => new Directory(Paths.cache, c))]

@@ -1,5 +1,5 @@
-import { describeValue, type FieldValue, type FieldView } from '@core'
-import { Plus, Trash2 } from 'lucide-react-native'
+import { describeValue, fieldRange, type FieldValue, type FieldView } from '@core'
+import { Plus, Sparkles, Trash2 } from 'lucide-react-native'
 import { useState, type ReactNode } from 'react'
 import { Pressable, StyleSheet, View } from 'react-native'
 import type { DuctingComponent, JoistEntry } from '../../../survey-system/src/types/survey-wizard.types'
@@ -127,6 +127,9 @@ export function FieldControl({
       (value as { type?: string; size?: string }[] | undefined)?.some?.((x) => (x.size ?? x.type) === o.value)
   )
   const [picking, setPicking] = useState(false)
+  const range = fieldRange(field)
+  // One row of a list: a length, or the metres of one joist.
+  const row = fieldRange({ ...field, kind: 'number', unit: 'm' })
 
   const add = (label: string, onPress: () => void) => (
     <Button label={label} icon={Plus} variant="outline" size={48} onPress={onPress} testID={`${id}-add`} />
@@ -142,7 +145,8 @@ export function FieldControl({
         unit={unit}
         value={value as number | undefined}
         decimals={field.kind === 'count' ? 0 : 2}
-        min={field.min ?? 0}
+        min={range.min}
+        max={range.max}
         ghost={ghost}
         state={spoken}
         onChange={change}
@@ -185,6 +189,7 @@ export function FieldControl({
                 value={length}
                 decimals={2}
                 min={0}
+                max={row.max}
                 ghost={ghost}
                 state={spoken}
                 onChange={(v) => change(v === undefined ? without(list, i) : replace(list, i, v))}
@@ -193,7 +198,7 @@ export function FieldControl({
             <Remove testID={`${id}-${i}-remove`} label={`Remove length ${i + 1}`} onPress={() => change(without(list, i))} />
           </View>
         ))}
-        <NewLength id={id} unit={unit} label="Add a length" onAdd={(v) => change([...list, v])} />
+        <NewLength id={id} unit={unit} max={row.max} label="Add a length" onAdd={(v) => change([...list, v])} />
       </View>
     )
   } else if (field.kind === 'joists') {
@@ -223,6 +228,7 @@ export function FieldControl({
                     value={joist.quantity || undefined}
                     decimals={0}
                     min={0}
+                    max={range.max}
                     onChange={(v) => set({ quantity: v ?? 0 })}
                   />
                 </View>
@@ -234,6 +240,7 @@ export function FieldControl({
                     value={joist.length || undefined}
                     decimals={2}
                     min={0}
+                    max={row.max}
                     onChange={(v) => set({ length: v ?? 0 })}
                   />
                 </View>
@@ -265,6 +272,7 @@ export function FieldControl({
                   value={part.count}
                   decimals={0}
                   min={0}
+                  max={range.max}
                   onChange={(v) =>
                     change(v === undefined ? without(list, i) : replace(list, i, { ...part, count: v }))
                   }
@@ -331,6 +339,14 @@ export function FieldControl({
         ) : null}
       </View>
       {boxed ? source : null}
+      {view.ai ? (
+        <View testID={`${id}-ai`} style={[styles.row, { gap: space.xs }]}>
+          <Sparkles size={size.icon.xs} color={colors.accentInk} />
+          <Text variant="caption" color="accentInk">
+            From what you said
+          </Text>
+        </View>
+      ) : null}
       {state === 'changed' && derived !== undefined ? (
         <Button
           label={`Use ${describeValue(field, derived)}`}
@@ -344,7 +360,7 @@ export function FieldControl({
   )
 }
 
-function NewLength(props: { id: string; unit: string; label: string; onAdd: (value: number) => void }) {
+function NewLength(props: { id: string; unit: string; max: number; label: string; onAdd: (value: number) => void }) {
   const [open, setOpen] = useState(false)
   return (
     <>
@@ -356,6 +372,7 @@ function NewLength(props: { id: string; unit: string; label: string; onAdd: (val
         value={undefined}
         decimals={2}
         min={0}
+        max={props.max}
         onCommit={(v) => v !== undefined && props.onAdd(v)}
         onClose={() => setOpen(false)}
         testID={`${props.id}-add-pad`}

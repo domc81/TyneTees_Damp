@@ -3,11 +3,12 @@ import { useFonts } from 'expo-font'
 import * as SplashScreen from 'expo-splash-screen'
 import { StatusBar } from 'expo-status-bar'
 import * as SystemUI from 'expo-system-ui'
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { AppState, StyleSheet, View } from 'react-native'
 import { Cover } from '@/components/Cover'
 import { EmptyState, ToastProvider, useToast } from '@/components/ui'
 import { AppProvider, useLock, useSession } from '@/lib/app'
+import { useTalkFallback } from '@/lib/talk'
 import { fonts, useTheme } from '@/theme'
 
 SplashScreen.preventAutoHideAsync().catch(() => {})
@@ -59,6 +60,14 @@ function useAway() {
     return () => sub.remove()
   }, [])
   return away
+}
+
+/** Says, without getting in the way, that words were kept but no suggestions came. */
+function TalkFallback() {
+  const { show } = useToast()
+  const tell = useCallback((message: string) => show({ message }), [show])
+  useTalkFallback(tell)
+  return null
 }
 
 function Navigator() {
@@ -152,6 +161,7 @@ export default function RootLayout() {
     >
       <ToastProvider>
         <AppProvider renderError={(message, retry) => <StartError message={message} retry={retry} />}>
+          <TalkFallback />
           <Navigator />
         </AppProvider>
       </ToastProvider>

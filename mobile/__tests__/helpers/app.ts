@@ -3,6 +3,7 @@ import { createMedia } from '../../lib/media'
 import { createRepo } from '../../lib/repo'
 import { createSession } from '../../lib/session'
 import { createSync } from '../../lib/sync'
+import { createTalk } from '../../lib/talk-service'
 import type { FetchLike, SecureStore } from '../../lib/types'
 import { createVoice } from '../../lib/voice'
 import { fakeDevice, tempDir } from './media'
@@ -38,12 +39,24 @@ export async function startApp({
   const local = { db, files, now, uuid: randomUUID, epoch: session.epoch, changed: repo.changed }
   const media = createMedia({ ...local, ...device, files, supabaseUrl: config.supabaseUrl })
   const voice = createVoice({ ...local, recorder: device.recorder, queued: () => {} })
+  /** Whether the phone knows it has no signal. */
+  const signal = { offline: false }
+  const talk = createTalk({
+    ...local,
+    imaging: device.imaging,
+    voice,
+    request: sync.request,
+    expire: sync.expire,
+    offline: () => signal.offline,
+    signedIn: () => session.state().status === 'signed_in',
+    queued: () => {},
+  })
   await media.startup()
   await session.load()
   const signIn = (options?: { discardOther?: boolean }) => session.signIn('a@example.test', 'right', options)
   const outbox = () => db.all<any>('SELECT * FROM outbox ORDER BY seq')
   const photos = async (id = 's1') => (await repo.getSurvey(id))!.photos
-  return { server, file, store, clock, db, repo, session, sync, signIn, outbox, root, device, media, voice, photos }
+  return { server, file, store, clock, db, repo, session, sync, signIn, outbox, root, device, media, voice, talk, signal, photos }
 }
 
 export type TestApp = Awaited<ReturnType<typeof startApp>>

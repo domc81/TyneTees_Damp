@@ -16,6 +16,25 @@ export function merge3<T>(base: T | undefined, local: T, server: T): T {
   return merge(base, local, server) as T
 }
 
+/**
+ * "From what you said" belongs to the value it was accepted with. Value and source
+ * merge separately, so one side's mark must not land on the other side's number.
+ */
+function dropStaleAi(out: Obj, local: Obj, server: Obj): Obj {
+  if (out.source === 'ai') {
+    const from = local.source === 'ai' ? local : server
+    if (stable(from.value) !== stable(out.value)) delete out.source
+  } else if (isObject(out.source) && isObject(out.values)) {
+    const source = { ...out.source }
+    for (const field of Object.keys(source).filter((f) => source[f] === 'ai')) {
+      const from = (local.source as Obj | undefined)?.[field] === 'ai' ? local : server
+      if (stable((from.values as Obj | undefined)?.[field]) !== stable(out.values[field])) source[field] = 'surveyor'
+    }
+    return { ...out, source }
+  }
+  return out
+}
+
 function merge(base: unknown, local: unknown, server: unknown): unknown {
   const b = stable(base)
   const l = stable(local)
@@ -32,7 +51,7 @@ function merge(base: unknown, local: unknown, server: unknown): unknown {
       const value = merge(from[key], local[key], server[key])
       if (value !== undefined) out[key] = value
     }
-    return out
+    return dropStaleAi(out, local, server)
   }
 
   if (isIdList(local) && isIdList(server) && (base === undefined || isIdList(base))) {

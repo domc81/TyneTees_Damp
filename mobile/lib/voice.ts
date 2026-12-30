@@ -6,6 +6,8 @@ import type { MediaFiles, Recorder, VoiceNote, VoiceTarget } from './types'
 import { createEmitter, createMutex, stable } from './util'
 
 export const MAX_SECONDS = 300
+/** A talk recording shorter than this was an accidental press. */
+export const MIN_TALK_SECONDS = 0.6
 const TICK_MS = 250
 
 export interface VoiceDeps {
@@ -33,7 +35,7 @@ export function applyTranscript(
     const e = capture.external
     return { ...capture, external: { ...e, notes: append(e.notes, text), raw_notes: append(e.raw_notes, text) } }
   }
-  if (target.kind === 'room') {
+  if (target.kind === 'room' || target.kind === 'talk') {
     if (capture.rooms.some((r) => r.id === target.roomId)) {
       return {
         ...capture,
@@ -42,7 +44,7 @@ export function applyTranscript(
         ),
       }
     }
-  } else if (capture.external.custom_defects?.some((d) => d.id === target.defectId)) {
+  } else if (target.kind === 'custom_defect' && capture.external.custom_defects?.some((d) => d.id === target.defectId)) {
     const custom_defects = capture.external.custom_defects.map((d) =>
       d.id === target.defectId
         ? { ...d, description: append(d.description, text), raw_description: append(d.raw_description, text) }
@@ -57,7 +59,9 @@ export async function targetLabel(tx: Tx, surveyId: string, target: VoiceTarget)
   const row = await tx.first<{ capture: string | null }>('SELECT capture FROM surveys WHERE id = ?', [surveyId])
   if (!row?.capture || target.kind === 'external') return null
   const capture = JSON.parse(row.capture) as CaptureV2
-  if (target.kind === 'room') return capture.rooms.find((r) => r.id === target.roomId)?.name ?? null
+  if (target.kind === 'room' || target.kind === 'talk') {
+    return capture.rooms.find((r) => r.id === target.roomId)?.name ?? null
+  }
   return capture.external.custom_defects?.find((d) => d.id === target.defectId)?.title || null
 }
 
@@ -75,7 +79,8 @@ export function createVoice({ db, files, recorder, now, uuid, epoch, changed, qu
     active = null
     emitter.emit()
     const taken = await recorder.stop()
-    if (!keep) return files.discard(taken.uri)
+    const slip = was.target.kind === 'talk' && taken.seconds < MIN_TALK_SECONDS
+    if (!keep || slip) return files.discard(taken.uri)
     const id = uuid()
     const file = `${id}.m4a`
     // If the copy fails the recording stays where the recorder put it.

@@ -6,6 +6,7 @@ import {
   type CaptureWall,
   type WorkField,
   type WorkItem,
+  fieldRange,
 } from '@core'
 import { act, fireEvent, render, screen } from '@testing-library/react-native'
 import { router } from 'expo-router'
@@ -146,8 +147,10 @@ async function enter(item: WorkItem, field: WorkField): Promise<void> {
     expect(read()).toEqual(suggested.value)
   }
   if (field.kind === 'number' || field.kind === 'count') {
-    await type(id, '7')
-    expect(read()).toBe(7)
+    // Within the field's own limits, which the keypad holds the figure to
+    const value = Math.min(7, fieldRange(field).max)
+    await type(id, String(value))
+    expect(read()).toBe(value)
   } else if (field.kind === 'choice') {
     const usable = field.options!.filter((o) => !field.unsupportedOptions?.includes(o.value as never))
     const next = usable.find((o) => o.value !== read()) ?? usable[0]

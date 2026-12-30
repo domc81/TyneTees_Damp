@@ -41,6 +41,10 @@ export type Colors = {
   /** Discs and pills over photos and the camera */
   scrim: string
   scrimInk: string
+  /** Dims the camera picture outside the viewfinder */
+  viewfinderShade: string
+  /** Behind the camera picture */
+  camera: string
   focusRing: string
   topHighlight: string
   pressWash: string
@@ -81,6 +85,8 @@ const shared = {
   onAccent: neutral.n0,
   scrim: 'rgba(8,14,24,0.55)',
   scrimInk: neutral.n0,
+  viewfinderShade: 'rgba(0,0,0,0.45)',
+  camera: '#000000',
   shade: '#000000',
   focusRing: 'rgba(12,140,233,0.16)',
   topHighlight: 'rgba(255,255,255,0.18)',

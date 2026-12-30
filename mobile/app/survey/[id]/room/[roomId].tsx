@@ -11,6 +11,7 @@ import { AddRoomSheet, EditRoomSheet } from '@/components/room/RoomSheets'
 import { useRoom } from '@/components/room/useRoom'
 import { WallSheet } from '@/components/room/WallSheet'
 import { SyncStatus } from '@/components/survey/SyncStatus'
+import { PendingRow, TalkButton, TalkProvider, TalkTray } from '@/components/talk'
 import { Button, haptics, Screen, SkeletonCard, Text, useToast } from '@/components/ui'
 import { useSurvey } from '@/lib/app'
 import { useTheme, type IssueKey } from '@/theme'
@@ -95,82 +96,88 @@ function Room({ id, roomId, wall, issue: linked }: Params) {
   }
 
   return (
-    <Screen
-      title={room.name}
-      eyebrow={floorLabel(room.floor_level)}
-      headerRight={headerRight}
-      status={<SyncStatus />}
-      headerStatus={<SyncStatus compact />}
-      footer={
-        <>
-          {room.issues.length ? (
-            <Button
-              label="Next: Works"
-              onPress={() => router.push({ pathname: '/survey/[id]/works/[roomId]', params: { id, roomId } })}
-              testID="room-works"
-            />
-          ) : (
-            <Button label="Done with this room" onPress={() => router.dismissTo(list)} testID="room-done" />
-          )}
-          {next ? (
-            <Button label="Next room" variant="quiet" size={48} onPress={() => openRoom(next.id)} testID="next-room" />
-          ) : (
-            <Button label="Add another room" variant="quiet" size={48} onPress={() => setAdding(true)} testID="another-room" />
-          )}
-        </>
-      }
-    >
-      <PlanCard room={room} edit={edit} selected={wallId} onWall={setWallId} />
-      <IssueTiles
-        room={room}
-        onOpen={(key) => {
-          openIssue(edit, key)
-          setIssue(key)
-        }}
-      />
-      <PhotoStrip
-        testID="room-photos"
-        title="Room photos"
-        surveyId={id}
-        target={{ step: 'room_inspection', room_id: room.id, category: 'room_overview' }}
-        photos={photos.filter((p) => p.room_id === room.id && !EVIDENCE.includes(p.category))}
-      />
-      <NumberField
-        testID="humidity"
-        label="Humidity"
-        unit="%"
-        value={room.rh_reading}
-        decimals={1}
-        min={0}
-        max={100}
-        onChange={(v) => edit((r) => ({ ...r, rh_reading: v }))}
-      />
-      <NotesField
-        testID="room-notes"
-        label="Notes"
-        placeholder="Anything worth remembering about this room"
-        value={room.notes ?? ''}
-        onChange={(notes) => edit((r) => ({ ...r, notes }))}
-        voice={{ surveyId: id, target: { kind: 'room', roomId: room.id } }}
-      />
-      <WallSheet room={room} wallId={wallId} onClose={() => setWallId(undefined)} edit={edit} />
-      <FindingsSheet
-        surveyId={id}
-        room={room}
-        photos={photos}
-        issue={issue}
-        edit={edit}
-        onClose={() => setIssue(undefined)}
-      />
-      <EditRoomSheet
-        room={room}
-        visible={details}
-        onClose={() => setDetails(false)}
-        onChange={(change) => edit((r) => ({ ...r, ...change }))}
-        onDelete={remove}
-      />
-      <AddRoomSheet surveyId={id} visible={adding} onClose={() => setAdding(false)} onAdded={openRoom} />
-    </Screen>
+    <TalkProvider surveyId={id} roomId={roomId} room={room}>
+      <Screen
+        title={room.name}
+        eyebrow={floorLabel(room.floor_level)}
+        headerRight={headerRight}
+        status={<SyncStatus />}
+        headerStatus={<SyncStatus compact />}
+        footerLeading={<TalkButton />}
+        footerTop={<TalkTray />}
+        footer={
+          <>
+            {room.issues.length ? (
+              <Button
+                label="Next: Works"
+                onPress={() => router.push({ pathname: '/survey/[id]/works/[roomId]', params: { id, roomId } })}
+                testID="room-works"
+              />
+            ) : (
+              <Button label="Done with this room" onPress={() => router.dismissTo(list)} testID="room-done" />
+            )}
+            {next ? (
+              <Button label="Next room" variant="quiet" size={48} onPress={() => openRoom(next.id)} testID="next-room" />
+            ) : (
+              <Button label="Add another room" variant="quiet" size={48} onPress={() => setAdding(true)} testID="another-room" />
+            )}
+          </>
+        }
+      >
+        <PendingRow />
+        <PlanCard room={room} edit={edit} selected={wallId} onWall={setWallId} />
+        <IssueTiles
+          room={room}
+          onOpen={(key) => {
+            openIssue(edit, key)
+            setIssue(key)
+          }}
+        />
+        <PhotoStrip
+          testID="room-photos"
+          title="Room photos"
+          surveyId={id}
+          target={{ step: 'room_inspection', room_id: room.id, category: 'room_overview' }}
+          photos={photos.filter((p) => p.room_id === room.id && !EVIDENCE.includes(p.category))}
+        />
+        <NumberField
+          testID="humidity"
+          meter={id}
+          label="Humidity"
+          unit="%"
+          value={room.rh_reading}
+          decimals={1}
+          min={0}
+          max={100}
+          onChange={(v) => edit((r) => ({ ...r, rh_reading: v }))}
+        />
+        <NotesField
+          testID="room-notes"
+          label="Notes"
+          placeholder="Anything worth remembering about this room"
+          value={room.notes ?? ''}
+          onChange={(notes) => edit((r) => ({ ...r, notes }))}
+          voice={{ surveyId: id, target: { kind: 'room', roomId: room.id } }}
+        />
+        <WallSheet surveyId={id} room={room} wallId={wallId} onClose={() => setWallId(undefined)} edit={edit} />
+        <FindingsSheet
+          surveyId={id}
+          room={room}
+          photos={photos}
+          issue={issue}
+          edit={edit}
+          onClose={() => setIssue(undefined)}
+        />
+        <EditRoomSheet
+          room={room}
+          visible={details}
+          onClose={() => setDetails(false)}
+          onChange={(change) => edit((r) => ({ ...r, ...change }))}
+          onDelete={remove}
+        />
+        <AddRoomSheet surveyId={id} visible={adding} onClose={() => setAdding(false)} onAdded={openRoom} />
+      </Screen>
+    </TalkProvider>
   )
 }
 

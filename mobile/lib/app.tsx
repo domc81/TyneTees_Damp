@@ -14,6 +14,7 @@ import { createRepo, type Blocked, type JobEntry, type Repo, type SurveyRecord }
 import { createSession, type Session, type SessionState, type SignInResult } from './session'
 import { surveyStages, type Stage } from './stages'
 import { createSync, errorMessage, type Sync } from './sync'
+import { createTalk, type Talk } from './talk-service'
 import type {
   AddResult,
   FetchLike,
@@ -39,6 +40,7 @@ export interface Services {
   connectivity: Connectivity
   media: Media
   voice: Voice
+  talk: Talk
 }
 
 const REQUEST_TIMEOUT_MS = 45_000
@@ -65,13 +67,23 @@ async function createServices(): Promise<Services> {
   const local = { db, files: mediaFiles, now, uuid, epoch: session.epoch, changed: repo.changed }
   const media = createMedia({ ...local, picker, imaging, supabaseUrl: config.supabaseUrl })
   const voice = createVoice({ ...local, recorder, queued: () => syncSoon({ sync, connectivity }) })
+  const talk = createTalk({
+    ...local,
+    imaging,
+    voice,
+    request: sync.request,
+    expire: sync.expire,
+    offline: () => connectivity.online() === false,
+    signedIn: () => session.state().status === 'signed_in',
+    queued: () => syncSoon({ sync, connectivity }),
+  })
   const lock = createLock({ db, auth: LocalAuthentication, now })
   await session.load()
   await lock.load(session.state().status !== 'signed_out')
   // Tidying must never stop the app opening.
   await media.startup().catch(() => {})
   if (session.state().status !== 'signed_out') void media.recoverCamera().catch(() => {})
-  return { db, repo, session, sync, lock, connectivity, media, voice }
+  return { db, repo, session, sync, lock, connectivity, media, voice, talk }
 }
 
 // One database connection per process, however often the provider mounts.
@@ -176,7 +188,7 @@ export const useServices = () => useContext(Context)
 type Subscribe = (listener: () => void) => () => void
 
 /** Re-reads whenever a source changes; `data` is undefined while loading. */
-function useLive<T>(load: (() => Promise<T>) | null, sources: Subscribe[]) {
+export function useLive<T>(load: (() => Promise<T>) | null, sources: Subscribe[]) {
   const [result, setResult] = useState<{ load: unknown; data?: T; error: string | null }>({ load: null, error: null })
   useEffect(() => {
     if (!load) return

@@ -70,6 +70,9 @@ export function appMock() {
     return store.capture
   }
   return {
+    // lib/talk runs for real over no services: idle, with nothing suggested
+    useServices: () => null,
+    useLive: () => ({ data: undefined }),
     useSurvey: () => {
       useStore()
       const { surveyStages } = jest.requireActual('../../lib/stages')

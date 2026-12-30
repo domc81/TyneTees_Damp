@@ -1,13 +1,16 @@
 import type { CheckItem } from '@core'
 import { Redirect, router } from 'expo-router'
+import { ChevronRight, Sparkles } from 'lucide-react-native'
 import { useRef, useState } from 'react'
 import { ScrollView, StyleSheet, View } from 'react-native'
 import { CheckRow } from '@/components/check/CheckRows'
 import { Extras } from '@/components/check/Extras'
 import { CHECK_GROUPS, counts, groupOf, things } from '@/components/check/model'
 import { QuoteList } from '@/components/check/QuoteList'
+import { SecondLook } from '@/components/check/SecondLook'
 import { useUpdate } from '@/components/capture/useUpdate'
 import { Group } from '@/components/survey/Group'
+import { suggestions } from '@/components/talk/PendingRow'
 import {
   Button,
   Card,
@@ -22,6 +25,7 @@ import {
 } from '@/components/ui'
 import { useSurvey, useSyncStatus } from '@/lib/app'
 import { blockers, warnings } from '@/lib/stages'
+import { usePendingProposals } from '@/lib/talk'
 import { useMotion, useTheme } from '@/theme'
 import { stageFrame } from './stageFrame'
 
@@ -32,6 +36,7 @@ export function Check({ id }: { id: string }) {
   const { reduced } = useMotion()
   const toast = useToast()
   const update = useUpdate(save)
+  const pending = usePendingProposals(id)
   const [tried, setTried] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const pressed = useRef(false)
@@ -65,6 +70,11 @@ export function Check({ id }: { id: string }) {
   // A server check can be outstanding with every stage done: the ring must not close then
   const shownDone = left ? Math.min(done, before.length - 1) : before.length
   const marked = tried || rejected
+  // Suggestions not yet looked at: worth a mention, never in the way of submitting
+  const waiting = pending.flatMap(({ roomId, count }) => {
+    const room = capture.rooms.find((r) => r.id === roomId)
+    return count && (!roomId || room) ? [{ roomId, count, place: room?.name ?? 'Whole property' }] : []
+  })
 
   const row = (check: CheckItem, kind: 'todo' | 'blocked' | 'warn') => (
     <CheckRow key={check.id} surveyId={id} capture={capture} check={check} kind={kind} />
@@ -153,7 +163,7 @@ export function Check({ id }: { id: string }) {
           </View>
         </View>
       </Card>
-      {mine.length || warns.length ? (
+      {mine.length || warns.length || waiting.length ? (
         <View ref={list} collapsable={false} style={{ gap: gap.group }}>
           {CHECK_GROUPS.map((group) => {
             const rows = mine.filter((c) => groupOf(id, c, capture) === group.id)
@@ -167,9 +177,17 @@ export function Check({ id }: { id: string }) {
               </Group>
             ) : null
           })}
-          {warns.length ? <Group title="Worth checking">{warns.map((c) => row(c, 'warn'))}</Group> : null}
+          {warns.length || waiting.length ? (
+            <Group title="Worth checking">
+              {warns.map((c) => row(c, 'warn'))}
+              {waiting.map((w) => (
+                <PendingLine key={w.roomId ?? 'whole'} surveyId={id} {...w} />
+              ))}
+            </Group>
+          ) : null}
         </View>
       ) : null}
+      <SecondLook surveyId={id} capture={capture} />
       <QuoteList capture={capture} title="What will be quoted" />
       <Extras capture={capture} update={update} />
       <View style={{ gap: space.md }}>
@@ -182,7 +200,33 @@ export function Check({ id }: { id: string }) {
   )
 }
 
+function PendingLine({ surveyId, roomId, count, place }: { surveyId: string; roomId?: string; count: number; place: string }) {
+  const { colors, space, size } = useTheme()
+  const label = `${place}: ${suggestions(count)}`
+  return (
+    <PressableScale
+      testID={`check-suggestions-${roomId ?? 'whole'}`}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      haptic="tap"
+      onPress={() =>
+        router.push(
+          roomId
+            ? { pathname: '/survey/[id]/room/[roomId]', params: { id: surveyId, roomId } }
+            : { pathname: '/survey/[id]/[stage]', params: { id: surveyId, stage: 'whole' } }
+        )
+      }
+      style={[styles.line, { minHeight: size.targetSm, gap: space.md, paddingHorizontal: space.lg }]}
+    >
+      <Sparkles size={size.icon.md} color={colors.accentInk} />
+      <Text style={styles.fill}>{label}</Text>
+      <ChevronRight size={size.icon.chevron} color={colors.inkMuted} />
+    </PressableScale>
+  )
+}
+
 const styles = StyleSheet.create({
+  line: { flexDirection: 'row', alignItems: 'center' },
   row: { flexDirection: 'row', alignItems: 'center' },
   centre: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center' },
   text: { textAlign: 'center' },

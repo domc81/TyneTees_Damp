@@ -93,6 +93,8 @@ export interface MediaFiles extends PhotoFiles {
   discard(uri: string): Promise<void>
   download(url: string, name: string): Promise<void>
   append(form: FormData, field: string, kind: MediaKind, name: string, filename: string, type: string): void
+  /** As append, for a temporary file that is not kept. */
+  appendTemp(form: FormData, field: string, uri: string, filename: string, type: string): void
 }
 
 export interface PickedAsset {
@@ -175,6 +177,8 @@ export type VoiceTarget =
   | { kind: 'room'; roomId: string }
   | { kind: 'external' }
   | { kind: 'custom_defect'; defectId: string }
+  /** Spoken to fill the form: a room, or the whole property. */
+  | { kind: 'talk'; roomId?: string }
 
 export interface VoiceNote {
   id: string

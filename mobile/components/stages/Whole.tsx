@@ -5,6 +5,7 @@ import { useRef, useState } from 'react'
 import { Pressable, StyleSheet, View, type ScrollView } from 'react-native'
 import { NumberField, useUpdate } from '@/components/capture'
 import { stageFrame } from '@/components/stages/stageFrame'
+import { PendingRow, TalkButton, TalkProvider, TalkTray } from '@/components/talk'
 import { Button, Card, haptics, ISSUE_META, Screen, SkeletonCard, StepCapsule, Text } from '@/components/ui'
 import { useWorkActions } from '@/components/works/useWorkActions'
 import { Flag, WorkList, type Focus } from '@/components/works/WorkList'
@@ -79,79 +80,84 @@ function Loaded({ id, capture }: { id: string; capture: CaptureV2 }) {
   )
 
   return (
-    <Screen
-      title="Whole property"
-      testID="stage-screen-whole"
-      scrollRef={scrollRef}
-      {...stageFrame(stages, 'whole')}
-      footer={
-        <Button
-          label="Next: Check & submit"
-          testID="whole-next"
-          onPress={() => router.replace({ pathname: '/survey/[id]/[stage]', params: { id, stage: 'check' } })}
-        />
-      }
-    >
-      <Card>
-        <NumberField
-          testID="distance"
-          label="How far is it from the office?"
-          unit="miles"
-          decimals={1}
-          min={0}
-          value={miles}
-          onChange={(v) => travel({ distance_from_office: v })}
-        />
-        <Text variant="caption" color="inkMuted" style={{ paddingTop: space.sm }}>
-          Miles, one way. Needed to price travel.
-        </Text>
-        {flag === 'miles' ? <Flag /> : null}
-      </Card>
-      <Card>
-        <View style={{ gap: space.sm }}>
-          <Text variant="label" color="inkMuted">
-            How many people are travelling?
+    <TalkProvider surveyId={id}>
+      <Screen
+        title="Whole property"
+        testID="stage-screen-whole"
+        scrollRef={scrollRef}
+        {...stageFrame(stages, 'whole')}
+        footerLeading={<TalkButton />}
+        footerTop={<TalkTray />}
+        footer={
+          <Button
+            label="Next: Check & submit"
+            testID="whole-next"
+            onPress={() => router.replace({ pathname: '/survey/[id]/[stage]', params: { id, stage: 'check' } })}
+          />
+        }
+      >
+        <PendingRow />
+        <Card>
+          <NumberField
+            testID="distance"
+            label="How far is it from the office?"
+            unit="miles"
+            decimals={1}
+            min={0}
+            value={miles}
+            onChange={(v) => travel({ distance_from_office: v })}
+          />
+          <Text variant="caption" color="inkMuted" style={{ paddingTop: space.sm }}>
+            Miles, one way. Needed to price travel.
           </Text>
-          <StepCapsule
-            prevLabel="One fewer person"
-            nextLabel="One more person"
-            prevTestID="people-less"
-            nextTestID="people-more"
-            prevDisabled={!people || people <= 1}
-            onPrev={() => travel({ num_men_travelling: Math.max(1, (people ?? 1) - 1) })}
-            onNext={() => travel({ num_men_travelling: (people ?? 0) + 1 })}
-            style={styles.stretch}
-          >
-            <Text
-              variant="heading"
-              color={people ? 'ink' : 'inkMuted'}
-              testID="people-value"
-              accessibilityLiveRegion="polite"
-              style={{ paddingVertical: space.sm }}
-            >
-              {people ? `${people} ${people === 1 ? 'person' : 'people'}` : 'Not set'}
+          {flag === 'miles' ? <Flag /> : null}
+        </Card>
+        <Card>
+          <View style={{ gap: space.sm }}>
+            <Text variant="label" color="inkMuted">
+              How many people are travelling?
             </Text>
-          </StepCapsule>
-        </View>
-        {flag === 'people' ? <Flag /> : null}
-      </Card>
+            <StepCapsule
+              prevLabel="One fewer person"
+              nextLabel="One more person"
+              prevTestID="people-less"
+              nextTestID="people-more"
+              prevDisabled={!people || people <= 1}
+              onPrev={() => travel({ num_men_travelling: Math.max(1, (people ?? 1) - 1) })}
+              onNext={() => travel({ num_men_travelling: (people ?? 0) + 1 })}
+              style={styles.stretch}
+            >
+              <Text
+                variant="heading"
+                color={people ? 'ink' : 'inkMuted'}
+                testID="people-value"
+                accessibilityLiveRegion="polite"
+                style={{ paddingVertical: space.sm }}
+              >
+                {people ? `${people} ${people === 1 ? 'person' : 'people'}` : 'Not set'}
+              </Text>
+            </StepCapsule>
+          </View>
+          {flag === 'people' ? <Flag /> : null}
+        </Card>
 
-      <View style={{ paddingTop: gap.section - gap.group, gap: gap.group }}>
-        <Text variant="title" accessibilityRole="header">
-          Work for the whole property
-        </Text>
-        <WorkList {...shared} views={ordered.filter((v) => !apart.has(v.item.id))} groupOf={headingOf} />
-      </View>
-
-      {apart.size ? (
-        <View style={{ gap: gap.group }}>
-          <NotChargedToggle open={showApart} count={apart.size} onPress={() => setShowApart(!showApart)} />
-          {showApart ? (
-            <WorkList {...shared} views={ordered.filter((v) => apart.has(v.item.id))} groupOf={headingOf} />
-          ) : null}
+        <View style={{ paddingTop: gap.section - gap.group, gap: gap.group }}>
+          <Text variant="title" accessibilityRole="header">
+            Work for the whole property
+          </Text>
+          <WorkList {...shared} views={ordered.filter((v) => !apart.has(v.item.id))} groupOf={headingOf} />
         </View>
-      ) : null}
-    </Screen>
+
+        {apart.size ? (
+          <View style={{ gap: gap.group }}>
+            <NotChargedToggle open={showApart} count={apart.size} onPress={() => setShowApart(!showApart)} />
+            {showApart ? (
+              <WorkList {...shared} views={ordered.filter((v) => apart.has(v.item.id))} groupOf={headingOf} />
+            ) : null}
+          </View>
+        ) : null}
+      </Screen>
+    </TalkProvider>
   )
 }
 

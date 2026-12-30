@@ -65,6 +65,17 @@ export function fakeServer() {
     submitted: 0,
     transcribed: 0,
     transcript: 'damp by the window',
+    /** What `extract` suggests; `extractBody` replaces the whole reply. */
+    proposals: [] as unknown[],
+    extractBody: undefined as unknown,
+    failExtract: 0,
+    extracts: [] as any[],
+    meter: { value: 28 as number | null, unit: '%', confidence: 'high' },
+    failMeter: 0,
+    meterForms: [] as Record<string, string>[],
+    notes: [{ text: 'No photo of the front wall.' }] as { text: string; roomId?: string }[],
+    failReview: 0,
+    reviews: [] as any[],
     /** Force a status for photo requests or transcription. */
     failPhotos: 0,
     failVoice: 0,
@@ -127,6 +138,20 @@ export function fakeServer() {
         if (server.failVoice) return reply(server.failVoice, { error: 'Refused' })
         server.transcribed++
         return reply(200, { text: server.transcript })
+      }
+      const unavailable = (status: number) => reply(status, { error: 'Unavailable', code: 'assistant_unavailable' })
+      if (path === 'extract') {
+        server.extracts.push(JSON.parse(init.body as string))
+        if (server.failExtract) return unavailable(server.failExtract)
+        return reply(200, server.extractBody ?? { proposals: server.proposals, rejected: 0 })
+      }
+      if (path === 'read-meter') {
+        server.meterForms.push(fields(init.body))
+        return server.failMeter ? unavailable(server.failMeter) : reply(200, server.meter)
+      }
+      if (path === 'review') {
+        server.reviews.push(JSON.parse(init.body as string))
+        return server.failReview ? unavailable(server.failReview) : reply(200, { notes: server.notes })
       }
       const [, id, sub, photoId] = path.split('/')
       const s = surveys.get(id)

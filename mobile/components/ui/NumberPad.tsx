@@ -1,16 +1,23 @@
-import { Delete } from 'lucide-react-native'
-import { useEffect, useState } from 'react'
+import { Camera, Delete } from 'lucide-react-native'
+import { useEffect, useState, type ReactNode } from 'react'
 import { StyleSheet, View, useWindowDimensions } from 'react-native'
 import Animated, { useAnimatedStyle, useSharedValue, withSequence } from 'react-native-reanimated'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useMotion, useTheme } from '@/theme'
 import { Button } from './Button'
 import { haptics } from './haptics'
+import { IconButton } from './IconButton'
 import { decimalSeparator, parseKeypad, pressKey, rangeError, toKeypadText, type KeypadKey } from './keypad'
 import { Numeral } from './Numeral'
 import { PressableScale } from './PressableScale'
 import { Sheet } from './Sheet'
 import { Text } from './Text'
+
+export type CameraActions = {
+  onUse: (value: number) => void
+  onType: (value?: number) => void
+  onClose: () => void
+}
 
 export type NumberPadProps = {
   visible: boolean
@@ -20,7 +27,10 @@ export type NumberPadProps = {
   decimals?: number
   min?: number
   max?: number
-  onCommit: (value: number | undefined) => void
+  /** `source` is 'ai' when the figure is the one read from a photograph, untouched */
+  onCommit: (value: number | undefined, source?: 'ai') => void
+  /** Adds a camera button beside Done. Drawn inside this sheet, so it opens over it. */
+  camera?: (actions: CameraActions) => ReactNode
   /** Adds a ± key where the decimal key would be; needs decimals={0} */
   signed?: boolean
   /** Adds a primary button that commits and moves on without closing */
@@ -43,7 +53,7 @@ const CHROME = 320
 
 export function NumberPad(props: NumberPadProps) {
   const { visible, title, unit, value, decimals = 2, min, max, onCommit, onClose } = props
-  const { signed, onNext, nextLabel = 'Next' } = props
+  const { signed, onNext, nextLabel = 'Next', camera } = props
   const testID = props.testID ?? 'numberpad'
   const separator = decimalSeparator()
   const { space, size, unitType, fontScale } = useTheme()
@@ -57,6 +67,9 @@ export function NumberPad(props: NumberPadProps) {
   // `n` counts refusals, so the same message twice still shakes
   const [error, setError] = useState<{ message: string; n: number }>()
   const shake = useSharedValue(0)
+  const [looking, setLooking] = useState(false)
+  // The figure read from a photograph, while nothing has been typed over it
+  const [read, setRead] = useState<string>()
 
   // Starts again when opened, or when moved on to another measurement while open
   const key = visible ? JSON.stringify([title, unit, value ?? null]) : undefined
@@ -66,7 +79,8 @@ export function NumberPad(props: NumberPadProps) {
       setText(toKeypadText(value, decimals))
       setFresh(true)
       setError(undefined)
-    }
+      setRead(undefined)
+    } else setLooking(false)
   }
 
   useEffect(() => {
@@ -92,13 +106,43 @@ export function NumberPad(props: NumberPadProps) {
     setError(undefined)
   }
 
+  const refuse = (message: string) => setError((was) => ({ message, n: (was?.n ?? 0) + 1 }))
+  const commit = (next: number | undefined, source: 'ai' | undefined) => {
+    if (source) onCommit(next, source)
+    else onCommit(next)
+  }
   const finish = (then: (next: number | undefined) => void) => {
     const next = parseKeypad(text)
     const problem = rangeError(next, min, max)
-    if (problem) return setError((was) => ({ message: problem, n: (was?.n ?? 0) + 1 }))
+    if (problem) return refuse(problem)
     haptics.commit()
-    onCommit(next)
+    commit(next, fresh && text === read ? 'ai' : undefined)
     then(next)
+  }
+  // A figure from a photograph is filled in, and passes the same checks as a typed one
+  const fill = (value: number) => {
+    const filled = toKeypadText(value, decimals)
+    setText(filled)
+    setRead(filled)
+    setFresh(true)
+    setError(undefined)
+    return parseKeypad(filled)
+  }
+  const cameraActions: CameraActions = {
+    onUse: (value) => {
+      const next = fill(value)
+      setLooking(false)
+      const problem = rangeError(next, min, max)
+      if (problem) return refuse(problem)
+      haptics.commit()
+      commit(next, 'ai')
+      onClose()
+    },
+    onType: (value) => {
+      if (value !== undefined) fill(value)
+      setLooking(false)
+    },
+    onClose: () => setLooking(false),
   }
   const done = () => finish(() => onClose())
 
@@ -113,13 +157,30 @@ export function NumberPad(props: NumberPadProps) {
         )
       )
 
-  const buttons = onNext ? (
-    <>
-      <Button label={nextLabel} onPress={() => finish(onNext)} testID={`${testID}-next`} />
-      <Button label="Done" variant="quiet" size={48} onPress={done} testID={`${testID}-done`} />
-    </>
+  const primary = onNext ? (
+    <Button label={nextLabel} onPress={() => finish(onNext)} testID={`${testID}-next`} />
   ) : (
     <Button label="Done" onPress={done} testID={`${testID}-done`} />
+  )
+  const buttons = (
+    <>
+      {camera ? (
+        <View style={[styles.row, styles.middle, { gap: space.md }]}>
+          <IconButton
+            icon={Camera}
+            label="Photograph the display"
+            onPress={() => setLooking(true)}
+            testID={`${testID}-camera`}
+          />
+          <View style={styles.cell}>{primary}</View>
+        </View>
+      ) : (
+        primary
+      )}
+      {onNext ? (
+        <Button label="Done" variant="quiet" size={48} onPress={done} testID={`${testID}-done`} />
+      ) : null}
+    </>
   )
 
   const display = (
@@ -198,6 +259,7 @@ export function NumberPad(props: NumberPadProps) {
           {keys}
         </>
       )}
+      {looking && visible && camera ? camera(cameraActions) : null}
     </Sheet>
   )
 }
@@ -247,6 +309,7 @@ const styles = StyleSheet.create({
   value: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'center', flexWrap: 'wrap' },
   centred: { textAlign: 'center' },
   row: { flexDirection: 'row' },
+  middle: { alignItems: 'center' },
   cell: { flex: 1 },
   column: { justifyContent: 'center' },
   key: { alignItems: 'center', justifyContent: 'center' },

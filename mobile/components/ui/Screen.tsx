@@ -39,6 +39,10 @@ export type ScreenProps = {
   refreshing?: boolean
   onRefresh?: () => void
   footer?: ReactNode
+  /** A button beside the footer's first (primary) block. It stays mounted while the footer changes. */
+  footerLeading?: ReactNode
+  /** Grows the action bar upwards into a tray, above the buttons */
+  footerTop?: ReactNode
   headerRight?: ReactNode
   /** Stage dashes under the title */
   steps?: Omit<StepDashesProps, 'testID'>
@@ -60,7 +64,7 @@ type Navigation = {
 }
 
 // Outside a navigator (tests, previews) the hook throws; the screen still renders
-function useOptionalNavigation(): Navigation | null {
+export function useOptionalNavigation(): Navigation | null {
   try {
     return useNavigation() as unknown as Navigation
   } catch {
@@ -109,8 +113,8 @@ function HeaderTitle({ title, opacity }: { title: string; opacity: SharedValue<n
 
 export function Screen(props: ScreenProps) {
   const { title, subtitle, eyebrow, scroll = true, refreshing = false, onRefresh } = props
-  const { footer, headerRight, children, testID, steps, status, headerStatus, titleContent, scrollRef } = props
-  const { colors, space, gap, size, elevation } = useTheme()
+  const { footer, footerLeading, footerTop, headerRight, children, testID, steps, status, headerStatus, titleContent, scrollRef } = props
+  const { colors, radius, space, gap, size, elevation } = useTheme()
   const motion = useMotion()
   const insets = useSafeAreaInsets()
   const navigation = useOptionalNavigation()
@@ -168,6 +172,9 @@ export function Screen(props: ScreenProps) {
   }
 
   const hairline = useAnimatedStyle(() => ({ opacity: headerOpacity.get() }))
+
+  // The first block shares its row with the leading button, the rest stay beneath
+  const [first, ...rest] = footerLeading ? blocks(footer) : []
 
   const column = { width: '100%', maxWidth: size.contentMax, alignSelf: 'center' } as const
   const sides = { paddingLeft: gap.gutter + insets.left, paddingRight: gap.gutter + insets.right }
@@ -251,14 +258,31 @@ export function Screen(props: ScreenProps) {
               sides,
               elevation.bar,
               {
-                backgroundColor: colors.barFill,
+                backgroundColor: footerTop ? colors.surface3 : colors.barFill,
+                borderTopLeftRadius: footerTop ? radius.hero : 0,
+                borderTopRightRadius: footerTop ? radius.hero : 0,
                 paddingTop: space.md,
                 paddingBottom: Math.max(insets.bottom, space.md),
               },
             ]}
           >
-            <Fade height={space.xxl} />
-            <View style={[column, { gap: gap.row }]}>{footer}</View>
+            {footerTop ? null : <Fade height={space.xxl} />}
+            <View style={[column, { gap: gap.row }]}>
+              {footerLeading ? (
+                <>
+                  <View key="top">{footerTop}</View>
+                  <View key="row" style={[styles.footerRow, { gap: space.md }]}>
+                    {footerLeading}
+                    <View style={styles.fill}>{first?.node}</View>
+                  </View>
+                  {rest.map(({ key, node }) => (
+                    <Fragment key={key}>{node}</Fragment>
+                  ))}
+                </>
+              ) : (
+                footer
+              )}
+            </View>
           </View>
         ) : null}
       </KeyboardAvoidingView>
@@ -270,4 +294,5 @@ const styles = StyleSheet.create({
   fill: { flex: 1 },
   fade: { position: 'absolute', left: 0, right: 0 },
   headerRight: { flexDirection: 'row', alignItems: 'center' },
+  footerRow: { flexDirection: 'row', alignItems: 'center' },
 })

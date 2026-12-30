@@ -4,6 +4,7 @@ import { useRef } from 'react'
 import { StyleSheet, View, type ScrollView } from 'react-native'
 import { useRoom } from '@/components/room/useRoom'
 import { SyncStatus } from '@/components/survey/SyncStatus'
+import { PendingRow, TalkButton, TalkProvider, TalkTray } from '@/components/talk'
 import { Button, EmptyState, ISSUE_META, IssueBadge, Screen, SkeletonCard, Text } from '@/components/ui'
 import { useWorkActions } from '@/components/works/useWorkActions'
 import { WorkList } from '@/components/works/WorkList'
@@ -46,60 +47,65 @@ function Works({ id, roomId, item, field }: Params) {
   }
 
   return (
-    <Screen
-      title="Works"
-      eyebrow={room.name}
-      testID="works-screen"
-      scrollRef={scrollRef}
-      status={<SyncStatus />}
-      headerStatus={<SyncStatus compact />}
-      footer={
-        !room.issues.length ? (
-          <Button
-            label="Back to the room"
-            testID="works-back"
-            onPress={() => router.dismissTo({ pathname: '/survey/[id]/room/[roomId]', params: { id, roomId } })}
-          />
-        ) : next ? (
-          <>
-            <Button label="Done with this room" testID="works-done" onPress={() => router.dismissTo(list)} />
-            <Button label="Next room" variant="quiet" size={48} testID="works-next-room" onPress={() => openRoom(next.id)} />
-          </>
+    <TalkProvider surveyId={id} roomId={roomId} room={room}>
+      <Screen
+        title="Works"
+        eyebrow={room.name}
+        testID="works-screen"
+        scrollRef={scrollRef}
+        status={<SyncStatus />}
+        headerStatus={<SyncStatus compact />}
+        footerLeading={<TalkButton />}
+        footerTop={<TalkTray />}
+        footer={
+          !room.issues.length ? (
+            <Button
+              label="Back to the room"
+              testID="works-back"
+              onPress={() => router.dismissTo({ pathname: '/survey/[id]/room/[roomId]', params: { id, roomId } })}
+            />
+          ) : next ? (
+            <>
+              <Button label="Done with this room" testID="works-done" onPress={() => router.dismissTo(list)} />
+              <Button label="Next room" variant="quiet" size={48} testID="works-next-room" onPress={() => openRoom(next.id)} />
+            </>
+          ) : (
+            <Button
+              label="Next: Whole property"
+              testID="works-whole"
+              onPress={() => router.dismissTo({ pathname: '/survey/[id]/[stage]', params: { id, stage: 'whole' } })}
+            />
+          )
+        }
+      >
+        <PendingRow />
+        {!room.issues.length ? (
+          <EmptyState variant="clear" icon={ISSUE_META.damp.icon} title="Turn on an issue in the room first." />
         ) : (
-          <Button
-            label="Next: Whole property"
-            testID="works-whole"
-            onPress={() => router.dismissTo({ pathname: '/survey/[id]/[stage]', params: { id, stage: 'whole' } })}
-          />
-        )
-      }
-    >
-      {!room.issues.length ? (
-        <EmptyState variant="clear" icon={ISSUE_META.damp.icon} title="Turn on an issue in the room first." />
-      ) : (
-        <Text variant="heading" testID="works-summary" accessibilityLiveRegion="polite">
-          {on ? `${on} ${on === 1 ? 'piece' : 'pieces'} of work on` : 'Switch on what this room needs'}
-        </Text>
-      )}
-      {room.issues.map((issue) => (
-        <View key={issue} style={{ gap: gap.group, paddingTop: gap.section - gap.group }}>
-          <View style={[styles.head, { gap: space.sm, minHeight: size.badge }]}>
-            <IssueBadge issue={issue} />
-            <Text variant="title" accessibilityRole="header" style={styles.grow}>
-              {ISSUE_META[issue].name}
-            </Text>
+          <Text variant="heading" testID="works-summary" accessibilityLiveRegion="polite">
+            {on ? `${on} ${on === 1 ? 'piece' : 'pieces'} of work on` : 'Switch on what this room needs'}
+          </Text>
+        )}
+        {room.issues.map((issue) => (
+          <View key={issue} style={{ gap: gap.group, paddingTop: gap.section - gap.group }}>
+            <View style={[styles.head, { gap: space.sm, minHeight: size.badge }]}>
+              <IssueBadge issue={issue} />
+              <Text variant="title" accessibilityRole="header" style={styles.grow}>
+                {ISSUE_META[issue].name}
+              </Text>
+            </View>
+            <WorkList
+              views={views.filter((v) => v.item.issue === issue)}
+              actions={actions}
+              surveyId={id}
+              room={room}
+              focus={{ item, field, scrollRef }}
+              groupOf={(v) => GROUPS[v.item.scope]}
+            />
           </View>
-          <WorkList
-            views={views.filter((v) => v.item.issue === issue)}
-            actions={actions}
-            surveyId={id}
-            room={room}
-            focus={{ item, field, scrollRef }}
-            groupOf={(v) => GROUPS[v.item.scope]}
-          />
-        </View>
-      ))}
-    </Screen>
+        ))}
+      </Screen>
+    </TalkProvider>
   )
 }
 

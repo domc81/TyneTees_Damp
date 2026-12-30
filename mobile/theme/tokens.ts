@@ -113,6 +113,9 @@ export const size = {
   switchTrack: { width: 52, height: 32, thumb: 28 },
   handle: { width: 36, height: 5 },
   illustration: { width: 220, height: 132 },
+  meter: { bars: 24, bar: 3, height: 56, floor: 4, tray: 160 },
+  viewfinder: { width: 280, height: 140, radius: 20, bracket: 28, stroke: 3, closeIn: 8 },
+  shutter: { size: 76, ring: 4, disc: 60 },
 }
 
 export type Elevation = Record<'flat' | 'raised' | 'floating' | 'overlay' | 'bar' | 'primary' | 'thumb', ViewStyle>
@@ -167,6 +170,8 @@ export const motion = {
     swap: 180,
     enter: 280,
     stagger: 40,
+    /** Between one suggestion card arriving and the next */
+    deal: 60,
     bridge: 700,
     spin: 1200,
     sweep: 1200,

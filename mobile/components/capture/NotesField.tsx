@@ -94,7 +94,7 @@ function Voice({ surveyId, target, testID }: { surveyId: string; target: VoiceTa
     if (result === 'failed') toast.show({ message: 'Recording could not start. Try again.', tone: 'error' })
   }
 
-  // The newest recording reports where Talk is, so it is seen without scrolling
+  // The newest recording reports where the dictate button is, so it is seen without scrolling
   const latest = notes.at(-1)
   const earlier = notes.slice(0, -1)
 
@@ -107,7 +107,7 @@ function Voice({ surveyId, target, testID }: { surveyId: string; target: VoiceTa
           <Text variant="label" color="inkMuted" style={{ flex: 1 }}>
             {text}
           </Text>
-          {talkButton ? <IconButton icon={Mic} label="Talk" onPress={talk} testID={`${testID}-talk`} /> : null}
+          {talkButton ? <IconButton icon={Mic} label="Dictate a note" onPress={talk} testID={`${testID}-talk`} /> : null}
         </View>
         {note.status === 'failed' ? (
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.sm }}>
@@ -182,7 +182,7 @@ function Voice({ surveyId, target, testID }: { surveyId: string; target: VoiceTa
       ) : latest ? (
         noteCard(latest, true)
       ) : (
-        <Button label="Talk" icon={Mic} variant="secondary" onPress={talk} testID={`${testID}-talk`} />
+        <Button label="Dictate a note" icon={Mic} variant="secondary" onPress={talk} testID={`${testID}-talk`} />
       )}
       {blocked ? (
         <Card variant="inset" padding="md">

@@ -33,6 +33,9 @@ export function nodeFiles(root: string) {
     append(form, field, kind, name, filename) {
       form.append(field, JSON.stringify({ filename, data: fs.readFileSync(at(kind, name), 'utf8') }))
     },
+    appendTemp(form, field, uri, filename) {
+      form.append(field, JSON.stringify({ filename, data: fs.readFileSync(uri, 'utf8') }))
+    },
     async wipeAll() {
       for (const kind of ['photos', 'voice', 'cache']) fs.rmSync(path.join(root, kind), { recursive: true, force: true })
     },

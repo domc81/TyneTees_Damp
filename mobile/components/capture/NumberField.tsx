@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Pressable, View } from 'react-native'
+import { MeterCamera } from '@/components/meter/MeterCamera'
 import { haptics, NumberPad, Numeral, Text } from '@/components/ui'
 import { useTheme } from '@/theme'
 import { formatNumber } from './format'
@@ -14,11 +15,13 @@ export type NumberFieldProps = {
   max?: number
   placeholder?: string
   signed?: boolean
+  /** The survey's id: offers to photograph the display instead of typing */
+  meter?: string
   testID?: string
 }
 
 export function NumberField(props: NumberFieldProps) {
-  const { label, unit, value, onChange, decimals = 2, min, max, placeholder = '–', signed } = props
+  const { label, unit, value, onChange, decimals = 2, min, max, placeholder = '–', signed, meter } = props
   const testID = props.testID ?? 'numberfield'
   const { colors, radius, space, size } = useTheme()
   const [open, setOpen] = useState(false)
@@ -71,7 +74,8 @@ export function NumberField(props: NumberFieldProps) {
         min={min}
         max={max}
         signed={signed}
-        onCommit={onChange}
+        onCommit={(v) => onChange(v)}
+        camera={meter ? (actions) => <MeterCamera surveyId={meter} unit={unit} {...actions} /> : undefined}
         onClose={() => setOpen(false)}
         testID={`${testID}-pad`}
       />
