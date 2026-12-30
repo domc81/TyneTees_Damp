@@ -59,7 +59,7 @@ Migrations are applied manually (no automated migration runner):
 docker exec -i supabase-db-y04kk0wwoswogw0oowcs04gw psql -U supabase_admin -d postgres < survey-system/supabase/migrations/<filename>.sql
 ```
 
-55 migrations exist (54 in `survey-system/supabase/migrations/` + 1 in root `supabase/migrations/`). All applied to the live TTDP database through `20260712000003` (subcontractor upsert key).
+63 migrations exist (62 in `survey-system/supabase/migrations/` + 1 in root `supabase/migrations/`). All applied to the live TTDP database through `20261230000003` (job search).
 
 ## Rollback procedure
 
@@ -73,7 +73,7 @@ For database rollbacks, there are no down-migrations. Restore from the daily Pos
 ## Post-deploy verification
 
 1. Visit https://ttdp.dc81.io — confirm the page loads without errors
-2. Log in and verify the dashboard renders (stats, pipeline widget, activity feed)
+2. Log in with an office account and confirm Today renders
 3. Navigate to Enquiries — confirm the Kanban board loads with existing data
 4. Navigate to Surveys — confirm the survey list loads
 5. Check the Coolify deployment log for any build warnings or errors
@@ -93,7 +93,9 @@ Read by the feature-build-run orchestration skill (see app-dc81/docs/FEATURE_DEV
 - **Outbound-comms test allowlist:** `delivered@resend.dev` only (Resend sandbox sink). Assert on stored `communication_log.recipient_email` rows, never on a send function's return value.
 - **Safety toggles:** `platform_settings.quote_chaser_enabled` (required `false` during builds; activation is the owner's). Pricing tables are admin-RLS-gated and trigger-audited — `pricing_change_log` row count must not move during a build.
 - **Project checks:** in `survey-system/`: `npm run build`, `npm run lint` (warnings exist on clean HEAD — zero-delta by stash-and-relint); parity: `python3 parity/oracle/run_oracle.py --all` → `cd survey-system && npx tsx scripts/parity/run-engine.ts --all` → `python3 parity/compare.py --all` (15/15). In `mobile/` (once it exists): `npx tsc --noEmit`, `npm run lint`, `npm test`.
-- **Scheduled tasks:** Coolify scheduled tasks on the app; commands must use `wget` against `http://0.0.0.0:3000` (the image has no curl).
+- **ZZTEST jobs after 2026-12-30:** only the demo job TT-2026-0037 remains, and `scripts/mobile/live.ts` wipes and resubmits it. Recreate the others with `npx tsx scripts/mobile/zztest-setup.ts` and `npx tsx scripts/mobile/equivalence.ts --setup`. `scripts/office/live.ts` is written for seven jobs numbered 0037 to 0043 and must be repointed first; its `send` step works once per job, because the duplicate-send guard reads `communication_log`. Remove the demo with `survey-system/scripts/mobile/remove-demo-job.sql`.
+- **Mobile release:** `mobile/README.md` → Shipping. The web deploy does not touch the app.
+- **Scheduled tasks** (`release-unpaid-bookings`, `quote-chasers`, `booking-reminders`; schedules in `ARCHITECTURE.md`): Coolify scheduled tasks on the app; commands must use `wget` against `http://0.0.0.0:3000` (the image has no curl).
 
 ## References
 

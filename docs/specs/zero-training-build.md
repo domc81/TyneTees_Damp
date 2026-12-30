@@ -1,5 +1,6 @@
 # Zero-training rebuild — build contract
 
+**Status:** COMPLETE 2026-12-30, S1 to S9. Report: `docs/audits/2026-12-30-zero-training-build-report.md`.
 **Design of record:** `docs/specs/zero-training.md` (D1–D20 binding). This file is how it is built and proven.
 **Method:** `app-dc81/docs/FEATURE_DEV_STANDARD.md`. Run with `feature-build-run`; one `build-orchestrator` per sprint; `feature-coder` writes the code.
 **Sprint order is frozen:** S1 → S9.

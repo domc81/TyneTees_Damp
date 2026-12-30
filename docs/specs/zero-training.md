@@ -1,6 +1,6 @@
 # Zero-training rebuild — design spec
 
-**Status:** SPEC — frozen 2026-12-29.
+**Status:** BUILT, live 2026-12-30 (S1 to S9). Quote reminders are off until the owner switches them on. Deviations: `platform_settings` already existed with a text `value`; plans are stored in `company-assets`, not `survey-photos`; "Not needed" on Today hides a card until the job changes stage; reminder windows are day 3 to 6 and 7 to 10. Full list of judgement calls: `docs/audits/2026-12-30-zero-training-build-report.md`.
 **Decision basis:** Dominic's review response of 2026-12-29 (D1–D7, verbatim-derived). He explicitly declined a decision interview: *"I do not want to make any [decisions] other than your goal is to meet the criteria I set"* — every remaining design choice is delegated to the planner and recorded under **Defaulted decisions** for confirmation at build review.
 **Evidence:** `docs/audits/2026-12-29-zero-training-platform-review.md`.
 **Extends:** the survey wizard data model (`survey-wizard.types.ts`), the costing pipeline, the offline PWA wizard (kept as fallback).

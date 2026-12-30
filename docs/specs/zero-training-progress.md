@@ -1,12 +1,11 @@
 # Zero-training rebuild — progress
 
 ## RESUME
-- **S8 COMPLETE (office structure). Next: S9.** Everything is live (the close-out docs commit rebuilds again: re-read the container name before pushing).
-- **Run start:** 2026-12-29T20:02:39Z at `63fa9e0` (comms assertion timestamp).
-- **Safety numbers after S8:** emails since run start 3, all to `delivered@resend.dev`; `quote_chaser_enabled` false; `auto_documents_enabled` true; `pricing_change_log` 2; enquiries 45, surveys 43, customers 36, survey_bookings 46; quotations 55 (53 real), survey_reports 27 (25 real).
-- **ZZTEST state:** 0037 booked, reset. 0038 booked, empty. 0039 and 0040 surveyed with unsent draft quote and report. 0041 to 0043 surveyed, no documents. `equivalence.ts` empties and resubmits 0039 to 0042.
-- **Owner actions outstanding:** rotate the platform Resend API key (S2); how surveyors get the APK; optional admin test account (the admin Price book has never been used in a browser); follow up accepted quotes CF-DAMP-2026-0009 and 0017; press "Mark all as sent" on Today for six old jobs; Steven to pick plain work names (table in S8); open the TestFlight app twice, then try talking and the meter photo on a real phone (S6).
-- **Deferred hardening, for the close-out report:** photo originals (`.orig.jpg`) sit in the public bucket. Accepted for this run; do not change.
+- **RUN COMPLETE, S1 to S9, 2026-12-30.** Report: `docs/audits/2026-12-30-zero-training-build-report.md` (owner actions, not proven, runbooks, follow-ups). There is no next sprint. The rules below still bind anyone changing this code.
+- **Run start:** 2026-12-29T20:02:39Z at `63fa9e0`.
+- **Safety numbers at close:** `quote_chaser_enabled` false; `auto_documents_enabled` true; `pricing_change_log` 2; 4 emails during the run, all to `delivered@resend.dev` (rows purged, copy in the dump).
+- **Rows at close:** baseline plus the demo job: enquiries 39, surveys 37, customers 36, survey_bookings 40; survey_rooms 48, quotations 53, survey_reports 25, communication_log 49, payments 12.
+- **One test entity remains on purpose:** TT-2026-0037, "ZZTEST Demo — safe to delete". Remove with `survey-system/scripts/mobile/remove-demo-job.sql`, before any newer survey exists. The live harnesses need new jobs first (`docs/DEPLOYMENT.md`).
 ### Design rules (binding on every sprint)
 1. Build every screen in `docs/specs/zero-training-design.md`, and re-run its section 8 checklist (24 items) from device screenshots, light and dark, plus 1.3x text. Treat it like a parity gate. No items are owed.
 2. Colours, type, spacing and motion come from `mobile/theme/`; `design.test.ts` and the contrast test enforce it. The typeface is Inter through `theme/fonts.ts` (`face()`): a raw `TextInput` needs `fontFamily` from `type.*`.
@@ -507,7 +506,25 @@ Made by `formatSectionName()` in `src/lib/costing-summary.ts` from internal keys
 
 Skip Hire, Strip Out Disposal and site Preparatory Work are never shown by name: they are rolled into "Site setup, access & project management".
 
+## S9 — Close-out: COMPLETE
+
+| Step | Evidence |
+|---|---|
+| Local suites | mobile tsc, lint, 371/371; core 8/8; office 8/8; parity 15/15 both ways; web build 0, lint 18 |
+| Live | `mobile/live.ts` 24/24; `equivalence.ts` 4/4; `intelligence.ts` pass, meter 2/3; `office/live.ts` `documents` 6/6, `today` 8/8; `send` and `chasers` (toggle off throughout) 8/8 on 0041, attempt 2 |
+| Page matrix (uncommitted script) | 9/9: job page, search, Today, Price book preview (labour +10% gives 1034.71, 838.23, 742.52, 674.40, 56.56), `/q`, `/report`, `/pay`, web wizard for TT-2026-0036, other pages |
+| Mobile release | Fingerprints resolve to the installed builds' versions; latest update on both channels (S6) matches; no app or core change since `5dadce7`. No new build |
+| Purge | Six jobs, 10 storage files, 70 notifications, 4 comms rows. Dump: `/home/dominic/backups/ttdp-zero-training-prepurge-2026-12-30/`. A scan of every uuid column finds only the demo job |
+| Demo removal | Rehearsed in a rolled-back transaction: counts return to baseline. Guard control refuses when a newer survey exists |
+
+Own harness faults: the page matrix first used a wrong column for the quote token (fixed, re-run); its Price book step first claimed a labour change it did not make (added).
+
+### Retry diagnoses
+1. **`office/live.ts send` 2/5 and `chasers` 1/3, attempt 1.** Not a product fault. Both are hardcoded to 0040, and 0040 was already emailed in S7. Emptying the job for `documents` deletes its quote but not its `communication_log` row, so the duplicate-send guard correctly refuses a second first-send (409, 409), Review shows the job as sent, and with nothing sent there is no quote for the reminder check to find. The harness can only pass once per job. Attempt 2 runs the same assertions on 0041, which has never been emailed, from an uncommitted copy with only the job number changed.
+
 ## ZZTEST manifest
+
+**Purged 2026-12-30 except the first row (now the demo job).** The JSON manifest lists only that one.
 
 Machine-readable copy: `survey-system/scripts/mobile/zztest-manifest.json`. Storage to purge too: `survey-photos/{survey_id}/`, `company-assets/survey-plans/{survey_id}/`. Rows hanging off these (rooms, activity, notifications, reports, bookings) go with them.
 

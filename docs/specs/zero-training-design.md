@@ -1,6 +1,6 @@
 # Zero-training mobile app — design language v2
 
-**Status:** direction for implementation, written 2026-12-30. Scope: `mobile/` (Expo SDK 57, React Native 0.86, Reanimated 4.5).
+**Status:** BUILT (S4b to S6), live by update 2026-12-30; section 8 has no failures, with the qualifications listed in the progress file. Scope: `mobile/` (Expo SDK 57, React Native 0.86, Reanimated 4.5).
 **Brief from the owner:** "modern, clean, crisp, stylish" — not merely functional.
 **Companions:** `zero-training.md` (what the app does), `zero-training-build.md` (build contract). This file only says how it looks, moves and feels. Copy stays as it is: the plain-English wording is a strength and nothing here changes a label.
 

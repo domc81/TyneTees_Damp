@@ -1,5 +1,7 @@
 # Office Staff Guide
 
+> **Partly out of date (30 December 2026).** The home screen, finding a job, and sending reports and quotes have changed: use **Today**, the **job page** and **Review and send**. The board, calendar and customer steps still apply. Pictures show the old screens.
+
 **For users with the Office or Admin role**
 
 This guide covers everything you need to know to manage the day-to-day running of the business through the survey system. You will learn how to handle enquiries from first contact through to a completed job, manage customers, book surveys, and send quotations and reports.

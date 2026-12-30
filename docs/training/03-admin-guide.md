@@ -1,5 +1,7 @@
 # Administrator Guide
 
+> **Partly out of date (30 December 2026).** Rates and materials now live together in the **Price book**, with a new Setup page. The team and settings sections still apply. Pictures show the old screens.
+
 **For users with the Admin role**
 
 This guide covers the system administration features that only administrators can access. As an admin, you have full access to everything in the system — this guide focuses on the admin-only areas: managing the team, configuring pricing, maintaining the materials catalogue, and system settings.

@@ -1,5 +1,7 @@
 # Surveyor Guide
 
+> **Partly out of date (30 December 2026).** The step-by-step wizard here is now the backup. New surveys are done in the **phone app**; surveys started in the app are read-only in the wizard. Pictures show the old screens.
+
 **For users with the Surveyor role**
 
 This guide covers everything you need as a surveyor. You'll learn how to check your daily schedule, carry out a full survey using the step-by-step wizard on your phone or tablet, record findings with photos and voice notes, and mark surveys as complete.

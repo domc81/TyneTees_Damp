@@ -1,5 +1,7 @@
 # Getting Started with the TTDP Survey System
 
+> **Partly out of date (30 December 2026).** The home screen, menu and search described here have changed: the office now starts on **Today**, and leads are called **jobs**. Pictures show the old screens.
+
 **For all staff: Admin, Office, and Surveyors**
 
 Welcome to the Tyne Tees Damp Proofing Survey System. This guide will walk you through your first login, show you how to find your way around, and explain what each part of the screen does. By the end of this guide, you will be comfortable logging in, navigating the system, and understanding your dashboard.

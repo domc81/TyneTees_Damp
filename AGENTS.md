@@ -36,6 +36,7 @@ All commands run from `survey-system/` directory:
 - Code of record: `survey-system/src/`
 - Data model: `survey-system/supabase/migrations/` (applied manually via docker exec; see How to work locally)
 - Pricing logic source of truth: original Excel workbooks at project root (`*.xlsm`, `*.xls`) — all 220 costing line templates must match these
+- Native app: `mobile/` (Expo SDK 57); checks run from there: `npx tsc --noEmit`, `npm run lint`, `npm test`. Shipping: `mobile/README.md`
 - Architecture: `docs/ARCHITECTURE.md`
 - Deploy/rollback: `docs/DEPLOYMENT.md`
 - Current focus and open threads: `docs/PROJECT_STATE.md`
@@ -119,6 +120,14 @@ All commands run from `survey-system/` directory:
 - **The Operations material list comes from `lib/material-purchase-list.ts` and is parity-gated** against the damp workbook's `Material-List` sheet (cellmap `material_list` block, rows 13-59): each SKU rule transcribes a Qty cell's pack-rounding formula (CEILING to 5m membrane cuts / 50-plug / 20-plug multiples, ROUNDUP to rolls/bags/tubs, DPC cream rounds to NEAREST cartridge with a min of 1) over engine line quantities keyed by template `line_key` (now threaded onto `CalculatedLine`). Damp jobs include `site_preparation` lines (`dampPurchaseSourceLines()` — Antinox lives there). Never revert the list to raw `inputQuantity` displays, and never invent purchase rules for timber/woodworm/condensation — their workbook "Sub Contractor Mats" sheets are literally "TBC"; those types show measurement quantities with UOM. Operations/measurement displays split warmline lines into a `warmline_iwi` pseudo-section (the workbook's own Sub Contractor Costs tab does the same subtraction).
 
 - **Contractor/operative outputs come from `lib/contractor-costs.ts` and are parity-gated** (workbook U/V columns, per-line + totals, 15/15). Rules: materials = `materialAdjustedCost` × `contractor_material_uplift`, pay = hours × `contractor_hourly_rate`, travel = labourDays × round-trip miles × `contractor_mileage_rate`; `tiered_disposal`/`skip_hire` rows are third-party invoices — never operative pay. Customer section adjustments and markups NEVER touch contractor figures. These are internal (admin/office): never render them on customer surfaces or operative work instructions beyond pay rate + travel allowance. Assignments live in `survey_subcontractor_costs` (unique per survey+section; computed fields refresh, office fields survive).
+
+- **`src/lib/survey-core/` is the only route from the native app's capture to the legacy survey data.** `toLegacy()` writes the shapes `survey-mapping.ts` reads; never write `survey_data`/`room_data` for a native survey any other way. It is pure (no Supabase, React or Node) and shared with `mobile/` as `@core`. Any change needs parity both ways: the normal suite and `run-engine.ts --all --via-capture`. The web wizard is read-only for `capture_source = 'native'`.
+- **`/api/mobile/*` authenticates by Bearer token** (`lib/mobile-auth.ts`: active profile, role, assignment), not by cookie. The phone never touches tables directly. Pass the client explicitly on the server; never call `setSupabaseOverride` in a route.
+- **Mobile updates go to BOTH channels (`preview` = Android APK, `production` = iOS TestFlight) and only reach phones whose fingerprint matches.** `mobile/.gitignore`, `app.json`, `eas.json`, `package.json` scripts and native modules all change it, and a mismatch fails silently. Use `npx eas-cli` (bare `eas` is not on PATH and can do nothing without an error), then confirm with `update:list`. Steps: `mobile/README.md` → Shipping.
+- **AI suggestions enter a capture only through core `checkProposals`/`applyProposal` after a person taps accept** (`source: 'ai'`). Never skip the meter confirm step: the model reports high confidence when it is wrong.
+- **Submitting a survey drafts a quote and a report; it never sends.** Only Review & send contacts a customer. `platform_settings.auto_documents_enabled` controls drafting.
+- **`platform_settings.quote_chaser_enabled` emails real customers when `true`.** Switching it on is the owner's decision; keep it `false` in builds and tests. `value` is text (parse as JSON), and the table holds live API keys: never `select *`.
+- **Survey project numbers are a row count plus one.** Deleting any survey except the newest makes the next job creation fail on the unique `project_number`.
 
 ## Do not touch
 

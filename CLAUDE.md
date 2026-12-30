@@ -38,6 +38,7 @@ All read from `/home/dominic/.credentials/` at runtime — **never hardcode or c
 
 Full detail, data flow, and design rationale: `docs/ARCHITECTURE.md`.
 
+- **Native app** (`mobile/`, Expo) — how surveyors are meant to capture. It passes through `survey-core` into the same survey data; the web wizard below is the fallback and is read-only for app surveys.
 - **Room-first survey wizard** — 5 steps: Site Details → External Inspection → Room-by-Room (repeats) → Additional Works → Review. Rooms multi-select issues (damp / condensation / timber / woodworm); only relevant fields appear. Data: `surveys.survey_data` JSONB (property-level) + `survey_rooms.room_data` JSONB (per room).
 - **Costing flow** — mapping engine aggregates rooms → `LineInput[]` → pricing engine (9 formula types against `costing_line_templates` + `pricing_config`) → travel overhead post-engine. Workbooks are the golden master; the `parity/` harness is the release gate for any costing change.
 - **Enquiry pipeline** — Kanban with stages New → Awaiting Payment → Booked → Survey Complete → Sent → Won → Closed (side lanes: On Hold, Lost); auto-transitions; detail drawer with integrated customer management.

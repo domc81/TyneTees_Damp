@@ -22,9 +22,11 @@ TyneTees_Damp/
 ├── survey-system/                   # Next.js application root — ALL npm commands run from here
 │   ├── src/
 │   │   ├── app/                     # App Router pages
-│   │   │   ├── page.tsx             # Dashboard (stats, pipeline widget, activity feed)
-│   │   │   ├── admin/               # RoleGuard admin/office: availability, costing, materials, rates, team, workload
-│   │   │   ├── api/                 # 29 API routes (table below)
+│   │   │   ├── page.tsx             # Today (office task list); surveyors keep the dashboard
+│   │   │   ├── overview/            # The previous dashboard, for the office
+│   │   │   ├── jobs/[id]/           # Job page and review/ (id = ENQUIRY id)
+│   │   │   ├── admin/               # RoleGuard admin/office: prices (Price book), setup, availability, costing, materials, rates, team, workload
+│   │   │   ├── api/                 # 55 API routes (table below)
 │   │   │   ├── calendar/            # Booking calendar (FullCalendar)
 │   │   │   ├── enquiries/           # Pipeline Kanban + new enquiry form (RoleGuard layout)
 │   │   │   ├── materials/           # Materials catalogue view
@@ -41,14 +43,16 @@ TyneTees_Damp/
 │   │   ├── context/                 # AuthContext, CompanyProfileContext
 │   │   ├── hooks/                   # useSmartBack
 │   │   ├── middleware.ts            # Supabase SSR session management + token rotation
-│   │   ├── lib/                     # 41 library files (index below)
+│   │   ├── lib/                     # 70 library files plus `survey-core/` (index below)
 │   │   └── types/                   # database / survey-wizard / survey-report / survey-photo / installer-info types
-│   ├── supabase/migrations/         # 56 SQL migrations (applied manually via docker exec)
+│   ├── supabase/migrations/         # 62 SQL migrations (applied manually via docker exec)
 │   ├── supabase/functions/          # Legacy edge functions — dead code
 │   ├── public/images/woodworm/      # Beetle + treatment equipment reference images
 │   ├── Dockerfile                   # Multi-stage node:22-alpine, standalone output, port 3000
 │   ├── next.config.mjs              # standalone output, 10MB server actions, ignoreBuildErrors
 │   └── tailwind.config.ts           # Brand theme, custom animations, glass effects
+├── mobile/                          # Native app (Expo SDK 57), see "Native app" below
+├── parity/                          # Golden-master costing harness
 ├── supabase/migrations/             # 1 root-level migration (allow_published_status)
 ├── docs/                            # ARCHITECTURE, DEPLOYMENT, PROJECT_STATE, specs/, audits/, plans/,
 │   │                                # guides/, setup/, training/ (+ 35 screenshots), workbook-analysis/
@@ -77,7 +81,7 @@ TyneTees_Damp/
 
 ### Backend (Next.js API routes + Supabase)
 
-29 API routes handle server-side operations requiring secrets (LLM calls, email sending, PDF generation, cron triggers). All CRUD for surveys, enquiries, bookings, and notifications is done via direct Supabase client SDK calls from the frontend, not through API routes. The canonical data access layer is `src/lib/supabase-data.ts`.
+55 API routes handle server-side operations requiring secrets (LLM calls, email sending, PDF generation, cron triggers). All CRUD for surveys, enquiries, bookings, and notifications is done via direct Supabase client SDK calls from the frontend, not through API routes. The canonical data access layer is `src/lib/supabase-data.ts`.
 
 | Route | Purpose |
 |---|---|
@@ -89,6 +93,12 @@ TyneTees_Damp/
 | `/api/today`, `/api/today/state` | Today task list by role; snooze, dismiss, restore |
 | `/api/jobs/[id]/{review,price,update-quote,approve-report,remind}` | Review & send screen (`[id]` = enquiry id) |
 | `/api/surveys/[id]/documents` | Draft the quotation and report for a submitted survey |
+| `/api/mobile/*` | Native app API, Bearer token (see "Native app") |
+| `/api/jobs/[id]` | Job page data |
+| `/api/search` | Global job search (SQL function `search_jobs`), scoped by role |
+| `/api/today/mark-sent` | Bulk "Mark all as sent" for jobs whose quote already went |
+| `/api/admin/prices/preview` | Price the reference jobs with draft prices; refuses any write |
+| `/api/admin/setup` | Setup checklist |
 | `/api/quotations/[id]/extend` | New validity date on an unanswered quotation |
 | `/api/enquiries/[id]/notify-on-hold` | On-hold customer email notification |
 | `/api/generate-report` | LLM report narrative generation (OpenRouter) |
@@ -122,7 +132,7 @@ TyneTees_Damp/
 
 - **Wizard components (14):** `WizardStepper`, `SurveyContextHeader` (read-only job context header), `SiteDetailsStep`, `ExternalInspectionStep`, `RoomInspectionStep`, `DampFields`, `CondensationFields`, `TimberFields`, `WoodwormFields`, `AdditionalWorksStep`, `ReviewStep`, `AudioRecorder`, `PhotoCapture`, `UrgencySelector`
 - **Report components (21):** `CoverSection`, `ExecutiveSummarySection`, `ReportGuideSection`, `PropertySection`, `ExternalInspectionSection`, `RoomFindingsSection`, `ScopeOfWorksSection`, `TreatmentMethodologySection`, `WoodwormTreatmentSection`, `CondensationCausesSection`, `SurveyContextSection`, `SurveyorProfileSection`, `AboutUsSection`, `BoilerplateSection`, `ReportHeader`, `ReportFooter`, `PhotoGrid`, `PhotoLightbox`, `TextSection`, `TextContent`, `utils`
-- **Lib (41 files):**
+- **Lib (70 files plus `survey-core/`):**
   - Supabase: `supabase-client.ts` (browser), `supabase-server.ts` (server), `supabase-data.ts` (canonical data layer)
   - Pricing: `pricing-engine.ts` (9 formula types), `pricing-data.ts`, `survey-mapping.ts`, `travel-overhead.ts` (post-engine), `contractor-costs.ts` (operative outputs — workbook U/V, parity-gated) + `subcontractor-data.ts` (assignment rows), `material-purchase-list.ts` (damp workbook Material-List purchase quantities — parity-gated; measurement lists for non-damp types), `costing-summary.ts` (shared summary math — section adj/travel/VAT/deposit; imported by the parity runner, so golden-master-gated), `pricing-smoke.ts` (reference-job smoke check vs `pricing_smoke_baselines`; scenarios in `lib/smoke/scenarios/`), `pricing-audit.ts` (change-log reads)
   - Survey: `survey-wizard-data.ts` (persistence/auto-save), `survey-photo-service.ts`, `survey-tags.ts`
@@ -154,9 +164,10 @@ Self-hosted Supabase stack (14 containers, prefix `y04kk0w`). 45 tables across t
 - **Calendar:** `survey_bookings` (status state machine), `surveyor_availability`, `availability_blocks` (leave/absence)
 - **Notifications:** `notifications` (realtime subscriptions)
 - **Company:** `company_profile`, `company_locations` (registered office / regional offices / service areas / contact numbers — feeds report footer)
+- **Native capture and office flow (2026-12-30):** `surveys.capture_data` / `capture_source` / `plan_svg_path`, `survey_documents` (draft status per survey), `job_task_state` (snooze and dismiss on Today), `quote_reminders` (one row per reminder)
 - **Support:** `client_errors` (browser failures reported by public-page error boundaries)
 
-57 migrations total (56 in `survey-system/supabase/migrations/` + 1 root-level), applied manually via `docker exec`.
+63 migrations total (62 in `survey-system/supabase/migrations/` + 1 root-level), applied manually via `docker exec`.
 
 ### Pricing config values (`pricing_config`, editable at `/admin/rates`)
 
@@ -227,6 +238,34 @@ Pricing hardening (migration `20260711000007`): writes to `pricing_config`/`mate
 ### Golden-master parity harness (`parity/`)
 
 The Excel workbooks are the costing golden master; the harness is the release gate (see `parity/README.md`). Oracle (`run_oracle.py`) evaluates the real .xlsm per scenario; runner (`survey-system/scripts/parity/run-engine.ts`) runs the real pipeline against live Supabase; `compare.py` diffs to ±£0.005. 15 scenarios incl. 6 generated full-coverage scenarios (`build_full_coverage.py`) exercising **every priced workbook row**. Audits and closure records in `parity/audit/` (RATES_AUDIT, ADMIN_AUDIT, CAPTURE_GAPS, batch before/afters).
+
+## Native app (`mobile/`) and survey core
+
+Expo app for surveyors (Android APK, iOS TestFlight). Design of record: `docs/specs/zero-training.md` (behaviour), `docs/specs/zero-training-design.md` (look). Shipping: `mobile/README.md`.
+
+- **`survey-system/src/lib/survey-core/`** — pure TypeScript shared by the app (`@core`) and the server: `types` (capture v2), `catalogue/` (every work item, by issue), `derive` (calculated and suggested quantities), `checks` (what blocks submit), `rooms`/`plan` (geometry, plan SVG), `works`, `options`, `proposals` (the only door for AI suggestions), `legacy` (`toLegacy`/`fromLegacy`).
+- **Flow:** phone SQLite → outbox → `PUT /api/mobile/surveys/:id` → `surveys.capture_data` plus `toLegacy()` into `survey_data`/`survey_rooms` → the unchanged mapping and pricing engine.
+- **API (`/api/mobile/`):** `GET me`, `GET jobs`, `GET/PUT surveys/:id` (`Idempotency-Key`, `If-Match`), `POST surveys/:id/photos`, `PATCH/DELETE surveys/:id/photos/:photoId`, `POST surveys/:id/submit`, and the assistant routes `POST transcribe`, `extract`, `read-meter`, `review`.
+- **Server modules:** `mobile-auth`, `mobile-surveys`, `mobile-schemas`, `mobile-assistant`, `survey-plan-storage`.
+- **After submit:** `auto-documents` drafts a quotation (`server-costing`, `quotation-create`) and an unpublished report. The office finishes at `/jobs/[id]/review`; Today's rules are in `today-rules`, the job page's in `job-page-rules`, reminders in `quote-chaser` and `quote-reminder-rules`.
+
+### Platform settings (`platform_settings`, `value` is text)
+
+| Key | Value on 2026-12-30 | Effect |
+|---|---|---|
+| `auto_documents_enabled` | `true` | Submitting a survey drafts a quote and report. Nothing is sent |
+| `quote_chaser_enabled` | `false` | `true` emails customers who have not answered a quote |
+| `quote_chaser_days` | `[3,7]` | Days after sending. Each step covers up to three further days |
+
+Other rows hold email configuration, including live API keys. No screen changes these settings.
+
+### Scheduled tasks (Coolify, UTC)
+
+| Task | Schedule | Route |
+|---|---|---|
+| `release-unpaid-bookings` | `0 9 * * *` | `/api/cron/release-unpaid-bookings` |
+| `quote-chasers` | `0 10 * * *` | `/api/cron/quote-chasers` (sends nothing while the setting is `false`) |
+| `booking-reminders` | `0 16 * * *` | `/api/cron/booking-reminders` |
 
 ## Offline layer — survey wizard PWA (`src/lib/offline/`)
 
