@@ -1,33 +1,57 @@
 import Link from 'next/link'
-import { focusRing } from '@/components/today/format'
+import { focusRing, plural } from '@/components/today/format'
 import type { ReviewIssue } from '@/lib/job-review-rules'
 
-const item = 'inline-flex min-h-11 items-center text-sm text-white/70'
+/** More places than this would push the quote off the screen, so the list starts folded. */
+const OPEN_UP_TO = 3
 
-/** A suggestion, not a blocker: one quiet row per place where things are filled in. */
+/** A suggestion, not a blocker: the places where something is missing, side by side. */
 export function MissingList({ issue }: { issue: ReviewIssue }) {
-  return (
-    <div data-testid="review-issue" className="pt-1">
-      <p className="text-sm text-white/70">{issue.message}</p>
-      <dl className="mt-1 xl:max-w-3xl">
-        {issue.groups?.map((group, i) => (
-          <div key={`${group.place}-${i}`} className="flex gap-3">
-            <dt className="w-28 shrink-0 break-words py-3 text-sm font-medium text-white sm:w-36">{group.place}</dt>
-            <dd className="flex min-w-0 flex-wrap gap-x-4">
+  const groups = issue.groups ?? []
+  const count = groups.reduce((n, g) => n + g.items.length, 0)
+
+  const list = (
+    <>
+      <dl className="mt-1 grid gap-x-10 gap-y-1 sm:grid-cols-2 xl:grid-cols-3">
+        {groups.map((group, i) => (
+          <div key={`${group.place}-${i}`} className="flex flex-wrap items-baseline gap-x-3">
+            <dt className="break-words text-sm font-medium text-white">{group.place}</dt>
+            <dd className="flex min-w-0 flex-wrap gap-x-3">
               {group.items.map((label) =>
                 group.href ? (
-                  <Link key={label} href={group.href} className={`${item} rounded underline decoration-white/30 hover:text-white ${focusRing}`}>
+                  <Link
+                    key={label}
+                    href={group.href}
+                    className={`inline-flex min-h-11 items-center rounded text-sm text-white/70 underline decoration-white/30 hover:text-white ${focusRing}`}
+                  >
                     {label}
                   </Link>
                 ) : (
-                  <span key={label} className={item}>{label}</span>
+                  <span key={label} className="py-1 text-sm text-white/70">{label}</span>
                 )
               )}
             </dd>
           </div>
         ))}
       </dl>
-      {issue.note && <p className="text-sm text-white/60">{issue.note}</p>}
+      {issue.note && <p className="mt-2 text-sm text-white/60">{issue.note}</p>}
+    </>
+  )
+
+  return groups.length > OPEN_UP_TO ? (
+    <details data-testid="review-issue">
+      <summary className={`flex min-h-11 w-fit cursor-pointer items-center gap-2 rounded text-sm text-white/70 hover:text-white ${focusRing}`}>
+        {issue.message}
+        <span className="text-white/60">
+          {count} {plural(count, 'thing', 'things')} in {groups.length} places
+        </span>
+      </summary>
+      {list}
+    </details>
+  ) : (
+    <div data-testid="review-issue" className="pt-1">
+      <p className="text-sm text-white/70">{issue.message}</p>
+      {list}
     </div>
   )
 }
