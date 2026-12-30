@@ -28,7 +28,7 @@ import {
 import { Check } from 'lucide-react-native'
 import { StyleSheet } from 'react-native'
 import { Stepper } from '@/components/capture/Stepper'
-import { contrast, palette, textPairs } from '@/theme'
+import { contrast, palette, size, textPairs } from '@/theme'
 
 const type = (keys: string, decimals = 2) =>
   [...keys].reduce((t, k) => pressKey(t, (k === '<' ? 'del' : k) as KeypadKey, decimals), '')
@@ -172,6 +172,18 @@ describe('Stepper', () => {
     expect(onChange).toHaveBeenCalledTimes(1)
     fireEvent.press(screen.getByLabelText('Fewer Sockets'))
     expect(onChange).toHaveBeenLastCalledWith(1)
+  })
+})
+
+describe('Stepper layout', () => {
+  it('gives the capsule a width of its own, so the label keeps the rest of the row', () => {
+    render(<Stepper label="Sockets" value={0} onChange={jest.fn()} testID="s" />)
+    let node = screen.getByTestId('s-plus').parent
+    while (node && StyleSheet.flatten(node.props.style)?.flexShrink !== 0) node = node.parent
+    const capsule = StyleSheet.flatten(node!.props.style)
+    expect(capsule.flexShrink).toBe(0)
+    expect(capsule.width).toBeGreaterThanOrEqual(size.capsule.side * 3)
+    expect(capsule.width).toBeLessThan(size.capsule.side * 4)
   })
 })
 

@@ -195,7 +195,7 @@ export default function SurveyHome() {
 }
 
 const styles = StyleSheet.create({
-  figures: { fontVariant: ['tabular-nums'] },
+  figures: { textTransform: 'none', fontVariant: ['tabular-nums'] },
   row: { flexDirection: 'row', alignItems: 'center' },
   disc: { alignItems: 'center', justifyContent: 'center' },
   columns: { flexDirection: 'row', alignItems: 'flex-start' },

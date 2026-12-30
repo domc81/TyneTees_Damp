@@ -180,7 +180,7 @@ export function NumberPad(props: NumberPadProps) {
       visible={visible}
       onClose={onClose}
       title={title}
-      titleVariant="overline"
+      titleVariant="label"
       testID={testID}
       footer={beside ? undefined : buttons}
     >

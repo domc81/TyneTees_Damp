@@ -119,7 +119,7 @@ function Body({ room, wall, edit, onClose }: { room: CaptureRoom; wall: CaptureW
             return (
               <IssueTile
                 key={key}
-                row
+                compact
                 issue={key}
                 on={on}
                 testID={`wall-issues-${key}`}
@@ -140,6 +140,7 @@ function Body({ room, wall, edit, onClose }: { room: CaptureRoom; wall: CaptureW
           height={drawnHeight}
           length={wall.length_m}
           readings={wall.readings}
+          issue={marked[0]}
           onPlace={(h) => setPad({ height: h })}
           onEdit={(index) => setPad({ index })}
         />

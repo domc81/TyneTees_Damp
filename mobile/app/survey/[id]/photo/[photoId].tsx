@@ -1,13 +1,14 @@
 import type { CaptureV2 } from '@core'
 import { router, Stack, useLocalSearchParams } from 'expo-router'
-import { ArrowUpRight, Circle, Ellipsis, Eye, Pencil, Trash2, Undo2, X } from 'lucide-react-native'
+import { ArrowUpRight, Circle, Ellipsis, Eraser, Eye, Pencil, Trash2, Undo2, X } from 'lucide-react-native'
 import { useEffect, useRef, useState } from 'react'
-import { BackHandler, ScrollView, StyleSheet, TextInput, useWindowDimensions, View } from 'react-native'
+import { BackHandler, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native'
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { PHOTO_CATEGORIES } from '../../../../../survey-system/src/types/survey-photo.types'
 import { Field, useDraft } from '@/components/capture'
 import { Markup } from '@/components/capture/Markup'
+import { TextField } from '@/components/TextField'
 import { Button, Card, ChipGroup, IconButton, PressableScale, Sheet, Text, useToast } from '@/components/ui'
 import { usePhotos, useSurvey } from '@/lib/app'
 import type { PhotoStep, PhotoView, Stroke, Visibility } from '@/lib/types'
@@ -187,7 +188,7 @@ export default function PhotoScreen() {
                 />
               ))}
             </View>
-            <View style={[styles.wrap, { gap: space.md }]}>
+            <View style={[styles.row, { gap: space.md }]}>
               {markupInk.map((ink) => (
                 <Swatch
                   key={ink.value}
@@ -203,10 +204,18 @@ export default function PhotoScreen() {
                 testID="markup-undo"
                 label="Undo"
                 icon={Undo2}
+                iconOnly
                 disabled={!strokes.length}
                 onPress={() => setStrokes(strokes.slice(0, -1))}
               />
-              <Tool testID="markup-clear" label="Clear" disabled={!strokes.length} onPress={() => setStrokes([])} />
+              <Tool
+                testID="markup-clear"
+                label="Clear"
+                icon={Eraser}
+                iconOnly
+                disabled={!strokes.length}
+                onPress={() => setStrokes([])}
+              />
             </View>
             {error ? (
               <Card tone="red" padding="md">
@@ -285,6 +294,7 @@ export default function PhotoScreen() {
 function Tool({
   label,
   icon: Icon,
+  iconOnly,
   selected,
   disabled,
   onPress,
@@ -292,6 +302,8 @@ function Tool({
 }: {
   label: string
   icon?: typeof Pencil
+  /** The label is spoken only */
+  iconOnly?: boolean
   /** Set for one of a group of tools; left out for an action */
   selected?: boolean
   disabled?: boolean
@@ -315,7 +327,7 @@ function Tool({
           minHeight: size.targetSm,
           minWidth: size.targetSm,
           gap: space.xs,
-          paddingHorizontal: space.md,
+          paddingHorizontal: iconOnly ? 0 : space.md,
           borderRadius: radius.pill,
           backgroundColor: selected ? colors.scrimInk : pressed ? colors.heroTrack : colors.heroTile,
           opacity: disabled ? 0.35 : 1,
@@ -323,9 +335,11 @@ function Tool({
       ]}
     >
       {Icon ? <Icon size={size.icon.md} color={fg} /> : null}
-      <Text variant="label" style={{ color: fg }}>
-        {label}
-      </Text>
+      {iconOnly ? null : (
+        <Text variant="label" style={{ color: fg }}>
+          {label}
+        </Text>
+      )}
     </PressableScale>
   )
 }
@@ -414,33 +428,20 @@ function Details({
   defect?: string
   onChange: (patch: { description?: string; visibility?: Visibility; category?: string }) => void
 }) {
-  const { colors, radius, space, size, type, fontScale } = useTheme()
   const caption = useDraft(photo.description, (description) => onChange({ description }))
   const categories = (PHOTO_CATEGORIES[photo.step as PhotoStep] ?? []).filter((c) => c.value !== 'external_defect')
   return (
     <>
       {photo.category !== 'external_defect' ? (
-        <TextInput
+        <TextField
+          label="Caption"
+          hideLabel
           testID="photo-caption"
-          accessibilityLabel="Caption"
           placeholder="Add a caption"
-          placeholderTextColor={colors.inkMuted}
-          selectionColor={colors.accent}
-          maxFontSizeMultiplier={fontScale.body}
           value={caption.text}
           onChangeText={caption.setText}
           onBlur={caption.flush}
           multiline
-          style={{
-            fontSize: type.body.fontSize,
-            minHeight: size.target,
-            borderRadius: radius.md,
-            borderWidth: size.hairline,
-            borderColor: colors.border,
-            padding: space.lg,
-            color: colors.ink,
-            backgroundColor: colors.sunken,
-          }}
         />
       ) : null}
       <Field label="Who sees it?">
@@ -468,6 +469,7 @@ function Details({
 const styles = StyleSheet.create({
   top: { position: 'absolute', flexDirection: 'row', justifyContent: 'space-between' },
   wrap: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' },
+  row: { flexDirection: 'row', alignItems: 'center' },
   spring: { flex: 1 },
   tool: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
 })

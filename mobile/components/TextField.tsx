@@ -19,11 +19,10 @@ export type TextFieldProps = TextInputProps & {
 
 export function TextField(props: TextFieldProps) {
   const { label, password, hideLabel, error, icon: Leading, clearable, style, onFocus, onBlur, ref, ...rest } = props
-  const { scheme, colors, radius, space, size, type, fontScale } = useTheme()
+  const { colors, radius, space, size, type, fontScale } = useTheme()
   const [focused, setFocused] = useState(false)
   const [shown, setShown] = useState(false)
   const Reveal = shown ? EyeOff : Eye
-  const dark = scheme === 'dark'
   const borderWidth = error || focused ? size.stroke : size.hairline
   const inset = space.lg - borderWidth
   const trailing = [styles.trailing, { width: size.targetSm, height: size.targetSm }]
@@ -43,7 +42,7 @@ export function TextField(props: TextFieldProps) {
             borderRadius: radius.md,
             borderWidth,
             borderColor: error ? colors.tone.red.solid : focused ? colors.accent : colors.border,
-            backgroundColor: dark ? colors.sunken : colors.surface,
+            backgroundColor: colors.surface,
             boxShadow: focused ? `0px 0px 0px 4px ${colors.focusRing}` : undefined,
           },
         ]}
@@ -72,6 +71,7 @@ export function TextField(props: TextFieldProps) {
           style={[
             styles.input,
             { fontSize: type.body.fontSize, color: colors.ink, paddingHorizontal: Leading ? space.md : inset },
+            rest.multiline && { paddingVertical: space.md },
             style,
           ]}
         />

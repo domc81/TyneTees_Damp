@@ -4,6 +4,7 @@ import { elevationFor, fontScale, gap, motion, radius, size, space, type, unitTy
 
 export * from './colors'
 export * from './contrast'
+export { fonts } from './fonts'
 export * from './motion'
 export * from './tokens'
 

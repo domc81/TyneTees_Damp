@@ -97,12 +97,12 @@ function Room({ id, roomId }: { id: string; roomId: string }) {
       headerStatus={<SyncStatus compact />}
       footer={
         <>
+          <Button label="Done with this room" onPress={() => router.dismissTo(list)} testID="room-done" />
           {next ? (
-            <Button label="Next room" onPress={() => openRoom(next.id)} testID="next-room" />
+            <Button label="Next room" variant="quiet" size={48} onPress={() => openRoom(next.id)} testID="next-room" />
           ) : (
-            <Button label="Add another room" onPress={() => setAdding(true)} testID="another-room" />
+            <Button label="Add another room" variant="quiet" size={48} onPress={() => setAdding(true)} testID="another-room" />
           )}
-          <Button label="Back to rooms" variant="quiet" size={48} onPress={() => router.dismissTo(list)} />
         </>
       }
     >

@@ -184,15 +184,9 @@ function Apart({ children }: { children: ReactNode }) {
 }
 
 function Question({ title, children }: { title: string; children: ReactNode }) {
-  const { space } = useTheme()
   return (
     <Apart>
-      <View style={{ gap: space.md }}>
-        <Text variant="heading" accessibilityRole="header">
-          {title}
-        </Text>
-        {children}
-      </View>
+      <Section title={title}>{children}</Section>
     </Apart>
   )
 }

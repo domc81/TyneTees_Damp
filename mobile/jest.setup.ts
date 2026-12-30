@@ -20,3 +20,5 @@ jest.mock('expo-haptics', () => ({
 }))
 // Jest resolves the ESM build, which it cannot parse; point it at the CommonJS one
 jest.mock('lucide-react-native', () => require('./node_modules/lucide-react-native/dist/cjs/lucide-react-native.js'))
+// The app waits for its typeface; under Jest it is always ready
+jest.mock('expo-font', () => ({ ...jest.requireActual('expo-font'), useFonts: () => [true, null] }))

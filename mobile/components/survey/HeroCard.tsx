@@ -39,7 +39,11 @@ export function HeroCard({ job, now, onOpen }: Props) {
       variant="hero"
       style={{ padding: space.xxl, gap: space.lg }}
       watermark={
-        <View collapsable={false} pointerEvents="none" style={styles.watermark}>
+        <View
+          collapsable={false}
+          pointerEvents="none"
+          style={[styles.watermark, { top: space.huge, right: -size.illustration.width / 3 }]}
+        >
           <BridgeMark width={size.illustration.width} tone="white" />
         </View>
       }
@@ -122,7 +126,7 @@ export function HeroCard({ job, now, onOpen }: Props) {
 
 const styles = StyleSheet.create({
   // Faint enough to sit under the text without costing contrast
-  watermark: { position: 'absolute', right: 0, bottom: 0, opacity: 0.06 },
+  watermark: { position: 'absolute', opacity: 0.06 },
   spread: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap' },
   chips: { flexDirection: 'row', flexWrap: 'wrap' },
   time: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', flexWrap: 'wrap' },

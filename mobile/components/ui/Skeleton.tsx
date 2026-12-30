@@ -1,15 +1,14 @@
-import { useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Animated, Easing, StyleSheet, View, type DimensionValue } from 'react-native'
-import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import { useMotion, useTheme } from '@/theme'
 import { Card } from './Card'
+import { GradientFill } from './GradientFill'
 
 export type SkeletonProps = { width?: DimensionValue; height?: number; radius?: number }
 
 export function Skeleton({ width = '100%', height, radius }: SkeletonProps) {
   const theme = useTheme()
   const { reduced } = useMotion()
-  const id = `sheen${useId().replace(/:/g, '')}`
   const [travel] = useState(() => new Animated.Value(0))
   const [wide, setWide] = useState(0)
   const { sweep } = theme.motion.duration
@@ -39,16 +38,14 @@ export function Skeleton({ width = '100%', height, radius }: SkeletonProps) {
     >
       {reduced || !wide ? null : (
         <Animated.View collapsable={false} style={[StyleSheet.absoluteFill, { transform: [{ translateX }] }]}>
-          <Svg width="100%" height="100%">
-            <Defs>
-              <LinearGradient id={id} x1="0" y1="0" x2="1" y2="0">
-                <Stop offset="0" stopColor={theme.colors.sheen} stopOpacity={0} />
-                <Stop offset="0.5" stopColor={theme.colors.sheen} />
-                <Stop offset="1" stopColor={theme.colors.sheen} stopOpacity={0} />
-              </LinearGradient>
-            </Defs>
-            <Rect width="100%" height="100%" fill={`url(#${id})`} />
-          </Svg>
+          <GradientFill
+            to="right"
+            stops={[
+              { offset: 0, color: theme.colors.sheen, opacity: 0 },
+              { offset: 0.5, color: theme.colors.sheen },
+              { offset: 1, color: theme.colors.sheen, opacity: 0 },
+            ]}
+          />
         </Animated.View>
       )}
     </View>

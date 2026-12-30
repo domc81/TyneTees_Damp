@@ -5,7 +5,6 @@ import {
   isValidElement,
   useContext,
   useEffect,
-  useId,
   useLayoutEffect,
   useRef,
   useState,
@@ -23,8 +22,8 @@ import {
 } from 'react-native'
 import Animated, { useAnimatedStyle, useSharedValue, withTiming, type SharedValue } from 'react-native-reanimated'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import { alpha, useTheme } from '@/theme'
+import { GradientFill } from './GradientFill'
 import { LargeTitle } from './LargeTitle'
 import { Rise } from './Rise'
 import { StepDashes, type StepDashesProps } from './StepDashes'
@@ -72,18 +71,15 @@ function useOptionalNavigation(): Navigation | null {
 /** Content dissolves into the ground above the action bar. */
 function Fade({ height }: { height: number }) {
   const { colors } = useTheme()
-  const id = `fade${useId().replace(/:/g, '')}`
   return (
     <View pointerEvents="none" style={[styles.fade, { top: -height, height }]}>
-      <Svg width="100%" height="100%">
-        <Defs>
-          <LinearGradient id={id} x1="0" y1="0" x2="0" y2="1">
-            <Stop offset="0" stopColor={colors.ground} stopOpacity={0} />
-            <Stop offset="1" stopColor={colors.ground} />
-          </LinearGradient>
-        </Defs>
-        <Rect width="100%" height="100%" fill={`url(#${id})`} />
-      </Svg>
+      <GradientFill
+        to="bottom"
+        stops={[
+          { offset: 0, color: colors.ground, opacity: 0 },
+          { offset: 1, color: colors.ground },
+        ]}
+      />
     </View>
   )
 }

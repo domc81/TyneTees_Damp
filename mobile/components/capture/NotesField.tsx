@@ -1,7 +1,7 @@
-import { CloudUpload, Clock, Mic, MicOff, Square, TriangleAlert } from 'lucide-react-native'
+import { CloudUpload, Clock, Mic, MicOff, Square, TriangleAlert, X } from 'lucide-react-native'
 import { useState } from 'react'
 import { Alert, Linking, TextInput, View } from 'react-native'
-import { Button, Card, Numeral, Text, useToast } from '@/components/ui'
+import { Button, Card, IconButton, Numeral, Text, useToast } from '@/components/ui'
 import { useVoice } from '@/lib/app'
 import type { VoiceTarget } from '@/lib/types'
 import { useTheme } from '@/theme'
@@ -19,7 +19,7 @@ export type NotesFieldProps = {
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
 
 export function NotesField({ label, placeholder, value, onChange, voice, testID = 'notes' }: NotesFieldProps) {
-  const { scheme, colors, radius, space, size, type, fontScale } = useTheme()
+  const { colors, radius, space, size, type, fontScale } = useTheme()
   const { text, setText, flush } = useDraft(value, onChange)
   const [focused, setFocused] = useState(false)
   const edge = focused ? size.stroke : size.hairline
@@ -54,7 +54,7 @@ export function NotesField({ label, placeholder, value, onChange, voice, testID 
             // The text stays put as the border thickens
             padding: space.lg - edge,
             color: colors.ink,
-            backgroundColor: scheme === 'dark' ? colors.sunken : colors.surface,
+            backgroundColor: colors.surface,
             boxShadow: focused ? `0px 0px 0px 4px ${colors.focusRing}` : undefined,
           },
         ]}
@@ -94,48 +94,92 @@ function Voice({ surveyId, target, testID }: { surveyId: string; target: VoiceTa
     if (result === 'failed') toast.show({ message: 'Recording could not start. Try again.', tone: 'error' })
   }
 
+  // The newest recording reports where Talk is, so it is seen without scrolling
+  const latest = notes.at(-1)
+  const earlier = notes.slice(0, -1)
+
+  const noteCard = (note: (typeof notes)[number], talkButton?: boolean) => {
+    const { icon: Icon, text } = NOTE[note.status]
+    return (
+      <Card key={note.id} variant="inset" padding="md">
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.md }}>
+          <Icon size={size.icon.md} color={note.status === 'failed' ? colors.tone.amber.solid : colors.inkMuted} />
+          <Text variant="label" color="inkMuted" style={{ flex: 1 }}>
+            {text}
+          </Text>
+          {talkButton ? <IconButton icon={Mic} label="Talk" onPress={talk} testID={`${testID}-talk`} /> : null}
+        </View>
+        {note.status === 'failed' ? (
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.sm }}>
+            <Button label="Try again" variant="outline" size={48} onPress={() => guard(retry(note.id))} />
+            <Button label="Remove" variant="quiet" size={48} onPress={() => remove(note.id)} />
+          </View>
+        ) : note.status === 'empty' ? (
+          <Button label="Remove" variant="quiet" size={48} onPress={() => guard(discard(note.id))} />
+        ) : null}
+      </Card>
+    )
+  }
+
   return (
     <View style={{ gap: space.sm }}>
       {recording ? (
-        <Card tone="red" padding="md" style={{ gap: space.md }}>
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: space.md }}>
+        <View
+          testID={`${testID}-recording`}
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            gap: space.sm,
+            minHeight: size.key,
+            padding: space.sm,
+            borderRadius: radius.lg,
+            backgroundColor: colors.accentSoft,
+          }}
+        >
+          <View
+            style={{
+              width: size.tile,
+              height: size.tile,
+              alignItems: 'center',
+              justifyContent: 'center',
+              borderRadius: radius.pill,
+              backgroundColor: colors.accentFill,
+            }}
+          >
+            <Mic size={size.icon.md} color={colors.onAccent} />
+          </View>
+          <Numeral value={clock(seconds)} roll={false} accessibilityLabel={`Recording, ${clock(seconds)}`} />
+          <View
+            accessibilityElementsHidden
+            importantForAccessibility="no-hide-descendants"
+            style={{ flex: 1, height: space.sm, borderRadius: radius.pill, backgroundColor: colors.surface }}
+          >
             <View
               style={{
-                width: size.tile,
-                height: size.tile,
-                alignItems: 'center',
-                justifyContent: 'center',
-                borderRadius: radius.pill,
-                backgroundColor: colors.tone.red.solid,
-              }}
-            >
-              <Mic size={size.icon.md} color={colors.onAccent} />
-            </View>
-            <Numeral value={clock(seconds)} roll={false} accessibilityLabel={`Recording, ${clock(seconds)}`} />
-            <View
-              accessibilityElementsHidden
-              importantForAccessibility="no-hide-descendants"
-              style={{
-                flexGrow: 1,
-                flexBasis: size.target,
+                width: `${Math.round(Math.min(1, Math.max(0.04, level)) * 100)}%`,
                 height: space.sm,
                 borderRadius: radius.pill,
-                backgroundColor: colors.surface,
+                backgroundColor: colors.accent,
               }}
-            >
-              <View
-                style={{
-                  width: `${Math.round(Math.min(1, Math.max(0.04, level)) * 100)}%`,
-                  height: space.sm,
-                  borderRadius: radius.pill,
-                  backgroundColor: colors.tone.red.solid,
-                }}
-              />
-            </View>
+            />
           </View>
-          <Button label="Finish" icon={Square} variant="secondary" onPress={() => guard(stop())} testID={`${testID}-finish`} />
-          <Button label="Cancel recording" variant="quiet" size={48} onPress={() => guard(cancel())} />
-        </Card>
+          <Button
+            label="Finish"
+            icon={Square}
+            size={48}
+            onPress={() => guard(stop())}
+            testID={`${testID}-finish`}
+            style={{ paddingHorizontal: space.md }}
+          />
+          <IconButton
+            icon={X}
+            label="Cancel recording"
+            onPress={() => guard(cancel())}
+            style={{ width: size.targetSm, height: size.targetSm }}
+          />
+        </View>
+      ) : latest ? (
+        noteCard(latest, true)
       ) : (
         <Button label="Talk" icon={Mic} variant="secondary" onPress={talk} testID={`${testID}-talk`} />
       )}
@@ -152,30 +196,7 @@ function Voice({ surveyId, target, testID }: { surveyId: string; target: VoiceTa
           ) : null}
         </Card>
       ) : null}
-      {notes.map((note) => {
-        const { icon: Icon, text } = NOTE[note.status]
-        return (
-          <Card key={note.id} variant="inset" padding="md">
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.md }}>
-              <Icon
-                size={size.icon.md}
-                color={note.status === 'failed' ? colors.tone.amber.solid : colors.inkMuted}
-              />
-              <Text variant="label" color="inkMuted" style={{ flex: 1 }}>
-                {text}
-              </Text>
-            </View>
-            {note.status === 'failed' ? (
-              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.sm }}>
-                <Button label="Try again" variant="outline" size={48} onPress={() => guard(retry(note.id))} />
-                <Button label="Remove" variant="quiet" size={48} onPress={() => remove(note.id)} />
-              </View>
-            ) : note.status === 'empty' ? (
-              <Button label="Remove" variant="quiet" size={48} onPress={() => guard(discard(note.id))} />
-            ) : null}
-          </Card>
-        )
-      })}
+      {earlier.map((note) => noteCard(note))}
     </View>
   )
 }

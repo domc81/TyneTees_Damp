@@ -1,13 +1,8 @@
 import type { TextStyle, ViewStyle } from 'react-native'
 import type { Colors, Scheme } from './colors'
+import { face, type Weight } from './fonts'
 
 const tabular: TextStyle['fontVariant'] = ['tabular-nums']
-
-type Weight = '400' | '500' | '600' | '700'
-
-// System fonts for now. A bundled family would return a fontFamily here (one per weight,
-// plus the display cut) and no fontWeight, since Android does not synthesise weights.
-const face = (weight: Weight, _display = false): TextStyle => ({ fontWeight: weight })
 
 const text = (fontSize: number, lineHeight: number, weight: Weight, letterSpacing = 0, display = false) => ({
   fontSize,

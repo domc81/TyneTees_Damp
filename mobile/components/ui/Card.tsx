@@ -1,7 +1,7 @@
-import { useId, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native'
-import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import { alpha, useTheme, type Tone } from '@/theme'
+import { GradientFill } from './GradientFill'
 import { PressableScale } from './PressableScale'
 
 export type CardProps = {
@@ -22,17 +22,14 @@ export type CardProps = {
 /** The navy gradient, top left to bottom right. The parent clips it. */
 export function HeroFill() {
   const { colors } = useTheme()
-  const id = `hero${useId().replace(/:/g, '')}`
   return (
-    <Svg width="100%" height="100%" style={StyleSheet.absoluteFill} pointerEvents="none">
-      <Defs>
-        <LinearGradient id={id} x1="0" y1="0" x2="1" y2="1">
-          <Stop offset="0" stopColor={colors.hero.from} />
-          <Stop offset="1" stopColor={colors.hero.to} />
-        </LinearGradient>
-      </Defs>
-      <Rect width="100%" height="100%" fill={`url(#${id})`} />
-    </Svg>
+    <GradientFill
+      to="corner"
+      stops={[
+        { offset: 0, color: colors.hero.from },
+        { offset: 1, color: colors.hero.to },
+      ]}
+    />
   )
 }
 

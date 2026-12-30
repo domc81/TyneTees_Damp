@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { Pressable, StyleSheet, View, useWindowDimensions } from 'react-native'
 import Svg, { Line, Rect } from 'react-native-svg'
 import { haptics, Text } from '@/components/ui'
-import { useTheme } from '@/theme'
+import { useTheme, type IssueKey } from '@/theme'
 import { formatNumber } from './model'
 import { usePaper } from './Paper'
 import { PLAN_TEXT_CAP, READING } from './planLayout'
@@ -22,11 +22,13 @@ type Props = {
   height: number
   length: number
   readings: CaptureReading[]
+  /** Marks the wall's ends; no height of damage is recorded, so none is drawn */
+  issue?: IssueKey
   onPlace: (height_m: number) => void
   onEdit: (index: number) => void
 }
 
-export function Elevation({ height, length, readings, onPlace, onEdit }: Props) {
+export function Elevation({ height, length, readings, issue, onPlace, onEdit }: Props) {
   const { colors, radius, space, size } = useTheme()
   const window = useWindowDimensions()
   const [measured, setMeasured] = useState<number>()
@@ -43,8 +45,10 @@ export function Elevation({ height, length, readings, onPlace, onEdit }: Props) 
   const canvas = drawn + pad * 2
   const y = (metres: number) => pad + drawn - (Math.min(metres, height) / height) * drawn
   const step = MARK_STEPS.find((s) => (s / height) * drawn >= size.badge) ?? MARK_STEPS[MARK_STEPS.length - 1]
-  const marks = Array.from({ length: Math.floor(height / step) + 1 }, (_, i) => i * step)
   const oneMetre = height > 1
+  // The 1 m line is labelled with the rest of the scale, unless it would sit on the floor's label
+  const marks = Array.from({ length: Math.floor(height / step) + 1 }, (_, i) => i * step)
+  if (oneMetre && !marks.includes(1) && y(0) - y(1) >= size.badge) marks.push(1)
   const { paper } = usePaper(card, canvas)
 
   // Imported readings have no height: they are listed by location instead
@@ -69,7 +73,16 @@ export function Elevation({ height, length, readings, onPlace, onEdit }: Props) 
         <View pointerEvents="none" style={StyleSheet.absoluteFill}>
           <Svg width={card} height={canvas}>
             {paper}
-            <Rect x={ruler} y={pad} width={width} height={drawn} fill={colors.plan.floor} opacity={0.5} />
+            <Rect x={ruler} y={pad} width={width} height={drawn} fill={colors.sunken} />
+            {issue
+              ? [ruler, ruler + width - space.sm].map((x) => (
+                  <Rect key={x} x={x} y={pad} width={space.sm} height={drawn} fill={colors.tone[issue].soft} />
+                ))
+              : null}
+            {[ruler, ruler + width].map((x) => (
+              <Line key={x} x1={x} y1={pad} x2={x} y2={pad + drawn} stroke={colors.plan.open} strokeWidth={size.hairline} />
+            ))}
+            <Line x1={ruler} y1={pad} x2={ruler + width} y2={pad} stroke={colors.plan.wall} strokeWidth={size.stroke} />
             {marks.map((m) => (
               <Line
                 key={m}
@@ -101,29 +114,17 @@ export function Elevation({ height, length, readings, onPlace, onEdit }: Props) 
               strokeWidth={size.stroke + size.hairline}
             />
           </Svg>
-          {marks
-            .filter((m) => !(oneMetre && m === 1))
-            .map((m) => (
-              <Text
-                key={m}
-                variant="caption"
-                color="inkMuted"
-                maxFontSizeMultiplier={1.2}
-                style={[styles.abs, { left: space.xxs, top: y(m) - space.md + space.xxs }]}
-              >
-                {`${formatNumber(m)} m`}
-              </Text>
-            ))}
-          {oneMetre ? (
+          {marks.map((m) => (
             <Text
-              variant="overline"
+              key={m}
+              variant="caption"
               color="inkMuted"
               maxFontSizeMultiplier={1.2}
-              style={[styles.abs, { right: space.lg, top: y(1) - space.xl }]}
+              style={[styles.abs, { left: space.xxs, top: y(m) - space.md + space.xxs }]}
             >
-              1 m
+              {`${formatNumber(m)} m`}
             </Text>
-          ) : null}
+          ))}
         </View>
         <Pressable
           testID="elevation"

@@ -13,7 +13,7 @@ import { haptics, Numeral, Text } from '@/components/ui'
 import { useMotion, useTheme } from '@/theme'
 import { issueInfo, wallSpoken } from './model'
 import { usePaper } from './Paper'
-import { CANVAS, PLAN_TEXT_CAP, planScene, sideBox, WALL, type PlanItem } from './planLayout'
+import { CANVAS, PLAN_TEXT_CAP, planHeight, planScene, sideBox, WALL, type PlanItem } from './planLayout'
 
 const AnimatedLine = Animated.createAnimatedComponent(Line)
 const AnimatedRect = Animated.createAnimatedComponent(Rect)
@@ -230,12 +230,27 @@ function Label({ item }: { item: PlanItem }) {
           </Text>
         </View>
       )
-    case 'name':
-    case 'ceiling':
     case 'wallName':
       return (
+        // Laid out flat, then turned to read up a side wall
+        <View
+          style={[
+            styles.centre,
+            item.upright
+              ? { width: item.height, height: item.width, transform: [{ rotate: '-90deg' }] }
+              : { width: item.width, height: item.height },
+          ]}
+        >
+          <Text variant="overline" color="inkMuted" numberOfLines={1} maxFontSizeMultiplier={PLAN_TEXT_CAP}>
+            {item.text}
+          </Text>
+        </View>
+      )
+    case 'name':
+    case 'ceiling':
+      return (
         <Text
-          variant={item.kind === 'name' ? 'heading' : item.kind === 'ceiling' ? 'caption' : 'overline'}
+          variant={item.kind === 'name' ? 'heading' : 'caption'}
           color={item.kind === 'name' ? 'ink' : 'inkMuted'}
           numberOfLines={1}
           maxFontSizeMultiplier={PLAN_TEXT_CAP}
@@ -336,7 +351,8 @@ function FullPlan({ room, selected, highlight, onWall, onRestore, children }: Ro
   const [measured, setMeasured] = useState<number>()
   // Screen gutters, until the card has been laid out
   const card = measured ?? Math.min(window.width, size.contentMax) - gap.gutter * 2
-  const canvas = Math.round(Math.min(CANVAS.max, Math.max(CANVAS.min, window.height * CANVAS.share)))
+  const tallest = Math.min(CANVAS.max, Math.max(CANVAS.min, window.height * CANVAS.share))
+  const canvas = planHeight(room, card, tallest, window.fontScale)
   const g = planScene(room, card, canvas, window.fontScale)
   const { paper, dots } = usePaper(card, canvas)
   const w = useEased(g.width)

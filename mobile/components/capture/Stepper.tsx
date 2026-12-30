@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { View } from 'react-native'
+import { useWindowDimensions, View } from 'react-native'
 import Animated, { useAnimatedStyle, useSharedValue, withSequence } from 'react-native-reanimated'
 import { StepCapsule, Text } from '@/components/ui'
 import { useMotion, useTheme } from '@/theme'
@@ -14,7 +14,10 @@ export type StepperProps = {
 }
 
 export function Stepper({ label, value, onChange, min = 0, max = 99, testID = 'stepper' }: StepperProps) {
-  const { space, size } = useTheme()
+  const theme = useTheme()
+  const { space, size } = theme
+  // The number's share grows with the phone's text size, as far as the number itself does
+  const grow = Math.min(theme.fontScale.numeral, Math.max(1, useWindowDimensions().fontScale))
   const motion = useMotion()
   const [first] = useState(value)
   const [changed, setChanged] = useState(false)
@@ -29,6 +32,7 @@ export function Stepper({ label, value, onChange, min = 0, max = 99, testID = 's
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.md }}>
       <Text style={{ flex: 1 }}>{label}</Text>
       <StepCapsule
+        style={{ width: size.capsule.side * (2 + grow) + size.hairline * 2, flexShrink: 0 }}
         onPrev={() => onChange(value - 1)}
         onNext={() => onChange(value + 1)}
         prevDisabled={value <= min}

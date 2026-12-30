@@ -58,6 +58,7 @@ export function Rooms({ id }: { id: string }) {
             const left = leftText(room, stage)
             const { length_m, width_m } = room.shape
             const area = length_m && width_m ? formatNumber(length_m * width_m) : undefined
+            const size_m = area ? `${formatNumber(length_m!)} × ${formatNumber(width_m!)}` : undefined
             return (
               <Card
                 key={room.id}
@@ -69,25 +70,32 @@ export function Rooms({ id }: { id: string }) {
                 <View style={[styles.row, { gap: space.md }]}>
                   <RoomPlan room={room} thumbnail />
                   <View style={[styles.grow, { gap: space.xs }]}>
-                    <View style={[styles.wrap, styles.spread, { columnGap: space.sm }]}>
-                      <Text variant="heading" style={styles.shrink}>
+                    <View style={[styles.spread, { gap: space.sm }]}>
+                      <Text variant="heading" style={styles.grow}>
                         {room.name}
                       </Text>
                       {area ? <Numeral value={area} unit="m²" size="small" roll={false} /> : null}
                     </View>
-                    <Text variant="label" color="inkMuted">
-                      {facts}
-                    </Text>
-                    {room.issues.length ? (
-                      <View style={[styles.wrap, { gap: space.xs }]}>
-                        {room.issues.map((issue) => (
-                          <IssueBadge key={issue} issue={issue} />
-                        ))}
-                      </View>
-                    ) : null}
-                    <Text variant="caption" color="inkMuted">
-                      {left}
-                    </Text>
+                    <View style={[styles.wrap, styles.baseline, { columnGap: space.sm }]}>
+                      <Text variant="label" color="inkMuted">
+                        {floorLabel(room.floor_level)} ·
+                      </Text>
+                      {size_m ? (
+                        <Numeral value={size_m} unit="m" size="small" roll={false} />
+                      ) : (
+                        <Text variant="label" color="inkMuted">
+                          {sizeText(room)}
+                        </Text>
+                      )}
+                    </View>
+                    <View style={[styles.wrap, styles.centred, { gap: space.sm }]}>
+                      {room.issues.map((issue) => (
+                        <IssueBadge key={issue} issue={issue} />
+                      ))}
+                      <Text variant="caption" color="inkMuted" style={styles.shrink}>
+                        {left}
+                      </Text>
+                    </View>
                   </View>
                   <ChevronRight size={size.icon.chevron} color={colors.chevron} />
                 </View>
@@ -130,7 +138,9 @@ export function Rooms({ id }: { id: string }) {
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center' },
   wrap: { flexDirection: 'row', flexWrap: 'wrap' },
-  spread: { alignItems: 'center', justifyContent: 'space-between' },
+  spread: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  baseline: { alignItems: 'baseline' },
+  centred: { alignItems: 'center' },
   centre: { justifyContent: 'center' },
   grow: { flex: 1 },
   shrink: { flexShrink: 1 },

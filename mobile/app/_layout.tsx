@@ -1,4 +1,5 @@
 import { DarkTheme, DefaultTheme, router, Stack, ThemeProvider, usePathname, type Href } from 'expo-router'
+import { useFonts } from 'expo-font'
 import * as SplashScreen from 'expo-splash-screen'
 import { StatusBar } from 'expo-status-bar'
 import * as SystemUI from 'expo-system-ui'
@@ -7,7 +8,7 @@ import { AppState, StyleSheet, View } from 'react-native'
 import { Cover } from '@/components/Cover'
 import { EmptyState, ToastProvider, useToast } from '@/components/ui'
 import { AppProvider, useLock, useSession } from '@/lib/app'
-import { useTheme } from '@/theme'
+import { fonts, useTheme } from '@/theme'
 
 SplashScreen.preventAutoHideAsync().catch(() => {})
 const hideSplash = () => void SplashScreen.hideAsync()
@@ -63,7 +64,7 @@ function useAway() {
 function Navigator() {
   const { status } = useSession()
   const { locked } = useLock()
-  const { colors } = useTheme()
+  const { colors, type } = useTheme()
   const { dismiss } = useToast()
   const away = useAway()
   const loading = status === 'loading'
@@ -88,13 +89,13 @@ function Navigator() {
           headerStyle: { backgroundColor: colors.ground },
           headerShadowVisible: false,
           headerTintColor: colors.accentInk,
-          headerTitleStyle: { color: colors.ink },
+          headerTitleStyle: { color: colors.ink, fontFamily: type.heading.fontFamily },
           headerBackButtonDisplayMode: 'minimal',
           contentStyle: { backgroundColor: colors.ground },
         }}
       >
         <Stack.Protected guard={open}>
-          <Stack.Screen name="index" />
+          <Stack.Screen name="index" options={{ headerShown: false }} />
           <Stack.Screen name="surveys" />
           <Stack.Screen name="survey/[id]/index" />
           <Stack.Screen name="survey/[id]/[stage]" />
@@ -128,6 +129,10 @@ export default function RootLayout() {
   useEffect(() => {
     SystemUI.setBackgroundColorAsync(colors.ground).catch(() => {})
   }, [colors])
+
+  // The splash stays up until the type is ready. If it cannot load, the phone's own font is used.
+  const [fontsReady, fontsFailed] = useFonts(fonts)
+  if (!fontsReady && !fontsFailed) return null
 
   return (
     <ThemeProvider

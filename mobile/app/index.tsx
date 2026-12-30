@@ -164,7 +164,6 @@ export default function Today() {
       title="Today"
       titleContent={header}
       status={<SyncStatus />}
-      headerStatus={<SyncStatus compact />}
       refreshing={refreshing}
       onRefresh={() => void refresh()}
     >

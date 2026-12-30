@@ -1,7 +1,7 @@
 import { setRoomShape, type CaptureRoom, type WallSide } from '@core'
 import { render, screen } from '@testing-library/react-native'
 import { setWallIssues, takeWall } from '../components/room/edits'
-import { layoutPlan, overlaps, planScene, sideBox, type PlanItem } from '../components/room/planLayout'
+import { CANVAS, layoutPlan, overlaps, planHeight, planScene, sideBox, type PlanItem } from '../components/room/planLayout'
 import { RoomPlan } from '../components/room/RoomPlan'
 import { size } from '../theme'
 
@@ -184,4 +184,16 @@ test('wall names go before the ceiling height, and that before the room name', (
   }
   const roomy = planScene(busy(sized(4, 4), 0), 350, 440).items.map((i) => i.kind)
   expect(roomy).toEqual(expect.arrayContaining(['name', 'ceiling', 'area']))
+})
+
+test('the canvas hugs the drawing, between its limits', () => {
+  const room = sized(4.2, 3)
+  const height = planHeight(room, 320, 400)
+  const { items, height: drawn } = planScene(room, 320, height)
+  const pills = items.filter((i) => i.kind === 'pill')
+  expect(Math.min(...pills.map((i) => i.y))).toBeCloseTo(size.icon.md, 0)
+  expect(Math.max(...pills.map((i) => i.y + i.height))).toBeCloseTo(height - size.icon.md, 0)
+  expect(drawn).toBeGreaterThan(height / 2)
+  expect(planHeight(sized(12, 1), 320, 400)).toBe(CANVAS.min)
+  expect(planHeight(sized(1, 12), 320, 400)).toBe(400)
 })

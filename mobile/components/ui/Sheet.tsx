@@ -13,8 +13,8 @@ export type SheetProps = {
   /** Drag down, backdrop or Android back. The parent must then set visible=false. */
   onClose: () => void
   title: string
-  /** `overline` for a field label above a value */
-  titleVariant?: 'title' | 'overline'
+  /** `label` for a field label above a value, kept as written so units stay lower case */
+  titleVariant?: 'title' | 'label'
   /** Beside the title: a mini plan or a pill */
   titleRight?: ReactNode
   children: ReactNode

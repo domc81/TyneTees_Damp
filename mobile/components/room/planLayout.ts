@@ -4,15 +4,20 @@ import type { IssueType } from '../../../survey-system/src/types/survey-wizard.t
 import { formatNumber } from '@/components/capture/format'
 import { fontScale as caps, size, space, type, unitType } from '@/theme'
 
-export const MARGIN = { x: size.key, y: size.targetSm - space.sm }
 export const DEPTH = size.targetSm
 /** A thin room is widened until the labels inside it still have somewhere to go. */
 export const MIN_SIDE = size.targetSm * 3
-export const CANVAS = { min: 300, max: 440, share: 0.45 }
 export const WALL = space.sm
 /** Plan text stops growing here, so the drawing keeps room for it. */
 export const PLAN_TEXT_CAP = 1.3
 const PILL_GAP = size.dot
+const SIDE_GAP = space.xxs
+/** Bare paper above the rear length and below the front one. */
+const PAPER = space.xl
+/** The smallest a drawing needs on each side of it: a thumb's reach, and room for the lengths. */
+export const MARGIN = { x: size.targetSm / 2, y: PAPER + size.status + space.xxs + PILL_GAP + WALL / 2 }
+/** The canvas is as tall as the drawing needs, between these. */
+export const CANVAS = { min: MIN_SIDE + MARGIN.y * 2, max: 440, share: 0.45 }
 export const READING = { dot: size.badge, top: size.disc }
 
 export interface Box {
@@ -28,7 +33,9 @@ export type PlanItem = Box & { key: string; side?: WallSide } & (
     | { kind: 'area'; text: string; numeral: 'display' | 'regular' }
     | { kind: 'badge'; issues: IssueType[]; more: number }
     | { kind: 'reading'; text: string; highest: boolean }
-    | { kind: 'name' | 'ceiling' | 'wallName'; text: string }
+    | { kind: 'name' | 'ceiling'; text: string }
+    /** Upright names run up the side walls */
+    | { kind: 'wallName'; text: string; upright: boolean }
   )
 
 /**
@@ -63,23 +70,35 @@ function pillSize(text: string, fontScale: number) {
   const f = scaled(fontScale, caps.numeralSmall)
   const unit = textWidth('m', (unitType.small.fontSize ?? 0) * f, 0.9)
   return {
-    width: textWidth(text, type.numeralSmall.fontSize * f) + space.xs + unit + space.md * 2 - space.xs,
+    width: textWidth(text, type.numeralSmall.fontSize * f) + space.xs + unit + space.sm * 2,
     height: Math.max(size.status + space.xxs, Math.ceil(type.numeralSmall.lineHeight * f) + space.xxs),
   }
 }
 
-export function layoutPlan(room: CaptureRoom, cardWidth: number, canvasHeight = CANVAS.min, fontScale = 1) {
+function margins(room: CaptureRoom, cardWidth: number, fontScale: number) {
   const sided = room.walls.filter((_, i) => wallSide(room, i) === 'left' || wallSide(room, i) === 'right')
   const widest = Math.max(0, ...sided.map((w) => pillSize(formatNumber(w.length_m), fontScale).width))
   // A small phone keeps its drawing: past this the side pills ride over their wall instead
   const limit = Math.max(space.giant, (cardWidth - MIN_SIDE + space.md) / 2)
-  const marginX = Math.min(limit, Math.max(MARGIN.x, widest + PILL_GAP + WALL))
-  const marginY = Math.max(MARGIN.y, pillSize('0', fontScale).height + PILL_GAP + WALL)
-  const g = planGeometry(room, {
-    width: cardWidth - marginX * 2,
-    height: canvasHeight - marginY * 2,
-    minSide: MIN_SIDE,
-  })
+  const x = Math.min(limit, Math.max(MARGIN.x, widest ? widest + SIDE_GAP + WALL / 2 + space.xs : 0))
+  // The ghost of an unmeasured room keeps the space its lengths will take
+  return {
+    x: widest ? x : size.key - space.sm,
+    y: PAPER + pillSize('0', fontScale).height + PILL_GAP + WALL / 2,
+  }
+}
+
+const fit = (room: CaptureRoom, cardWidth: number, canvasHeight: number, m: { x: number; y: number }) =>
+  planGeometry(room, { width: cardWidth - m.x * 2, height: canvasHeight - m.y * 2, minSide: MIN_SIDE })
+
+/** How tall the canvas has to be to hold this drawing and no more paper than it needs. */
+export function planHeight(room: CaptureRoom, cardWidth: number, max: number, fontScale = 1) {
+  const m = margins(room, cardWidth, fontScale)
+  return Math.round(Math.min(max, Math.max(CANVAS.min, fit(room, cardWidth, max, m).height + m.y * 2)))
+}
+
+export function layoutPlan(room: CaptureRoom, cardWidth: number, canvasHeight = CANVAS.min, fontScale = 1) {
+  const g = fit(room, cardWidth, canvasHeight, margins(room, cardWidth, fontScale))
   return { ...g, canvas: canvasHeight, top: (canvasHeight - g.height) / 2 }
 }
 
@@ -90,6 +109,15 @@ const inside = (a: Box, b: Box) =>
   a.x >= b.x && a.y >= b.y && a.x + a.width <= b.x + b.width && a.y + a.height <= b.y + b.height
 
 const ORDER: WallSide[] = ['rear', 'right', 'front', 'left']
+
+type Size = { width: number; height: number }
+
+const grow = (box: Box, by: number): Box => ({
+  x: box.x - by,
+  y: box.y - by,
+  width: box.width + by * 2,
+  height: box.height + by * 2,
+})
 
 /**
  * The plan's labels, placed one at a time in order of importance so that none
@@ -105,6 +133,9 @@ export function planScene(room: CaptureRoom, cardWidth: number, canvasHeight = C
   const items: PlanItem[] = []
   const interior = { x: x0 + WALL / 2, y: y0 + WALL / 2, width: w - WALL, height: h - WALL }
   const free = (box: Box) => !items.some((other) => overlaps(box, other))
+  /** Free, and standing back from every reading and issue letter. */
+  const clear = (box: Box, by: number) =>
+    free(box) && !items.some((o) => (o.kind === 'reading' || o.kind === 'badge') && overlaps(grow(box, by), o))
 
   const walls = g.walls
     .map((line) => ({ ...line, side: line.side!, wall: room.walls[line.index] }))
@@ -119,8 +150,8 @@ export function planScene(room: CaptureRoom, cardWidth: number, canvasHeight = C
     const at = {
       rear: { x: middleX, y: y0 - off - pill.height },
       front: { x: middleX, y: y0 + h + off },
-      left: { x: Math.max(0, x0 - off - pill.width), y: middleY },
-      right: { x: Math.min(cardWidth - pill.width, x0 + w + off), y: middleY },
+      left: { x: Math.max(0, x0 - WALL / 2 - SIDE_GAP - pill.width), y: middleY },
+      right: { x: Math.min(cardWidth - pill.width, x0 + w + WALL / 2 + SIDE_GAP), y: middleY },
     }[side]
     items.push({ kind: 'pill', key: `pill-${wall.id}`, side, text, ...at, ...pill })
   }
@@ -150,7 +181,10 @@ export function planScene(room: CaptureRoom, cardWidth: number, canvasHeight = C
     }
     const numeral = measure('display').width <= interior.width - space.sm ? 'display' : 'regular'
     const box = measure(numeral)
-    areaBox = { x: x0 + (w - box.width) / 2, y: y0 + (h - box.height) / 2, ...box }
+    // Steps a little away from readings on the front or rear wall, so the lines by it still fit
+    const read = (side: WallSide) => Number(walls.some((l) => l.side === side && l.wall.readings.length))
+    const nudge = (read('rear') - read('front')) * space.xs
+    areaBox = { x: x0 + (w - box.width) / 2, y: y0 + (h - box.height) / 2 + nudge, ...box }
     items.push({ kind: 'area', key: 'area', text: area, numeral, ...areaBox })
   }
 
@@ -182,7 +216,7 @@ export function planScene(room: CaptureRoom, cardWidth: number, canvasHeight = C
   }
 
   /** The first free spot along a wall, working out from its middle. */
-  const along = (side: WallSide, box: { width: number; height: number }, rows: number) => {
+  const along = (side: WallSide, box: Size, rows: number) => {
     const flat = side === 'front' || side === 'rear'
     const reach = (flat ? w : h) / 2
     const step = flat ? box.height : box.width
@@ -220,16 +254,21 @@ export function planScene(room: CaptureRoom, cardWidth: number, canvasHeight = C
       .map((r, rank) => ({ ...r, rank, side, id: wall.id }))
   )
   readings.sort((a, b) => Number(a.rank > 0) - Number(b.rank > 0) || b.value - a.value)
-  const placeReading = ({ side, id, i, value, rank }: (typeof readings)[number]) => {
+
+  type Part = Size & { item: (at: Box) => PlanItem }
+  const readingPart = ({ side, id, i, value, rank }: (typeof readings)[number]): Part => {
     const highest = rank === 0
     const text = formatNumber(value)
     const d = Math.ceil((highest ? READING.top : READING.dot) * f)
-    const box = { width: Math.max(d, textWidth(text, type.overline.fontSize * f) + space.xs), height: d }
-    const spot = along(side, box, highest ? 6 : 2) ?? (highest ? onWall(side, box) : undefined)
-    if (spot) items.push({ kind: 'reading', key: `reading-${id}-${i}`, side, text, highest, ...spot })
+    return {
+      width: Math.max(d, textWidth(text, type.overline.fontSize * f) + space.xs),
+      height: d,
+      item: (at) => ({ kind: 'reading', key: `reading-${id}-${i}`, side, text, highest, ...at }),
+    }
   }
 
   const badge = Math.ceil(size.badge * f)
+  const badges = new Map<WallSide, Part>()
   for (const { side, wall } of walls) {
     const issues = wallIssues(room, wall)
     if (!issues.length) continue
@@ -238,17 +277,80 @@ export function planScene(room: CaptureRoom, cardWidth: number, canvasHeight = C
     const more = issues.length > 2 ? issues.length - 1 : 0
     const shown = more ? issues.slice(0, 1) : issues
     const long = shown.length * badge + (shown.length - 1) * space.xxs
-    const box = more
-      ? { width: badge + textWidth(`+${more}`, type.overline.fontSize * f), height: badge }
-      : flat
-        ? { width: long, height: badge }
-        : { width: badge, height: long }
-    const spot = along(side, box, 3) ?? onWall(side, box)
-    if (spot) items.push({ kind: 'badge', key: `badge-${wall.id}`, side, issues: shown, more, ...spot })
+    badges.set(side, {
+      ...(more
+        ? { width: badge + textWidth(`+${more}`, type.overline.fontSize * f), height: badge }
+        : flat
+          ? { width: long, height: badge }
+          : { width: badge, height: long }),
+      item: (at) => ({ kind: 'badge', key: `badge-${wall.id}`, side, issues: shown, more, ...at }),
+    })
   }
 
-  // Highest on each wall first; they come sorted that way
-  readings.forEach(placeReading)
+  /** A wall's marks as one evenly spaced line along it, centred where it can be. */
+  const together = (side: WallSide, parts: Part[], rows: number) => {
+    const flat = side === 'front' || side === 'rear'
+    const length = parts.reduce((sum, p) => sum + (flat ? p.width : p.height), space.sm * (parts.length - 1))
+    const depth = Math.max(...parts.map((p) => (flat ? p.height : p.width)))
+    const spot = along(side, flat ? { width: length, height: depth } : { width: depth, height: length }, rows)
+    if (!spot) return false
+    let start = flat ? spot.x : spot.y
+    for (const p of parts) {
+      const x = flat ? start : spot.x + (depth - p.width) / 2
+      const y = flat ? spot.y + (depth - p.height) / 2 : start
+      items.push(p.item({ x, y, width: p.width, height: p.height }))
+      start += (flat ? p.width : p.height) + space.sm
+    }
+    return true
+  }
+
+  const alone = (side: WallSide, part: Part, rows: number) => {
+    const spot = along(side, part, rows) ?? onWall(side, part)
+    if (spot) items.push(part.item({ ...part, ...spot }))
+    return !!spot
+  }
+
+  // First each wall's letter and highest reading, so that no wall goes without
+  const grouped = new Set<WallSide>()
+  const before = items.length
+  const every = walls.every(({ side }) => {
+    const top = readings.find((r) => r.side === side && r.rank === 0)
+    const mark = badges.get(side)
+    const parts = [top && readingPart(top), mark].filter((p): p is Part => !!p)
+    if (!parts.length) return true
+    if (together(side, parts, 3)) {
+      grouped.add(side)
+      return true
+    }
+    return !mark || alone(side, mark, 3)
+  })
+  // Too crowded to group: the letters go in first, each wherever it fits
+  if (!every) {
+    items.length = before
+    grouped.clear()
+    for (const [side, mark] of badges) alone(side, mark, 3)
+  }
+  for (const r of readings.filter((r) => r.rank === 0 && !grouped.has(r.side))) {
+    alone(r.side, readingPart(r), 6)
+  }
+  // Then as many of the other readings as the line will take
+  for (const { side } of walls) {
+    const [top, ...rest] = readings.filter((r) => r.side === side).map(readingPart)
+    if (!rest.length) continue
+    if (!grouped.has(side)) {
+      for (const part of rest) {
+        const spot = along(side, part, 2)
+        if (spot) items.push(part.item({ ...part, ...spot }))
+      }
+      continue
+    }
+    const mine = items.filter((i) => i.side === side && (i.kind === 'reading' || i.kind === 'badge'))
+    for (const item of mine) items.splice(items.indexOf(item), 1)
+    const mark = badges.get(side)
+    let count = rest.length
+    while (count && !together(side, [top, ...(mark ? [mark] : []), ...rest.slice(0, count)], 3)) count--
+    if (!count) items.push(...mine)
+  }
 
   const centred = (text: string, variant: { fontSize: number; lineHeight: number }, y: (height: number) => number) => {
     const wanted = textWidth(text, variant.fontSize * f, 0.56)
@@ -257,7 +359,7 @@ export function planScene(room: CaptureRoom, cardWidth: number, canvasHeight = C
     const least = Math.min(wanted, size.key)
     for (let width = Math.min(wanted, interior.width - space.sm); width >= least; width -= space.sm) {
       const box = { x: x0 + (w - width) / 2, y: y(height), width, height }
-      if (inside(box, interior) && free(box)) return box
+      if (inside(box, interior) && clear(box, space.xxs)) return box
     }
     return undefined
   }
@@ -277,12 +379,22 @@ export function planScene(room: CaptureRoom, cardWidth: number, canvasHeight = C
     const before = items.length
     const all = walls.every(({ side, wall }) => {
       const text = wall.label
-      const box = {
-        width: Math.min(size.illustration.width / 2, textWidth(text, type.overline.fontSize * f, 0.72) + space.xs),
-        height: Math.ceil(type.overline.lineHeight * f),
-      }
-      const spot = along(side, box, 4)
-      if (spot) items.push({ kind: 'wallName', key: `wallName-${wall.id}`, side, text, ...spot })
+      const flat = side === 'front' || side === 'rear'
+      const long = Math.min(size.illustration.width / 2, textWidth(text, type.overline.fontSize * f, 0.72) + space.xs)
+      const thick = Math.ceil(type.overline.lineHeight * f)
+      const box = flat ? { width: long, height: thick } : { width: thick, height: long }
+      const depth = WALL / 2 + space.xs
+      const inset = WALL / 2 + space.xxs
+      const x = side === 'left' ? x0 + inset : x0 + w - inset - box.width
+      const y = side === 'rear' ? y0 + depth : y0 + h - depth - box.height
+      // Centred on its wall; if the marks are there, at the wall's left or top end
+      const spot = [
+        { x: flat ? x0 + (w - box.width) / 2 : x, y: flat ? y : y0 + (h - box.height) / 2 },
+        { x: flat ? x0 + inset : x, y: flat ? y : y0 + inset },
+      ]
+        .map((at) => ({ ...at, ...box }))
+        .find((at) => inside(at, interior) && clear(at, space.sm))
+      if (spot) items.push({ kind: 'wallName', key: `wallName-${wall.id}`, side, text, upright: !flat, ...spot })
       return !!spot
     })
     // All of them or none: a room with only some walls named reads as a mistake
