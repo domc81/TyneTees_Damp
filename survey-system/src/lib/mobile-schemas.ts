@@ -23,6 +23,7 @@ const reading = obj({
   value: num,
   location: z.string().nullish(),
   depth_mm: num.nullish(),
+  source: z.literal('ai').optional(),
   passthrough: bag.optional(),
 })
 
@@ -42,7 +43,7 @@ const wall = obj({
 
 const findings = z.record(z.union([scalar, z.array(z.string())])).optional()
 
-const room = obj({
+export const roomSchema = obj({
   id: z.string().uuid(),
   name: z.string(),
   room_type: z.string().optional(),
@@ -53,6 +54,7 @@ const room = obj({
   issues: z.array(issue),
   findings: obj({ damp: findings, condensation: findings, timber_decay: findings, woodworm: findings }),
   work: z.record(workItem),
+  ai: bag.optional(),
   notes: z.string().optional(),
   raw_notes: z.string().optional(),
   passthrough: bag.optional(),
@@ -67,6 +69,8 @@ const external = obj({
   notes: z.string().nullish(),
 })
 
+export const propertyWorksSchema = z.record(workItem)
+
 export const captureSchema = obj({
   version: z.literal(2),
   site: obj({
@@ -79,7 +83,7 @@ export const captureSchema = obj({
     flat_floor_number: z.string().optional(),
   }),
   external,
-  rooms: z.array(room).superRefine((rooms, ctx) => {
+  rooms: z.array(roomSchema).superRefine((rooms, ctx) => {
     const seen = new Set<string>()
     rooms.forEach((r, i) => {
       const id = String(r.id).toLowerCase()
@@ -89,7 +93,7 @@ export const captureSchema = obj({
       seen.add(id)
     })
   }),
-  property_works: z.record(workItem),
+  property_works: propertyWorksSchema,
   proposal_items: z.array(z.string()),
   limitations: z.array(z.string()),
   comments: z.string().optional(),

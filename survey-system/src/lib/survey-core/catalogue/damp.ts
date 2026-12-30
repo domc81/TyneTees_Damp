@@ -45,6 +45,7 @@ const items: WorkItem[] = [
       },
       {
         field: 'dpc_wall_thickness_m',
+        max: 2,
         label: 'Wall thickness',
         unit: 'm',
         kind: 'number',
@@ -84,6 +85,7 @@ const items: WorkItem[] = [
       { field: 'overtape_length', label: 'Overtape length', unit: 'm', kind: 'number' },
       {
         field: 'overtape_height',
+        max: 10,
         label: 'Overtape height',
         unit: 'm',
         kind: 'number',

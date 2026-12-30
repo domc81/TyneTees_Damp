@@ -78,6 +78,7 @@ export interface CaptureReading {
   value: number // % WME
   location?: string
   depth_mm?: number
+  source?: 'ai' // taken from an accepted suggestion
   passthrough?: ReadingPassthrough
 }
 
@@ -117,6 +118,8 @@ export interface CaptureRoom {
   issues: IssueType[]
   findings: Partial<Record<IssueType, IssueFindings>> // observation fields only
   work: Record<string, WorkItemState> // room-level work items keyed by catalogue id
+  /** Accepted findings and wall marks: `finding:<issue>.<field>` -> value, `wall:<wallId>:<issue>` -> true. */
+  ai?: Record<string, JsonValue>
   notes?: string // <-> SurveyRoomRow.findings
   raw_notes?: string // <-> SurveyRoomRow.surveyor_notes
   passthrough?: RoomPassthrough

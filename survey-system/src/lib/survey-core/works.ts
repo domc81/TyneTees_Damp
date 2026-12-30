@@ -7,7 +7,7 @@ import type { WorkField, WorkItem } from './catalogue/types'
 import { applyDerivations, derivedValue } from './derive'
 import { wallIssues } from './rooms'
 import type { DuctingComponent, JoistEntry } from '../../types/survey-wizard.types'
-import type { CaptureRoom, CaptureV2, FieldValue, WorkItemState } from './types'
+import type { CaptureRoom, CaptureV2, FieldValue, ValueSource, WorkItemState } from './types'
 import { clone, hasContent, stable } from './util'
 
 export type FieldState = 'calculated' | 'suggested' | 'accepted' | 'changed' | 'answered' | 'empty'
@@ -17,6 +17,7 @@ export interface FieldView {
   state: FieldState
   value?: FieldValue
   derived?: FieldValue
+  ai?: true // the shown value came from an accepted suggestion
 }
 
 export interface ItemView {
@@ -52,10 +53,11 @@ function fieldView(scope: Scope, item: WorkItem, field: WorkField, state?: WorkI
   const source = state?.source[field.field]
   if (source === 'calculated' || source === 'suggested') return { field, state: source, value }
   const derived = isActive(scope, item) ? derivedValue(scope, item, field) : undefined
-  if (derived === undefined) return { field, state: 'answered', value }
+  const ai = source === 'ai' ? { ai: true as const } : {}
+  if (derived === undefined) return { field, state: 'answered', value, ...ai }
   return stable(derived) === stable(value)
-    ? { field, state: 'accepted', value }
-    : { field, state: 'changed', value, derived }
+    ? { field, state: 'accepted', value, ...ai }
+    : { field, state: 'changed', value, derived, ...ai }
 }
 
 function itemView(scope: Scope, item: WorkItem): ItemView {
@@ -136,9 +138,13 @@ export function setItemWalls(capture: CaptureV2, ref: ItemRef, wallIds: string[]
 
 export function setWorkValue(capture: CaptureV2, ref: FieldRef, value: FieldValue | undefined): CaptureV2 {
   if (value === undefined) return restoreValue(capture, ref)
+  return setSourcedValue(capture, ref, value, 'surveyor')
+}
+
+export function setSourcedValue(capture: CaptureV2, ref: FieldRef, value: FieldValue, source: ValueSource): CaptureV2 {
   return edit(capture, ref, (state) => {
     state.values[ref.field] = clone(value)
-    state.source[ref.field] = 'surveyor'
+    state.source[ref.field] = source
   })
 }
 

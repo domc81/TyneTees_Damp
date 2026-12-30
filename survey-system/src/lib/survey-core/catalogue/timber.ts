@@ -117,6 +117,7 @@ const items: WorkItem[] = [
       { field: 'overtape_length', label: 'Overtape length', unit: 'm', kind: 'number' },
       {
         field: 'overtape_height',
+        max: 10,
         label: 'Overtape height',
         unit: 'm',
         kind: 'number',

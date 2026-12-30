@@ -77,6 +77,7 @@ export interface WorkField {
   unsupportedOptions?: UnsupportedOption[]
   required?: boolean // required while the item is on and the field is shown
   min?: number
+  max?: number // physical limit; see fieldRange for the default
   derive?: DeriveRule
   showWhen?: ShowWhen
   /** The mapping prices this even when its showWhen question was never answered yes, so
@@ -128,6 +129,7 @@ export interface FindingField {
   options?: FieldOption[]
   unsupportedOptions?: UnsupportedOption[]
   unit?: string
+  max?: number
   required?: boolean
   showWhen?: ShowWhen
   help?: string

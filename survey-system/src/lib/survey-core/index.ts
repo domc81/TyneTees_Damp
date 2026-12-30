@@ -9,3 +9,4 @@ export { addWall, planGeometry, removeWall, restoreSide, setRoomShape, updateWal
 export * from './options'
 export * from './works'
 export * from './proposal-items'
+export * from './proposals'
