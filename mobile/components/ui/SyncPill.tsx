@@ -120,7 +120,7 @@ export function SyncPill({ state, waiting, onPress, testID = 'sync-pill' }: Sync
       )}
       {/* Wraps instead of truncating on narrow phones and large font sizes */}
       <Text
-        variant={quiet ? 'caption' : 'label'}
+        variant="caption"
         color={quiet ? 'inkSubtle' : 'ink'}
         style={[styles.text, quiet ? null : { color: skin.ink }]}
       >

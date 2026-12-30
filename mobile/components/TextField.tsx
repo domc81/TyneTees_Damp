@@ -70,7 +70,7 @@ export function TextField(props: TextFieldProps) {
           }}
           style={[
             styles.input,
-            { fontSize: type.body.fontSize, color: colors.ink, paddingHorizontal: Leading ? space.md : inset },
+            { fontFamily: type.body.fontFamily, fontSize: type.body.fontSize, color: colors.ink, paddingHorizontal: Leading ? space.md : inset },
             rest.multiline && { paddingVertical: space.md },
             style,
           ]}

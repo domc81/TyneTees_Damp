@@ -165,6 +165,7 @@ function Voice({ surveyId, target, testID }: { surveyId: string; target: VoiceTa
           </View>
           <Button
             label="Finish"
+            variant="outline"
             icon={Square}
             size={48}
             onPress={() => guard(stop())}

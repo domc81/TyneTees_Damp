@@ -20,9 +20,9 @@ import {
   type NativeScrollEvent,
   type NativeSyntheticEvent,
 } from 'react-native'
-import Animated, { useAnimatedStyle, useSharedValue, withTiming, type SharedValue } from 'react-native-reanimated'
+import Animated, { useAnimatedStyle, useSharedValue, type SharedValue } from 'react-native-reanimated'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import { alpha, useTheme } from '@/theme'
+import { alpha, useMotion, useTheme } from '@/theme'
 import { GradientFill } from './GradientFill'
 import { LargeTitle } from './LargeTitle'
 import { Rise } from './Rise'
@@ -110,7 +110,8 @@ function HeaderTitle({ title, opacity }: { title: string; opacity: SharedValue<n
 export function Screen(props: ScreenProps) {
   const { title, subtitle, eyebrow, scroll = true, refreshing = false, onRefresh } = props
   const { footer, headerRight, children, testID, steps, status, headerStatus, titleContent, scrollRef } = props
-  const { colors, space, gap, size, motion, elevation } = useTheme()
+  const { colors, space, gap, size, elevation } = useTheme()
+  const motion = useMotion()
   const insets = useSafeAreaInsets()
   const navigation = useOptionalNavigation()
   const registerToastInset = useContext(ToastInsetContext)
@@ -163,7 +164,7 @@ export function Screen(props: ScreenProps) {
     if (next === collapsed.current) return
     collapsed.current = next
     setCollapsed(next)
-    headerOpacity.set(withTiming(next ? 1 : 0, { duration: motion.duration.base }))
+    headerOpacity.set(motion.fade(next ? 1 : 0, motion.duration.base))
   }
 
   const hairline = useAnimatedStyle(() => ({ opacity: headerOpacity.get() }))

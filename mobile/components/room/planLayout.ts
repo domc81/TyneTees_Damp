@@ -353,7 +353,7 @@ export function planScene(room: CaptureRoom, cardWidth: number, canvasHeight = C
   }
 
   const centred = (text: string, variant: { fontSize: number; lineHeight: number }, y: (height: number) => number) => {
-    const wanted = textWidth(text, variant.fontSize * f, 0.56)
+    const wanted = textWidth(text, variant.fontSize * f, 0.64)
     const height = Math.ceil(variant.lineHeight * f)
     // Ellipsised to what is free, but a name cut to a few letters says nothing
     const least = Math.min(wanted, size.key)

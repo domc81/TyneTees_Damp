@@ -44,7 +44,7 @@ export default function AllSurveys() {
         hideLabel
         icon={Search}
         clearable
-        placeholder="Name, address, postcode or number"
+        placeholder="Name, address or number"
         value={query}
         onChangeText={setQuery}
         autoCorrect={false}
