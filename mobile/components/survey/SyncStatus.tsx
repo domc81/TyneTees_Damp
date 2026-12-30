@@ -40,7 +40,7 @@ export function SyncStatus({ compact }: { compact?: boolean }) {
           />
         }
       >
-        <Text color="inkMuted">{syncText('attention', blocked.length)}</Text>
+        {blocked.length > 1 ? <Text color="inkMuted">{syncText('attention', blocked.length)}</Text> : null}
         {blocked.map(({ surveyId, reason }) => {
           const job = jobs.find((j) => j.id === surveyId)
           return (

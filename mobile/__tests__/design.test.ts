@@ -1,6 +1,8 @@
 // Colours, type sizes and spring settings belong in theme/, so a change lands everywhere.
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { palette } from '@/theme/colors'
+import { elevationFor } from '@/theme/tokens'
 
 const root = join(__dirname, '..')
 
@@ -35,4 +37,14 @@ it('has no design literals outside theme/', () => {
     offences(readFileSync(join(root, file), 'utf8')).map((what) => `${file}: ${what}`)
   )
   expect(found).toEqual([])
+})
+
+// Android blanks a clipped view whose border width disappears when the phone changes theme
+it('sets the same border keys in both schemes at every elevation', () => {
+  const borders = (scheme: 'light' | 'dark') =>
+    Object.entries(elevationFor(scheme, palette[scheme])).map(([level, style]) => [
+      level,
+      Object.keys(style).filter((k) => k.startsWith('border')).sort(),
+    ])
+  expect(borders('light')).toEqual(borders('dark'))
 })

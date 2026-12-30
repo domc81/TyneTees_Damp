@@ -118,17 +118,24 @@ export const size = {
 export type Elevation = Record<'flat' | 'raised' | 'floating' | 'overlay' | 'bar' | 'primary' | 'thumb', ViewStyle>
 
 // Light comes from above. Dark separates by surface value and a hairline edge.
+// Both schemes set the same border keys: Android turns a border width that disappears into
+// NaN, and a view that clips then hides everything inside it.
 export const elevationFor = (scheme: Scheme, colors: Colors): Elevation => {
   const edge: ViewStyle = { borderWidth: size.hairline, borderColor: colors.hairline }
+  const noEdge: ViewStyle = { borderWidth: 0, borderColor: 'transparent' }
   const inset = `inset 0px 1px 0px ${colors.topHighlight}`
   const thumb: ViewStyle = { boxShadow: '0px 1px 3px rgba(0,0,0,0.2)' }
   if (scheme === 'light') {
     return {
       flat: {},
       raised: { ...edge, boxShadow: '0px 1px 2px rgba(11,21,36,0.06)' },
-      floating: { boxShadow: '0px 6px 16px rgba(11,21,36,0.10), 0px 1px 3px rgba(11,21,36,0.06)' },
-      overlay: { boxShadow: '0px -8px 40px rgba(11,21,36,0.18)' },
-      bar: { boxShadow: '0px -6px 16px rgba(11,21,36,0.10), 0px -1px 3px rgba(11,21,36,0.06)' },
+      floating: { ...noEdge, boxShadow: '0px 6px 16px rgba(11,21,36,0.10), 0px 1px 3px rgba(11,21,36,0.06)' },
+      overlay: { ...noEdge, boxShadow: '0px -8px 40px rgba(11,21,36,0.18)' },
+      bar: {
+        borderTopWidth: 0,
+        borderTopColor: 'transparent',
+        boxShadow: '0px -6px 16px rgba(11,21,36,0.10), 0px -1px 3px rgba(11,21,36,0.06)',
+      },
       primary: { boxShadow: `${inset}, 0px 4px 12px rgba(10,114,194,0.28)` },
       thumb,
     }
