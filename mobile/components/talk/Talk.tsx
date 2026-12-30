@@ -72,6 +72,8 @@ function useTalkController(surveyId: string, roomId: string | undefined) {
     setBlocked(undefined)
     setBefore(ids())
     haptics.commit()
+    // A recording nothing was heard in is replaced, so it cannot hold up submitting
+    if (api.current.phase === 'empty') guard(api.current.discard())
     const result = await api.current.start().catch(() => 'failed' as const)
     mine.started = true
     if (result !== 'ok') {

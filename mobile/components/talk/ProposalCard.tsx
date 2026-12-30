@@ -30,6 +30,8 @@ export function ProposalCard({
   const { proposal, text } = item
   const { colors, radius, space, size, level } = useTheme()
   const walls = 'wallId' in proposal ? [proposal.wallId] : 'wallIds' in proposal ? (proposal.wallIds ?? []) : []
+  // A note is the surveyor's own words: the quote is the whole of it
+  const note = proposal.kind === 'note'
   const onPlan = !!room && walls.some((id) => room.walls.some((w) => w.id === id))
 
   return (
@@ -43,20 +45,22 @@ export function ProposalCard({
         style={{ width: space.xs, backgroundColor: text.issue ? colors.tone[text.issue].solid : colors.accent }}
       />
       <View style={[styles.grow, { padding: space.lg, gap: space.md }]}>
-        <View style={[styles.row, { gap: space.sm, flexWrap: 'wrap' }]}>
-          <View style={[styles.row, styles.grow, { gap: space.sm }]}>
-            {text.issue ? <IssueBadge issue={text.issue} /> : null}
-            <Text variant="overline" color="inkMuted" style={styles.shrink}>
-              {text.overline}
-            </Text>
+        {note ? null : (
+          <View style={[styles.row, { gap: space.sm, flexWrap: 'wrap' }]}>
+            <View style={[styles.row, styles.grow, { gap: space.sm }]}>
+              {text.issue ? <IssueBadge issue={text.issue} /> : null}
+              <Text variant="overline" color="inkMuted" style={styles.shrink}>
+                {text.overline}
+              </Text>
+            </View>
+            <StatusChip label="Suggested" icon={Sparkles} tone="accent" />
           </View>
-          <StatusChip label="Suggested" icon={Sparkles} tone="accent" />
-        </View>
+        )}
         <View style={[styles.row, { gap: space.md }]}>
           <View style={[styles.grow, { gap: space.xs }]}>
             <Text variant="heading">{text.title}</Text>
             {text.value ? <Numeral value={text.value.value} unit={text.value.unit} roll={false} /> : null}
-            {text.detail ? (
+            {text.detail && !note ? (
               <Text variant="label" color="inkMuted">
                 {text.detail}
               </Text>

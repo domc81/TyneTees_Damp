@@ -1,8 +1,8 @@
 // The action bar grown upwards: listening, working it out, or why nothing has come yet.
 import { Clock, MicOff, Sparkles, TriangleAlert, X, type LucideIcon } from 'lucide-react-native'
-import { useEffect, type ReactNode } from 'react'
-import { Alert, Linking, StyleSheet, View, useWindowDimensions } from 'react-native'
-import Animated, { FadeIn, FadeInDown, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+import type { ReactNode } from 'react'
+import { Alert, Linking, StyleSheet, View } from 'react-native'
+import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { Button, IconButton, Numeral, Text } from '@/components/ui'
 import { useMotion, useTheme } from '@/theme'
@@ -10,8 +10,6 @@ import { LevelMeter } from './LevelMeter'
 import { useTalkScreen } from './Talk'
 
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
-
-const DIM = 0.5
 
 export function TalkTray() {
   const talk = useTalkScreen()
@@ -52,21 +50,33 @@ export function TalkTray() {
     )
   }
 
-  const failed = phase === 'failed'
+  if (phase === 'empty') {
+    // Sending the same silence again would hear nothing again, so closing clears it
+    return (
+      <Surface testID="talk-empty">
+        <Message
+          icon={MicOff}
+          title="Nothing was heard"
+          text="Hold the phone closer and talk again."
+          alert
+          onClose={() => guard(talk.discard())}
+        />
+      </Surface>
+    )
+  }
+
   // A recording that may hold something is only thrown away on a second yes
   const remove = () =>
-    failed
-      ? Alert.alert('Remove this recording?', 'What you said in it will be lost.', [
-          { text: 'Keep it', style: 'cancel' },
-          { text: 'Remove', style: 'destructive', onPress: () => guard(talk.discard()) },
-        ])
-      : guard(talk.discard())
+    Alert.alert('Remove this recording?', 'What you said in it will be lost.', [
+      { text: 'Keep it', style: 'cancel' },
+      { text: 'Remove', style: 'destructive', onPress: () => guard(talk.discard()) },
+    ])
   return (
-    <Surface testID={`talk-${phase}`}>
+    <Surface testID="talk-failed">
       <Message
-        icon={failed ? TriangleAlert : MicOff}
-        warn={failed}
-        text={failed ? 'That recording could not be sent. It is still on this phone.' : 'Nothing was heard.'}
+        icon={TriangleAlert}
+        warn
+        text="That recording could not be sent. It is still on this phone."
         alert
         onClose={dismissTray}
       />
@@ -82,7 +92,7 @@ function Listening() {
   const { seconds, level, held, finish, cancel } = useTalkScreen()
   const { space, size } = useTheme()
   return (
-    <Surface testID="talk-listening" dim minHeight={size.meter.tray}>
+    <Surface testID="talk-listening" minHeight={size.meter.tray}>
       <LevelMeter level={level} />
       <View style={[styles.centre, { gap: space.xs }]}>
         <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
@@ -107,12 +117,10 @@ function Listening() {
 
 function Surface({
   children,
-  dim,
   minHeight,
   testID,
 }: {
   children: ReactNode
-  dim?: boolean
   minHeight?: number
   testID?: string
 }) {
@@ -143,30 +151,8 @@ function Surface({
         backgroundColor: colors.surface3,
       }}
     >
-      {dim ? <Dim /> : null}
       {children}
     </Animated.View>
-  )
-}
-
-/** The page behind steps back a little while the microphone is on. */
-function Dim() {
-  const { colors } = useTheme()
-  const motion = useMotion()
-  const { height } = useWindowDimensions()
-  const opacity = useSharedValue(0)
-  useEffect(() => {
-    opacity.set(motion.fade(DIM, motion.duration.base))
-  }, [motion, opacity])
-  const style = useAnimatedStyle(() => ({ opacity: opacity.get() }))
-  return (
-    <Animated.View
-      collapsable={false}
-      pointerEvents="none"
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
-      style={[styles.dim, { height, backgroundColor: colors.backdrop }, style]}
-    />
   )
 }
 
@@ -217,6 +203,4 @@ const styles = StyleSheet.create({
   centre: { alignItems: 'center', justifyContent: 'center' },
   grow: { flex: 1 },
   text: { textAlign: 'center' },
-  // Far past both sides, so a wide window is covered too
-  dim: { position: 'absolute', bottom: '100%', left: -1000, right: -1000 },
 })

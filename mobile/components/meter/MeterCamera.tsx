@@ -1,6 +1,7 @@
 // Photograph the display, check the figure, then use it. Nothing is written from here
 // until the surveyor says the figure is right.
 import type { CameraView } from 'expo-camera'
+import { StatusBar } from 'expo-status-bar'
 import { Flashlight, FlashlightOff, TriangleAlert, X } from 'lucide-react-native'
 import { useEffect, useRef, useState } from 'react'
 import {
@@ -59,6 +60,7 @@ export function MeterCamera(props: MeterCameraProps) {
       onRequestClose={props.onClose}
       supportedOrientations={['portrait', 'landscape']}
     >
+      <StatusBar style="light" />
       <View testID="meter" style={[styles.fill, { backgroundColor: colors.camera }]}>
         <Finder {...props} />
       </View>
@@ -410,14 +412,13 @@ function Result({
                 Is this right?
               </Text>
             </View>
-            {outcome.certain ? null : (
-              <View style={[styles.row, { gap: space.sm }]}>
-                <TriangleAlert size={size.icon.md} color={colors.tone.amber.solid} />
-                <Text variant="label" color="amber" style={styles.shrink}>
-                  Not certain. Check it against the display.
-                </Text>
-              </View>
-            )}
+            {/* The reader can be sure and still be wrong, so the check is always asked for */}
+            <View style={[styles.row, { gap: space.sm }]}>
+              {outcome.certain ? null : <TriangleAlert size={size.icon.md} color={colors.tone.amber.solid} />}
+              <Text variant="label" color={outcome.certain ? 'inkMuted' : 'amber'} style={styles.shrink}>
+                {outcome.certain ? 'Check it against the display.' : 'Not certain. Check it against the display.'}
+              </Text>
+            </View>
             <Button
               label={`Yes, use ${formatNumber(outcome.value)}${unit}`}
               onPress={() => onUse(outcome.value)}
