@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Pressable, View } from 'react-native'
-import { haptics, NumberPad, Text } from '@/components/ui'
+import { haptics, NumberPad, Numeral, Text } from '@/components/ui'
 import { useTheme } from '@/theme'
 import { formatNumber } from './format'
 
@@ -20,7 +20,7 @@ export type NumberFieldProps = {
 export function NumberField(props: NumberFieldProps) {
   const { label, unit, value, onChange, decimals = 2, min, max, placeholder = '–', signed } = props
   const testID = props.testID ?? 'numberfield'
-  const { colors, radius, space, size } = useTheme()
+  const { scheme, colors, radius, space, size } = useTheme()
   const [open, setOpen] = useState(false)
   const set = value !== undefined && Number.isFinite(value)
   return (
@@ -33,25 +33,34 @@ export function NumberField(props: NumberFieldProps) {
           haptics.tap()
           setOpen(true)
         }}
-        style={({ pressed }) => ({
-          minHeight: size.key,
-          borderRadius: radius.lg,
-          paddingHorizontal: space.lg,
-          paddingVertical: space.sm,
-          backgroundColor: pressed ? colors.accentSoft : colors.sunken,
-        })}
+        style={{ gap: space.sm }}
       >
-        <Text variant="caption" color="inkMuted">
-          {label}
-        </Text>
-        <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: space.xs }}>
-          <Text variant="numeral" color={set ? 'ink' : 'inkMuted'}>
-            {set ? formatNumber(value) : placeholder}
-          </Text>
-          <Text variant="label" color="inkMuted">
-            {unit}
-          </Text>
-        </View>
+        {({ pressed }) => (
+          <>
+            <Text variant="label" color="inkMuted">
+              {label}
+            </Text>
+            <View
+              collapsable={false}
+              style={{
+                minHeight: size.target,
+                justifyContent: 'center',
+                borderRadius: radius.md,
+                borderWidth: size.hairline,
+                borderColor: pressed ? colors.accent : colors.border,
+                paddingHorizontal: space.lg,
+                paddingVertical: space.sm,
+                backgroundColor: pressed ? colors.accentSoft : scheme === 'dark' ? colors.sunken : colors.surface,
+              }}
+            >
+              <Numeral
+                value={set ? formatNumber(value) : placeholder}
+                unit={unit}
+                color={set ? 'ink' : 'inkMuted'}
+              />
+            </View>
+          </>
+        )}
       </Pressable>
       <NumberPad
         visible={open}

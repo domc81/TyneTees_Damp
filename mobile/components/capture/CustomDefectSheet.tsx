@@ -1,9 +1,8 @@
 import { CUSTOM_DEFECT_LOCATIONS, DEFECT_URGENCIES, type CaptureV2 } from '@core'
 import { useEffect, useRef } from 'react'
-import { TextInput } from 'react-native'
 import { Button, ChipGroup, Sheet, useToast } from '@/components/ui'
 import { usePhotos, useVoice } from '@/lib/app'
-import { useTheme } from '@/theme'
+import { TextField } from '@/components/TextField'
 import { Field } from './Field'
 import { NotesField } from './NotesField'
 import { PhotoStrip } from './PhotoStrip'
@@ -98,9 +97,14 @@ export function CustomDefectSheet({ surveyId, defectId, defect, visible, onClose
       testID="custom-defect"
       footer={<Button label="Done" onPress={close} testID="custom-defect-done" />}
     >
-      <Field label="What is it?">
-        <Input label="What is it?" placeholder="Damaged coping stones" draft={title} testID="custom-title" />
-      </Field>
+      <TextField
+        label="What is it?"
+        placeholder="Damaged coping stones"
+        testID="custom-title"
+        value={title.text}
+        onChangeText={title.setText}
+        onBlur={title.flush}
+      />
       <Field label="Where?">
         <ChipGroup
           testID="custom-location"
@@ -117,9 +121,14 @@ export function CustomDefectSheet({ surveyId, defectId, defect, visible, onClose
           onChange={(urgency) => upsert({ urgency })}
         />
       </Field>
-      <Field label="What should be done?">
-        <Input label="What should be done?" placeholder="Rebed the stones" draft={action} testID="custom-action" />
-      </Field>
+      <TextField
+        label="What should be done?"
+        placeholder="Rebed the stones"
+        testID="custom-action"
+        value={action.text}
+        onChangeText={action.setText}
+        onBlur={action.flush}
+      />
       <NotesField
         label="Notes"
         placeholder="Type or talk"
@@ -141,40 +150,5 @@ export function CustomDefectSheet({ surveyId, defectId, defect, visible, onClose
       />
       <Button label="Delete this defect" variant="danger" size={48} onPress={remove} testID="custom-delete" />
     </Sheet>
-  )
-}
-
-function Input({
-  label,
-  placeholder,
-  draft,
-  testID,
-}: {
-  label: string
-  placeholder: string
-  draft: ReturnType<typeof useDraft>
-  testID: string
-}) {
-  const { colors, radius, space, size, type, fontScale } = useTheme()
-  return (
-    <TextInput
-      testID={testID}
-      accessibilityLabel={label}
-      placeholder={placeholder}
-      placeholderTextColor={colors.inkMuted}
-      selectionColor={colors.accent}
-      maxFontSizeMultiplier={fontScale.body}
-      value={draft.text}
-      onChangeText={draft.setText}
-      onBlur={draft.flush}
-      style={{
-        fontSize: type.body.fontSize,
-        minHeight: size.target,
-        borderRadius: radius.md,
-        paddingHorizontal: space.lg,
-        color: colors.ink,
-        backgroundColor: colors.sunken,
-      }}
-    />
   )
 }

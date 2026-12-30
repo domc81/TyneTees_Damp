@@ -3,14 +3,17 @@ import { router } from 'expo-router'
 import { ChevronRight, Plus } from 'lucide-react-native'
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
-import { issueInfo, floorLabel, sizeText } from '@/components/room/model'
+import { floorLabel, formatNumber, issueInfo, sizeText } from '@/components/room/model'
 import { RoomPlan } from '@/components/room/RoomPlan'
 import { AddRoomSheet } from '@/components/room/RoomSheets'
-import { SyncStatus } from '@/components/survey/SyncStatus'
-import { Button, Card, Screen, SkeletonCard, Text } from '@/components/ui'
+import { stageFrame } from '@/components/stages/stageFrame'
+import { Button, Card, EmptyState, IssueBadge, Numeral, PressableScale, Screen, SkeletonCard, Text } from '@/components/ui'
 import { useSurvey } from '@/lib/app'
 import type { Stage } from '@/lib/stages'
 import { useTheme } from '@/theme'
+
+/** More shadows than this on one screen slow a phone down; the rest get the edge alone. */
+const SHADOWED = 5
 
 function leftText(room: CaptureRoom, stage: Stage | undefined): string {
   const mine = stage?.outstanding.filter((c) => c.roomId === room.id) ?? []
@@ -26,61 +29,98 @@ export function Rooms({ id }: { id: string }) {
   const [adding, setAdding] = useState(false)
   const stage = stages.find((s) => s.id === 'rooms')
   const open = (roomId: string) => router.push({ pathname: '/survey/[id]/room/[roomId]', params: { id, roomId } })
+  const rooms = capture?.rooms ?? []
 
   return (
     <Screen
       title="Rooms"
-      footer={capture ? <Button label="Add a room" icon={Plus} onPress={() => setAdding(true)} testID="add-room-open" /> : null}
+      {...stageFrame(stages, 'rooms')}
+      footer={
+        !capture ? null : rooms.length ? (
+          <Button
+            label="Next: Whole property"
+            testID="next-whole"
+            onPress={() => router.push({ pathname: '/survey/[id]/[stage]', params: { id, stage: 'whole' } })}
+          />
+        ) : (
+          <Button label="Add a room" icon={Plus} onPress={() => setAdding(true)} testID="add-room-open" />
+        )
+      }
     >
-      <SyncStatus />
       {!capture ? (
         loading ? <SkeletonCard /> : <Text color="inkMuted">This survey is not on this phone yet.</Text>
-      ) : !capture.rooms.length ? (
-        <Text color="inkMuted">Add the first room you want to look at.</Text>
+      ) : !rooms.length ? (
+        <EmptyState variant="clear" icon={Plus} title="Add the first room you want to look at." />
       ) : (
-        capture.rooms.map((room) => {
-          const facts = `${floorLabel(room.floor_level)} · ${sizeText(room)}`
-          const left = leftText(room, stage)
-          return (
-            <Card
-              key={room.id}
-              testID={`room-card-${room.id}`}
-              onPress={() => open(room.id)}
-              accessibilityLabel={[room.name, facts, ...room.issues.map((i) => issueInfo(i).label), left].join(', ')}
-            >
-              <View style={[styles.row, { gap: space.lg }]}>
-                <RoomPlan room={room} thumbnail />
-                <View style={[styles.grow, { gap: space.xs }]}>
-                  <Text variant="heading">{room.name}</Text>
-                  <Text variant="label" color="inkMuted">
-                    {facts}
-                  </Text>
-                  {room.issues.length ? (
-                    <View style={[styles.wrap, { columnGap: space.md, rowGap: space.xxs }]}>
-                      {room.issues.map((issue) => (
-                        <View key={issue} style={[styles.row, { gap: space.xs }]}>
-                          <View
-                            style={{
-                              width: space.sm,
-                              height: space.sm,
-                              borderRadius: radius.pill,
-                              backgroundColor: colors.tone[issue].solid,
-                            }}
-                          />
-                          <Text variant="caption">{issueInfo(issue).label}</Text>
-                        </View>
-                      ))}
+        <>
+          {rooms.map((room, i) => {
+            const facts = `${floorLabel(room.floor_level)} · ${sizeText(room)}`
+            const left = leftText(room, stage)
+            const { length_m, width_m } = room.shape
+            const area = length_m && width_m ? formatNumber(length_m * width_m) : undefined
+            return (
+              <Card
+                key={room.id}
+                testID={`room-card-${room.id}`}
+                onPress={() => open(room.id)}
+                accessibilityLabel={[room.name, facts, ...room.issues.map((x) => issueInfo(x).label), left].join(', ')}
+                style={i >= SHADOWED ? { boxShadow: 'none' } : undefined}
+              >
+                <View style={[styles.row, { gap: space.md }]}>
+                  <RoomPlan room={room} thumbnail />
+                  <View style={[styles.grow, { gap: space.xs }]}>
+                    <View style={[styles.wrap, styles.spread, { columnGap: space.sm }]}>
+                      <Text variant="heading" style={styles.shrink}>
+                        {room.name}
+                      </Text>
+                      {area ? <Numeral value={area} unit="m²" size="small" roll={false} /> : null}
                     </View>
-                  ) : null}
-                  <Text variant="caption" color="inkMuted">
-                    {left}
-                  </Text>
+                    <Text variant="label" color="inkMuted">
+                      {facts}
+                    </Text>
+                    {room.issues.length ? (
+                      <View style={[styles.wrap, { gap: space.xs }]}>
+                        {room.issues.map((issue) => (
+                          <IssueBadge key={issue} issue={issue} />
+                        ))}
+                      </View>
+                    ) : null}
+                    <Text variant="caption" color="inkMuted">
+                      {left}
+                    </Text>
+                  </View>
+                  <ChevronRight size={size.icon.chevron} color={colors.chevron} />
                 </View>
-                <ChevronRight size={size.icon.md} color={colors.inkMuted} />
-              </View>
-            </Card>
-          )
-        })
+              </Card>
+            )
+          })}
+          <PressableScale
+            testID="add-room-open"
+            accessibilityRole="button"
+            accessibilityLabel="Add a room"
+            kind="card"
+            haptic="tap"
+            onPress={() => setAdding(true)}
+            style={(pressed) => [
+              styles.row,
+              styles.centre,
+              {
+                minHeight: size.row,
+                gap: space.sm,
+                borderRadius: radius.card,
+                borderWidth: size.border,
+                borderStyle: 'dashed',
+                borderColor: colors.accent,
+                backgroundColor: pressed ? colors.sunken : colors.accentSoft,
+              },
+            ]}
+          >
+            <Plus size={size.icon.md} color={colors.accentInk} />
+            <Text variant="button" color="accentInk">
+              Add a room
+            </Text>
+          </PressableScale>
+        </>
       )}
       <AddRoomSheet surveyId={id} visible={adding} onClose={() => setAdding(false)} onAdded={open} />
     </Screen>
@@ -90,5 +130,8 @@ export function Rooms({ id }: { id: string }) {
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center' },
   wrap: { flexDirection: 'row', flexWrap: 'wrap' },
+  spread: { alignItems: 'center', justifyContent: 'space-between' },
+  centre: { justifyContent: 'center' },
   grow: { flex: 1 },
+  shrink: { flexShrink: 1 },
 })

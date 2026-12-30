@@ -1,11 +1,19 @@
+import { StatusBar } from 'expo-status-bar'
 import type { ReactNode } from 'react'
 import { StyleSheet, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import { BridgeMark } from '@/components/ui'
+import { BridgeMark, HeroFill } from '@/components/ui'
 import { useTheme } from '@/theme'
 
-/** The brand on a bare ground: lock screen and app-switcher preview. */
-export function Cover({ children }: { children?: ReactNode }) {
+type Props = {
+  /** Replaces the large mark with wordmark in the middle of the screen */
+  centre?: ReactNode
+  /** Pinned at the bottom */
+  children?: ReactNode
+}
+
+/** The brand on navy: lock screen and app-switcher preview. */
+export function Cover({ centre, children }: Props) {
   const { colors, space, size, gap } = useTheme()
   const insets = useSafeAreaInsets()
   return (
@@ -13,18 +21,21 @@ export function Cover({ children }: { children?: ReactNode }) {
       style={[
         styles.fill,
         {
-          backgroundColor: colors.ground,
-          gap: space.xxxl,
+          backgroundColor: colors.hero.from,
           paddingHorizontal: gap.gutter,
-          paddingBottom: insets.bottom,
+          paddingBottom: insets.bottom + space.lg,
           paddingTop: insets.top,
         },
       ]}
     >
-      <BridgeMark wordmark width={size.illustration.width} />
+      <StatusBar style="light" />
+      <HeroFill />
+      <View style={[styles.fill, styles.middle, { gap: space.xxxl }]}>
+        {centre ?? <BridgeMark wordmark tone="white" width={size.illustration.width} />}
+      </View>
       {children}
     </View>
   )
 }
 
-const styles = StyleSheet.create({ fill: { flex: 1, alignItems: 'center', justifyContent: 'center' } })
+const styles = StyleSheet.create({ fill: { flex: 1 }, middle: { alignItems: 'center', justifyContent: 'center' } })

@@ -38,6 +38,7 @@ beforeEach(() => {
 
 it('changes who sees it and what it shows', () => {
   open('p1')
+  fireEvent.press(screen.getByTestId('photo-more'))
   fireEvent.press(screen.getByTestId('visibility-office'))
   expect(photoActions.update).toHaveBeenCalledWith('p1', { visibility: 'office' })
   fireEvent.press(screen.getByTestId('category-roof_defect'))
@@ -47,12 +48,15 @@ it('changes who sees it and what it shows', () => {
 it('will not break the link between a photo and its defect', () => {
   open('p2')
   expect(screen.getByText('Defect: Slipped roof slates')).toBeTruthy()
+  fireEvent.press(screen.getByTestId('photo-more'))
+  expect(screen.getByTestId('visibility-office')).toBeTruthy()
   expect(screen.queryByTestId('photo-caption')).toBeNull()
   expect(screen.queryByTestId('category-general')).toBeNull()
 })
 
 it('can undo a delete after leaving the photo', async () => {
   const app = open('p1')
+  fireEvent.press(screen.getByTestId('photo-more'))
   fireEvent.press(screen.getByTestId('photo-delete'))
   await waitFor(() => expect(app.getPathname()).not.toContain('photo'))
   fireEvent.press(await screen.findByTestId('toast-action'))

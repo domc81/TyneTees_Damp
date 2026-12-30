@@ -2,13 +2,16 @@
 import type { CaptureReading } from '@core'
 import { useState } from 'react'
 import { Pressable, StyleSheet, View, useWindowDimensions } from 'react-native'
-import Svg, { Line, Rect, Text as SvgText } from 'react-native-svg'
+import Svg, { Line, Rect } from 'react-native-svg'
 import { haptics, Text } from '@/components/ui'
 import { useTheme } from '@/theme'
 import { formatNumber } from './model'
+import { usePaper } from './Paper'
+import { PLAN_TEXT_CAP, READING } from './planLayout'
 
 const STEP = 0.05
-const DAMP_SCALE = 40 // % WME at which the dot is at full strength
+const MARK_STEPS = [0.5, 1, 2, 5]
+const SLOTS = [0.5, 0.25, 0.75, 0.125, 0.875, 0.375, 0.625]
 
 export function snapHeight(fraction: number, height: number): number {
   const metres = Math.round(((1 - fraction) * height) / STEP) * STEP
@@ -25,33 +28,102 @@ type Props = {
 
 export function Elevation({ height, length, readings, onPlace, onEdit }: Props) {
   const { colors, radius, space, size } = useTheme()
-  const window = useWindowDimensions().width
+  const window = useWindowDimensions()
   const [measured, setMeasured] = useState<number>()
-  const card = measured ?? Math.min(window, size.contentMax) - space.xxl * 2
+  const card = measured ?? Math.min(window.width, size.contentMax) - space.xl * 2
   const ruler = size.targetSm
-  const width = card - ruler
+  const width = card - ruler - space.md
   // To scale, within what stays usable on a phone
-  const drawn = Math.min(size.illustration.width, Math.max(size.key * 2 + space.md, (width * height) / Math.max(length, 0.1)))
-  const marks = Array.from({ length: Math.floor(height / 0.5) + 1 }, (_, i) => i * 0.5)
-  const y = (metres: number) => drawn - (Math.min(metres, height) / height) * drawn
+  const drawn = Math.min(
+    size.illustration.width,
+    Math.max(size.key * 2 + space.md, (width * height) / Math.max(length, 0.1))
+  )
+  // Room above and below so the end labels and dots are whole
+  const pad = size.targetSm / 2
+  const canvas = drawn + pad * 2
+  const y = (metres: number) => pad + drawn - (Math.min(metres, height) / height) * drawn
+  const step = MARK_STEPS.find((s) => (s / height) * drawn >= size.badge) ?? MARK_STEPS[MARK_STEPS.length - 1]
+  const marks = Array.from({ length: Math.floor(height / step) + 1 }, (_, i) => i * step)
+  const oneMetre = height > 1
+  const { paper } = usePaper(card, canvas)
+
   // Imported readings have no height: they are listed by location instead
-  const placed = readings.map((reading, index) => ({ reading, index })).filter((p) => p.reading.height_m > 0)
+  const highest = Math.max(0, ...readings.map((r) => r.value))
+  const dots: { reading: CaptureReading; index: number; x: number; d: number }[] = []
+  readings.forEach((reading, index) => {
+    if (!(reading.height_m > 0)) return
+    const d = reading.value === highest ? READING.top : READING.dot
+    // The first place across the wall where this dot clears the ones already there
+    const xs = SLOTS.map((slot) => ruler + width * slot)
+    const clear = (x: number) =>
+      dots.every((o) => Math.abs(o.x - x) >= size.targetSm || Math.abs(y(o.reading.height_m) - y(reading.height_m)) >= o.d)
+    dots.push({ reading, index, d, x: xs.find(clear) ?? xs[dots.length % xs.length] })
+  })
 
   return (
-    <View onLayout={(e) => setMeasured(e.nativeEvent.layout.width || undefined)}>
-      <View style={{ height: drawn, marginVertical: space.xxl }}>
+    <View
+      onLayout={(e) => setMeasured(e.nativeEvent.layout.width || undefined)}
+      style={{ borderRadius: radius.lg, overflow: 'hidden' }}
+    >
+      <View style={{ height: canvas }}>
         <View pointerEvents="none" style={StyleSheet.absoluteFill}>
-          <Svg width={card} height={drawn + space.md} style={styles.visible}>
-            <Rect x={ruler} y={0} width={width} height={drawn} fill={colors.sunken} />
+          <Svg width={card} height={canvas}>
+            {paper}
+            <Rect x={ruler} y={pad} width={width} height={drawn} fill={colors.plan.floor} opacity={0.5} />
             {marks.map((m) => (
-              <Line key={m} x1={ruler - space.sm} y1={y(m)} x2={card} y2={y(m)} stroke={colors.separator} />
+              <Line
+                key={m}
+                x1={ruler - space.sm}
+                y1={y(m)}
+                x2={ruler}
+                y2={y(m)}
+                stroke={colors.plan.open}
+                strokeWidth={size.hairline}
+              />
             ))}
-            {marks.map((m) => (
-              <SvgText key={`t${m}`} x={0} y={y(m) + space.xs} fontSize={space.md} fill={colors.inkMuted}>
-                {`${formatNumber(m)} m`}
-              </SvgText>
-            ))}
+            {oneMetre ? (
+              <Line
+                x1={ruler}
+                y1={y(1)}
+                x2={ruler + width}
+                y2={y(1)}
+                stroke={colors.plan.open}
+                strokeWidth={size.hairline}
+                strokeDasharray={`${space.sm} ${space.sm}`}
+              />
+            ) : null}
+            <Line
+              x1={ruler - space.sm}
+              y1={pad + drawn}
+              x2={ruler + width + space.sm}
+              y2={pad + drawn}
+              stroke={colors.plan.wall}
+              strokeWidth={size.stroke + size.hairline}
+            />
           </Svg>
+          {marks
+            .filter((m) => !(oneMetre && m === 1))
+            .map((m) => (
+              <Text
+                key={m}
+                variant="caption"
+                color="inkMuted"
+                maxFontSizeMultiplier={1.2}
+                style={[styles.abs, { left: space.xxs, top: y(m) - space.md + space.xxs }]}
+              >
+                {`${formatNumber(m)} m`}
+              </Text>
+            ))}
+          {oneMetre ? (
+            <Text
+              variant="overline"
+              color="inkMuted"
+              maxFontSizeMultiplier={1.2}
+              style={[styles.abs, { right: space.lg, top: y(1) - space.xl }]}
+            >
+              1 m
+            </Text>
+          ) : null}
         </View>
         <Pressable
           testID="elevation"
@@ -61,63 +133,46 @@ export function Elevation({ height, length, readings, onPlace, onEdit }: Props) 
             haptics.tap()
             onPlace(snapHeight(e.nativeEvent.locationY / drawn, height))
           }}
-          style={[styles.abs, { left: ruler, top: 0, width, height: drawn }]}
+          style={[styles.abs, { left: ruler, top: pad, width, height: drawn }]}
         />
-        {placed.map(({ reading, index }, n) => {
-          // Alternate sides so readings at close heights do not cover each other
-          const x = ruler + width * [0.5, 0.25, 0.75][n % 3]
-          return (
-            <Pressable
-              key={index}
-              testID={`reading-dot-${index}`}
-              accessibilityRole="button"
-              accessibilityLabel={`${formatNumber(reading.value)} % WME at ${formatNumber(reading.height_m)} metres, change`}
-              onPress={() => onEdit(index)}
+        {dots.map(({ reading, index, x, d }) => (
+          <Pressable
+            key={index}
+            testID={`reading-dot-${index}`}
+            accessibilityRole="button"
+            accessibilityLabel={`${formatNumber(reading.value)} % WME at ${formatNumber(reading.height_m)} metres, change`}
+            onPress={() => onEdit(index)}
+            style={[
+              styles.abs,
+              styles.centre,
+              {
+                left: x - size.targetSm / 2,
+                top: y(reading.height_m) - size.targetSm / 2,
+                width: size.targetSm,
+                height: size.targetSm,
+              },
+            ]}
+          >
+            <View
               style={[
-                styles.abs,
-                styles.dot,
+                styles.centre,
                 {
-                  left: x - size.targetSm / 2,
-                  top: y(reading.height_m) - size.targetSm / 2,
-                  width: size.targetSm + space.huge,
-                  height: size.targetSm,
-                  gap: space.xs,
-                  paddingLeft: (size.targetSm - size.icon.md) / 2,
+                  minWidth: d,
+                  minHeight: d,
+                  paddingHorizontal: space.xs,
+                  borderRadius: radius.pill,
+                  borderColor: colors.inkMuted,
+                  borderWidth: size.stroke,
+                  backgroundColor: colors.surface,
                 },
               ]}
             >
-              <View
-                style={[
-                  styles.ring,
-                  {
-                    width: size.icon.md,
-                    height: size.icon.md,
-                    borderRadius: radius.pill,
-                    borderColor: colors.tone.damp.solid,
-                    borderWidth: size.stroke,
-                    backgroundColor: colors.surface,
-                  },
-                ]}
-              >
-                <View
-                  style={[
-                    StyleSheet.absoluteFill,
-                    {
-                      borderRadius: radius.pill,
-                      backgroundColor: colors.tone.damp.solid,
-                      opacity: Math.min(1, Math.max(0.1, reading.value / DAMP_SCALE)),
-                    },
-                  ]}
-                />
-              </View>
-              <View style={{ backgroundColor: colors.surface, borderRadius: radius.sm, paddingHorizontal: space.xs }}>
-                <Text variant="caption" maxFontSizeMultiplier={1.2}>
-                  {formatNumber(reading.value)}%
-                </Text>
-              </View>
-            </Pressable>
-          )
-        })}
+              <Text variant="overline" maxFontSizeMultiplier={PLAN_TEXT_CAP} style={styles.figures}>
+                {formatNumber(reading.value)}
+              </Text>
+            </View>
+          </Pressable>
+        ))}
       </View>
     </View>
   )
@@ -125,7 +180,6 @@ export function Elevation({ height, length, readings, onPlace, onEdit }: Props) 
 
 const styles = StyleSheet.create({
   abs: { position: 'absolute' },
-  visible: { overflow: 'visible' },
-  dot: { flexDirection: 'row', alignItems: 'center' },
-  ring: { overflow: 'hidden' },
+  centre: { alignItems: 'center', justifyContent: 'center' },
+  figures: { fontVariant: ['tabular-nums'], letterSpacing: 0 },
 })

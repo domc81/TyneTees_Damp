@@ -5,11 +5,13 @@ import { useState } from 'react'
 import { Pressable, StyleSheet, View } from 'react-native'
 import { Field, NumberField, Stepper, useDraft } from '@/components/capture'
 import { TextField } from '@/components/TextField'
-import { Button, Chip, ChipGroup, haptics, NumberPad, Sheet, SwitchCard, Text, useToast } from '@/components/ui'
+import { Button, Chip, haptics, NumberPad, Numeral, Sheet, SwitchCard, Text, useToast } from '@/components/ui'
 import { useTheme } from '@/theme'
 import { changeReadings, setWallIssues, takeWall } from './edits'
 import { Elevation } from './Elevation'
+import { IssueTile } from './IssueTile'
 import { formatNumber, ISSUES, wallName } from './model'
+import { RoomPlan } from './RoomPlan'
 import type { EditRoom } from './useRoom'
 
 const PRESETS = [0.1, 0.3, 0.5, 1.0, 1.5]
@@ -29,8 +31,33 @@ export function WallSheet(props: { room: CaptureRoom; wallId?: string; onClose: 
   const name = wall ? wallName(wall, wallSide(room, index)) : ''
   if (wall && (last?.wall !== wall || last.name !== name)) setLast({ wall, name })
   const shown = wall ? { wall, name } : last
+  const { colors, radius, space, size } = useTheme()
   return (
-    <Sheet visible={!!wall} onClose={onClose} title={shown?.name ?? 'Wall'} testID="wall-sheet">
+    <Sheet
+      visible={!!wall}
+      onClose={onClose}
+      title={shown?.name ?? 'Wall'}
+      testID="wall-sheet"
+      titleRight={
+        shown ? (
+          <View style={[styles.row, { gap: space.sm }]}>
+            <View
+              style={{
+                borderRadius: radius.pill,
+                borderWidth: size.hairline,
+                borderColor: colors.border,
+                paddingHorizontal: space.md,
+                paddingVertical: space.xxs,
+              }}
+            >
+              <Numeral value={formatNumber(shown.wall.length_m)} unit="m" size="small" />
+            </View>
+            <RoomPlan room={room} thumbnail thumbSize={size.key} selected={shown.wall.id} />
+          </View>
+        ) : null
+      }
+      footer={<Button label="Done" onPress={onClose} testID="wall-done" />}
+    >
       {shown ? <Body key={shown.wall.id} room={room} wall={shown.wall} edit={edit} onClose={onClose} /> : null}
     </Sheet>
   )
@@ -86,13 +113,26 @@ function Body({ room, wall, edit, onClose }: { room: CaptureRoom; wall: CaptureW
   return (
     <>
       <Field label="What affects this wall?">
-        <ChipGroup
-          multiple
-          testID="wall-issues"
-          options={ISSUES.map((i) => ({ value: i.key, label: i.label, icon: i.icon, tone: i.key }))}
-          value={marked}
-          onChange={(next) => edit((r) => setWallIssues(r, id, next))}
-        />
+        <View testID="wall-issues" style={[styles.wrap, { gap: gap.row }]}>
+          {ISSUES.map(({ key, label }) => {
+            const on = marked.includes(key)
+            return (
+              <IssueTile
+                key={key}
+                row
+                issue={key}
+                on={on}
+                testID={`wall-issues-${key}`}
+                accessibilityRole="checkbox"
+                accessibilityLabel={label}
+                accessibilityState={{ checked: on }}
+                onPress={() =>
+                  edit((r) => setWallIssues(r, id, on ? marked.filter((i) => i !== key) : [...marked, key]))
+                }
+              />
+            )
+          })}
+        </View>
       </Field>
 
       <Field label="Meter readings" help="Tap the wall where the meter touched">
@@ -132,7 +172,7 @@ function Body({ room, wall, edit, onClose }: { room: CaptureRoom; wall: CaptureW
               ]}
             >
               <Text style={styles.grow}>{whereText(reading)}</Text>
-              <Text variant="numeralSmall">{formatNumber(reading.value)}% WME</Text>
+              <Numeral value={formatNumber(reading.value)} unit="% WME" size="small" />
             </Pressable>
             <Pressable
               testID={`reading-remove-${i}`}

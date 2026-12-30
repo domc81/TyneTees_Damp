@@ -1,6 +1,7 @@
 import { fromLegacy, type CaptureV2 } from '@core'
-import { act, fireEvent, screen, waitFor } from '@testing-library/react-native'
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react-native'
 import { renderRouter } from 'expo-router/testing-library'
+import { relativeTime } from '../components/survey/job'
 import type { JobEntry } from '../lib/repo'
 import { surveyStages } from '../lib/stages'
 
@@ -208,7 +209,7 @@ describe('Today', () => {
       ],
     })
     expect(screen.getByTestId('today-hero')).toHaveTextContent(/Next Nina/)
-    expect(screen.getByTestId('today-hero')).toHaveTextContent(/10:00 am/)
+    expect(within(screen.getByTestId('today-hero')).getByLabelText('10:00 am')).toBeTruthy()
     expect(screen.queryByText('Cancelled Carol')).toBeNull()
     expect(screen.getByText('Later Liam')).toBeTruthy()
     expect(screen.getByText('Done Dave')).toBeTruthy()
@@ -243,7 +244,70 @@ describe('Today', () => {
   })
 })
 
+describe('time until the next survey', () => {
+  const at = (h: number, m: number, s = 0) => new Date(2026, 11, 29, h, m, s)
+  const booked = { start_time: '09:30:00', end_time: '11:00:00' }
+
+  it.each([
+    [at(8, 50), 'in 40 min'],
+    [at(8, 49, 30), 'in 41 min'],
+    [at(7, 30), 'in 2 h'],
+    [at(8, 0), 'in 1 h 30 min'],
+    [at(9, 30), 'now'],
+    [at(10, 59), 'now'],
+    [at(11, 0), null],
+  ])('at %s reads %s', (now, text) => {
+    expect(relativeTime(booked, now)).toBe(text)
+  })
+
+  it('says nothing after the start of a booking with no end', () => {
+    expect(relativeTime({ ...booked, end_time: null }, at(9, 31))).toBeNull()
+  })
+
+  it('counts down while Today is open', () => {
+    start('/')
+    expect(screen.getByTestId('today-relative')).toHaveTextContent('in 1 h 30 min')
+    act(() => jest.advanceTimersByTime(50 * 60000))
+    expect(screen.getByTestId('today-relative')).toHaveTextContent('in 40 min')
+  })
+})
+
+describe('day summary and job cards', () => {
+  const day = () => [
+    job('a', 'Done Dave', '07:00:00', { survey_completed: true }),
+    job('b', 'Next Nina', '14:15:00'),
+    job('c', 'Later Liam', '16:00:00'),
+    job('d', 'Cancelled Carol', '17:00:00', { status: 'cancelled' }),
+  ]
+
+  it('counts today’s surveys, the done ones and the next time', () => {
+    start('/', { jobs: day() })
+    expect(screen.getByTestId('stat-surveys').props.accessibilityLabel).toBe('3 Surveys')
+    expect(screen.getByTestId('stat-done').props.accessibilityLabel).toBe('1 Done')
+    expect(screen.getByTestId('stat-next').props.accessibilityLabel).toBe('2:15 pm Next')
+  })
+
+  it('marks only a finished survey as submitted', () => {
+    start('/surveys', { jobs: day() })
+    expect(screen.getByTestId('job-a-submitted')).toBeTruthy()
+    expect(within(screen.getByTestId('job-a')).getByText('Submitted')).toBeTruthy()
+    expect(screen.queryByTestId('job-b-submitted')).toBeNull()
+    expect(within(screen.getByTestId('job-b')).queryByText('Submitted')).toBeNull()
+  })
+})
+
 describe('Survey home', () => {
+  it('marks the first stage not yet done as the current one, even with a later one done', () => {
+    const capture = allDone()
+    capture.external.urgency = undefined as never
+    start('/survey/s1', { capture, photos: FRONT })
+    const node = (id: string) => screen.getByTestId(`node-${id}`).props.accessibilityLabel
+    expect(node('property')).toBe('Stage 1, done')
+    expect(node('outside')).toBe('Stage 2, next')
+    expect(node('rooms')).toBe('Stage 3, done')
+    expect(screen.getByText('Next: Outside')).toBeTruthy()
+  })
+
   it.each([
     ['blank', () => fromLegacy({}, []), [], 'Start with Property'],
     ['part done', partDone, FRONT, 'Continue with Outside'],

@@ -2,7 +2,7 @@ import { BUILD_ERAS, CONSTRUCTION_TYPES, PROPERTY_TYPES, WEATHER } from '@core'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native'
 import { Property } from '../components/stages/Property'
 import { ToastProvider } from '../components/ui'
-import { photoActions, resetStore, store } from './helpers/capture'
+import { photo, photoActions, resetStore, store } from './helpers/capture'
 
 jest.mock('@/lib/app', () => jest.requireActual('./helpers/capture').appMock())
 
@@ -59,4 +59,33 @@ it('explains a refused camera and offers settings', async () => {
   fireEvent.press(screen.getByTestId('photo-camera'))
   await waitFor(() => expect(screen.getByText('Open settings')).toBeTruthy())
   expect(photoActions.addFromCamera).toHaveBeenCalledWith({ step: 'site_details', category: 'property_front' })
+})
+
+const front = (id: string, status: 'uploaded' | 'waiting' | 'failed') =>
+  photo({ id, step: 'site_details', category: 'property_front', status })
+
+it('captions the front photo and counts the others', () => {
+  store.photos = [front('a', 'uploaded'), front('b', 'uploaded'), front('c', 'uploaded')]
+  open()
+  expect(screen.getByTestId('front-count')).toHaveTextContent('1 / 3')
+  expect(screen.getByText('Front of the property')).toBeTruthy()
+  expect(screen.queryByTestId('front-photo')).toBeNull()
+})
+
+it.each([
+  ['uploaded', false],
+  ['waiting', true],
+  ['failed', true],
+] as const)('marks the front photo when %s: %s', (status, marked) => {
+  store.photos = [front('a', status)]
+  open()
+  expect(!!screen.queryByTestId('front-status')).toBe(marked)
+})
+
+it('says Today only for today', () => {
+  open()
+  expect(screen.getByText('Today')).toBeTruthy()
+  fireEvent.press(screen.getByTestId('date-forward'))
+  expect(screen.getByTestId('date-value')).toHaveTextContent('Wed 30 Dec')
+  expect(screen.queryByText('Today')).toBeNull()
 })

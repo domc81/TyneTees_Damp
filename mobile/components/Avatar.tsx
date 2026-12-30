@@ -1,32 +1,38 @@
 import { router } from 'expo-router'
-import { Pressable, StyleSheet, View } from 'react-native'
-import { Text } from '@/components/ui'
+import { StyleSheet, View } from 'react-native'
+import { PressableScale, Text } from '@/components/ui'
 import { useTheme } from '@/theme'
 
-export function AccountButton({ initials }: { initials: string }) {
+export function Avatar({ initials, diameter }: { initials: string; diameter: number }) {
   const { colors, radius, size } = useTheme()
+  const large = diameter > size.target
   return (
-    <Pressable
+    <View
+      style={[
+        styles.center,
+        { width: diameter, height: diameter, borderRadius: radius.pill, backgroundColor: colors.accentSoft },
+      ]}
+    >
+      <Text variant={large ? 'title' : 'bodyStrong'} color="accentInk" maxFontSizeMultiplier={1}>
+        {initials}
+      </Text>
+    </View>
+  )
+}
+
+export function AccountButton({ initials }: { initials: string }) {
+  const { size } = useTheme()
+  return (
+    <PressableScale
       testID="account-button"
       accessibilityRole="button"
       accessibilityLabel="Account"
+      haptic="tap"
       onPress={() => router.push('/account')}
-      style={({ pressed }) => [
-        styles.center,
-        { width: size.targetSm, height: size.targetSm, opacity: pressed ? 0.6 : 1 },
-      ]}
+      style={[styles.center, { width: size.targetSm, height: size.targetSm }]}
     >
-      <View
-        style={[
-          styles.center,
-          { width: size.avatar, height: size.avatar, borderRadius: radius.pill, backgroundColor: colors.accentSoft },
-        ]}
-      >
-        <Text variant="label" color="accentInk" maxFontSizeMultiplier={1}>
-          {initials}
-        </Text>
-      </View>
-    </Pressable>
+      <Avatar initials={initials} diameter={size.chip} />
+    </PressableScale>
   )
 }
 

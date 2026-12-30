@@ -1,22 +1,22 @@
 import { router } from 'expo-router'
-import { X } from 'lucide-react-native'
+import { StatusBar } from 'expo-status-bar'
+import { OctagonAlert, X } from 'lucide-react-native'
 import { useRef, useState } from 'react'
-import {
-  KeyboardAvoidingView,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  TextInput,
-  View,
-  useWindowDimensions,
-} from 'react-native'
+import { KeyboardAvoidingView, ScrollView, StyleSheet, TextInput, View, useWindowDimensions } from 'react-native'
+import Animated, {
+  FadeIn,
+  FadeInDown,
+  useAnimatedStyle,
+  useSharedValue,
+  withSequence,
+} from 'react-native-reanimated'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { TextField } from '@/components/TextField'
 import { useKeyboardHeight } from '@/components/useKeyboardHeight'
-import { BridgeMark, Button, haptics, Sheet, Text } from '@/components/ui'
+import { BridgeDraw, Button, haptics, HeroFill, IconButton, Sheet, Text } from '@/components/ui'
 import { useSession } from '@/lib/app'
 import type { SignInError } from '@/lib/session'
-import { useTheme } from '@/theme'
+import { useMotion, useTheme } from '@/theme'
 
 const ERRORS: Record<SignInError, string> = {
   invalid_credentials: 'That email and password do not match. Check both and try again.',
@@ -26,9 +26,13 @@ const ERRORS: Record<SignInError, string> = {
   server: 'The office system did not respond properly. Try again in a minute.',
 }
 
+// Share of the screen the navy takes before the keyboard opens
+const HERO = 0.44
+
 export default function SignIn() {
   const { status, profile, signIn } = useSession()
-  const { colors, space, size, gap } = useTheme()
+  const { colors, space, size, radius, gap, elevation } = useTheme()
+  const motion = useMotion()
   const insets = useSafeAreaInsets()
   const { height } = useWindowDimensions()
   const compact = useKeyboardHeight() > 0
@@ -42,6 +46,8 @@ export default function SignIn() {
   const [busy, setBusy] = useState(false)
   const [otherUnsent, setOtherUnsent] = useState<number | null>(null)
   const passwordRef = useRef<TextInput>(null)
+  const shift = useSharedValue(0)
+  const shake = useAnimatedStyle(() => ({ transform: [{ translateX: shift.get() }] }))
 
   // The profile arrives after the first render
   const known = reauth ? profile?.email : undefined
@@ -51,9 +57,18 @@ export default function SignIn() {
     setEmail(known)
   }
 
+  const fail = (message: string) => {
+    setError(message)
+    haptics.error()
+    if (motion.reduced) return
+    const to = motion.timing(motion.duration.shake)
+    const far = motion.shakeShift
+    shift.set(withSequence(to(-far), to(far), to(-far), to(0)))
+  }
+
   const submit = async (discardOther = false) => {
     if (busy) return
-    if (!email.trim() || !password) return setError('Enter your email and password.')
+    if (!email.trim() || !password) return fail('Enter your email and password.')
     setError(null)
     setOtherUnsent(null)
     setBusy(true)
@@ -64,7 +79,7 @@ export default function SignIn() {
       // A different account: the screens underneath belong to the last one
       if (known && known.toLowerCase() !== email.trim().toLowerCase()) router.dismissTo('/')
     } else if (result.error === 'other_user_has_unsent') setOtherUnsent(result.count)
-    else setError(ERRORS[result.error])
+    else fail(ERRORS[result.error])
   }
 
   const edit = (set: (v: string) => void) => (value: string) => {
@@ -72,41 +87,68 @@ export default function SignIn() {
     setError(null)
   }
 
+  const entering = motion.reduced
+    ? FadeIn.duration(motion.duration.fast)
+    : FadeInDown.duration(motion.duration.enter).withInitialValues({ transform: [{ translateY: space.xxl }] })
+  const column = { width: '100%', maxWidth: size.contentMax / 1.5, alignSelf: 'center' } as const
+
   return (
-    <KeyboardAvoidingView behavior="padding" style={[styles.fill, { backgroundColor: colors.ground }]}>
-      <ScrollView
-        keyboardShouldPersistTaps="handled"
-        contentContainerStyle={[
-          styles.column,
+    <KeyboardAvoidingView behavior="padding" style={[styles.fill, { backgroundColor: colors.surface }]}>
+      <StatusBar style="light" />
+      <View
+        collapsable={false}
+        style={[
+          styles.hero,
           {
-            maxWidth: size.contentMax / 1.5,
-            paddingHorizontal: gap.gutter,
-            paddingTop: insets.top + space.sm,
-            paddingBottom: insets.bottom + space.xxl,
-            gap: compact ? space.lg : space.xxl,
+            height: compact ? insets.top + size.emptyTile : Math.round(height * HERO),
+            paddingTop: insets.top,
+            paddingBottom: radius.sheet,
+            backgroundColor: colors.hero.from,
           },
         ]}
       >
+        <HeroFill />
+        <BridgeDraw tone="white" wordmark={!compact} width={compact ? size.emptyTile : size.emptyMark * 2} />
         {reauth ? (
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel="Close"
+          <IconButton
+            variant="hero"
+            icon={X}
+            label="Close"
             onPress={() => router.back()}
-            style={[styles.close, { width: size.targetSm, height: size.targetSm }]}
-          >
-            <X size={size.icon.lg} color={colors.accentInk} />
-          </Pressable>
+            style={[styles.close, { top: insets.top + space.xs, right: space.md }]}
+          />
         ) : null}
-        {tight ? null : (
-          <>
-            <View style={[styles.brand, { minHeight: compact ? 0 : height * (reauth ? 0.2 : 0.3) }]}>
-              <BridgeMark
-                wordmark={!compact}
-                width={compact ? size.illustration.width / 2 : size.illustration.width}
-              />
-            </View>
+      </View>
+      <Animated.View
+        collapsable={false}
+        entering={entering}
+        style={[
+          styles.fill,
+          elevation.overlay,
+          {
+            marginTop: -radius.sheet,
+            borderTopLeftRadius: radius.sheet,
+            borderTopRightRadius: radius.sheet,
+            backgroundColor: colors.surface,
+          },
+        ]}
+      >
+        <ScrollView
+          keyboardShouldPersistTaps="handled"
+          contentContainerStyle={[
+            styles.content,
+            column,
+            {
+              paddingHorizontal: gap.gutter,
+              paddingTop: compact ? space.lg : space.xxxl,
+              paddingBottom: (compact ? 0 : insets.bottom) + space.xxl,
+              gap: compact ? space.lg : space.xxl,
+            },
+          ]}
+        >
+          {tight ? null : (
             <View style={{ gap: space.sm }}>
-              <Text variant="title" accessibilityRole="header">
+              <Text variant="display" accessibilityRole="header">
                 Sign in
               </Text>
               <Text color="inkMuted">
@@ -115,43 +157,50 @@ export default function SignIn() {
                   : 'Use the same email and password as the office system.'}
               </Text>
             </View>
-          </>
-        )}
-        <TextField
-          testID="signin-email"
-          label="Email"
-          value={email}
-          onChangeText={edit(setEmail)}
-          keyboardType="email-address"
-          autoCapitalize="none"
-          autoCorrect={false}
-          autoComplete="email"
-          textContentType="username"
-          returnKeyType="next"
-          submitBehavior="submit"
-          onSubmitEditing={() => passwordRef.current?.focus()}
-        />
-        <TextField
-          ref={passwordRef}
-          testID="signin-password"
-          label="Password"
-          password
-          value={password}
-          onChangeText={edit(setPassword)}
-          autoCapitalize="none"
-          autoCorrect={false}
-          autoComplete="current-password"
-          textContentType="password"
-          returnKeyType="go"
-          onSubmitEditing={() => void submit()}
-        />
-        {error ? (
-          <Text testID="signin-error" variant="label" color="red" accessibilityLiveRegion="polite">
-            {error}
-          </Text>
-        ) : null}
-        <Button testID="signin-submit" label="Sign in" loading={busy} onPress={() => void submit()} />
-      </ScrollView>
+          )}
+          <Animated.View collapsable={false} style={[{ gap: space.lg }, shake]}>
+            <TextField
+              testID="signin-email"
+              label="Email"
+              value={email}
+              onChangeText={edit(setEmail)}
+              keyboardType="email-address"
+              autoCapitalize="none"
+              autoCorrect={false}
+              autoComplete="email"
+              textContentType="username"
+              returnKeyType="next"
+              submitBehavior="submit"
+              onSubmitEditing={() => passwordRef.current?.focus()}
+            />
+            <TextField
+              ref={passwordRef}
+              testID="signin-password"
+              label="Password"
+              password
+              value={password}
+              onChangeText={edit(setPassword)}
+              autoCapitalize="none"
+              autoCorrect={false}
+              autoComplete="current-password"
+              textContentType="password"
+              returnKeyType="go"
+              onSubmitEditing={() => void submit()}
+            />
+            {error ? (
+              <View style={[styles.error, { gap: space.sm }]}>
+                <OctagonAlert size={size.icon.sm} color={colors.tone.red.solid} />
+                <Text testID="signin-error" variant="label" color="red" accessibilityLiveRegion="polite" style={styles.fill}>
+                  {error}
+                </Text>
+              </View>
+            ) : null}
+          </Animated.View>
+          <View style={styles.bottom}>
+            <Button testID="signin-submit" label="Sign in" loading={busy} onPress={() => void submit()} />
+          </View>
+        </ScrollView>
+      </Animated.View>
 
       <Sheet
         visible={otherUnsent !== null}
@@ -174,7 +223,9 @@ export default function SignIn() {
 
 const styles = StyleSheet.create({
   fill: { flex: 1 },
-  column: { width: '100%', alignSelf: 'center', flexGrow: 1 },
-  brand: { alignItems: 'center', justifyContent: 'center' },
-  close: { alignItems: 'center', justifyContent: 'center', alignSelf: 'flex-end' },
+  hero: { alignItems: 'center', justifyContent: 'center' },
+  close: { position: 'absolute' },
+  content: { flexGrow: 1 },
+  error: { flexDirection: 'row', alignItems: 'flex-start' },
+  bottom: { flexGrow: 1, justifyContent: 'flex-end' },
 })

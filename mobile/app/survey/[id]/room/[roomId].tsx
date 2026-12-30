@@ -93,6 +93,8 @@ function Room({ id, roomId }: { id: string; roomId: string }) {
       title={room.name}
       eyebrow={floorLabel(room.floor_level)}
       headerRight={headerRight}
+      status={<SyncStatus />}
+      headerStatus={<SyncStatus compact />}
       footer={
         <>
           {next ? (
@@ -104,8 +106,7 @@ function Room({ id, roomId }: { id: string; roomId: string }) {
         </>
       }
     >
-      <SyncStatus />
-      <PlanCard room={room} edit={edit} onWall={setWallId} />
+      <PlanCard room={room} edit={edit} selected={wallId} onWall={setWallId} />
       <IssueTiles
         room={room}
         onOpen={(key) => {
@@ -138,7 +139,6 @@ function Room({ id, roomId }: { id: string; roomId: string }) {
         onChange={(notes) => edit((r) => ({ ...r, notes }))}
         voice={{ surveyId: id, target: { kind: 'room', roomId: room.id } }}
       />
-
       <WallSheet room={room} wallId={wallId} onClose={() => setWallId(undefined)} edit={edit} />
       <FindingsSheet
         surveyId={id}

@@ -1,7 +1,7 @@
-import { Camera, Images } from 'lucide-react-native'
+import { Camera, CameraOff, Images, ImageOff } from 'lucide-react-native'
 import { useRef, useState } from 'react'
 import { Linking, View } from 'react-native'
-import { Button, Sheet, Text } from '@/components/ui'
+import { Button, Card, ListRow, Sheet, Text } from '@/components/ui'
 import { usePhotos } from '@/lib/app'
 import type { AddResult, PhotoTarget } from '@/lib/types'
 import { useTheme } from '@/theme'
@@ -11,7 +11,7 @@ type Problem = { source: Source; message: string; settings: boolean }
 
 /** The add-a-photo flow: `open` shows the choice; `element` must be rendered. */
 export function usePhotoAdd(surveyId: string, target: PhotoTarget) {
-  const { space } = useTheme()
+  const { colors, radius, space, size } = useTheme()
   const { addFromCamera, addFromLibrary } = usePhotos(surveyId)
   const [visible, setVisible] = useState(false)
   const [problem, setProblem] = useState<Problem>()
@@ -37,29 +37,41 @@ export function usePhotoAdd(surveyId: string, target: PhotoTarget) {
     }
   }
 
+  const Missing = problem?.source === 'library' ? ImageOff : CameraOff
   const element = (
     <>
       {problem ? (
-        <View style={{ gap: space.sm }}>
-          <Text variant="label" color="red" accessibilityRole="alert">
-            {problem.message}
-          </Text>
+        <Card tone="amber" padding="md">
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.md }}>
+            <Missing size={size.icon.lg} color={colors.tone.amber.ink} />
+            <Text variant="label" color="amber" accessibilityRole="alert" style={{ flex: 1 }}>
+              {problem.message}
+            </Text>
+          </View>
           {problem.settings ? (
-            <Button label="Open settings" variant="secondary" size={48} onPress={() => void Linking.openSettings()} />
+            <Button label="Open settings" variant="outline" size={48} onPress={() => void Linking.openSettings()} />
           ) : (
-            <Button label="Try again" variant="secondary" size={48} onPress={() => void add(problem.source)} />
+            <Button label="Try again" variant="outline" size={48} onPress={() => void add(problem.source)} />
           )}
-        </View>
+        </Card>
       ) : null}
       <Sheet visible={visible} onClose={() => setVisible(false)} title="Add a photo" testID="photo-source">
-        <Button label="Take a photo" icon={Camera} onPress={() => void add('camera')} testID="photo-camera" />
-        <Button
-          label="Choose from this phone"
-          icon={Images}
-          variant="secondary"
-          onPress={() => void add('library')}
-          testID="photo-library"
-        />
+        <View
+          style={{
+            borderRadius: radius.lg,
+            borderWidth: size.hairline,
+            borderColor: colors.separator,
+            overflow: 'hidden',
+          }}
+        >
+          <ListRow title="Take a photo" icon={Camera} divider onPress={() => void add('camera')} testID="photo-camera" />
+          <ListRow
+            title="Choose from this phone"
+            icon={Images}
+            onPress={() => void add('library')}
+            testID="photo-library"
+          />
+        </View>
       </Sheet>
     </>
   )

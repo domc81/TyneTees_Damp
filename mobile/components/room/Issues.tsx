@@ -2,12 +2,14 @@
 import { FINDINGS, type CaptureRoom } from '@core'
 import type { FindingField } from '@core/catalogue'
 import { matches } from '@core/util'
-import { StyleSheet, View, Pressable } from 'react-native'
+import type { ReactNode } from 'react'
+import { StyleSheet, View } from 'react-native'
 import { Field, NumberField, PhotoStrip } from '@/components/capture'
-import { Button, ChipGroup, haptics, Sheet, Text, TrafficLight, URGENCY_OPTIONS } from '@/components/ui'
+import { Button, ChipGroup, Sheet, Text, TrafficLight, URGENCY_OPTIONS } from '@/components/ui'
 import type { PhotoView } from '@/lib/types'
 import { useTheme, type IssueKey, type UrgencyKey } from '@/theme'
 import { withIssue } from './edits'
+import { IssueTile } from './IssueTile'
 import { issueInfo, ISSUES, PHOTO_CATEGORY } from './model'
 import type { EditRoom } from './useRoom'
 
@@ -34,45 +36,28 @@ function stateLine(room: CaptureRoom, issue: IssueKey): string {
 }
 
 export function IssueTiles({ room, onOpen }: { room: CaptureRoom; onOpen: (issue: IssueKey) => void }) {
-  const { colors, radius, space, size, gap, elevation } = useTheme()
+  const { gap } = useTheme()
   return (
     <View style={{ gap: gap.row }}>
       <Text variant="heading" accessibilityRole="header">
         What&apos;s wrong here?
       </Text>
       <View style={[styles.grid, { gap: gap.row }]}>
-        {ISSUES.map(({ key, label, icon: Icon }) => {
+        {ISSUES.map(({ key, label }) => {
           const on = room.issues.includes(key)
           const kept = !on && hasIssueData(room, key)
-          const swatch = colors.tone[key]
           const line = stateLine(room, key)
           return (
-            <Pressable
+            <IssueTile
               key={key}
+              issue={key}
+              on={on}
               testID={`issue-${key}`}
               accessibilityRole="button"
               accessibilityLabel={[label, line, kept ? 'Your answers are kept' : ''].filter(Boolean).join(', ')}
               accessibilityState={{ selected: on }}
-              onPress={() => {
-                haptics.select()
-                onOpen(key)
-              }}
-              style={[
-                styles.tile,
-                {
-                  minHeight: size.key * 2,
-                  borderRadius: radius.card,
-                  padding: space.lg,
-                  gap: space.xs,
-                  ...elevation.raised,
-                  borderWidth: size.stroke,
-                  borderColor: on ? swatch.solid : colors.hairline,
-                  backgroundColor: on ? swatch.soft : colors.surface,
-                },
-              ]}
+              onPress={() => onOpen(key)}
             >
-              <Icon size={size.icon.xl} color={on ? swatch.solid : colors.inkMuted} />
-              <Text variant="bodyStrong">{label}</Text>
               <Text variant="caption" color={on ? key : 'inkMuted'}>
                 {line}
               </Text>
@@ -81,10 +66,33 @@ export function IssueTiles({ room, onOpen }: { room: CaptureRoom; onOpen: (issue
                   Your answers are kept
                 </Text>
               ) : null}
-            </Pressable>
+            </IssueTile>
           )
         })}
       </View>
+    </View>
+  )
+}
+
+/** One question on its own card, marked down the side with the issue's colour. */
+function Question({ issue, children }: { issue: IssueKey; children: ReactNode }) {
+  const { colors, radius, space, size } = useTheme()
+  return (
+    <View
+      style={[
+        styles.clip,
+        {
+          borderRadius: radius.lg,
+          borderWidth: size.hairline,
+          borderColor: colors.border,
+          padding: space.lg,
+          paddingLeft: space.lg + space.xs,
+          gap: space.sm,
+        },
+      ]}
+    >
+      <View style={[styles.bar, { width: space.xs, backgroundColor: colors.tone[issue].solid }]} />
+      {children}
     </View>
   )
 }
@@ -220,12 +228,13 @@ export function FindingsSheet(props: {
             </Text>
           ) : null}
           {shownFindings(room, issue).map((field) => (
-            <FindingControl
-              key={`${issue}-${field.field}`}
-              field={field}
-              value={room.findings[issue]?.[field.field]}
-              onChange={(v) => edit((r) => setFinding(r, issue, field.field, v))}
-            />
+            <Question key={`${issue}-${field.field}`} issue={issue}>
+              <FindingControl
+                field={field}
+                value={room.findings[issue]?.[field.field]}
+                onChange={(v) => edit((r) => setFinding(r, issue, field.field, v))}
+              />
+            </Question>
           ))}
           <PhotoStrip
             testID="evidence"
@@ -255,5 +264,6 @@ export const openIssue = (edit: EditRoom, issue: IssueKey) => edit((r) => withIs
 
 const styles = StyleSheet.create({
   grid: { flexDirection: 'row', flexWrap: 'wrap' },
-  tile: { flexBasis: '46%', flexGrow: 1 },
+  clip: { overflow: 'hidden' },
+  bar: { position: 'absolute', left: 0, top: 0, bottom: 0 },
 })

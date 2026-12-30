@@ -1,6 +1,8 @@
+import { ISSUE_META } from '@/components/ui'
 import { dayKey, formatDay, formatTime, isToday, isTomorrow, tomorrowKey } from '@/lib/dates'
 import type { JobEntry } from '@/lib/repo'
 import type { Job } from '@/lib/types'
+import type { IssueKey } from '@/theme'
 
 const join = (parts: (string | null | undefined)[]) => parts.filter(Boolean).join(', ')
 
@@ -57,6 +59,54 @@ const byTime = (a: Job, b: Job) =>
   `${dayOf(a)} ${activeBooking(a)?.start_time ?? ''}`.localeCompare(
     `${dayOf(b)} ${activeBooking(b)?.start_time ?? ''}`
   )
+
+/** The issues tagged on the job. `survey_type` is not used: the office fills it in as damp on every survey. */
+export const issuesOf = (job: Job) =>
+  (Object.keys(ISSUE_META) as IssueKey[]).filter((key) => job.survey_tags?.includes(key))
+
+export const greeting = (now: Date) =>
+  now.getHours() < 12 ? 'Good morning,' : now.getHours() < 18 ? 'Good afternoon,' : 'Good evening,'
+
+/** '9:30' and 'am', for showing the two at different sizes. */
+export const clock = (time: string) => {
+  const [value, unit] = formatTime(time).split(' ')
+  return { value, unit }
+}
+
+/** How far off today's booking is. Null once it can no longer be said truthfully. */
+export function relativeTime(booking: { start_time: string; end_time: string | null }, now: Date): string | null {
+  const at = (time: string) => {
+    const [h, m] = time.split(':').map(Number)
+    return new Date(now.getFullYear(), now.getMonth(), now.getDate(), h, m).getTime()
+  }
+  const wait = Math.ceil((at(booking.start_time) - now.getTime()) / 60000)
+  if (wait > 0) {
+    const hours = Math.floor(wait / 60)
+    const minutes = wait % 60
+    if (!hours) return `in ${minutes} min`
+    return minutes ? `in ${hours} h ${minutes} min` : `in ${hours} h`
+  }
+  // With no end time, only the starting minute is certain
+  const end = booking.end_time ? at(booking.end_time) : at(booking.start_time) + 60000
+  return now.getTime() < end ? 'now' : null
+}
+
+/** The two lines of a job card's left column: a time for today, otherwise the date. */
+export function columnWhen(job: Job, now: Date): { top: string | null; bottom: string } {
+  const booking = activeBooking(job)
+  const day = dayOf(job)
+  if (!day) return { top: null, bottom: 'Not booked' }
+  if (booking && isToday(day, now)) {
+    const { value, unit } = clock(booking.start_time)
+    return { top: value, bottom: unit }
+  }
+  const [weekday, date, month] = formatDay(day).split(' ')
+  const thisMonth = day.slice(0, 7) === dayKey(now).slice(0, 7)
+  return {
+    top: `${weekday.slice(0, 3)} ${date}`,
+    bottom: booking && thisMonth ? formatTime(booking.start_time) : month.slice(0, 3),
+  }
+}
 
 export function todayView(jobs: JobEntry[], now: Date) {
   const booked = jobs.filter(activeBooking).sort(byTime)

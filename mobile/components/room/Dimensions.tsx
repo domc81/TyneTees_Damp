@@ -1,48 +1,49 @@
-// The plan card: the drawing, the three measurements and any extra walls.
-import { addWall, restoreSide, setRoomShape, wallIssues, wallSide, type CaptureRoom, type RoomShape } from '@core'
+// The plan, the three measurements and every wall as a row.
+import { addWall, restoreSide, setRoomShape, wallIssues, wallSide, type CaptureRoom, type RoomShape, type WallSide } from '@core'
 import { randomUUID } from 'expo-crypto'
 import { Plus } from 'lucide-react-native'
 import { useState } from 'react'
-import { Pressable, StyleSheet, View } from 'react-native'
-import Svg, { Line } from 'react-native-svg'
-import { Button, Card, haptics, NumberPad, Text } from '@/components/ui'
+import { StyleSheet, View } from 'react-native'
+import { Button, Card, IssueBadge, ListRow, Numeral, NumberPad, PressableScale, Text } from '@/components/ui'
 import { useTheme } from '@/theme'
-import { formatNumber, issueInfo, wallSpoken } from './model'
-import { layoutPlan } from './planLayout'
+import { formatNumber, wallSpoken } from './model'
 import { RoomPlan } from './RoomPlan'
 import type { EditRoom } from './useRoom'
 
 const DIMENSIONS = [
-  { key: 'length_m', label: 'Length', min: 0.1, max: 50 },
-  { key: 'width_m', label: 'Width', min: 0.1, max: 50 },
-  { key: 'height_m', label: 'Height', min: 0.5, max: 10 },
+  { key: 'length_m', label: 'Length', min: 0.1, max: 50, sides: ['front', 'rear'] },
+  { key: 'width_m', label: 'Width', min: 0.1, max: 50, sides: ['right', 'left'] },
+  { key: 'height_m', label: 'Height', min: 0.5, max: 10, sides: [] },
 ] as const
 
 type Key = (typeof DIMENSIONS)[number]['key']
 
-export function PlanCard({ room, edit, onWall }: { room: CaptureRoom; edit: EditRoom; onWall: (id: string) => void }) {
+type Props = { room: CaptureRoom; edit: EditRoom; selected?: string; onWall: (id: string) => void }
+
+export function PlanCard({ room, edit, selected, onWall }: Props) {
   const { colors, radius, space, size, gap } = useTheme()
   const [pad, setPad] = useState<{ key: Key; chain: boolean }>()
   const [extra, setExtra] = useState(false)
   const current = DIMENSIONS.find((d) => d.key === pad?.key)
   const measured = !!(room.shape.length_m && room.shape.width_m)
   const next = pad?.chain ? DIMENSIONS[DIMENSIONS.findIndex((d) => d.key === pad.key) + 1] : undefined
-  // Extra walls are the ones with no side
-  const extras = layoutPlan(room, size.contentMax).extras
 
   const set = (key: Key, value: number | undefined) =>
     edit((r) => setRoomShape(r, { ...r.shape, [key]: value } as RoomShape, randomUUID))
 
   return (
-    <Card>
+    <View style={{ gap: gap.row }}>
       <RoomPlan
         room={room}
+        selected={selected}
+        highlight={current ? ([...current.sides] as WallSide[]) : undefined}
         onWall={onWall}
         onRestore={(side) => edit((r) => restoreSide(r, side, randomUUID))}
       >
         {!measured && !room.walls.length ? (
           <Button
             label="Measure this room"
+            variant="secondary"
             size={48}
             testID="measure-room"
             onPress={() => setPad({ key: 'length_m', chain: true })}
@@ -50,82 +51,76 @@ export function PlanCard({ room, edit, onWall }: { room: CaptureRoom; edit: Edit
         ) : null}
       </RoomPlan>
 
-      {extras.map(({ wallId, index, length }) => {
-        const wall = { ...room.walls[index], affected: wallIssues(room, room.walls[index]) }
-        const colour = wall.affected[0] ? colors.tone[wall.affected[0]].solid : colors.ink
-        const drawn = Math.max(size.targetSm, Math.min(length, size.illustration.width / 2))
-        return (
-          <Pressable
-            key={wallId}
-            testID={`plan-extra-${wallId}`}
-            accessibilityRole="button"
-            accessibilityLabel={wallSpoken(wall, wallSide(room, index))}
-            onPress={() => {
-              haptics.tap()
-              onWall(wallId)
-            }}
-            style={({ pressed }) => [
-              styles.row,
-              {
-                gap: space.md,
-                minHeight: size.targetSm,
-                borderRadius: radius.md,
-                backgroundColor: pressed ? colors.sunken : 'transparent',
-              },
-            ]}
-          >
-            <Svg width={drawn} height={space.md}>
-              <Line
-                x1={space.sm}
-                y1={space.md / 2}
-                x2={drawn - space.sm}
-                y2={space.md / 2}
-                stroke={colour}
-                strokeWidth={space.sm}
-                strokeLinecap="round"
-              />
-            </Svg>
-            <Text variant="label" style={styles.grow}>
-              {[wall.label, `${formatNumber(wall.length_m)} m`, ...wall.affected.map((i) => issueInfo(i).label)].join(' · ')}
-            </Text>
-          </Pressable>
-        )
-      })}
-
       <View style={[styles.row, { gap: gap.row }]}>
         {DIMENSIONS.map(({ key, label }) => {
           const value = room.shape[key]
           return (
-            <Pressable
+            <PressableScale
               key={key}
               testID={`dim-${key}`}
               accessibilityRole="button"
               accessibilityLabel={`${label}, ${value ? `${formatNumber(value)} metres` : 'not measured'}`}
-              onPress={() => {
-                haptics.tap()
-                setPad({ key, chain: false })
-              }}
-              style={({ pressed }) => [
+              kind="tile"
+              haptic="tap"
+              onPress={() => setPad({ key, chain: false })}
+              style={(pressed) => [
                 styles.grow,
+                styles.centre,
                 {
                   minHeight: size.key,
                   borderRadius: radius.lg,
                   padding: space.sm,
-                  alignItems: 'center',
-                  backgroundColor: pressed ? colors.accentSoft : colors.sunken,
+                  borderWidth: size.hairline,
+                  borderColor: colors.hairline,
+                  backgroundColor: pressed ? colors.accentSoft : colors.surface,
                 },
               ]}
             >
               <Text variant="caption" color="inkMuted">
                 {label}
               </Text>
-              <Text variant="numeral" color={value ? 'ink' : 'inkMuted'} numberOfLines={1} adjustsFontSizeToFit>
-                {value ? `${formatNumber(value)} m` : '–'}
-              </Text>
-            </Pressable>
+              {value ? (
+                <Numeral value={formatNumber(value)} unit="m" />
+              ) : (
+                <Text variant="numeral" color="inkMuted">
+                  –
+                </Text>
+              )}
+            </PressableScale>
           )
         })}
       </View>
+
+      {room.walls.length ? (
+        <Card padding="none" style={{ gap: 0 }}>
+          {room.walls.map((stored, index) => {
+            const wall = { ...stored, affected: wallIssues(room, stored) }
+            const side = wallSide(room, index)
+            const n = wall.readings.length
+            const spoken = wallSpoken(wall, side)
+            return (
+              <ListRow
+                key={wall.id}
+                // Walls off the four sides are not on the drawing, so this row is their only way in
+                testID={side ? `wall-row-${side}` : `plan-extra-${wall.id}`}
+                title={wall.label}
+                subtitle={n ? `${n} ${n === 1 ? 'reading' : 'readings'}` : undefined}
+                accessibilityLabel={side ? `Open ${spoken}` : spoken}
+                divider={index < room.walls.length - 1}
+                onPress={() => onWall(wall.id)}
+                trailing={
+                  <View style={[styles.row, { gap: space.xs }]}>
+                    {wall.affected.map((issue) => (
+                      <IssueBadge key={issue} issue={issue} />
+                    ))}
+                    <Numeral value={formatNumber(wall.length_m)} unit="m" size="small" />
+                  </View>
+                }
+              />
+            )
+          })}
+        </Card>
+      ) : null}
 
       {measured || room.walls.length ? (
         <Button label="Add a wall" variant="quiet" size={48} icon={Plus} onPress={() => setExtra(true)} testID="add-wall" />
@@ -154,11 +149,12 @@ export function PlanCard({ room, edit, onWall }: { room: CaptureRoom; edit: Edit
         onCommit={(v) => v !== undefined && edit((r) => addWall(r, { length_m: v }, randomUUID))}
         onClose={() => setExtra(false)}
       />
-    </Card>
+    </View>
   )
 }
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center' },
+  centre: { alignItems: 'center', justifyContent: 'center' },
   grow: { flex: 1 },
 })
