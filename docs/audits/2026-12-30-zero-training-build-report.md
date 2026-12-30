@@ -1,6 +1,7 @@
 # Zero-training rebuild: build report
 
 **Date:** 30 December 2026. **Run:** 29 December 20:02 UTC to 30 December, sprints S1 to S9 plus S4b.
+**Reading copy:** https://claude.ai/artifact/BDT4TLTrBRBHvSt14WWmFk (private).
 **Spec:** `docs/specs/zero-training.md`. **Contract:** `docs/specs/zero-training-build.md`. **Evidence log:** `docs/specs/zero-training-progress.md`.
 
 ## Verdict
@@ -18,6 +19,7 @@ You left the remaining design choices to the build, as long as it met those crit
 ## What exists now
 
 **For the surveyor: a native app for Android and iPhone**
+
 - Today's jobs, then five plain stages: Property, Outside, Rooms, Works, Check and submit.
 - A room is three measurements. The app draws the plan, and a wall is tapped to mark damp and add readings.
 - Works lists every treatment for damp, condensation, timber and woodworm. Quantities the app can work out are filled in or suggested, and a suggestion counts only once it is accepted.
@@ -26,6 +28,7 @@ You left the remaining design choices to the build, as long as it met those crit
 - Submit is blocked, with a link to the gap, if something needed for the price or report is missing.
 
 **For the office: one next step at a time**
+
 - **Today** lists what needs doing and why, with one button for each job.
 - When a survey is submitted, a draft quote and a draft report are written automatically. Nothing is sent.
 - **Review and send** shows both side by side, with anything missing, and sends them once.
@@ -56,6 +59,7 @@ Most urgent first.
 Everything here was built and tested as far as this server allows. These are the gaps.
 
 **The phone**
+
 - No real phone was used. All device testing was on a cloud Android emulator. Vibration, smoothness, low-memory phones, screen readers and fingerprint or face unlock are untested.
 - Nothing was seen running on an iPhone. The iPhone update is published with the right version, but nobody has confirmed a phone received it.
 - No real speech through a microphone, regional accents or site noise. A spoken clip was fed into a private copy of the app.
@@ -64,6 +68,7 @@ Everything here was built and tested as far as this server allows. These are the
 - Jump links after a server rejection, submitting while a photo is still uploading, and an AI failure during a survey were proven in tests only.
 
 **The office**
+
 - No admin has signed in to a browser. The admin Price book was checked as a rendered page, and its Save has never been pressed. The admin's view of all jobs in the phone API was tested in code, not over the web.
 - A real Resend failure during a reminder was not tested.
 - The old wizard's own Submit button, and its read-only view of an app survey, were not tested in a browser.
@@ -123,6 +128,7 @@ Nothing in the app has changed since that update. Android download: https://expo
 About 50 are listed in the progress file. These are the ones worth knowing.
 
 **In the product**
+
 - **Sign-in left a dead, blank screen in about 4 of 10 attempts** (S3). Only the device showed it.
 - **Voice notes never worked on Android** (S4). The permission prompt put the app in the background, which stopped the recording.
 - **The Today card went blank when the phone changed between dark and light** (S4b), which many phones do every day.
@@ -133,6 +139,7 @@ About 50 are listed in the progress file. These are the ones worth knowing.
 - **Sign out fell off the screen on a short laptop** (S8).
 
 **In the run's own checking**
+
 - **The first workbook comparison through the new route passed but proved nothing** (S1). It copied the original answers straight through. The test was tightened, failed, and then passed honestly after fixes. Those fixes were made without the written diagnosis the method requires.
 - **A live email key was printed** (S2) by a query that read a whole settings table.
 - **An update was published that no phone could receive** (S4), because a small settings file changed the app's version fingerprint.
@@ -278,6 +285,13 @@ docker exec -i supabase-db-y04kk0wwoswogw0oowcs04gw psql -U supabase_admin -d po
 
 ## Final checks
 
-Run as the last act, after this report was pushed and deployed.
+Measured on the live site after the close-out commit `871322a` was deployed. Only this section was edited afterwards, and the same checks were run once more after that edit went live.
 
-FINAL_CHECKS
+| Check | Result |
+|---|---|
+| Nothing uncommitted, and the server copy equals GitHub | Yes |
+| Live site | Sign-in page 200, home 200, phone API refuses a caller with no sign-in (401), no errors in the log since the deploy |
+| Quote reminders | Off |
+| Price change log | 2 entries, the same as at the start |
+| Emails during the run | 4, all to `delivered@resend.dev`; those rows were then removed with the test jobs |
+| Workbook comparison | 15 of 15 |
