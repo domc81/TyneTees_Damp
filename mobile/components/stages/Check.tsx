@@ -75,7 +75,9 @@ export function Check({ id }: { id: string }) {
     // getInnerViewRef is on the instance but missing from the types
     const inner = (scroll.current as unknown as { getInnerViewRef?: () => View | null } | null)?.getInnerViewRef?.()
     if (!inner) return
-    list.current?.measureLayout?.(inner, (_x, y) => scroll.current?.scrollTo({ y, animated: !reduced }))
+    list.current?.measureLayout?.(inner, (_x, y) =>
+      scroll.current?.scrollTo({ y: Math.max(0, y - gap.group), animated: !reduced })
+    )
   }
 
   const send = async () => {

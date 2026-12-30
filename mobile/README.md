@@ -56,8 +56,8 @@ export EXPO_TOKEN="$(grep '^EXPO_TOKEN=' ~/.credentials/.expo-eas | cut -d= -f2-
 Publish every update to both channels, for both platforms:
 
 ```sh
-eas update --channel preview --environment preview --message "<what changed>" --non-interactive
-eas update --channel production --environment production --message "<what changed>" --non-interactive
+npx eas-cli update --channel preview --environment preview --message "<what changed>" --non-interactive
+npx eas-cli update --channel production --environment production --message "<what changed>" --non-interactive
 ```
 
 The output must show the runtime versions in the table. If it does not, phones ignore the update without any error. `runtimeVersion` uses the `fingerprint` policy: a hash of everything native, which also includes `eas.json`, `mobile/.gitignore` and the `scripts` in `package.json`. To check before publishing:

@@ -292,15 +292,21 @@ export function FieldControl({
     )
   }
 
+  const note = field.derive?.note
   const caption = {
     calculated: 'From your measurements',
-    suggested: field.derive?.note ?? 'Suggested',
+    suggested: note ? `Suggested: ${note[0].toLowerCase()}${note.slice(1)}` : 'Suggested',
     accepted: 'Accepted',
     changed: derived === undefined ? '' : `You changed this. Measurements give ${describeValue(field, derived)}`,
     answered: undefined,
     empty: field.required ? 'Needed' : undefined,
   }[state]
   const boxed = field.kind === 'number' || field.kind === 'count'
+  const source = caption ? (
+    <Text variant="caption" color={ghost || state === 'changed' ? 'accentInk' : 'inkMuted'} testID={`${id}-caption`}>
+      {caption}
+    </Text>
+  ) : null
 
   return (
     <View style={{ gap: space.xs }}>
@@ -310,6 +316,7 @@ export function FieldControl({
           {field.help}
         </Text>
       ) : null}
+      {boxed ? null : source}
       <View style={[styles.row, styles.wrap, { gap: gap.row }]}>
         <View style={boxed ? [styles.grow, { minWidth: size.key * 2 }] : styles.full}>{control}</View>
         {ghost ? (
@@ -323,11 +330,7 @@ export function FieldControl({
           />
         ) : null}
       </View>
-      {caption ? (
-        <Text variant="caption" color={ghost || state === 'changed' ? 'accentInk' : 'inkMuted'} testID={`${id}-caption`}>
-          {caption}
-        </Text>
-      ) : null}
+      {boxed ? source : null}
       {state === 'changed' && derived !== undefined ? (
         <Button
           label={`Use ${describeValue(field, derived)}`}

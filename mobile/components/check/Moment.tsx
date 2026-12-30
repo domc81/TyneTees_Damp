@@ -158,6 +158,7 @@ export function Moment({
           .withInitialValues({ transform: [{ translateY: rise }] })
   const ringAt = duration.ring
   const titleAt = ringAt + duration.base * 2
+  const view = phase === 'sent' ? 'View what was sent' : 'View what will be sent'
   const buttonsAt = titleAt + duration.base * 2
 
   return (
@@ -204,7 +205,7 @@ export function Moment({
           <PressableScale
             testID="moment-view"
             accessibilityRole="button"
-            accessibilityLabel="View what was sent"
+            accessibilityLabel={view}
             haptic="tap"
             onPress={onView}
             style={(pressed) => [
@@ -217,7 +218,7 @@ export function Moment({
             ]}
           >
             <Text variant="button" color="heroInk" style={styles.text}>
-              View what was sent
+              {view}
             </Text>
           </PressableScale>
         </Animated.View>

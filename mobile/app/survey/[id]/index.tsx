@@ -203,7 +203,10 @@ export default function SurveyHome() {
 
   const footer = () => {
     if (!ready || opening) return undefined
-    if (submitted) return <Button testID="survey-view" label="View what was sent" onPress={view} />
+    if (submitted) {
+      const unsent = submission.state === 'waiting' || submission.state === 'stuck'
+      return <Button testID="survey-view" label={unsent ? 'View what will be sent' : 'View what was sent'} onPress={view} />
+    }
     if (rejected) return <Button testID="survey-continue" label="Check & submit" onPress={() => go('check')} />
     if (!next) return undefined
     return (

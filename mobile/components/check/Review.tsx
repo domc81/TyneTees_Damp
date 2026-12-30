@@ -134,14 +134,14 @@ export function Review({
   onEdit: () => void
   busy: boolean
 }) {
-  const { colors, radius, space, size } = useTheme()
+  const { colors, radius, space, size, gap } = useTheme()
   const across = space.giant + space.xxxl
   const notes = [
     ...capture.rooms.flatMap((r) => (r.notes ? [`${r.name}: ${r.notes}`] : [])),
     ...(capture.external.notes ? [`Outside: ${capture.external.notes}`] : []),
   ]
   return (
-    <>
+    <View style={{ gap: gap.group }}>
       <StatusCard submission={submission} onEdit={onEdit} busy={busy} />
       <StatStrip items={counts(capture, photos)} />
       <QuoteList capture={capture} title="Work to be quoted" />
@@ -183,7 +183,7 @@ export function Review({
       <Words title="Limitations" lines={picked(LIMITATION_ITEMS, capture.limitations)} />
       <Words title="Comments" lines={capture.comments ? [capture.comments] : []} />
       <Words title="Notes" lines={notes} />
-    </>
+    </View>
   )
 }
 

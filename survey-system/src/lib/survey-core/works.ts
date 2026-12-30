@@ -174,7 +174,7 @@ export function describeValue(field: WorkField, value: FieldValue): string {
 const MEASURED = ['number', 'count', 'lengths', 'joists', 'ducting']
 
 function detailOf(view: ItemView, room?: CaptureRoom): string {
-  const given = view.fields.filter((f) => f.state !== 'suggested' && hasContent(f.value))
+  const given = view.fields.filter((f) => f.state !== 'suggested' && f.value !== false && hasContent(f.value))
   const measured = given.filter((f) => MEASURED.includes(f.field.kind)).length
   const parts = given.map(({ field, value }) => {
     const v = value as FieldValue
@@ -184,16 +184,19 @@ function detailOf(view: ItemView, room?: CaptureRoom): string {
         ? describeValue({ ...field, kind: 'number' }, (v as number[]).reduce((a, b) => a + b, 0))
         : describeValue(field, v)
     if (field.field === 'membrane_height') return `${words} high`
-    return measured > 1 && MEASURED.includes(field.kind) ? `${field.label}: ${words}` : words
+    if (field.kind === 'count' && !field.unit) return `${field.label}: ${words}`
+    if (measured > 1 && MEASURED.includes(field.kind)) return `${field.label}: ${words}`
+    return field.kind === 'lengths' ? `${words} long` : words
   })
   const walls = (room?.walls ?? []).flatMap((w, i) =>
     view.wallIds.includes(w.id) ? [w.label || `Wall ${i + 1}`] : []
   )
-  const detail = parts.join(', ')
-  if (!walls.length) return detail
-  const last = walls.pop() as string
-  const along = `along ${walls.length ? `${walls.join(', ')} and ${last}` : last}`
-  return detail ? `${detail} ${along}` : along
+  if (walls.length) {
+    const named = walls.some((w) => /wall/i.test(w)) ? '' : walls.length > 1 ? ' walls' : ' wall'
+    const last = walls.pop() as string
+    parts.unshift(`${walls.length ? `${walls.join(', ')} and ${last}` : last}${named}`)
+  }
+  return parts.join(' · ')
 }
 
 /** The active work and its accepted quantities only, rooms first, whole property last. */

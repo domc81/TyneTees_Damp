@@ -19,7 +19,7 @@ export function Section({
   const { space } = useTheme()
   return (
     <View testID={testID} style={{ gap: space.md }}>
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', columnGap: space.md }}>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-end', columnGap: space.md }}>
         <Text variant="heading" accessibilityRole="header" style={{ flexGrow: 1, flexShrink: 1 }}>
           {title}
         </Text>

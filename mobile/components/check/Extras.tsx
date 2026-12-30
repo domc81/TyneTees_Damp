@@ -48,8 +48,9 @@ const toggled = (list: string[], id: string) => (list.includes(id) ? list.filter
 
 /** What goes on the report besides the findings. Headings match the web wizard's review step. */
 export function Extras({ capture, update }: { capture: CaptureV2; update: Update }) {
+  const { gap } = useTheme()
   return (
-    <>
+    <View style={{ gap: gap.group }}>
       <Picks
         testID="proposal"
         title="Proposal items"
@@ -75,6 +76,6 @@ export function Extras({ capture, update }: { capture: CaptureV2; update: Update
           onChange={(comments) => update((c) => ({ ...c, comments }))}
         />
       </Section>
-    </>
+    </View>
   )
 }

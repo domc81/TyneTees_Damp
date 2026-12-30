@@ -194,14 +194,14 @@ const tests: [string, () => void][] = [
     const c = membraneOnTwoWalls()
     const lines = describeWorks(c)[0].lines
     assert.deepEqual(lines[0], {
-      itemId: 'damp.membrane', label: 'Wall membrane', detail: '1 m high, 7.2 m along Front and Left', suggested: false,
+      itemId: 'damp.membrane', label: 'Wall membrane', detail: 'Front and Left walls · 1 m high · 7.2 m long', suggested: false,
     })
     assert.deepEqual(lines[1], {
-      itemId: 'damp.wall_floor_joint', label: 'Wall/floor fillet joint', detail: 'along Front and Left', suggested: true,
+      itemId: 'damp.wall_floor_joint', label: 'Wall/floor fillet joint', detail: 'Front and Left walls', suggested: true,
     })
     const changed = describeWorks(setWorkValue(c, lengths, [3]))[0].lines[0].detail
     assert.throws(() => assert.equal(changed, lines[0].detail)) // control
-    assert.equal(changed, '1 m high, 3 m along Front and Left')
+    assert.equal(changed, 'Front and Left walls · 1 m high · 3 m long')
   }],
   ['one quantity in words', () => {
     const f = (itemId: string, field: string) =>
