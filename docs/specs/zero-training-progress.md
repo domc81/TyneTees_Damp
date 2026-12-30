@@ -1,21 +1,18 @@
 # Zero-training rebuild — progress
 
 ## RESUME
-
 - **S7 COMPLETE (office flow). Next: S8.** Everything is live (the close-out docs commit rebuilds again: re-read the container name before pushing).
 - **Run start:** 2026-12-29T20:02:39Z at `63fa9e0` (comms assertion timestamp).
 - **Safety numbers after S7:** emails since run start 3, all to `delivered@resend.dev`; `quote_chaser_enabled` false; `auto_documents_enabled` true; `pricing_change_log` 2; enquiries 45, surveys 43, customers 36, survey_bookings 46; quotations 55 (53 real), survey_reports 27 (25 real).
 - **ZZTEST state:** 0037 reset, booked. 0038 booked, empty. 0039 and 0040 sent to the sink (quote and report live). 0041 to 0043 submitted, no documents. Bookings are dated 2026-12-29 and 30; the phone's Today needs them on its own date. `equivalence.ts` empties and resubmits 0039 to 0042.
 - **Owner actions outstanding:** rotate the platform Resend API key (S2); how surveyors get the APK; optional admin test account; open the TestFlight app twice, then try talking and the meter photo on a real phone (S6, not provable here).
 - **Deferred hardening, for the close-out report:** photo originals (`.orig.jpg`) sit in the public bucket. Accepted for this run; do not change.
-
 ### Design rules (binding on every sprint)
 1. Build every screen in `docs/specs/zero-training-design.md`, and re-run its section 8 checklist (24 items) from device screenshots, light and dark, plus 1.3x text. Treat it like a parity gate. No items are owed.
 2. Colours, type, spacing and motion come from `mobile/theme/`; `design.test.ts` and the contrast test enforce it. The typeface is Inter through `theme/fonts.ts` (`face()`): a raw `TextInput` needs `fontFamily` from `type.*`.
 3. **Both themes must set the same border keys** on any view that clips. A border width that disappears on a theme change blanks everything inside the view on Android (S4b defect 1). Switch theme with the screen open when testing.
 4. Gradients go through `GradientFill`. A percent-sized `Svg` keeps its first size on Android.
 5. All movement goes through `useMotion()`, which handles reduced motion.
-
 ### The app (`mobile/`, read `mobile/README.md`, section Shipping)
 - **Ship by update to BOTH channels, both platforms.** "Runtime version" in the output must equal the installed build's, or phones ignore the update without an error.
 
@@ -31,7 +28,6 @@
 - Asking for a permission or opening the camera briefly backgrounds the app: background handlers must not cancel work that is starting (S4 defects 5 and 6).
 - Device: `npx agent-device`, always from the repo root. Changing locale or text size restarts the app on Today. After airplane mode, allow 45 s before trusting the sync pill.
 - `MIGRATIONS` in `lib/db.ts` is append only.
-
 ### Binding on S7 and later
 1. Nothing suggested reaches `toLegacy` until accepted. Model proposals live only in the phone's `proposals` table until an accept tap; core `checkProposals` and `applyProposal` are the only way in, and mark `source: 'ai'`. The meter confirm step must never be skipped: the model reports high confidence when wrong. No brand or model of meter anywhere. Works shows suggested, calculated and changed values through `components/works/FieldControl.tsx`; writes go through `useWorkActions.ts`.
 2. `Screen` puts the gap between its direct children only. A component that returns a fragment renders with no gaps: wrap it in a `View` with `gap.group` (S5 defect 1).
@@ -43,10 +39,8 @@
 8. Server code passes its client explicitly (last argument of the loaders). Never call `setSupabaseOverride` in a route. Costing on the server is `computeCosting` in `lib/server-costing.ts`; it throws rather than price with missing data.
 9. One send path: `approve-report`, then the existing `approve-and-send`. Today rules are in `lib/today-rules.ts`; SQL twin in `scripts/office/live.ts`. Change both together.
 10. `/jobs/[id]` takes the ENQUIRY id. `/jobs/[id]/review` exists; links to a job still go to `/enquiries?highlight=`: S8 must repoint them (`components/today/actions.ts`, `components/review/`, `lib/job-review-rules.ts`).
-
 ### Mobile API (`/api/mobile/`, Bearer = Supabase access token)
 `GET me`, `GET jobs`, `GET/PUT surveys/:id` (PUT `{capture}` with `Idempotency-Key` and `If-Match: <updated_at>`), `POST surveys/:id/photos`, `PATCH/DELETE surveys/:id/photos/:photoId`, `POST surveys/:id/submit` (422 `{checks}` if blocked), `POST transcribe`, `POST extract`, `POST read-meter`, `POST review` (S6; a model failure is 503 `assistant_unavailable`). S4 added `variant=original` on the photo POST (stores `{photoId}.orig.jpg`) and PATCH for caption, category and visibility. Re-uploading an id replaces the file and keeps its metadata. Errors: 401, 403, 404, 400 with `issues[].path`, 409 with current `updated_at`, 413/415, 502/503 retry. Use lower-case UUIDs.
-
 ### Gate commands (from `survey-system/`)
 ```
 (cd ../mobile && npx tsc --noEmit && npm run lint && npm test)   # 371 tests; plus expo export for android and ios
