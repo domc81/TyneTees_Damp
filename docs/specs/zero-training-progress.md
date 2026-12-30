@@ -2,15 +2,15 @@
 
 ## RESUME
 
-- **S4b COMPLETE (design language v2). Next: S5.** Code HEAD `aee646b`, live in `es4ws4gosc4g84gkosk4c008-20261230T012055` (the close-out docs commit rebuilds again: re-read the name before pushing).
+- **S5 COMPLETE (works, check and submit). Next: S6 (Intelligence).** Code HEAD `956044f`, live (the close-out docs commit rebuilds again: re-read the container name before pushing).
 - **Run start:** 2026-12-29T20:02:39Z at `63fa9e0` (comms assertion timestamp).
-- **Safety numbers after S4b:** comms 0; `quote_chaser_enabled` false; `pricing_change_log` 2; enquiries 40, surveys 38, customers 36, survey_bookings 41.
-- **ZZTEST TT-2026-0037** is booked for 2026-12-30 02:15-03:15 (survey date 2026-12-30) and reset: nothing captured, no files. Today only shows it on that date, so move both to the device's date (GMT) first. Ids in the manifest.
-- **Owner actions outstanding:** rotate the platform Resend API key (S2); how surveyors get the APK; optional admin test account; open the TestFlight app twice and confirm the new design (S4b, cannot be seen from here).
-- **Deferred hardening, for the close-out report:** photo originals (`.orig.jpg`) sit in the public bucket. Accepted as they are for this run; do not change.
+- **Safety numbers after S5:** comms 0; `quote_chaser_enabled` false; `pricing_change_log` 2; enquiries 45, surveys 43, customers 36, survey_bookings 46 (S5 added five ZZTEST jobs on the shared customer).
+- **ZZTEST state:** TT-2026-0037 is reset, booked 2026-12-30 02:15. TT-2026-0039 to 0043 are submitted and booked for 2026-12-30; Today only shows them on that date, so move booking and survey dates to the device's date first. `scripts/mobile/equivalence.ts --reset` empties 0039 to 0042.
+- **Owner actions outstanding:** rotate the platform Resend API key (S2); how surveyors get the APK; optional admin test account; open the TestFlight app twice and confirm the new design.
+- **Deferred hardening, for the close-out report:** photo originals (`.orig.jpg`) sit in the public bucket. Accepted for this run; do not change.
 
-### Design rules (binding on every sprint from S5)
-1. Build every screen in `docs/specs/zero-training-design.md`, and re-run its section 8 checklist (24 items) from device screenshots, light and dark, plus 1.3x text. Treat it like a parity gate. Check & submit still owes item 24; the submission screen owes item 20.
+### Design rules (binding on every sprint)
+1. Build every screen in `docs/specs/zero-training-design.md`, and re-run its section 8 checklist (24 items) from device screenshots, light and dark, plus 1.3x text. Treat it like a parity gate. No items are owed.
 2. Colours, type, spacing and motion come from `mobile/theme/`; `design.test.ts` and the contrast test enforce it. The typeface is Inter through `theme/fonts.ts` (`face()`): a raw `TextInput` needs `fontFamily` from `type.*`.
 3. **Both themes must set the same border keys** on any view that clips. A border width that disappears on a theme change blanks everything inside the view on Android (S4b defect 1). Switch theme with the screen open when testing.
 4. Gradients go through `GradientFill`. A percent-sized `Svg` keeps its first size on Android.
@@ -25,6 +25,7 @@
 | iOS TestFlight `5bf5e1e7-3cb5-4436-892f-79ccead6a7a2` | `production` | `aca57cc0857d7b5bc60d04245c4bc4254a7476e2` |
 
 - The runtime version is a fingerprint of `mobile/.gitignore`, `app.json`, `eas.json`, `package.json` scripts and native modules. `fingerprint.config.js` keeps signing and store settings out of it. `assets/fonts/` does not count. Check first with `npx expo-updates runtimeversion:resolve --platform ios|android`.
+- `eas` is not on PATH and a bare call can fail without output: use `npx eas-cli update`, then confirm with `update:list`.
 - **iOS:** no build unless native code changes. If one is needed: `scripts/ios-credentials.sh`, then build and submit as in the README, once, from the sprint's final commit.
 - Relaunch twice to pick up an update.
 - Never toggle `opacity`, `transform` or a background on a plain `View` around a screen change without `collapsable={false}` (S3 defect 1).
@@ -32,23 +33,23 @@
 - Device: `npx agent-device`, always from the repo root. Changing locale or text size restarts the app on Today. After airplane mode, allow 45 s before trusting the sync pill.
 - `MIGRATIONS` in `lib/db.ts` is append only.
 
-### Binding on S5
-1. Membrane or tanking, and active or passive extraction, are either/or per room. Findings do not imply either.
-2. Block submitting a survey with no rooms: `runChecks` returns nothing for it.
-3. An issue turned off keeps its data. Use core `wallIssues` for what affects a wall, never `wall.affected` directly.
-4. Wall ids are stable across shape edits. Shared geometry is in core `rooms.ts`. A removed wall is not recreated (`walls_made`); a work item may still reference it.
-5. A photo or voice note has its own outbox lane, and captures go first. Submit must wait for all of them.
-6. An imported mould area that was never entered keeps its severity-band charge while shown as an unaccepted suggestion (S1 note 8).
-7. **S7:** `platform_settings.value` is text; parse it as JSON. Never `select *` from that table.
+### Binding on S6 and later
+1. A suggestion never reaches `toLegacy` until accepted. AI proposals need the same guarantee, with `source: 'ai'` once accepted. Works shows suggested, calculated and changed values through `components/works/FieldControl.tsx`; writes go through `useWorkActions.ts`.
+2. `Screen` puts the gap between its direct children only. A component that returns a fragment renders with no gaps: wrap it in a `View` with `gap.group` (S5 defect 1).
+3. Submit has its own outbox lane and waits for the capture, photos and notes. A submitted survey is read-only in the app: stage, room and works routes redirect to "What was sent". New routes must sit in the guarded Stack in `app/_layout.tsx` and do the same.
+4. An issue turned off keeps its data. Use core `wallIssues`, never `wall.affected` directly. Wall ids are stable; a removed wall is not recreated.
+5. An imported mould area never entered keeps its severity-band charge while shown as an unaccepted suggestion (S1 note 8).
+6. **S7:** `platform_settings.value` is text; parse it as JSON. Never `select *` from that table. No server costing endpoint exists yet: `costSurvey` in `scripts/parity/run-engine.ts` costs stored rows.
 
 ### Mobile API (`/api/mobile/`, Bearer = Supabase access token)
 `GET me`, `GET jobs`, `GET/PUT surveys/:id` (PUT `{capture}` with `Idempotency-Key` and `If-Match: <updated_at>`), `POST surveys/:id/photos`, `PATCH/DELETE surveys/:id/photos/:photoId`, `POST surveys/:id/submit` (422 `{checks}` if blocked), `POST transcribe`. S4 added `variant=original` on the photo POST (stores `{photoId}.orig.jpg`) and PATCH for caption, category and visibility. Re-uploading an id replaces the file and keeps its metadata. Errors: 401, 403, 404, 400 with `issues[].path`, 409 with current `updated_at`, 413/415, 502/503 retry. Use lower-case UUIDs.
 
 ### Gate commands (from `survey-system/`)
 ```
-(cd ../mobile && npx tsc --noEmit && npm run lint && npm test)   # 188 tests; plus expo export for android and ios
+(cd ../mobile && npx tsc --noEmit && npm run lint && npm test)   # 326 tests; plus expo export for android and ios
 npx tsx scripts/mobile/live.ts              # 24 steps on live; then --reset
-for s in coverage roundtrip fixtures rooms options; do npx tsx scripts/core/$s.ts; done
+npx tsx scripts/mobile/equivalence.ts       # 4/4, costs the four full-coverage surveys from live rows
+for s in coverage roundtrip fixtures rooms options works; do npx tsx scripts/core/$s.ts; done
 npx tsx scripts/parity/run-engine.ts --all --via-capture && (cd .. && python3 parity/compare.py --all)
 (cd .. && python3 parity/oracle/run_oracle.py --all) && npx tsx scripts/parity/run-engine.ts --all && (cd .. && python3 parity/compare.py --all)   # always finish with this one
 npx tsc --noEmit | grep -E 'survey-core|scripts/(core|parity|mobile)|mobile'   # empty
@@ -292,6 +293,51 @@ Screenshots: `/home/dominic/app-dc81/logs/ttdp-mobile/s4b-*.png` (`D-` dark, `X-
 - Changing the phone's text size restarts the app on Today. Saved work survives; an unfinished recording was not tested. Fixing it needs a native build.
 - Add a wall, custom-defect and temperature sheets in dark.
 
+## S5 — Works, check and submit: COMPLETE
+
+Commits `3746561`, `6af0a0b`, `956044f`. No retries used.
+
+| Criterion | Evidence |
+|---|---|
+| Catalogue test | `works.test.tsx` renders every item, switches it on and writes all 153 fields to their legacy keys. Mobile 326/326, 22 suites |
+| Equivalence, four types | Live 4/4 to the penny: damp 18,789.47, condensation 16,539.95, timber 13,462.24, woodworm 13,364.75. Control with one altered quantity fails |
+| End to end on Android | TT-2026-0043 completed in the UI and submitted. Enquiry `survey_complete`, source `native`. Costing from the live rows is 597.24 ex VAT, 716.69 inc VAT, equal to the damp workbook run on the same inputs in a scratch copy of the oracle |
+| Unaccepted suggestion | Fillet joint absent from the live row and listed under "Worth checking". Control: accepting it gives 869.02, also equal to the workbook |
+| Blocking checks | Submit disabled in the UI with items left; API 422 on all four equivalence surveys |
+| Offline submit | Airplane mode: "Saved. It will send when you have signal", waiting state on Today and Survey home, Keep editing withdraws it. Enquiry stayed `booked` until signal returned, then sent with no tap |
+| Builds and updates | Fingerprints equal the installed builds, so no new build. `956044f`: `preview` Android `01a2c4cd-9f09-77f8-89e8-f59f3f62ba84`, iOS `01a2c4cd-9f09-7077-97fd-568d0729af1b`; `production` Android `01a2c4ce-c53c-7abe-984d-1459358e8f01`, iOS `01a2c4ce-c53c-7ff4-842a-c4b2321a8a6f` |
+| Regression | Parity 15/15 both ways; core scripts pass; web build 0, lint 18; `live.ts` 24/24, then reset; `/login` 200, `/api/mobile/me` 401; no error lines; web wizard page and chunk 200, signed-in 1 row, anonymous 0 |
+| Safety | Comms 0, chaser false, `pricing_change_log` 2, rows 45/43/36/46 |
+
+Screenshots: `/home/dominic/app-dc81/logs/ttdp-mobile/s5-*.png` (`X` = largest standard Android text size, dark).
+
+### Section 8 checklist
+No failures. Items 20 and 24, owed from S4b, are met: bridge mark on the submission screen, and Works, Whole property, Check, the moment and What was sent unclipped at large text. Item 8 re-sampled on every S5 screenshot. Items 21 (moment animation) and 22 checked in code only. Items 1 and 2 keep the S4b qualification for list screens. Unchanged screens were not re-shot for items 13, 15, 16 and 18.
+
+### Defects found and fixed
+1. Check extras and What was sent had no gaps between sections (fragment inside `Screen`). Unit tests could not see it.
+2. "View what was sent" was shown before anything had been sent. It now says "will be sent" while waiting.
+3. Work summaries read badly ("Wall thickness: 0.33 m along Front"). Reworded in core `describeWorks`.
+4. A suggested figure did not say it was suggested; the source note for wall lengths sat under "Add a length".
+5. The room name was truncated on the plan.
+6. `eas update` had published nothing, silently: the command was not on PATH. README corrected.
+
+### Judgement calls
+1. Damp-wall preselection is one tap, "Use the damp wall(s)", never silent.
+2. Damp equivalence adds the asbestos section the workbook omits, the same adjustment as `compare.py`.
+3. Equivalence costs the stored rows through the production mapping and engine, because no server costing endpoint exists until S7.
+4. Submitted surveys are read-only in the app, including ones completed in the office.
+5. Missing site details and outside rating block in the app only; the server blocks on the core checks.
+6. Findings are counted as issues per room. Follow-up items have no switch and are not counted.
+7. New joist rows start at 4x2 and ducting parts at 1, as on the web. `proposal_comments` is omitted: nothing reads it.
+8. After a server rejection, Submit stays disabled until an edit clears it.
+9. Withdrawing after a failed attempt can briefly say "not sent" when the server had it; the next sync corrects this.
+10. TT-2026-0043 was reopened by SQL (status only) for the large-text review, given one limitation, and submitted again.
+
+### Not proven
+- Partial sync at submit (a photo still uploading) and the server-rejection jump links: tests only.
+- Real phone, haptics, smoothness, and an iPhone receiving the update.
+
 ## ZZTEST manifest
 
 Machine-readable copy: `survey-system/scripts/mobile/zztest-manifest.json`. Storage to purge too: `survey-photos/{survey_id}/`, `company-assets/survey-plans/{survey_id}/`. Rows hanging off these (rooms, activity, notifications, reports, bookings) go with them.
@@ -300,5 +346,10 @@ Machine-readable copy: `survey-system/scripts/mobile/zztest-manifest.json`. Stor
 |---|---|---|---|
 | ZZTEST Mobile Damp, TT-2026-0037, UX surveyor | `bfb1ca0e-bb7e-4c0f-b276-03fa91500ef0` | `ccf94dea-2a5d-4e78-aa9d-23efbd9b97ce` | `5365e692-fc2d-4e52-aa79-e5d15bd34cec` |
 | ZZTEST Mobile Other, TT-2026-0038, DC81 profile (must stay unreachable to the UX surveyor) | `a4577a4d-9226-4e93-bb9a-118252f38c58` | `3d97f4f0-7c39-4873-947f-51097093244a` | `eff7fc83-b182-4b57-ae31-61a056108f7d` |
+| Equivalence damp, TT-2026-0039 | `1d5c6e8e-6167-4090-8c97-eddd156d329a` | `c6a89d7f-a24f-4107-84f5-8a0addd566aa` | `888d6736-6c8b-44e1-ab1c-5eeec70ebfbd` |
+| Equivalence condensation, TT-2026-0040 | `c4a25b3e-21a2-482c-9565-088e294a728d` | `948f0b17-67b6-45ee-8cb2-2c5c3c407146` | `c7905a7b-303c-4861-84cc-a9f47a8fb32f` |
+| Equivalence timber, TT-2026-0041 | `712e5239-aa3b-4c09-85da-91421fb836a7` | `9bc021c1-18c7-451a-8f12-b1ccf3823340` | `1c1d8f77-5bc8-4b70-9925-8cba2c119eec` |
+| Equivalence woodworm, TT-2026-0042 | `589a3cee-d975-45dd-9ae9-bfafb646d99f` | `4af8e36c-6d07-4389-876c-6621e6ab6ce4` | `1516777b-ade8-482f-8130-130edc73e85f` |
+| UI damp, TT-2026-0043 | `c0958615-d90f-4d0c-9331-52e08e863c95` | `f9f5b6ea-0431-4a74-8607-ae2b56a78fbd` | `2149db82-3223-496c-a260-5ce95f462a57` |
 
 Customer (shared): `9bfa3c25-35d7-4410-a601-fe26fd1da1a4`
