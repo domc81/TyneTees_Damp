@@ -1,11 +1,11 @@
 # Zero-training rebuild — progress
 
 ## RESUME
-- **S7 COMPLETE (office flow). Next: S8.** Everything is live (the close-out docs commit rebuilds again: re-read the container name before pushing).
+- **S8 COMPLETE (office structure). Next: S9.** Everything is live (the close-out docs commit rebuilds again: re-read the container name before pushing).
 - **Run start:** 2026-12-29T20:02:39Z at `63fa9e0` (comms assertion timestamp).
-- **Safety numbers after S7:** emails since run start 3, all to `delivered@resend.dev`; `quote_chaser_enabled` false; `auto_documents_enabled` true; `pricing_change_log` 2; enquiries 45, surveys 43, customers 36, survey_bookings 46; quotations 55 (53 real), survey_reports 27 (25 real).
-- **ZZTEST state:** 0037 reset, booked. 0038 booked, empty. 0039 and 0040 sent to the sink (quote and report live). 0041 to 0043 submitted, no documents. Bookings are dated 2026-12-29 and 30; the phone's Today needs them on its own date. `equivalence.ts` empties and resubmits 0039 to 0042.
-- **Owner actions outstanding:** rotate the platform Resend API key (S2); how surveyors get the APK; optional admin test account; open the TestFlight app twice, then try talking and the meter photo on a real phone (S6, not provable here).
+- **Safety numbers after S8:** emails since run start 3, all to `delivered@resend.dev`; `quote_chaser_enabled` false; `auto_documents_enabled` true; `pricing_change_log` 2; enquiries 45, surveys 43, customers 36, survey_bookings 46; quotations 55 (53 real), survey_reports 27 (25 real).
+- **ZZTEST state:** 0037 booked, reset. 0038 booked, empty. 0039 and 0040 surveyed with unsent draft quote and report. 0041 to 0043 surveyed, no documents. `equivalence.ts` empties and resubmits 0039 to 0042.
+- **Owner actions outstanding:** rotate the platform Resend API key (S2); how surveyors get the APK; optional admin test account (the admin Price book has never been used in a browser); follow up accepted quotes CF-DAMP-2026-0009 and 0017; press "Mark all as sent" on Today for six old jobs; Steven to pick plain work names (table in S8); open the TestFlight app twice, then try talking and the meter photo on a real phone (S6).
 - **Deferred hardening, for the close-out report:** photo originals (`.orig.jpg`) sit in the public bucket. Accepted for this run; do not change.
 ### Design rules (binding on every sprint)
 1. Build every screen in `docs/specs/zero-training-design.md`, and re-run its section 8 checklist (24 items) from device screenshots, light and dark, plus 1.3x text. Treat it like a parity gate. No items are owed.
@@ -38,14 +38,17 @@
 7. **A submit now drafts a quote and a report (model calls).** Set `auto_documents_enabled` to `false` before `live.ts` or `equivalence.ts`, and back to `true` after. `live.ts` also makes its own report, so with the setting on it ends with two.
 8. Server code passes its client explicitly (last argument of the loaders). Never call `setSupabaseOverride` in a route. Costing on the server is `computeCosting` in `lib/server-costing.ts`; it throws rather than price with missing data.
 9. One send path: `approve-report`, then the existing `approve-and-send`. Today rules are in `lib/today-rules.ts`; SQL twin in `scripts/office/live.ts`. Change both together.
-10. `/jobs/[id]` takes the ENQUIRY id. `/jobs/[id]/review` exists; links to a job still go to `/enquiries?highlight=`: S8 must repoint them (`components/today/actions.ts`, `components/review/`, `lib/job-review-rules.ts`).
+10. `/jobs/[id]` takes the ENQUIRY id and is where every job link goes. Its actions are in `lib/job-page-rules.ts`.
+11. Say "Job", never "Lead" or "Enquiry". Run `scripts/office/vocabulary.ts` after any wording change. Use `useConfirm()`, never a native confirm.
+12. S9 docs: the training pages need new text and pictures for Today, Review, the job page, search and the Price book. Do not press save in the Price book.
+13. Steel Browser resets the page to 1920 wide a few seconds after sign-in: set the viewport again just before each screenshot.
 ### Mobile API (`/api/mobile/`, Bearer = Supabase access token)
 `GET me`, `GET jobs`, `GET/PUT surveys/:id` (PUT `{capture}` with `Idempotency-Key` and `If-Match: <updated_at>`), `POST surveys/:id/photos`, `PATCH/DELETE surveys/:id/photos/:photoId`, `POST surveys/:id/submit` (422 `{checks}` if blocked), `POST transcribe`, `POST extract`, `POST read-meter`, `POST review` (S6; a model failure is 503 `assistant_unavailable`). S4 added `variant=original` on the photo POST (stores `{photoId}.orig.jpg`) and PATCH for caption, category and visibility. Re-uploading an id replaces the file and keeps its metadata. Errors: 401, 403, 404, 400 with `issues[].path`, 409 with current `updated_at`, 413/415, 502/503 retry. Use lower-case UUIDs.
 ### Gate commands (from `survey-system/`)
 ```
 (cd ../mobile && npx tsc --noEmit && npm run lint && npm test)   # 371 tests; plus expo export for android and ios
 npx tsx scripts/mobile/live.ts              # 24 steps on live; then --reset. auto_documents_enabled=false first
-for s in today review documents; do npx tsx scripts/office/$s.ts; done   # rules, issues, costing to the penny
+for s in job search backlog today review documents prices vocabulary; do npx tsx scripts/office/$s.ts; done
 npx tsx scripts/office/live.ts today        # 8/8, stages ZZTEST jobs and puts them back. `documents`, `send`, `chasers` need 0039/0040 emptied first and send email to the sink
 npx tsx scripts/mobile/intelligence.ts      # live model calls, about $0.03 a run
 npx tsx scripts/mobile/equivalence.ts       # 4/4, costs the four full-coverage surveys from live rows
@@ -426,6 +429,83 @@ No criterion needed a retry.
 - Work names on quotes come from internal keys ("Piv Loft", "Dryaire Cvent", "Dpc Digital"). Existing behaviour, but customers see it: S8 vocabulary, or ask Steven.
 - Not tested live: a real Resend failure during a reminder (the claim is released in code), and the web wizard's own submit in a browser (its route was called directly).
 - Training pages still show the old home screen (S9 docs).
+
+## S8 — Office structure: COMPLETE
+
+Commits `6d4e5ee`, `f33967f`, then two review-page fixes. Live and checked on ttdp.dc81.io as the UX office and UX surveyor accounts.
+
+| Criterion | Evidence |
+|---|---|
+| Job page | `/jobs/<id>` 200 for office. All 9 statuses staged on ZZTEST 0037 and restored: `aria-current` status = database status, one primary action each time. Surveyor: API 403, page redirects to `/`. Unknown id 404, malformed id 400 |
+| Search | 0037 found by name fragment, `NE1 1AA`, `ne11aa`, `CF-DAMP-2026-0027` and `TT-2026-0037`. Random string 0. `%`, `%%`, `__`, `%25`, `' or 1=1 --`, quotes, backslashes: 200 with 0 results. Surveyor finds 0037 and not 0038 |
+| Vocabulary | `scripts/office/vocabulary.ts` PASS: 0 unlisted, 0 stale, 11 allowlisted in `scripts/office/vocabulary-allowlist.json`. The contract's raw grep still prints lines: they are type names, comments and paths, which the checker sorts out |
+| Price book | Office PATCH on `pricing_config` and `materials_catalog` through PostgREST (sending the stored value): 0 rows each. Live preview API: five jobs equal `seed-baselines.ts --check`, differences 0; labour +10% gives 1034.71, 838.23, 742.52, 674.40, 56.56, equal to the independent calculation. Diff dialog proved by component render |
+| **No price changed** | `pricing_change_log` **2 before, 2 after**; md5 of `pricing_config`, `materials_catalog` and `costing_line_templates` unchanged |
+| Native confirms | 0 |
+| Build, lint, parity | build 0; lint 18 (= HEAD); parity 15/15, and 15/15 via capture; core scripts 8/8; mobile tsc and lint clean, 371 tests |
+| Old bookmarks | `?highlight=` and `?book=` open the job's drawer |
+| Regression, live | `office/live.ts today` 8/8, `documents` 6/6; `mobile/live.ts` 24/24; `equivalence.ts` 4/4; web wizard opens for an older survey |
+| Bulk "Mark as sent" | Pressed in the browser with the request rewritten to 0039 and 0040 only: both moved to Sent, second press skipped both, no email, checksum of every real job unchanged. **Not run on the real rows** |
+| Email | 3 since run start, all to `delivered@resend.dev` |
+
+Screenshots, light and dark, 1440 and 390: `/home/dominic/app-dc81/logs/ttdp-mobile/s8-*.png`.
+
+**No browser session as an admin was exercised.** There is no admin test account. The admin Price book was seen only as a server-side render with fixture data (`s8-prices-admin-rendered-*`), and a real save has never been pressed. `s8-review-missing-*` shows an unsent quote by editing the API response in the browser.
+
+### Defects found and fixed
+1. Job page offered "Review and send" for a quote already sent. Now "Update stage".
+2. Calendar: Confirm Payment and Reschedule crashed when pressed (handlers never passed in). Broken before this build.
+3. Board stage changes recorded `user.id` instead of `profile.id`, against the AGENTS rule. Fixed.
+4. Sidebar did not scroll, so Sign out fell off a 900px screen once search was added.
+5. Review: a long missing list pushed the quote off the screen. Over 3 places it now folds to one line.
+6. Review on a phone: the quote covered the "Send to customer" bar. Probably there since S7.
+7. Search field showed a cut-off focus box; "Price per Per bag"; dark initials on blue in light theme.
+
+### Judgement calls
+1. First stage is "New" (or "Awaiting payment"); last is "Handed over". Stage names come only from `ENQUIRY_STATUS_LABELS`.
+2. "Older" on Today means over 30 days, or a quote already sent. Unpaid fees, expiring quotes and today's surveys never fold.
+3. Office sees the Price book read only and may use the preview; the preview client refuses any request that is not a read.
+4. Customer emails keep the word "enquiry".
+5. Coders shared one working tree with separate files, not worktrees.
+
+### Open
+1. **Six real jobs** sit in "Surveyed" though their quote was sent. The office can clear them with "Mark all as sent". S7 said 11: on live data 8 have a sent latest quote, and **two of those, CF-DAMP-2026-0009 and CF-DAMP-2026-0017, were accepted by the customer**, so they are left out and shown under "Customer has answered". Someone should follow them up.
+2. Review says "Sent" for a job whose earlier quote was sent, even when a newer draft exists (the resend guard counts per survey). Safe, but the wording is wrong for a revised quote. ZZTEST 0039 shows it.
+3. Training pages use the new words but still show the old screens (S9).
+
+### Work names customers see on quotes (for Steven, not changed)
+
+Made by `formatSectionName()` in `src/lib/costing-summary.ts` from internal keys and stored on each quote (`quotation_sections.display_name`). A rename there affects new quotes only. "Quotes" = quotes in the database carrying the name.
+
+| Shown now | Quotes | Suggested label |
+|---|---|---|
+| Plastering | 29 | Replastering and finishing |
+| Strip Out | 27 | Stripping out |
+| Wall Membrane | 27 | Wall membrane system |
+| Preparatory Work | 26 | Preparation |
+| Dpc Traditional | 21 | Damp proof course (injected) |
+| Mould Treatment | 15 | Mould treatment |
+| Humidistat Fan | 15 | Humidity-controlled extractor fan |
+| Piv Loft | 15 | Whole-house ventilation unit (loft mounted) |
+| Timber Treatments | 12 | Timber treatment |
+| Floor Resin | 8 | Liquid damp proof membrane to floor |
+| Airbricks | 7 | Airbricks |
+| Floor Joists Decking | 4 | Floor joists and boards |
+| Piv Wall | 2 | Whole-house ventilation unit (wall mounted) |
+| Asbestos Testing | 2 | Asbestos testing |
+| Spray Treatments | 1 | Spray treatment |
+| Dpc Digital | 1 | Electronic damp proof course (Mursec) |
+| Cementitious Tanking | 1 | Waterproof tanking to walls |
+| Loft Hatch Enlarge | 1 | Enlarge the loft hatch |
+| Loft Hatch New | 1 | New loft hatch and ladder |
+| Aquaban | 1 | Water-repellent treatment to outside walls |
+| Passive Vent | 1 | Passive ventilation unit |
+| Dryaire Cvent | 1 | Continuous ventilation unit (Dryaire CVent) |
+| Drains | 1 | Drainage work |
+| Joinery Ducting | 0 | Boxing in of ducting |
+| Project Overheads | 0 | Project costs |
+
+Skip Hire, Strip Out Disposal and site Preparatory Work are never shown by name: they are rolled into "Site setup, access & project management".
 
 ## ZZTEST manifest
 
