@@ -68,7 +68,7 @@ interface ScenarioRoom {
   timber_decay?: Record<string, unknown>
   woodworm?: Record<string, unknown>
 }
-interface Scenario {
+export interface Scenario {
   id: string
   workbook: string
   wizard: {
@@ -78,7 +78,7 @@ interface Scenario {
   }
 }
 
-function buildWizardData(s: Scenario): any {
+export function buildWizardData(s: Scenario): any {
   return {
     survey_types: s.wizard.survey_types,
     site_details: {},
@@ -87,7 +87,7 @@ function buildWizardData(s: Scenario): any {
   }
 }
 
-function buildRooms(s: Scenario): any[] {
+export function buildRooms(s: Scenario): any[] {
   return s.wizard.rooms.map((r, i) => ({
     id: `parity-room-${i + 1}`,
     survey_id: 'parity-scenario',
@@ -106,7 +106,7 @@ function buildRooms(s: Scenario): any[] {
   }))
 }
 
-async function loadSectionMeta(client: any): Promise<Record<string, SectionMeta>> {
+export async function loadSectionMeta(client: any): Promise<Record<string, SectionMeta>> {
   const { data, error } = await client
     .from('costing_sections')
     .select('section_key, is_optional, default_adjustment_pct')
@@ -127,6 +127,26 @@ function loadTemplateKeyMap(): Record<string, string> {
   return map
 }
 
+/** The costing part of the pipeline, for a survey as stored. */
+export async function costSurvey(
+  wizardData: any,
+  rooms: any[],
+  config: Record<string, number>,
+  sectionMeta: Record<string, SectionMeta>
+) {
+  const results: Record<string, CalculationResult> = await generateCostingFromSurvey(
+    'parity-scenario',
+    wizardData,
+    rooms
+  )
+  const missingTemplates = consumeMissingTemplateWarnings()
+
+  // Shared summary math (parity-gated lib, also used by the admin smoke check)
+  applyDefaultSectionAdjustments(results, sectionMeta)
+  const summary = summarizeCosting(results, sectionMeta, config, wizardData.additional_works ?? {})
+  return { results, summary, missingTemplates }
+}
+
 /** --via-capture: the same survey rebuilt from survey-core work items (see core/native.ts). */
 function throughCapture(wizardData: any, rooms: any[]) {
   return toLegacy(asNative(wizardData, rooms))
@@ -142,17 +162,8 @@ async function runScenario(scenario: Scenario, config: Record<string, number>, s
   }
   const templateKey = loadTemplateKeyMap()
 
-  const results: Record<string, CalculationResult> = await generateCostingFromSurvey(
-    'parity-scenario',
-    wizardData,
-    rooms
-  )
-  const missingTemplates = consumeMissingTemplateWarnings()
-
-  // Shared summary math (parity-gated lib, also used by the admin smoke check)
-  applyDefaultSectionAdjustments(results, sectionMeta)
+  const { results, summary, missingTemplates } = await costSurvey(wizardData, rooms, config, sectionMeta)
   const aw: any = wizardData.additional_works ?? {}
-  const summary = summarizeCosting(results, sectionMeta, config, aw)
   const travel = summary.travel
 
   const sectionsOut: Record<string, any> = {}
@@ -287,7 +298,9 @@ async function main() {
   }
 }
 
-main().catch((err) => {
-  console.error('run-engine failed:', err)
-  process.exit(1)
-})
+if (require.main === module) {
+  main().catch((err) => {
+    console.error('run-engine failed:', err)
+    process.exit(1)
+  })
+}

@@ -2,7 +2,7 @@
 // `suggested` is never emitted until accepted.
 
 import { getItem } from './catalogue'
-import type { DeriveRule, WorkItem } from './catalogue/types'
+import type { DeriveRule, WorkField, WorkItem } from './catalogue/types'
 import {
   acceptedValue,
   dampWalls,
@@ -105,6 +105,11 @@ function compute(scope: Scope, item: WorkItem, rule: DeriveRule): FieldValue | u
   }
 }
 
+/** What the measurements give now for a field, if anything. */
+export function derivedValue(scope: Scope, item: WorkItem, field: WorkField): FieldValue | undefined {
+  return field.derive && isShown(scope, item, field) ? compute(scope, item, field.derive) : undefined
+}
+
 /** Fields that were blank on an imported survey: deriving them must not change its price. */
 function frozenKeys(scope: Scope): string[] {
   const bag = scope.room ? scope.room.passthrough : scope.capture.passthrough
@@ -129,7 +134,7 @@ export function applyDerivations(input: CaptureV2): { capture: CaptureV2; proven
           const state = states[item.id]
           const source = state?.source[f.field]
           const value = state?.values[f.field]
-          const derived = isShown(scope, item, f) ? compute(scope, item, f.derive) : undefined
+          const derived = derivedValue(scope, item, f)
 
           if (value !== undefined && (source === 'surveyor' || source === 'ai' || source === undefined)) {
             if (derived !== undefined && stable(derived) !== stable(value)) {

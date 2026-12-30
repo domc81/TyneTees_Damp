@@ -2,33 +2,48 @@
  * Creates the ZZTEST jobs the zero-training build is proven on, through the app's
  * own lead -> survey functions. Writes zztest-manifest.json (the purge list).
  *   npx tsx scripts/mobile/zztest-setup.ts
+ * Keys already in the manifest are skipped.
  */
 import * as fs from 'fs'
 import { setSupabaseOverride } from '../../src/lib/supabase-client'
 import { createEnquiry, createSurveyFromEnquiry, updateEnquiryStatus } from '../../src/lib/supabase-data'
 import { MANIFEST, OTHER_SURVEYOR, serviceClient, UX_SURVEYOR } from './env'
 
-const JOBS = [
-  { key: 'mine', name: 'ZZTEST Mobile Damp', surveyor: UX_SURVEYOR, start: '21:00', end: '22:00' },
-  { key: 'other', name: 'ZZTEST Mobile Other', surveyor: OTHER_SURVEYOR, start: '22:00', end: '23:00' },
+export interface Job {
+  key: string
+  name: string
+  surveyor: string
+  start: string
+  end: string
+  surveyType: 'damp' | 'condensation' | 'timber' | 'woodworm'
+}
+
+const JOBS: Job[] = [
+  { key: 'mine', name: 'ZZTEST Mobile Damp', surveyor: UX_SURVEYOR, start: '21:00', end: '22:00', surveyType: 'damp' },
+  { key: 'other', name: 'ZZTEST Mobile Other', surveyor: OTHER_SURVEYOR, start: '22:00', end: '23:00', surveyType: 'damp' },
 ]
 
-async function main() {
-  if (fs.existsSync(MANIFEST)) throw new Error('manifest exists: ZZTEST jobs are already set up')
+export async function createJobs(jobs: Job[]) {
   const db = serviceClient()
   setSupabaseOverride(db as any)
-  const manifest: Record<string, Record<string, string>> = {}
+  const manifest: Record<string, Record<string, string>> = fs.existsSync(MANIFEST)
+    ? JSON.parse(fs.readFileSync(MANIFEST, 'utf8'))
+    : {}
   const save = () => fs.writeFileSync(MANIFEST, JSON.stringify(manifest, null, 2) + '\n')
   const today = new Date().toISOString().slice(0, 10)
 
-  for (const job of JOBS) {
+  for (const job of jobs) {
+    if (manifest[job.key]) {
+      console.log(`${job.key}: already set up${manifest[job.key].booking_id ? '' : ' (INCOMPLETE: no booking)'}`)
+      continue
+    }
     const enquiry = await createEnquiry({
       client_name: job.name,
       client_email: 'delivered@resend.dev',
       site_address_1: '1 ZZTEST Street',
       site_city: 'Newcastle upon Tyne',
       site_postcode: 'NE1 1AA',
-      survey_type: 'damp',
+      survey_type: job.surveyType,
       proposed_survey_date: today,
       notes: 'ZZTEST: automated test job, please ignore',
       reported_problem: 'ZZTEST damp patch on the front wall',
@@ -64,7 +79,10 @@ async function main() {
   }
   console.log(JSON.stringify(manifest, null, 2))
 }
-main().catch((e) => {
-  console.error(e)
-  process.exit(1)
-})
+
+if (require.main === module) {
+  createJobs(JOBS).catch((e) => {
+    console.error(e)
+    process.exit(1)
+  })
+}

@@ -49,6 +49,9 @@ export function runChecks(capture: CaptureV2, { photos }: { photos: CheckPhoto[]
     add('block', 'non_finite', `A number is invalid (${path}). Re-enter it.`, { field: path })
   }
 
+  if (capture.rooms.length === 0) {
+    add('block', 'no_rooms', 'Add at least one room.')
+  }
   if (!photos.some((p) => p.step === 'site_details' && FRONT_PHOTO.includes(p.category))) {
     add('block', 'front_photo', 'Take a photo of the front of the property.')
   }

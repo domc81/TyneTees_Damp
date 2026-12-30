@@ -18,7 +18,9 @@ import { listJobs } from '../../src/lib/mobile-surveys'
 import { generateReport } from '../../src/lib/report-generator'
 import { generateCostingFromSurvey } from '../../src/lib/survey-mapping'
 import { applyDerivations, toLegacy, type CaptureRoom, type CaptureV2, type WorkItemState } from '../../src/lib/survey-core'
-import { API, MANIFEST, serviceClient, signIn, UX_SURVEYOR } from './env'
+import {
+  API, JPEG, listStored, MANIFEST, must, photo, request, resetSurvey, serviceClient, signIn, UX_SURVEYOR,
+} from './env'
 
 const ids = JSON.parse(fs.readFileSync(MANIFEST, 'utf8'))
 const MINE: string = ids.mine.survey_id
@@ -27,34 +29,12 @@ const ENQUIRY: string = ids.mine.enquiry_id
 const db = serviceClient()
 setSupabaseOverride(db as any)
 
-const JPEG = Buffer.from('/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABsSFBcUERsXFhceHBsgKEIrKCUlKFE6PTBCYFVlZF9VXVtqeJmBanGQc1tdhbWGkJ6jq62rZ4C8ybqmx5moq6T/2wBDARweHigjKE4rK06kbl1upKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKT/wAARCAAwAEADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwCtRRRWJqFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQB//Z', 'base64')
 const json = <T>(v: T): T => JSON.parse(JSON.stringify(v))
 const same = (a: unknown, b: unknown) => assert.deepEqual(json(a), json(b))
-const must = <T>(r: { data: T; error: any }): T => {
-  if (r.error) throw new Error(r.error.message)
-  return r.data
-}
 
 let token = ''
-async function call(method: string, url: string, body?: unknown, headers: Record<string, string> = {}, auth: string | null = token) {
-  const form = body instanceof FormData
-  const res = await fetch(`${API}/api/mobile/${url}`, {
-    method,
-    headers: {
-      ...(auth ? { Authorization: `Bearer ${auth}` } : {}),
-      ...(body && !form ? { 'Content-Type': 'application/json' } : {}),
-      ...headers,
-    },
-    body: body === undefined ? undefined : form ? (body as FormData) : typeof body === 'string' ? body : JSON.stringify(body),
-  })
-  const text = await res.text()
-  let parsed: any = null
-  try {
-    parsed = JSON.parse(text)
-  } catch {}
-  return { status: res.status, body: parsed }
-}
-
+const call = (method: string, url: string, body?: unknown, headers: Record<string, string> = {}, auth: string | null = token) =>
+  request(method, url, body, headers, auth)
 const survey = async (id = MINE) => must(await db.from('surveys').select('*').eq('id', id).single()) as any
 const rooms = async (id = MINE) =>
   must(await db.from('survey_rooms').select('*').eq('survey_id', id).order('display_order')) as any[]
@@ -119,37 +99,14 @@ const capture = (): CaptureV2 => ({
 const derived = (c: CaptureV2) => applyDerivations(c).capture
 const legacy = (c: CaptureV2) => toLegacy(derived(c))
 
-function photo(id: string, step: string, category: string, extra: Record<string, string> = {}, file: Buffer = JPEG) {
-  const f = new FormData()
-  f.set('file', new Blob([new Uint8Array(file)], { type: 'image/jpeg' }), 'p.jpg')
-  for (const [k, v] of Object.entries({ id, step, category, description: 'ZZTEST photo', ...extra })) f.set(k, v)
-  return f
-}
 const hash = (b: Buffer) => createHash('sha256').update(b).digest('hex')
 const differ = (a: Buffer, b: Buffer) => assert.notEqual(hash(a), hash(b), 'the two files are identical')
 /** Bytes after the end-of-image marker: still the same JPEG, a different file. */
 const ANNOTATED = Buffer.concat([JPEG, Buffer.from('ZZTEST annotated')])
 const stored = async (p: string) => Buffer.from(await must(await db.storage.from('survey-photos').download(p))!.arrayBuffer())
 
-async function listFiles(bucket: string, folder: string): Promise<string[]> {
-  return (must(await db.storage.from(bucket).list(folder, { limit: 100 })) ?? []).map((f) => `${folder}/${f.name}`)
-}
-
-async function reset() {
-  const photos: string[] = []
-  for (const s of ['site_details', 'external_inspection', 'room_inspection']) photos.push(...(await listFiles('survey-photos', `${MINE}/${s}`)))
-  if (photos.length) must(await db.storage.from('survey-photos').remove(photos))
-  const plans = await listFiles('company-assets', `survey-plans/${MINE}`)
-  if (plans.length) must(await db.storage.from('company-assets').remove(plans))
-  for (const t of ['survey_reports', 'survey_rooms', 'notifications']) must(await db.from(t).delete().eq('survey_id', MINE))
-  must(
-    await db
-      .from('surveys')
-      .update({ survey_data: {}, capture_data: null, capture_source: null, plan_svg_path: null, survey_completed: false, status: 'draft', survey_tags: [] })
-      .eq('id', MINE)
-  )
-  must(await db.from('enquiries').update({ status: 'booked' }).eq('id', ENQUIRY))
-}
+const listFiles = (bucket: string, folder: string) => listStored(db, bucket, folder)
+const reset = () => resetSurvey(db, MINE, ENQUIRY)
 
 // --- costing, two ways ---------------------------------------------------------
 async function costFromDb(): Promise<number> {
