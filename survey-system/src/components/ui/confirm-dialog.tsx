@@ -1,7 +1,7 @@
 'use client'
 
 // =============================================================================
-// ConfirmDialog — styled replacement for native window.confirm().
+// ConfirmDialog — styled replacement for the browser's native confirm box.
 // Native dialogs are invisible under automation, blockable by browser
 // settings, and off-brand; every destructive/locking action should use this.
 // =============================================================================
@@ -44,11 +44,14 @@ export function ConfirmDialog({
   useEffect(() => {
     if (!open) return
     setTyped('')
+    // Capture on window and stop there, so Escape never also closes what is behind the dialog.
     const handler = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onCancel()
+      if (e.key !== 'Escape') return
+      e.stopPropagation()
+      onCancel()
     }
-    document.addEventListener('keydown', handler)
-    return () => document.removeEventListener('keydown', handler)
+    window.addEventListener('keydown', handler, true)
+    return () => window.removeEventListener('keydown', handler, true)
   }, [open, onCancel])
 
   if (!open) return null
@@ -73,7 +76,7 @@ export function ConfirmDialog({
       >
         <div>
           <h2 className="text-lg font-bold text-white">{title}</h2>
-          <p className="text-sm text-white/60 mt-2 leading-relaxed">{message}</p>
+          <p className="text-sm text-white/60 mt-2 leading-relaxed whitespace-pre-line">{message}</p>
         </div>
         {requireText !== undefined && (
           <div>
@@ -92,7 +95,13 @@ export function ConfirmDialog({
           </div>
         )}
         <div className="flex gap-3">
-          <button type="button" onClick={onCancel} className="btn-secondary flex-1 text-sm py-2">
+          <button
+            type="button"
+            onClick={onCancel}
+            // Focus moves off the button that opened this, so Enter cannot press it again.
+            autoFocus={requireText === undefined}
+            className="btn-secondary flex-1 min-h-11 text-sm py-2"
+          >
             {cancelLabel}
           </button>
           <button
@@ -101,8 +110,8 @@ export function ConfirmDialog({
             disabled={confirmBlocked}
             className={
               danger
-                ? 'flex-1 text-sm py-2 rounded-xl font-medium bg-red-500/20 text-red-300 border border-red-400/30 hover:bg-red-500/30 transition-colors disabled:opacity-50'
-                : 'btn-primary flex-1 text-sm py-2 disabled:opacity-50'
+                ? 'flex-1 min-h-11 text-sm py-2 rounded-xl font-medium bg-red-500/20 text-red-300 border border-red-400/30 hover:bg-red-500/30 transition-colors disabled:opacity-50'
+                : 'btn-primary flex-1 min-h-11 text-sm py-2 disabled:opacity-50'
             }
           >
             {confirmLabel}

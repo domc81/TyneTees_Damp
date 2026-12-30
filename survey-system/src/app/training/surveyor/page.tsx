@@ -62,7 +62,7 @@ export default function SurveyorGuidePage() {
             <p>Your dashboard is your home screen. It shows:</p>
 
             <ul>
-              <li><strong>No create buttons</strong> — new jobs are set up by the office as leads in the pipeline; your surveys arrive as bookings on your calendar</li>
+              <li><strong>No create buttons</strong> — new jobs are set up by the office in the pipeline; your surveys arrive as bookings on your calendar</li>
               <li><strong>Four stat cards</strong> — Active Surveys, Completed, Won This Month, Total Projects</li>
               <li><strong>Recent Projects</strong> — A list of your most recent surveys, showing the customer name, address, status, quotation status, date, and survey type</li>
             </ul>
@@ -72,7 +72,7 @@ export default function SurveyorGuidePage() {
             <h3>What You Won't See</h3>
 
             <p>
-              As a surveyor, your dashboard does <strong>not</strong> show the Lead Pipeline or the Recent Activity feed. These are managed by the office team. Your sidebar menu also does not include &ldquo;Leads&rdquo; or &ldquo;Workload&rdquo;. This is completely normal — the system only shows you what you need for your role.
+              As a surveyor, your dashboard does <strong>not</strong> show the Pipeline or the Recent Activity feed. These are managed by the office team. Your sidebar menu also does not include &ldquo;Pipeline&rdquo; or &ldquo;Workload&rdquo;. This is completely normal — the system only shows you what you need for your role.
             </p>
           </section>
 
@@ -933,8 +933,8 @@ export default function SurveyorGuidePage() {
                     <td className="p-2 text-white/70">Check the date — use the navigation arrows. If it's still missing, contact the office</td>
                   </tr>
                   <tr className="border-b border-white/5">
-                    <td className="p-2 text-white/70">Can't see Leads in the menu</td>
-                    <td className="p-2 text-white/70">This is normal — the Leads section is only for office staff</td>
+                    <td className="p-2 text-white/70">Can't see Pipeline in the menu</td>
+                    <td className="p-2 text-white/70">This is normal — the Pipeline section is only for office staff</td>
                   </tr>
                 </tbody>
               </table>

@@ -52,6 +52,45 @@ export function bookingDeadline(since: string): Date {
   return londonInstant(date, time)
 }
 
+export type AlreadySent = 'open' | 'accepted' | 'declined'
+
+/** A quote waiting on "review and send" that in fact went out already, and where it stands. */
+export function alreadySent(key: TaskKey, q: TaskQuotation | null): AlreadySent | null {
+  if (key !== 'review_send' || !q?.sent_at) return null
+  if (q.status === 'accepted' || q.accepted_at) return 'accepted'
+  if (q.status === 'declined' || q.declined_at) return 'declined'
+  return isUnansweredQuote(q) ? 'open' : null
+}
+
+/** Tasks with a date of their own are never backlog. */
+const ALWAYS_FRESH: TaskKey[] = ['fee', 'expiring', 'survey_today']
+const OLDER_AFTER_DAYS = 30
+
+export function taskAge(
+  task: { key: TaskKey; since: string; quotation: TaskQuotation | null },
+  now: Date
+): 'fresh' | 'older' {
+  if (task.key === 'review_send' && task.quotation?.sent_at) return 'older'
+  if (ALWAYS_FRESH.includes(task.key)) return 'fresh'
+  return daysBetween(londonDate(task.since), londonDate(now)) > OLDER_AFTER_DAYS ? 'older' : 'fresh'
+}
+
+/** Whether "Mark as sent" may move this job, judged on what the database says now. */
+export function canMarkSent(
+  job: { status: string } | null,
+  q: TaskQuotation | null
+): { ok: true } | { ok: false; reason: string } {
+  const no = (reason: string) => ({ ok: false as const, reason })
+  if (!job) return no('This job could not be found.')
+  if (job.status !== 'survey_complete') return no('It has already moved on.')
+  if (!q) return no('It has no quote.')
+  if (!q.sent_at) return no('Its quote has not been sent.')
+  if (q.status === 'accepted' || q.accepted_at) return no('The customer has already said yes.')
+  if (q.status === 'declined' || q.declined_at) return no('The customer has already said no.')
+  if (!isUnansweredQuote(q)) return no('Its quote is no longer open.')
+  return { ok: true }
+}
+
 export function matchTask(job: TaskJob, now: Date): TaskKey | null {
   if (['on_hold', 'lost', 'closed'].includes(job.status)) return null
   if (job.view === 'surveyor') return job.own_booking_today ? 'survey_today' : null
@@ -146,7 +185,14 @@ export function describeTask(
     case 'expiring':
       return normal(`Quote runs out ${onDay(q!.valid_until!, today)}.`, q!.sent_at ?? changed)
     case 'review_send': {
-      if (q?.sent_at) return normal(`Quote already sent ${onDay(londonDate(q.sent_at), today)}.`, changed)
+      if (q?.sent_at) {
+        const answer = alreadySent(key, q)
+        if (answer === 'accepted' || answer === 'declined') {
+          const when = (answer === 'accepted' ? q.accepted_at : q.declined_at) ?? q.responded_at ?? q.sent_at
+          return normal(`Customer said ${answer === 'accepted' ? 'yes' : 'no'} ${onDay(londonDate(when), today)}.`, changed)
+        }
+        return normal(`Quote already sent ${onDay(londonDate(q.sent_at), today)}.`, changed)
+      }
       if (ctx.documents === 'failed') {
         const error = ctx.documents_error?.trim().replace(/\.$/, '')
         return {
@@ -173,7 +219,7 @@ export function describeTask(
       return normal(`Won ${onDay(londonDate(since), today)}. Handover pack not done.`, since)
     }
     case 'book':
-      return normal(`New enquiry, waiting since ${dayLabel(londonDate(changed), today)}.`, changed)
+      return normal(`New job, waiting since ${dayLabel(londonDate(changed), today)}.`, changed)
     case 'survey_today': {
       const time = job.booking!.start_time.slice(0, 5)
       return normal(`Survey today at ${time}.`, londonInstant(job.booking!.date, job.booking!.start_time).toISOString())

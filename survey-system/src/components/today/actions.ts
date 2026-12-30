@@ -7,7 +7,7 @@ export type ActionSpec =
   | { kind: 'call'; label: string; href: string }
   | { kind: 'paid' | 'extend' | 'remind'; label: string }
 
-export const jobHref = (task: TodayTask) => `/enquiries?highlight=${task.enquiry_id}`
+export const jobHref = (task: TodayTask) => `/jobs/${task.enquiry_id}`
 
 export function taskActions(task: TodayTask): { primary: ActionSpec; menu: ActionSpec[] } {
   const openJob: ActionSpec = { kind: 'link', label: 'Open job', href: jobHref(task) }
@@ -25,11 +25,14 @@ export function taskActions(task: TodayTask): { primary: ActionSpec; menu: Actio
 
   switch (task.key) {
     case 'book':
-      return pick({ kind: 'link', label: 'Book survey', href: jobHref(task) }, call)
+      return pick({ kind: 'link', label: 'Book survey', href: `/enquiries?book=${task.enquiry_id}` }, call)
     case 'fee':
       return pick(task.payment_id ? { kind: 'paid', label: 'Mark paid' } : null, call)
     case 'review_send':
-      return pick({ kind: 'link', label: 'Review and send', href: `/jobs/${task.enquiry_id}/review` })
+      // A quote that already went out has nothing to review
+      return task.already_sent
+        ? pick(null)
+        : pick({ kind: 'link', label: 'Review and send', href: `/jobs/${task.enquiry_id}/review` })
     case 'expiring':
       return pick(task.quotation_id ? { kind: 'extend', label: 'Extend quote' } : null, call, remind)
     case 'chase_unviewed':

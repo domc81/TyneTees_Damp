@@ -17,6 +17,7 @@ import {
   Mail,
   CalendarPlus,
 } from 'lucide-react'
+import { useRouter } from 'next/navigation'
 import Layout from '@/components/layout'
 import { ProtectedRoute } from '@/components/ProtectedRoute'
 import EnquiryDrawer from '@/components/EnquiryDrawer'
@@ -29,6 +30,7 @@ import {
   updateEnquiry,
   logEnquiryActivity,
 } from '@/lib/supabase-data'
+import { ENQUIRY_STATUS_LABELS } from '@/lib/status-labels'
 import { createClient } from '@/lib/supabase-client'
 import type {
   Enquiry,
@@ -60,15 +62,15 @@ type ColumnDef = {
 }
 
 const COLUMNS: ColumnDef[] = [
-  { status: 'new',              label: 'New',              color: '#3B82F6' },
-  { status: 'awaiting_payment', label: 'Awaiting Payment', color: '#F59E0B' },
-  { status: 'booked',           label: 'Booked',           color: '#8B5CF6' },
-  { status: 'survey_complete',  label: 'Survey Complete',  color: '#14B8A6' },
-  { status: 'sent',             label: 'Sent',             color: '#F97316' },
-  { status: 'won',              label: 'Won',              color: '#22C55E' },
-  { status: 'closed',           label: 'Closed',           color: '#6366F1' },
-  { status: 'on_hold',          label: 'On Hold',          color: '#6B7280' },
-  { status: 'lost',             label: 'Lost',             color: '#EF4444' },
+  { status: 'new',              label: ENQUIRY_STATUS_LABELS.new, color: '#3B82F6' },
+  { status: 'awaiting_payment', label: ENQUIRY_STATUS_LABELS.awaiting_payment, color: '#F59E0B' },
+  { status: 'booked',           label: ENQUIRY_STATUS_LABELS.booked, color: '#8B5CF6' },
+  { status: 'survey_complete',  label: ENQUIRY_STATUS_LABELS.survey_complete, color: '#14B8A6' },
+  { status: 'sent',             label: ENQUIRY_STATUS_LABELS.sent, color: '#F97316' },
+  { status: 'won',              label: ENQUIRY_STATUS_LABELS.won, color: '#22C55E' },
+  { status: 'closed',           label: ENQUIRY_STATUS_LABELS.closed, color: '#6366F1' },
+  { status: 'on_hold',          label: ENQUIRY_STATUS_LABELS.on_hold, color: '#6B7280' },
+  { status: 'lost',             label: ENQUIRY_STATUS_LABELS.lost, color: '#EF4444' },
 ]
 
 const ACTIVE_STATUSES = new Set(['new', 'awaiting_payment', 'booked', 'survey_complete', 'sent', 'won'])
@@ -333,7 +335,7 @@ function KanbanColumn({
         {enquiries.length === 0 && !isOver ? (
           <div className="flex items-center justify-center h-full min-h-[80px]">
             <div className="border border-dashed border-white/10 rounded-lg p-4 w-full text-center">
-              <p className="text-xs text-white/25">No leads</p>
+              <p className="text-xs text-white/25">No jobs</p>
             </div>
           </div>
         ) : (
@@ -388,6 +390,12 @@ function EnquiryCard({
     }
   }
 
+  // Enter opens the job; Space is left to the keyboard drag sensor.
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    listeners?.onKeyDown?.(e)
+    if (e.key === 'Enter' && e.target === e.currentTarget) handleClick()
+  }
+
   // Close date picker on outside click
   useEffect(() => {
     if (!showDatePicker) return
@@ -422,6 +430,7 @@ function EnquiryCard({
       {...attributes}
       {...listeners}
       onClick={handleClick}
+      onKeyDown={handleKeyDown}
       style={style}
       className={`
         kanban-card relative rounded-lg p-3 cursor-grab active:cursor-grabbing group/card
@@ -433,7 +442,7 @@ function EnquiryCard({
       `}
       role="button"
       tabIndex={0}
-      aria-label={`Enquiry: ${enquiry.client_name}`}
+      aria-label={`Open job: ${enquiry.client_name}`}
     >
       {/* Client name + SLA dot */}
       <div className="flex items-center justify-between mb-0.5 relative z-10">
@@ -443,7 +452,7 @@ function EnquiryCard({
         <SlaIndicator status={enquiry.status} statusChangedAt={enquiry.status_changed_at} />
       </div>
 
-      {/* Enquiry number */}
+      {/* Job number */}
       {enquiry.enquiry_number && (
         <p className="text-[10px] font-mono text-white/30 relative z-10 mb-1.5 leading-tight">
           {enquiry.enquiry_number}
@@ -707,6 +716,12 @@ function MobileEnquiryCard({
   return (
     <div
       onClick={() => onCardClick?.(enquiry)}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' && e.target === e.currentTarget) onCardClick?.(enquiry)
+      }}
+      role="button"
+      tabIndex={0}
+      aria-label={`Open job: ${enquiry.client_name}`}
       className={`
         kanban-card relative rounded-lg p-3 cursor-pointer
         border border-white/10 border-l-[3px] ${priorityBorder}
@@ -719,7 +734,7 @@ function MobileEnquiryCard({
         <SlaIndicator status={enquiry.status} statusChangedAt={enquiry.status_changed_at} />
       </div>
 
-      {/* Enquiry number */}
+      {/* Job number */}
       {enquiry.enquiry_number && (
         <p className="text-[10px] font-mono text-white/30 mb-1.5 leading-tight">
           {enquiry.enquiry_number}
@@ -950,7 +965,7 @@ function MobileStatusSection({
       {isExpanded && (
         <div className="p-2 space-y-2 bg-white/[0.01]">
           {enquiries.length === 0 ? (
-            <p className="text-xs text-white/25 text-center py-4">No leads</p>
+            <p className="text-xs text-white/25 text-center py-4">No jobs</p>
           ) : (
             enquiries.map((enq) => (
               <MobileEnquiryCard
@@ -1008,7 +1023,7 @@ function OnHoldModal({
         }}
       >
         <div>
-          <h2 className="text-lg font-bold text-white">Place Lead On Hold</h2>
+          <h2 className="text-lg font-bold text-white">Put job on hold</h2>
           {hasEmail ? (
             <p className="text-sm text-white/50 mt-1">
               The customer will be automatically notified with the reason you select.
@@ -1117,9 +1132,9 @@ function LostModal({
         }}
       >
         <div>
-          <h2 className="text-lg font-bold text-white">Mark Lead as Lost</h2>
+          <h2 className="text-lg font-bold text-white">Mark job as lost</h2>
           <p className="text-sm text-white/50 mt-1">
-            This will remove the lead from the active pipeline.
+            This takes the job off the active pipeline.
           </p>
         </div>
 
@@ -1166,8 +1181,8 @@ function LostModal({
 
 const MOVE_CONSEQUENCE: Partial<Record<EnquiryStatus, string>> = {
   won: 'This records the job as won and stamps the won date used in reporting.',
-  closed: 'This closes the lead — the end of the pipeline for a completed job.',
-  new: 'This sends the lead back to the start of the pipeline.',
+  closed: 'This is the last stage, for a finished job.',
+  new: 'This sends the job back to the start of the pipeline.',
 }
 
 function MoveConfirmModal({
@@ -1196,9 +1211,9 @@ function MoveConfirmModal({
         }}
       >
         <div>
-          <h2 className="text-lg font-bold text-white">Move lead?</h2>
+          <h2 className="text-lg font-bold text-white">Move job?</h2>
           <p className="text-sm text-white/60 mt-2">
-            Move <span className="text-white font-medium">&ldquo;{enquiry.client_name || 'Unnamed lead'}&rdquo;</span>{' '}
+            Move <span className="text-white font-medium">&ldquo;{enquiry.client_name || 'Unnamed job'}&rdquo;</span>{' '}
             from <span className="text-white/90">{fromLabel}</span> to{' '}
             <span className="font-semibold" style={{ color: toCol ? themedHex(toCol.color) : 'rgb(var(--tt-ink))' }}>{toLabel}</span>?
           </p>
@@ -1224,7 +1239,7 @@ function MoveConfirmModal({
 // ---------------------------------------------------------------------------
 
 export default function EnquiriesPage() {
-  const { user, profile } = useAuth()
+  const { profile } = useAuth()
 
   // Board data: keyed by status string
   const [board, setBoard] = useState<Record<string, Enquiry[]>>({})
@@ -1266,6 +1281,8 @@ export default function EnquiriesPage() {
     new Set(['new', 'awaiting_payment', 'booked', 'survey_complete', 'sent', 'won'])
   )
 
+  const router = useRouter()
+
   // Drawer state
   const [selectedEnquiryId, setSelectedEnquiryId] = useState<string | null>(null)
   const [drawerConvertFlow, setDrawerConvertFlow] = useState(false)
@@ -1277,7 +1294,9 @@ export default function EnquiriesPage() {
   // Sensors: 8px activation distance to separate click from drag
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 8 } }),
-    useSensor(KeyboardSensor)
+    useSensor(KeyboardSensor, {
+      keyboardCodes: { start: ['Space'], cancel: ['Escape'], end: ['Space', 'Enter', 'Tab'] },
+    })
   )
 
   // Load board data + linked survey IDs
@@ -1298,7 +1317,7 @@ export default function EnquiriesPage() {
         setLinkedEnquiryIds(new Set(linked.map((r: { enquiry_id: string }) => r.enquiry_id)))
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to load enquiries')
+      setError(err instanceof Error ? err.message : 'Failed to load jobs')
     } finally {
       setIsLoading(false)
     }
@@ -1308,7 +1327,7 @@ export default function EnquiriesPage() {
     loadBoard()
   }, [loadBoard])
 
-  // Deep link: /enquiries?new=1 (dashboard + Projects "New Lead" buttons) opens
+  // Deep link: /enquiries?new=1 (dashboard + Surveys "New job" buttons) opens
   // the create drawer directly. Read from window.location to avoid the
   // useSearchParams Suspense requirement; clean the URL so refresh doesn't re-open.
   useEffect(() => {
@@ -1320,12 +1339,14 @@ export default function EnquiriesPage() {
       window.history.replaceState(null, '', '/enquiries')
     }
     // Deep link: /enquiries?highlight=<id> (dashboard activity rows) opens
-    // that lead's drawer.
-    const highlight = params.get('highlight')
-    if (highlight) {
+    // that job's drawer. ?book=<id> opens it in Convert & Book. An unknown id
+    // matches nothing on the board, so no drawer appears.
+    const book = params.get('book')
+    const open = book ?? params.get('highlight')
+    if (open) {
       setDrawerCreateMode(false)
-      setDrawerConvertFlow(false)
-      setSelectedEnquiryId(highlight)
+      setDrawerConvertFlow(book !== null)
+      setSelectedEnquiryId(open)
       window.history.replaceState(null, '', '/enquiries')
     }
   }, [])
@@ -1426,9 +1447,7 @@ export default function EnquiriesPage() {
   // ---------------------------------------------------------------------------
 
   function handleCardClick(enquiry: Enquiry) {
-    setDrawerCreateMode(false)
-    setDrawerConvertFlow(false)
-    setSelectedEnquiryId(enquiry.id)
+    router.push(`/jobs/${enquiry.id}`)
   }
 
   function handleConvertAndBook(enquiry: Enquiry) {
@@ -1444,7 +1463,7 @@ export default function EnquiriesPage() {
         enquiry.id,
         'follow_up_set',
         date ? `Follow-up set: ${new Date(date).toLocaleDateString('en-GB')}` : 'Follow-up cleared',
-        user?.id ?? null
+        profile?.id ?? null
       )
       // Update board state locally
       setBoard(prev => {
@@ -1545,9 +1564,9 @@ export default function EnquiriesPage() {
     })
 
     const toLabel = COLUMNS.find((c) => c.status === to)?.label ?? to
-    updateEnquiryStatus(enquiry.id, to, user?.id ?? null, options)
+    updateEnquiryStatus(enquiry.id, to, profile?.id ?? null, options)
       .then(() => {
-        showToast(`Moved "${enquiry.client_name || 'enquiry'}" to ${toLabel}`, 'success')
+        showToast(`Moved "${enquiry.client_name || 'job'}" to ${toLabel}`, 'success')
       })
       .catch(() => {
         setBoard(prevBoard)
@@ -1595,18 +1614,18 @@ export default function EnquiriesPage() {
       fetch(`/api/enquiries/${enquiry.id}/notify-on-hold`, { method: 'POST' })
         .then(async (res) => {
           if (res.ok) {
-            showToast('Enquiry placed on hold. Customer notified by email.', 'success')
+            showToast('Job put on hold. Customer notified by email.', 'success')
           } else {
             const body = await res.json().catch(() => ({ error: 'Unknown error' }))
             showToast(
-              `Enquiry placed on hold. Email notification failed — please notify the customer manually. (${body.error || 'Unknown error'})`,
+              `Job put on hold. Email notification failed — please notify the customer manually. (${body.error || 'Unknown error'})`,
               'warning'
             )
           }
         })
         .catch(() => {
           showToast(
-            'Enquiry placed on hold. Email notification failed — please notify the customer manually.',
+            'Job put on hold. Email notification failed — please notify the customer manually.',
             'warning'
           )
         })
@@ -1669,10 +1688,10 @@ export default function EnquiriesPage() {
           {/* Page header */}
           <div className="flex items-center justify-between mb-4 flex-shrink-0">
             <div>
-              <h1 className="text-2xl font-bold text-white">Lead Pipeline</h1>
+              <h1 className="text-2xl font-bold text-white">Pipeline</h1>
               {!isLoading && !error && (
                 <p className="text-sm text-white/40 mt-0.5">
-                  {totalEnquiries} lead{totalEnquiries === 1 ? '' : 's'}
+                  {totalEnquiries} job{totalEnquiries === 1 ? '' : 's'}
                 </p>
               )}
             </div>
@@ -1681,7 +1700,7 @@ export default function EnquiriesPage() {
               className="btn-primary flex items-center gap-2 text-sm"
             >
               <Plus className="w-4 h-4" />
-              New Lead
+              New job
             </button>
           </div>
 
@@ -1693,7 +1712,7 @@ export default function EnquiriesPage() {
             <div className="flex-1 flex items-center justify-center">
               <div className="text-center">
                 <AlertTriangle className="w-10 h-10 text-red-400 mx-auto mb-3" />
-                <p className="text-white/70 font-medium mb-1">Failed to load leads</p>
+                <p className="text-white/70 font-medium mb-1">Failed to load jobs</p>
                 <p className="text-white/40 text-sm mb-4">{error}</p>
                 <button onClick={loadBoard} className="btn-secondary flex items-center gap-2 mx-auto text-sm">
                   <RefreshCw className="w-4 h-4" />
@@ -1710,14 +1729,14 @@ export default function EnquiriesPage() {
                 <div className="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center mx-auto mb-4">
                   <ClipboardList className="w-8 h-8 text-white/20" />
                 </div>
-                <p className="text-white/60 font-medium mb-1">No leads yet</p>
-                <p className="text-white/30 text-sm mb-4">Create your first lead to get started</p>
+                <p className="text-white/60 font-medium mb-1">No jobs yet</p>
+                <p className="text-white/30 text-sm mb-4">Create your first job to get started</p>
                 <button
                   onClick={() => { setSelectedEnquiryId(null); setDrawerConvertFlow(false); setDrawerCreateMode(true) }}
                   className="btn-primary inline-flex items-center gap-2 text-sm"
                 >
                   <Plus className="w-4 h-4" />
-                  New Lead
+                  New job
                 </button>
               </div>
             </div>
@@ -1897,7 +1916,7 @@ export default function EnquiriesPage() {
           />
         )}
 
-        {/* Enquiry Drawer (create mode) */}
+        {/* Job drawer (create mode) */}
         {drawerCreateMode && (
           <EnquiryDrawer
             enquiry={null}

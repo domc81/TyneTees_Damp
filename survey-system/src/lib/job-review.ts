@@ -124,7 +124,7 @@ export async function loadReview(
     ok(
       await db
         .from('surveys')
-        .select('id, customer_id, project_number, survey_completed, created_at, survey_data, plan_svg_path')
+        .select('id, customer_id, project_number, survey_completed, created_at, survey_data, plan_svg_path, capture_source')
         .eq('enquiry_id', enquiryId)
     ) as any[]
   )
@@ -153,7 +153,7 @@ export async function loadReview(
       issues: buildReviewIssues({
         enquiry_id: enquiryId, survey_id: null, survey_completed: false, email: job.email,
         documents: { status: 'missing', error: null }, quotation: null, live_total: null,
-        price_error: null, report: null, report_stale: false, completeness: [], room_names: {},
+        price_error: null, report: null, report_stale: false, completeness: [], room_names: {}, phone_survey: false,
       }),
     }
   }
@@ -284,6 +284,7 @@ export async function loadReview(
       enquiry_id: enquiryId,
       survey_id: survey.id,
       survey_completed: submitted,
+      phone_survey: survey.capture_source === 'native',
       email: job.email,
       documents,
       quotation: q && {

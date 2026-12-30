@@ -7,7 +7,7 @@ import {
   LayoutDashboard,
   ClipboardList,
   Package,
-  Users,
+  ShieldCheck,
   Calendar,
   Settings,
   Menu,
@@ -26,9 +26,11 @@ import { useCompanyProfile } from '@/context/CompanyProfileContext'
 import { CompanyLogo } from '@/components/CompanyLogo'
 import { NotificationBell } from '@/components/NotificationBell'
 import { StaleSyncBanner } from '@/components/offline/StaleSyncBanner'
+import { JobSearch, SearchField, SearchIconButton } from '@/components/search/JobSearch'
 import { ConfirmDialog } from '@/components/ui/confirm-dialog'
 import { useSyncStatus } from '@/hooks/useSyncStatus'
 import { clearOfflineDB } from '@/lib/offline/db'
+import { clearRecent } from '@/lib/job-search'
 
 // Ordered by frequency of use per role (roles filter rows out, so surveyors
 // get Surveys/Calendar on top while office gets Pipeline first): daily work
@@ -42,7 +44,7 @@ const navItems: { icon: typeof LayoutDashboard; label: string; href: string; rol
   { icon: LayoutDashboard, label: 'Overview', href: '/overview', roles: ['admin', 'office'] },
   { icon: BarChart3, label: 'Workload', href: '/admin/workload', roles: ['admin', 'office'] },
   { icon: Package, label: 'Materials', href: '/materials' },
-  { icon: Users, label: 'Team', href: '/admin/team', roles: ['admin'] },
+  { icon: ShieldCheck, label: 'Admin', href: '/admin', roles: ['admin', 'office'] },
   { icon: BookOpen, label: 'Training', href: '/training' },
   { icon: Settings, label: 'Settings', href: '/settings' },
 ]
@@ -54,6 +56,7 @@ interface LayoutProps {
 export default function Layout({ children }: LayoutProps) {
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [confirmLogout, setConfirmLogout] = useState(false)
+  const [searchOpen, setSearchOpen] = useState(false)
   const pathname = usePathname()
   const router = useRouter()
   const { signOut, isAdmin, isOffice, profile, role } = useAuth()
@@ -69,6 +72,7 @@ export default function Layout({ children }: LayoutProps) {
     setConfirmLogout(false)
     // Clear the per-device offline store so no cross-user residue remains.
     await clearOfflineDB()
+    clearRecent()
     await signOut()
     router.push('/login')
   }
@@ -86,6 +90,9 @@ export default function Layout({ children }: LayoutProps) {
     if (href === '/') {
       return pathname === '/'
     }
+    // Workload has its own item.
+    if (href === '/admin' && pathname.startsWith('/admin/workload')) return false
+    if (href === '/enquiries' && pathname.startsWith('/jobs')) return true
     return pathname.startsWith(href)
   }
 
@@ -107,6 +114,10 @@ export default function Layout({ children }: LayoutProps) {
           <Link href="/" className="flex items-center gap-3">
             <CompanyLogo className="h-10" />
           </Link>
+        </div>
+
+        <div className="hidden lg:block px-4 pt-4">
+          <SearchField onClick={() => setSearchOpen(true)} />
         </div>
 
         {/* Navigation */}
@@ -188,16 +199,20 @@ export default function Layout({ children }: LayoutProps) {
       <div className="lg:ml-64">
         {/* Mobile header */}
         <header className="lg:hidden sticky top-0 z-20 glass border-b border-white/10 px-4 py-3">
-          <div className="flex items-center justify-between">
+          {/* Equal side columns keep the logo centred */}
+          <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
             <button
               onClick={() => setSidebarOpen(true)}
-              className="p-2 rounded-lg text-white/70 hover:text-white hover:bg-white/10 transition-colors"
+              className="justify-self-start p-2 rounded-lg text-white/70 hover:text-white hover:bg-white/10 transition-colors"
             >
               <Menu className="w-6 h-6" />
             </button>
             <CompanyLogo className="h-6" />
-            {/* Spacer balances the 3-item flex layout (hamburger | logo | bell-sized gap) */}
-            <div className="w-9 h-9" />
+            <div className="flex items-center justify-self-end gap-1">
+              <SearchIconButton onClick={() => setSearchOpen(true)} />
+              {/* Room for the fixed NotificationBell */}
+              <div className="w-9 h-9" />
+            </div>
           </div>
         </header>
 
@@ -207,6 +222,8 @@ export default function Layout({ children }: LayoutProps) {
           {children}
         </main>
       </div>
+
+      <JobSearch profileId={profile?.id} open={searchOpen} onOpenChange={setSearchOpen} />
 
       <ConfirmDialog
         open={confirmLogout}

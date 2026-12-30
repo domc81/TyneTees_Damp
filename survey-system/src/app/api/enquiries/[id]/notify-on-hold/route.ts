@@ -66,7 +66,7 @@ export async function POST(
 
     const enquiryId = params.id
     if (!enquiryId) {
-      return NextResponse.json({ error: 'Missing enquiry ID' }, { status: 400 })
+      return NextResponse.json({ error: 'Missing job ID' }, { status: 400 })
     }
 
     const db = getServiceClient()
@@ -80,7 +80,7 @@ export async function POST(
 
     if (eErr || !enquiry) {
       return NextResponse.json(
-        { error: `Enquiry not found: ${eErr?.message || 'no data'}` },
+        { error: `Job not found: ${eErr?.message || 'no data'}` },
         { status: 404 }
       )
     }
@@ -88,7 +88,7 @@ export async function POST(
     // 3. Guard: email required
     if (!enquiry.client_email) {
       return NextResponse.json(
-        { error: 'Cannot notify — no email address on this enquiry' },
+        { error: 'Cannot notify — no email address on this job' },
         { status: 400 }
       )
     }

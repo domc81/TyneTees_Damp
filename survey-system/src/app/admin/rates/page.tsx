@@ -227,7 +227,7 @@ export default function RatesAdminPage() {
             <div>
               <h2 className="text-2xl font-bold text-white flex items-center gap-3">
                 <Clock className="w-6 h-6 text-purple-400" />
-                Pricing Configuration
+                All rates
               </h2>
               <p className="text-sm text-white/60 mt-1">
                 All values feed directly into the pricing engine

@@ -97,9 +97,9 @@ export function PriceDrivers({ price, busy, onSave }: PriceDriversProps) {
     <section aria-labelledby="drivers-title" className="mt-8">
       <h2 id="drivers-title" className="text-lg font-semibold text-white">What drove the price</h2>
       <p className="text-sm text-white/60">Before VAT</p>
-      <ul className="mt-2 divide-y divide-white/10">
+      <ul className="mt-2 xl:grid xl:grid-cols-2 xl:items-start xl:gap-x-10">
         {sections.map((section) => (
-          <li key={id(section)}>
+          <li key={id(section)} className="border-b border-white/10">
             <div className="flex items-center gap-3 py-2">
               <div className="min-w-0 flex-1">
                 <div className="flex items-baseline justify-between gap-3">

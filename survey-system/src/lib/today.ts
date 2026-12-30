@@ -5,7 +5,8 @@ import { londonDate } from './london-date'
 import { groupBy, readAll, readIn, type Caller } from './office-db'
 import { reminderBlocker, remindedToday, type ReminderRow } from './quote-reminder-rules'
 import {
-  describeTask, isHidden, isUnansweredQuote, latestQuotation, matchTask, pickSurvey, sortTasks,
+  alreadySent, describeTask, isHidden, isUnansweredQuote, latestQuotation, matchTask, pickSurvey, sortTasks, taskAge,
+  type AlreadySent,
   type DocumentsState, type TaskJob, type TaskKey, type TaskQuotation, type TaskState,
 } from './today-rules'
 
@@ -26,6 +27,9 @@ export interface TodayTask {
   booking: { date: string; start_time: string } | null
   documents: DocumentsState | null
   can_remind: boolean
+  /** Long-standing: listed under "Older", not counted as needing attention today */
+  older: boolean
+  already_sent: AlreadySent | null
 }
 
 export interface TodayList {
@@ -195,7 +199,6 @@ export async function loadToday(db: SupabaseClient, profile: Caller, now: Date):
 
     if (view === 'office') {
       if (e.status === 'new') list.counts.to_book++
-      if (e.status === 'survey_complete') list.counts.to_send++
       if (e.status === 'sent' && quotation && isUnansweredQuote(quotation)) {
         list.counts.awaiting_reply++
         list.counts.awaiting_reply_value += Number(quotation.total_incl_vat)
@@ -251,6 +254,10 @@ export async function loadToday(db: SupabaseClient, profile: Caller, now: Date):
       ) === null &&
       !remindedToday(quoteReminders, now)
 
+    const older = taskAge({ key, since, quotation }, now) === 'older'
+    // Counts only what Today leads with, so the summary agrees with the list
+    if (key === 'review_send' && !older) list.counts.to_send++
+
     list.tasks.push({
       key,
       enquiry_id: e.id,
@@ -268,6 +275,8 @@ export async function loadToday(db: SupabaseClient, profile: Caller, now: Date):
       booking: key === 'fee' || key === 'survey_today' ? job.booking : null,
       documents: state,
       can_remind: canRemind,
+      older,
+      already_sent: alreadySent(key, quotation),
     })
   }
 

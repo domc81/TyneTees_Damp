@@ -19,6 +19,7 @@ import WoodwormFields from './WoodwormFields'
 import PhotoCapture from './PhotoCapture'
 import { filterPhotos } from '@/lib/survey-photo-service'
 import type { SurveyPhoto } from '@/types/survey-photo.types'
+import { useConfirm } from '@/components/ui/use-confirm'
 
 interface RoomInspectionStepProps {
   rooms: SurveyRoomRow[]
@@ -65,6 +66,7 @@ export default function RoomInspectionStep({ rooms, onRoomsChange, surveyId, pho
     rooms.length > 0 ? rooms[0].id : null
   )
   const [showAddRoom, setShowAddRoom] = useState(false)
+  const { confirm: ask, dialog: confirmDialog } = useConfirm()
   const [newRoomName, setNewRoomName] = useState('')
   const [newRoomFloor, setNewRoomFloor] = useState<string>('ground')
   const [isPolishing, setIsPolishing] = useState(false)
@@ -167,8 +169,14 @@ export default function RoomInspectionStep({ rooms, onRoomsChange, surveyId, pho
   }
 
   // Remove room
-  const handleRemoveRoom = (roomId: string) => {
-    if (!confirm('Are you sure you want to remove this room?')) return
+  const handleRemoveRoom = async (roomId: string) => {
+    const agreed = await ask({
+      title: 'Remove room?',
+      message: 'Are you sure you want to remove this room?',
+      confirmLabel: 'Remove room',
+      danger: true,
+    })
+    if (!agreed) return
 
     const updatedRooms = rooms.filter((r) => r.id !== roomId)
     onRoomsChange(updatedRooms)
@@ -692,6 +700,7 @@ export default function RoomInspectionStep({ rooms, onRoomsChange, surveyId, pho
           </Button>
         </div>
       ) : null}
+      {confirmDialog}
     </div>
   )
 }

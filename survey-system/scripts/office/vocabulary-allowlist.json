@@ -1,0 +1,52 @@
+[
+  {
+    "file": "src/lib/email-templates.ts",
+    "text": "\u2014 Update on your enquiry",
+    "reason": "Email to the customer"
+  },
+  {
+    "file": "src/lib/email-templates.ts",
+    "text": "<div style=\"display:none;max-height:0;overflow:hidden;mso-hide:all;\"> An update on your enquiry with",
+    "reason": "Email to the customer"
+  },
+  {
+    "file": "src/lib/email-templates.ts",
+    "text": "<p style=\"margin:0 0 20px 0;font-size:15px;color:#374151;line-height:1.6;\"> Thank you for your recent enquiry with",
+    "reason": "Email to the customer"
+  },
+  {
+    "file": "src/lib/handover-pack.ts",
+    "text": "Lead Paint:",
+    "reason": "Lead the metal"
+  },
+  {
+    "file": "src/types/installer-info.types.ts",
+    "text": "Asbestos, lead paint, confined spaces, height work, and other hazards.",
+    "reason": "Lead the metal"
+  },
+  {
+    "file": "src/types/installer-info.types.ts",
+    "text": "Lead Paint Suspected?",
+    "reason": "Lead the metal"
+  },
+  {
+    "file": "src/lib/mobile-surveys.ts",
+    "text": "Enquiry read",
+    "reason": "Label of a failed database read, never shown"
+  },
+  {
+    "file": "src/lib/quote-chaser.ts",
+    "text": "enquiries",
+    "reason": "Table name passed to the read helper"
+  },
+  {
+    "file": "src/lib/today.ts",
+    "text": "enquiries",
+    "reason": "Table name passed to the read helper"
+  },
+  {
+    "file": "src/app/api/today/mark-sent/route.ts",
+    "text": "enquiries",
+    "reason": "Table name passed to the read helper"
+  }
+]

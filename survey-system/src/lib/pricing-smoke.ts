@@ -16,6 +16,7 @@
 // structural costing changes.
 // =============================================================================
 
+import type { SupabaseClient } from '@supabase/supabase-js'
 import { getSupabase } from './supabase-client'
 import { generateCostingFromSurvey, consumeMissingTemplateWarnings } from './survey-mapping'
 import { loadPricingConfig } from './pricing-data'
@@ -133,8 +134,10 @@ function buildRooms(s: SmokeScenario): any[] {
   }))
 }
 
-async function loadSectionMeta(): Promise<SectionMetaMap> {
-  const supabase = getSupabase()
+type Client = SupabaseClient<any, any, any>
+
+async function loadSectionMeta(client?: Client): Promise<SectionMetaMap> {
+  const supabase = client ?? getSupabase()
   if (!supabase) return {}
   const { data, error } = await supabase
     .from('costing_sections')
@@ -160,8 +163,8 @@ interface BaselineRow {
   accepted_at: string
 }
 
-async function loadBaselines(): Promise<Record<string, BaselineRow>> {
-  const supabase = getSupabase()
+async function loadBaselines(client?: Client): Promise<Record<string, BaselineRow>> {
+  const supabase = client ?? getSupabase()
   if (!supabase) return {}
   const { data, error } = await supabase
     .from('pricing_smoke_baselines')
@@ -178,14 +181,18 @@ async function loadBaselines(): Promise<Record<string, BaselineRow>> {
 async function computeScenario(
   scenario: SmokeScenario,
   sectionMeta: SectionMetaMap,
-  config: Record<string, number>
+  config: Record<string, number>,
+  client?: Client
 ): Promise<{ totals: SmokeTotals; sections: Record<string, number>; missing: string[] }> {
+  // Own list, so concurrent server runs cannot take each other's warnings.
+  const missing: string[] = []
   const results = await generateCostingFromSurvey(
     `smoke-${scenario.id}`,
     buildWizardData(scenario),
-    buildRooms(scenario)
+    buildRooms(scenario),
+    { client, missing }
   )
-  const missing = consumeMissingTemplateWarnings()
+  consumeMissingTemplateWarnings()
 
   applyDefaultSectionAdjustments(results, sectionMeta)
   const summary = summarizeCosting(
@@ -223,11 +230,11 @@ async function computeScenario(
  * Recompute all reference scenarios with the CURRENT live pricing data and
  * diff against the stored baselines. Read-only — never writes anything.
  */
-export async function runPricingSmoke(): Promise<SmokeRun> {
+export async function runPricingSmoke(client?: Client): Promise<SmokeRun> {
   const [sectionMeta, config, baselines] = await Promise.all([
-    loadSectionMeta(),
-    loadPricingConfig(),
-    loadBaselines(),
+    loadSectionMeta(client),
+    loadPricingConfig(client),
+    loadBaselines(client),
   ])
 
   const results: SmokeCheckResult[] = []
@@ -235,7 +242,7 @@ export async function runPricingSmoke(): Promise<SmokeRun> {
   // queries; parallelising 5 of them from a browser tab gains little and
   // spikes PostgREST.
   for (const scenario of SCENARIOS) {
-    const { totals, sections, missing } = await computeScenario(scenario, sectionMeta, config)
+    const { totals, sections, missing } = await computeScenario(scenario, sectionMeta, config, client)
     const baseline = baselines[scenario.id] ?? null
 
     const delta = baseline ? round2(totals.subtotal_ex_vat - baseline.totals.subtotal_ex_vat) : 0

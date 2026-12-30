@@ -136,7 +136,7 @@ is(latestQuotation([{ version: 2 }, { version: 3 }, { version: 1 }])?.version, 3
 // reasons and order
 const reason = (key: Parameters<typeof describeTask>[0], over: Partial<TaskJob>, error: string | null = null) =>
   describeTask(key, job(over), { documents: error ? 'failed' : 'ready', documents_error: error }, NOW).reason
-is(reason('book', { status_changed_at: at('2026-06-08') }), 'New enquiry, waiting since Monday.', 'book')
+is(reason('book', { status_changed_at: at('2026-06-08') }), 'New job, waiting since Monday.', 'book')
 is(reason('fee', { booking: booking('2026-06-12') }), 'Survey is on Friday and the fee is not paid.', 'fee')
 is(reason('review_send', { status_changed_at: at('2026-06-09') }), 'Surveyed yesterday. Quote and report are ready to check.', 'ready')
 is(reason('review_send', {}, 'No rate for skirting.'), 'No rate for skirting.', 'failed')

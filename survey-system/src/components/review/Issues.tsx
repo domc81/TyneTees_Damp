@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { AlertCircle } from 'lucide-react'
 import { focusRing } from '@/components/today/format'
 import type { ReviewIssue } from '@/lib/job-review-rules'
+import { MissingList } from './MissingList'
 
 interface IssuesProps {
   issues: ReviewIssue[]
@@ -63,12 +64,16 @@ export function Issues({ issues, ...fix }: IssuesProps) {
           {warnings.length} things to check before sending
         </button>
       ) : (
-        warnings.map((issue) => (
+        warnings.map((issue) =>
+          issue.groups ? (
+            <MissingList key={issue.id} issue={issue} />
+          ) : (
           <div key={issue.id} data-testid="review-issue" className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <p className="min-w-0 text-sm text-white/70">{issue.message}</p>
             <Fix issue={issue} {...fix} />
           </div>
-        ))
+          )
+        )
       )}
     </div>
   )

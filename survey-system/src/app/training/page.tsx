@@ -43,7 +43,7 @@ export default function TrainingPage() {
             />
             <GuideCard
               title="Office Staff Guide"
-              description="Enquiry pipeline, customers, calendar, quotations, reports, and payments"
+              description="Job pipeline, customers, calendar, quotations, reports, and payments"
               href="/training/office-staff"
               icon={Inbox}
               iconColor="text-purple-400"

@@ -50,6 +50,7 @@ import { getPaymentByBookingId } from '@/lib/payment-data'
 import type { Payment, PaymentMethod } from '@/types/database.types'
 import { SlotPicker, type SelectedSlot } from '@/components/calendar/SlotPicker'
 import type { UserProfile } from '@/types/database.types'
+import { useConfirm } from '@/components/ui/use-confirm'
 
 // =============================================================================
 // Constants
@@ -737,6 +738,7 @@ function SurveyorAgenda({
   onBookingClick: (booking: SurveyBooking) => void
   onQuickComplete: (bookingId: string) => void
 }) {
+  const { confirm: ask, dialog } = useConfirm()
   const today = getTodayStr()
   const todayFormatted = formatDate(today)
 
@@ -810,9 +812,13 @@ function SurveyorAgenda({
               {/* Status / Quick complete */}
               {isScheduled ? (
                 <button
-                  onClick={(e) => {
+                  onClick={async (e) => {
                     e.stopPropagation()
-                    if (confirm('Mark this survey as completed?')) {
+                    if (await ask({
+                      title: 'Mark survey completed?',
+                      message: 'The survey will be recorded as done.',
+                      confirmLabel: 'Mark completed',
+                    })) {
                       onQuickComplete(booking.id)
                     }
                   }}
@@ -832,6 +838,7 @@ function SurveyorAgenda({
           )
         })}
       </div>
+      {dialog}
     </div>
   )
 }
@@ -848,6 +855,8 @@ function BookingDetailModal({
   onClose,
   onStatusChange,
   onNotesUpdate,
+  onReschedule,
+  onMarkPaid,
   isAdminOrOffice,
   isSurveyorOnly,
   isMobile,
@@ -865,6 +874,7 @@ function BookingDetailModal({
   isSurveyorOnly: boolean
   isMobile: boolean
 }) {
+  const { confirm: ask, dialog } = useConfirm()
   const [editingNotes, setEditingNotes] = useState(false)
   const [notesValue, setNotesValue] = useState(booking.notes || '')
   const [rescheduleMode, setRescheduleMode] = useState(false)
@@ -1055,8 +1065,12 @@ function BookingDetailModal({
             {booking.status === 'scheduled' && (
               <div className="grid grid-cols-2 gap-3 pt-2">
                 <button
-                  onClick={() => {
-                    if (confirm('Mark this survey as completed? This cannot be undone.')) {
+                  onClick={async () => {
+                    if (await ask({
+                      title: 'Mark survey completed?',
+                      message: 'This cannot be undone.',
+                      confirmLabel: 'Mark completed',
+                    })) {
                       onStatusChange(booking.id, 'completed')
                     }
                   }}
@@ -1067,8 +1081,12 @@ function BookingDetailModal({
                   <span className="text-sm font-medium">Completed</span>
                 </button>
                 <button
-                  onClick={() => {
-                    if (confirm('Mark this booking as a no-show? This cannot be undone.')) {
+                  onClick={async () => {
+                    if (await ask({
+                      title: 'Mark as no show?',
+                      message: 'This cannot be undone.',
+                      confirmLabel: 'Mark as no show',
+                    })) {
                       onStatusChange(booking.id, 'no_show')
                     }
                   }}
@@ -1089,6 +1107,7 @@ function BookingDetailModal({
             </button>
           </div>
         </div>
+        {dialog}
       </div>
     )
   }
@@ -1275,8 +1294,12 @@ function BookingDetailModal({
               {booking.status === 'provisional' && (
                 <div className="space-y-2">
                   <button
-                    onClick={() => {
-                      if (confirm('Confirm this booking? This will set the status to scheduled.')) {
+                    onClick={async () => {
+                      if (await ask({
+                        title: 'Confirm booking?',
+                        message: 'The booking will show as Booked.',
+                        confirmLabel: 'Confirm booking',
+                      })) {
                         onStatusChange(booking.id, 'scheduled')
                       }
                     }}
@@ -1312,7 +1335,11 @@ function BookingDetailModal({
                         <div className="flex gap-2">
                           <button
                             onClick={async () => {
-                              if (!confirm(`Mark £${linkedPayment.amount.toFixed(2)} survey fee as paid via ${paymentMethod.replace('_', ' ')}?`)) return
+                              if (!(await ask({
+                                title: 'Mark fee as paid?',
+                                message: `Mark £${linkedPayment.amount.toFixed(2)} survey fee as paid via ${paymentMethod.replace('_', ' ')}?`,
+                                confirmLabel: 'Mark as paid',
+                              }))) return
                               setPaymentLoading(true)
                               try {
                                 await onMarkPaid(linkedPayment.id, paymentMethod)
@@ -1353,8 +1380,12 @@ function BookingDetailModal({
               <div className="flex flex-wrap gap-2">
                 {allowedTransitions.includes('completed') && (
                   <button
-                    onClick={() => {
-                      if (confirm('Mark this booking as completed? This cannot be undone.')) {
+                    onClick={async () => {
+                      if (await ask({
+                        title: 'Mark booking completed?',
+                        message: 'This cannot be undone.',
+                        confirmLabel: 'Mark completed',
+                      })) {
                         onStatusChange(booking.id, 'completed')
                       }
                     }}
@@ -1367,8 +1398,12 @@ function BookingDetailModal({
                 )}
                 {allowedTransitions.includes('no_show') && (
                   <button
-                    onClick={() => {
-                      if (confirm('Mark this booking as a no-show? This cannot be undone.')) {
+                    onClick={async () => {
+                      if (await ask({
+                        title: 'Mark as no show?',
+                        message: 'This cannot be undone.',
+                        confirmLabel: 'Mark as no show',
+                      })) {
                         onStatusChange(booking.id, 'no_show')
                       }
                     }}
@@ -1381,8 +1416,14 @@ function BookingDetailModal({
                 )}
                 {allowedTransitions.includes('cancelled') && (
                   <button
-                    onClick={() => {
-                      if (confirm('Are you sure you want to cancel this booking? This cannot be undone.')) {
+                    onClick={async () => {
+                      if (await ask({
+                        title: 'Cancel this booking?',
+                        message: 'This cannot be undone.',
+                        confirmLabel: 'Cancel booking',
+                        cancelLabel: 'Keep booking',
+                        danger: true,
+                      })) {
                         onStatusChange(booking.id, 'cancelled')
                       }
                     }}
@@ -1416,9 +1457,13 @@ function BookingDetailModal({
                     />
                     {rescheduleSlot && (
                       <button
-                        onClick={() => {
+                        onClick={async () => {
                           const newDate = new Date(rescheduleSlot.date + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })
-                          if (confirm(`Reschedule to ${newDate} at ${rescheduleSlot.startTime}–${rescheduleSlot.endTime}?`)) {
+                          if (await ask({
+                            title: 'Move booking?',
+                            message: `Reschedule to ${newDate} at ${rescheduleSlot.startTime}–${rescheduleSlot.endTime}?`,
+                            confirmLabel: 'Reschedule',
+                          })) {
                             onReschedule(booking.id, rescheduleSlot)
                             setRescheduleMode(false)
                             setRescheduleSlot(null)
@@ -1463,6 +1508,7 @@ function BookingDetailModal({
           </button>
         </div>
       </div>
+      {dialog}
     </div>
   )
 }

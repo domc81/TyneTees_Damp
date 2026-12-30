@@ -6,32 +6,24 @@ import { Plus } from 'lucide-react'
 import { ConfirmDialog } from '@/components/ui/confirm-dialog'
 import { useAuth } from '@/context/AuthContext'
 import type { TodayTask } from '@/lib/today'
-import type { TaskKey } from '@/lib/today-rules'
 import type { ActionSpec } from './actions'
 import { Bridge } from './Bridge'
 import { Collapse } from './Collapse'
+import { GROUPS } from './groups'
 import { clockTime, focusRing, greeting, longDate, plural } from './format'
 import { MarkPaidDialog } from './MarkPaidDialog'
+import { OlderSection } from './OlderSection'
 import { LoadError, TodaySkeleton } from './Placeholders'
 import { SummaryLine } from './SummaryLine'
 import { TaskCard, type TaskHandlers } from './TaskCard'
 import { TaskGroup } from './TaskGroup'
-import { taskId, useToday } from './useToday'
-
-const GROUPS: { title: string; keys: TaskKey[] }[] = [
-  { title: 'Take payment', keys: ['fee'] },
-  { title: 'Quotes running out', keys: ['expiring'] },
-  { title: 'Ready to send', keys: ['review_send'] },
-  { title: 'Chase', keys: ['chase_viewed', 'chase_unviewed'] },
-  { title: 'Hand over', keys: ['handover'] },
-  { title: 'Book a survey', keys: ['book'] },
-]
+import { BULK, taskId, useToday } from './useToday'
 
 type Dialog = { kind: 'paid' | 'remind'; task: TodayTask } | null
 
 export default function TodayHome() {
   const { profile } = useAuth()
-  const { list, loadedAt, failed, hidden, busy, reload, setState, extend, remind, markPaid } = useToday()
+  const { list, loadedAt, failed, hidden, busy, reload, setState, extend, remind, markPaid, markSent } = useToday()
   const [dialog, setDialog] = useState<Dialog>(null)
 
   if (!list) return failed ? <LoadError onRetry={() => void reload()} /> : <TodaySkeleton />
@@ -46,8 +38,10 @@ export default function TodayHome() {
   }
   const closeDialog = () => setDialog(null)
 
-  const remaining = list.tasks.filter((t) => !hidden[taskId(t)]).length
-  const [lead, ...rest] = list.tasks.filter((t) => !hidden[taskId(t)]?.gone)
+  const fresh = list.tasks.filter((t) => !t.older)
+  const older = list.tasks.filter((t) => t.older && !hidden[taskId(t)]?.gone)
+  const remaining = fresh.filter((t) => !hidden[taskId(t)]).length
+  const [lead, ...rest] = fresh.filter((t) => !hidden[taskId(t)]?.gone)
   const snoozed = list.snoozed > 0 ? `${list.snoozed} set aside` : null
   const firstName = profile?.display_name?.trim().split(/\s+/)[0]
   const now = new Date()
@@ -69,7 +63,9 @@ export default function TodayHome() {
                 </span>
               </>
             ) : (
-              <span className="text-3xl font-semibold tracking-tight sm:text-4xl">Nothing needs you right now</span>
+              <span className="text-3xl font-semibold tracking-tight sm:text-4xl">
+                {older.length > 0 ? 'Nothing new needs you' : 'Nothing needs you right now'}
+              </span>
             )}
           </h1>
           <Link href="/enquiries?new=1" className={`btn-secondary inline-flex min-h-11 items-center gap-2 text-sm ${focusRing}`}>
@@ -96,11 +92,13 @@ export default function TodayHome() {
         </p>
       )}
 
-      {lead ? (
+      {lead || older.length > 0 ? (
         <div className="mt-6 space-y-10">
-          <Collapse key={taskId(lead)} leaving={!!hidden[taskId(lead)]}>
-            <TaskCard task={lead} lead busy={busy === taskId(lead)} {...handlers} />
-          </Collapse>
+          {lead && (
+            <Collapse key={taskId(lead)} leaving={!!hidden[taskId(lead)]}>
+              <TaskCard task={lead} lead busy={busy === taskId(lead)} {...handlers} />
+            </Collapse>
+          )}
           {GROUPS.map((group) => (
             <TaskGroup
               key={group.title}
@@ -111,6 +109,16 @@ export default function TodayHome() {
               {...handlers}
             />
           ))}
+          {older.length > 0 && (
+            <OlderSection
+              tasks={older}
+              hidden={hidden}
+              busy={busy}
+              marking={busy === BULK}
+              onMarkSent={markSent}
+              {...handlers}
+            />
+          )}
           <p className="pb-6 text-sm text-white/60">
             {['Everything else is on track', `${list.on_track} ${plural(list.on_track, 'job', 'jobs')}`, snoozed]
               .filter(Boolean)

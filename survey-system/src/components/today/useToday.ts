@@ -9,6 +9,8 @@ import { dayMonth } from './format'
 const REFRESH_MS = 60_000
 export const COLLAPSE_MS = 200
 
+export const BULK = 'mark-sent'
+
 export const taskId = (task: TodayTask) => `${task.enquiry_id}:${task.key}`
 
 export interface Hidden {
@@ -198,5 +200,41 @@ export function useToday() {
       true
     )
 
-  return { list, loadedAt, failed, hidden, busy, reload: load, setState, extend, remind, markPaid }
+  const markSent = async (tasks: TodayTask[]) => {
+    setBusy(BULK)
+    try {
+      const { updated, skipped } = await post<{ updated: string[]; skipped: { id: string; reason: string }[] }>(
+        '/api/today/mark-sent',
+        { enquiry_ids: tasks.map((t) => t.enquiry_id) }
+      )
+      if (updated.length > 0) {
+        toast.success(`${updated.length} ${updated.length === 1 ? 'job' : 'jobs'} marked as sent`)
+        const moved = tasks.filter((t) => updated.includes(t.enquiry_id)).map(taskId)
+        moved.forEach(hide)
+        const from = requested.current + 1
+        setHidden((all) => {
+          const next = { ...all }
+          for (const id of moved) if (next[id]) next[id] = { ...next[id], clearFrom: from }
+          return next
+        })
+      }
+      if (skipped.length > 0) {
+        const name = (id: string) => {
+          const task = tasks.find((t) => t.enquiry_id === id)
+          return task?.customer || task?.job_number || 'A job'
+        }
+        toast.error(`${skipped.length} not changed`, {
+          description: skipped.map((s) => `${name(s.id)}: ${s.reason}`).join(' '),
+          duration: 15000,
+        })
+      }
+    } catch (err) {
+      toast.error(message(err))
+    } finally {
+      setBusy(null)
+      void load()
+    }
+  }
+
+  return { list, loadedAt, failed, hidden, busy, reload: load, setState, extend, remind, markPaid, markSent }
 }

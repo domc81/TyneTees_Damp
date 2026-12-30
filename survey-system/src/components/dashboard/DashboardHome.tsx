@@ -37,7 +37,7 @@ import type {
   RecentActivityItem,
 } from '@/lib/supabase-data'
 import { primarySurveyTypeFromTags } from '@/lib/survey-tags'
-import { humanizeActivityTitle } from '@/lib/status-labels'
+import { ENQUIRY_STATUS_LABELS, humanizeActivityTitle } from '@/lib/status-labels'
 import { ProtectedRoute } from '@/components/ProtectedRoute'
 import Layout from '@/components/layout'
 import { useAuth } from '@/context/AuthContext'
@@ -62,12 +62,12 @@ const surveyTypeConfig: Record<string, { icon: typeof Droplets; color: string; l
 
 // Pipeline bar config — matches COLUMNS in enquiries/page.tsx
 const PIPELINE_STATUSES = [
-  { status: 'new',              label: 'New',              color: '#3B82F6' },
-  { status: 'awaiting_payment', label: 'Awaiting Payment', color: '#F59E0B' },
-  { status: 'booked',           label: 'Booked',           color: '#8B5CF6' },
-  { status: 'survey_complete',  label: 'Survey Complete',  color: '#14B8A6' },
-  { status: 'sent',             label: 'Sent',             color: '#F97316' },
-  { status: 'won',              label: 'Won',              color: '#22C55E' },
+  { status: 'new',              label: ENQUIRY_STATUS_LABELS.new, color: '#3B82F6' },
+  { status: 'awaiting_payment', label: ENQUIRY_STATUS_LABELS.awaiting_payment, color: '#F59E0B' },
+  { status: 'booked',           label: ENQUIRY_STATUS_LABELS.booked, color: '#8B5CF6' },
+  { status: 'survey_complete',  label: ENQUIRY_STATUS_LABELS.survey_complete, color: '#14B8A6' },
+  { status: 'sent',             label: ENQUIRY_STATUS_LABELS.sent, color: '#F97316' },
+  { status: 'won',              label: ENQUIRY_STATUS_LABELS.won, color: '#22C55E' },
 ] as const
 
 // Activity icons — mirrors ACTIVITY_ICONS in EnquiryDrawer.tsx
@@ -190,7 +190,7 @@ export default function Dashboard() {
                 <div className="flex items-center gap-3">
                   <Link href="/enquiries?new=1" className="btn-primary flex items-center gap-2">
                     <Plus className="w-4 h-4" />
-                    New Lead
+                    New job
                   </Link>
                 </div>
               )}
@@ -351,14 +351,14 @@ function PipelineWidget({ stats }: { stats: EnquiryPipelineStats }) {
       {/* Header */}
       <div className="flex items-center justify-between mb-4">
         <div>
-          <h3 className="text-lg font-semibold text-white">Lead Pipeline</h3>
-          <p className="text-sm text-white/50 mt-0.5">Live overview of active leads</p>
+          <h3 className="text-lg font-semibold text-white">Pipeline</h3>
+          <p className="text-sm text-white/50 mt-0.5">Live overview of active jobs</p>
         </div>
         <Link
           href="/enquiries"
           className="btn-ghost text-sm flex items-center gap-1"
         >
-          View Pipeline
+          View pipeline
           <ChevronRight className="w-4 h-4" />
         </Link>
       </div>
@@ -376,9 +376,9 @@ function PipelineWidget({ stats }: { stats: EnquiryPipelineStats }) {
               />
             ))}
           </div>
-          <p className="text-white/40 text-sm">No active leads</p>
+          <p className="text-white/40 text-sm">No active jobs</p>
           <Link href="/enquiries" className="mt-3 btn-secondary text-sm">
-            Open Pipeline
+            Open pipeline
           </Link>
         </div>
       ) : (
@@ -429,7 +429,7 @@ function PipelineWidget({ stats }: { stats: EnquiryPipelineStats }) {
             <MetricTile
               label="Active"
               value={totals.active.toString()}
-              sub="New · Assigned · Surveyed · Quoted"
+              sub="Not yet won or lost"
             />
             <MetricTile
               label="Pipeline Value"
@@ -493,7 +493,7 @@ function RecentActivityFeed({ items }: { items: RecentActivityItem[] }) {
       <div className="px-5 py-5 border-b border-white/10 flex items-center justify-between">
         <div>
           <h3 className="text-lg font-semibold text-white">Recent Activity</h3>
-          <p className="text-sm text-white/50 mt-0.5">Across all leads</p>
+          <p className="text-sm text-white/50 mt-0.5">Across all jobs</p>
         </div>
         <Activity className="w-4 h-4 text-white/30" />
       </div>
@@ -510,7 +510,7 @@ function RecentActivityFeed({ items }: { items: RecentActivityItem[] }) {
             return (
               <Link
                 key={item.id}
-                href={`/enquiries?highlight=${item.enquiry_id}`}
+                href={`/jobs/${item.enquiry_id}`}
                 className="flex items-start gap-3 p-4 hover:bg-white/[0.03] transition-colors"
               >
                 <div className="w-7 h-7 rounded-lg bg-white/[0.06] border border-white/10 flex items-center justify-center flex-shrink-0 mt-0.5">

@@ -335,12 +335,12 @@ function HandoverContent() {
     }
   }, [handoverData])
 
-  // Mark as Closed (handover complete)
+  // Mark as handed over
   const handleMarkHandedOver = useCallback(async () => {
     if (!handoverData?.enquiry?.id) return
 
     if (handoverData.enquiry.status !== 'won') {
-      toast.error('Lead must be in Won status before closing')
+      toast.error('Mark the job as Won before handing it over')
       return
     }
 
@@ -348,9 +348,9 @@ function HandoverContent() {
     try {
       await markEnquiryClosed(handoverData.enquiry.id, profile?.id || null)
       setHandedOver(true)
-      toast.success('Handover complete — lead closed')
+      toast.success('Job handed over')
     } catch {
-      toast.error('Failed to close handover')
+      toast.error('Could not mark the job as handed over')
     } finally {
       setConfirmingHandover(false)
     }
@@ -412,7 +412,7 @@ function HandoverContent() {
           <div>
             <p className="text-sm font-medium text-amber-300">Not ready for handover</p>
             <p className="text-xs text-amber-300/70 mt-1">
-              The enquiry must be in Accepted or Completed status with the deposit marked as paid before the handover pack can be used.
+              The job must be Won, with the deposit marked as paid, before you can use the handover pack.
             </p>
           </div>
         </div>
@@ -702,11 +702,11 @@ function HandoverContent() {
               ) : (
                 <PackageCheck className="w-4 h-4 mr-2" />
               )}
-              Handover Complete
+              Mark as handed over
             </Button>
           ) : (
             <p className="text-xs text-white/30 text-center">
-              Lead must be in Won status before completing handover
+              Mark the job as Won before completing the handover
             </p>
           )}
         </div>

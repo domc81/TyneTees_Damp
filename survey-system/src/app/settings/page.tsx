@@ -10,17 +10,17 @@ import {
 } from 'lucide-react'
 import { ProtectedRoute } from '@/components/ProtectedRoute'
 import Layout from '@/components/layout'
+import { useAuth } from '@/context/AuthContext'
 
 const settingsSections = [
   {
     id: 'admin',
-    title: 'Database Admin',
-    description: 'Manage materials, pricing items, work sections, and base rates',
+    title: 'Admin',
+    description: 'Prices, team, availability and setup',
     icon: Database,
     href: '/admin',
     color: 'text-purple-400',
     bgColor: 'bg-purple-500/10',
-    badge: 'Admin Only',
   },
   {
     id: 'company',
@@ -30,7 +30,6 @@ const settingsSections = [
     href: '/settings/company',
     color: 'text-blue-400',
     bgColor: 'bg-blue-500/10',
-    badge: null,
   },
   {
     id: 'notifications',
@@ -40,11 +39,13 @@ const settingsSections = [
     href: '/settings/notifications',
     color: 'text-amber-400',
     bgColor: 'bg-amber-500/10',
-    badge: null,
   },
 ]
 
 export default function SettingsIndexPage() {
+  const { isAdmin, isOffice } = useAuth()
+  const sections = settingsSections.filter((s) => s.id !== 'admin' || isAdmin || isOffice)
+
   return (
     <ProtectedRoute>
       <Layout>
@@ -60,56 +61,29 @@ export default function SettingsIndexPage() {
 
           {/* Settings Sections */}
           <div className="space-y-3">
-            {settingsSections.map((section) => {
+            {sections.map((section) => {
               const Icon = section.icon
-              const isDisabled = section.badge === 'Coming Soon'
-
               return (
                 <Link
                   key={section.id}
-                  href={isDisabled ? '#' : section.href}
-                  className={`section-card p-5 flex items-center gap-4 transition-all duration-200 ${
-                    isDisabled
-                      ? 'opacity-60 cursor-not-allowed'
-                      : 'hover:shadow-md group'
-                  }`}
-                  onClick={(e) => isDisabled && e.preventDefault()}
+                  href={section.href}
+                  className="section-card p-5 flex items-center gap-4 transition-all duration-200 hover:shadow-md group"
                 >
                   <div className={`p-3 rounded-xl ${section.bgColor}`}>
                     <Icon className={`w-6 h-6 ${section.color}`} />
                   </div>
                   <div className="flex-1">
                     <div className="flex items-center gap-3">
-                      <h3 className={`font-semibold text-white ${!isDisabled ? 'group-hover:text-brand-300' : ''} transition-colors`}>
+                      <h3 className="font-semibold text-white group-hover:text-brand-300 transition-colors">
                         {section.title}
                       </h3>
-                      {section.badge && (
-                        <span className={`px-2 py-0.5 rounded text-xs font-medium ${
-                          section.badge === 'Admin Only'
-                            ? 'bg-amber-500/20 text-amber-300'
-                            : 'bg-white/10 text-white/50'
-                        }`}>
-                          {section.badge}
-                        </span>
-                      )}
                     </div>
                     <p className="text-sm text-white/50 mt-0.5">{section.description}</p>
                   </div>
-                  {!isDisabled && (
-                    <ChevronRight className="w-5 h-5 text-white/30 group-hover:text-brand-400 transition-colors" />
-                  )}
+                  <ChevronRight className="w-5 h-5 text-white/30 group-hover:text-brand-400 transition-colors" />
                 </Link>
               )
             })}
-          </div>
-
-          {/* Info Note */}
-          <div className="p-4 rounded-xl bg-white/5 border border-white/10">
-            <p className="text-sm text-white/60">
-              <strong className="text-white/80">Note:</strong> Additional settings will be available when authentication
-              and user roles are enabled. The Database Admin section is currently accessible
-              to all users but will be restricted to administrators in production.
-            </p>
           </div>
         </div>
       </Layout>

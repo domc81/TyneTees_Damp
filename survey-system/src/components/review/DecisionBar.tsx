@@ -41,7 +41,7 @@ export function DecisionBar({ data, sent, sending, sendError, blocked, canOfferS
         </span>
       </p>
       <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 lg:justify-end">
-        <Link href={`/enquiries?highlight=${job.enquiry_id}`} className={`inline-flex min-h-11 items-center rounded text-sm text-white/70 underline hover:text-white ${focusRing}`}>
+        <Link href={`/jobs/${job.enquiry_id}`} className={`inline-flex min-h-11 items-center rounded text-sm text-white/70 underline hover:text-white ${focusRing}`}>
           View the job
         </Link>
         {quotation && job.survey_id && (

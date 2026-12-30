@@ -24,6 +24,7 @@ import { useAuth } from '@/context/AuthContext'
 import { ProtectedRoute } from '@/components/ProtectedRoute'
 import Layout from '@/components/layout'
 import type { UserProfile, UserRole } from '@/types/database.types'
+import { useConfirm } from '@/components/ui/use-confirm'
 
 const roleOptions: { value: UserRole; label: string }[] = [
   { value: 'admin', label: 'Admin' },
@@ -45,6 +46,7 @@ export default function AdminTeamPage() {
   const [roleFilter, setRoleFilter] = useState<string>('all')
   const [showAddModal, setShowAddModal] = useState(false)
   const [editingMember, setEditingMember] = useState<UserProfile | null>(null)
+  const { confirm: ask, dialog: confirmDialog } = useConfirm()
   const [actionError, setActionError] = useState<string | null>(null)
   const supabase = createClient()
 
@@ -102,7 +104,14 @@ export default function AdminTeamPage() {
       return
     }
 
-    if (!confirm(`Are you sure you want to ${action} ${member.display_name}?`)) return
+    const verb = action.charAt(0).toUpperCase() + action.slice(1)
+    const agreed = await ask({
+      title: `${verb} team member?`,
+      message: `Are you sure you want to ${action} ${member.display_name}?`,
+      confirmLabel: verb,
+      danger: action === 'deactivate',
+    })
+    if (!agreed) return
 
     try {
       const res = await fetch('/api/admin/team', {
@@ -338,6 +347,8 @@ export default function AdminTeamPage() {
             }}
           />
         )}
+
+        {confirmDialog}
 
         {/* Edit Modal */}
         {editingMember && (

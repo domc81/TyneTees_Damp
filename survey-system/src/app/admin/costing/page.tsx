@@ -567,7 +567,7 @@ export default function CostingAdminPage() {
             <div>
               <h2 className="text-2xl font-bold text-white flex items-center gap-3">
                 <Layers className="w-6 h-6 text-brand-400" />
-                Costing Templates
+                Costing templates
               </h2>
               <p className="text-sm text-white/60 mt-1">
                 Manage pricing inputs for all survey types

@@ -736,7 +736,7 @@ export async function createEnquiry(data: {
       await logEnquiryActivity(
         created.id,
         'created',
-        `Enquiry ${enquiry_number} created for ${data.client_name}`,
+        `Job ${enquiry_number} created for ${data.client_name}`,
         null,
         null,
         { client_name: data.client_name, survey_type: data.survey_type, enquiry_number }
@@ -746,11 +746,11 @@ export async function createEnquiry(data: {
 
     // Only retry on unique constraint violation (23505)
     if (error?.code !== '23505') {
-      throw new Error(`Failed to create enquiry: ${error?.message}`)
+      throw new Error(`Failed to create job: ${error?.message}`)
     }
   }
 
-  throw new Error('Failed to create enquiry after 3 attempts (sequence conflict)')
+  throw new Error('Failed to create job after 3 attempts (sequence conflict)')
 }
 
 /**
@@ -785,7 +785,7 @@ export async function updateEnquiry(
 
   if (error) {
     console.error('Error updating enquiry:', error)
-    throw new Error(`Failed to update enquiry: ${error.message}`)
+    throw new Error(`Failed to update job: ${error.message}`)
   }
 
   return data
@@ -819,7 +819,7 @@ export async function updateEnquiryStatus(
     .single()
 
   if (fetchError || !current) {
-    throw new Error(`Enquiry not found: ${id}`)
+    throw new Error(`Job not found: ${id}`)
   }
 
   const oldStatus = current.status
@@ -857,7 +857,7 @@ export async function updateEnquiryStatus(
     .single()
 
   if (error) {
-    throw new Error(`Failed to update enquiry status: ${error.message}`)
+    throw new Error(`Failed to update job stage: ${error.message}`)
   }
 
   // Log the status change activity
@@ -946,8 +946,8 @@ export async function autoTransitionEnquiryStatus(
 
   if (error || !enquiry) {
     // A server caller must know the transition did not happen, so it can retry.
-    if (client) throw new Error(`Auto-transition: failed to fetch enquiry: ${error?.message}`)
-    console.error('Auto-transition: failed to fetch enquiry:', error?.message)
+    if (client) throw new Error(`Auto-transition: failed to fetch job: ${error?.message}`)
+    console.error('Auto-transition: failed to fetch job:', error?.message)
     return
   }
 
@@ -1043,7 +1043,7 @@ export async function assignEnquiry(
     .single()
 
   if (fetchError || !current) {
-    throw new Error(`Enquiry not found: ${enquiryId}`)
+    throw new Error(`Job not found: ${enquiryId}`)
   }
 
   // Look up the assignee's display name
@@ -1062,14 +1062,14 @@ export async function assignEnquiry(
     .single()
 
   if (error) {
-    throw new Error(`Failed to assign enquiry: ${error.message}`)
+    throw new Error(`Failed to assign job: ${error.message}`)
   }
 
   // Log assignment activity
   await logEnquiryActivity(
     enquiryId,
     'assignment_change',
-    `Enquiry assigned to ${assigneeProfile?.display_name ?? assigneeId}`,
+    `Job assigned to ${assigneeProfile?.display_name ?? assigneeId}`,
     userId,
     null,
     {
@@ -1404,7 +1404,7 @@ export async function createSurveyFromEnquiry(
     .single()
 
   if (fetchErr || !enquiry) {
-    throw new Error(`Enquiry not found: ${enquiryId}`)
+    throw new Error(`Job not found: ${enquiryId}`)
   }
 
   // 2. Guard: if a survey already exists for this enquiry, return it

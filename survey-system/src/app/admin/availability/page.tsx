@@ -42,6 +42,7 @@ import type {
   BlockType,
 } from '@/lib/calendar-types'
 import type { UserProfile } from '@/types/database.types'
+import { useConfirm } from '@/components/ui/use-confirm'
 
 // =============================================================================
 // Constants
@@ -623,6 +624,7 @@ function AbsenceBlocksSection({
   const [loading, setLoading] = useState(true)
   const [showAddModal, setShowAddModal] = useState(false)
   const [editingBlock, setEditingBlock] = useState<AvailabilityBlock | null>(null)
+  const { confirm: ask, dialog: confirmDialog } = useConfirm()
   const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null)
 
   const loadBlocks = useCallback(async () => {
@@ -645,8 +647,13 @@ function AbsenceBlocksSection({
   }, [message])
 
   const handleDelete = async (block: AvailabilityBlock) => {
-    if (!confirm(`Delete ${BLOCK_TYPE_LABELS[block.block_type]} block for ${formatDateRange(block.start_date, block.end_date)}?`))
-      return
+    const agreed = await ask({
+      title: 'Delete absence?',
+      message: `Delete ${BLOCK_TYPE_LABELS[block.block_type]} block for ${formatDateRange(block.start_date, block.end_date)}?`,
+      confirmLabel: 'Delete',
+      danger: true,
+    })
+    if (!agreed) return
 
     const success = await deleteAvailabilityBlock(block.id)
     if (success) {
@@ -776,6 +783,8 @@ function AbsenceBlocksSection({
           }}
         />
       )}
+
+      {confirmDialog}
 
       {/* Edit Modal */}
       {editingBlock && (

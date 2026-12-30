@@ -12,7 +12,7 @@ const METHODS = [
 ]
 
 interface MarkPaidDialogProps {
-  task: TodayTask
+  task: Pick<TodayTask, 'money' | 'customer'>
   busy: boolean
   onConfirm: (method: string) => void
   onCancel: () => void
@@ -21,6 +21,7 @@ interface MarkPaidDialogProps {
 export function MarkPaidDialog({ task, busy, onConfirm, onCancel }: MarkPaidDialogProps) {
   const [method, setMethod] = useState('')
   const first = useRef<HTMLInputElement>(null)
+  const deposit = task.money?.label === 'Deposit'
 
   useEffect(() => {
     const opener = document.activeElement as HTMLElement | null
@@ -49,10 +50,14 @@ export function MarkPaidDialog({ task, busy, onConfirm, onCancel }: MarkPaidDial
       >
         <div>
           <h2 id="mark-paid-title" className="text-lg font-bold text-white">
-            Mark {task.money ? money(task.money.amount) : 'the fee'} as paid
+            Mark {deposit ? 'the deposit of ' : ''}
+            {task.money ? money(task.money.amount) : 'the fee'} as paid
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-white/70">
-            {task.customer || 'The customer'} · The customer gets their booking confirmation by email.
+            {task.customer || 'The customer'} ·{' '}
+            {deposit
+              ? 'This only records the payment. No email is sent to the customer.'
+              : 'The customer gets their booking confirmation by email.'}
           </p>
         </div>
         <fieldset>

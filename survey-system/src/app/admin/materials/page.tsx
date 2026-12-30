@@ -246,7 +246,7 @@ export default function MaterialsAdminPage() {
             <div>
               <h2 className="text-2xl font-bold text-white flex items-center gap-3">
                 <Package className="w-6 h-6 text-blue-400" />
-                Materials Catalog
+                All materials
               </h2>
               <p className="text-sm text-white/60 mt-1">
                 {materials.length} material{materials.length !== 1 ? 's' : ''} &bull; Supplier pricing database

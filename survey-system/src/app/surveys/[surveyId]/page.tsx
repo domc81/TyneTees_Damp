@@ -375,6 +375,14 @@ export default function SurveyDetailPage({ params }: { params: { surveyId: strin
                   <h1 className="text-2xl font-bold text-white mt-1">
                     {survey.client_name || 'Unknown Client'}
                   </h1>
+                  {survey.enquiry_id && (role === 'admin' || role === 'office') && (
+                    <Link
+                      href={`/jobs/${survey.enquiry_id}`}
+                      className="inline-flex min-h-11 items-center text-sm text-white/70 underline underline-offset-4 hover:text-white"
+                    >
+                      Open job
+                    </Link>
+                  )}
                 </div>
               </div>
             </div>

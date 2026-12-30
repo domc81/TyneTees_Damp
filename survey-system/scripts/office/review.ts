@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 import { buildReviewIssues, type IssueInput } from '../../src/lib/job-review-rules'
 
 const clean: IssueInput = {
-  enquiry_id: 'e', survey_id: 's', survey_completed: true, email: 'delivered@resend.dev',
+  enquiry_id: 'e', survey_id: 's', survey_completed: true, phone_survey: false, email: 'delivered@resend.dev',
   documents: { status: 'ready', error: null },
   quotation: { status: 'draft', sent_at: null, responded_at: null, total: 4812.6 },
   live_total: 4812.6004, price_error: null,
@@ -34,14 +34,31 @@ assert.deepEqual(ids({ report: { status: 'draft', sent: false } }), ['block:repo
 assert.deepEqual(ids({ report_stale: true }), ['warn:report_stale:rebuild_report'])
 assert.deepEqual(ids({ report_stale: true, report: { status: 'published', sent: true } }), [])
 
-const warnings = buildReviewIssues({
-  ...clean,
-  completeness: ['no_rear_elevation', 'no_sketch_plan', 'no_photos_r1', 'no_urgency_r1_damp'].map((id) => ({
-    id, message: id, severity: 'warning' as const,
-  })),
-})
+const incomplete = (patch: Partial<IssueInput> = {}) =>
+  buildReviewIssues({
+    ...clean,
+    completeness: [
+      'no_rear_elevation', 'no_sketch_plan', 'no_photos_r1', 'no_urgency_r1_damp', 'no_urgency_r1_timber',
+      'no_proposal_items', 'no_limitations',
+    ].map((id) => ({ id, message: id, severity: 'warning' as const })),
+    ...patch,
+  })
+const warnings = incomplete()
 assert.equal(warnings.length, 1)
-assert.equal(warnings[0].message, 'Missing: rear photo, sketch plan, photos for Lounge, urgency for Lounge')
+assert.equal(warnings[0].message, 'Worth adding before you send')
+assert.equal(warnings[0].action, undefined)
+const wizard = '/survey/s/wizard'
+assert.deepEqual(warnings[0].groups, [
+  { place: 'Outside', items: ['rear photo'], href: wizard },
+  { place: 'Lounge', items: ['photos', 'urgency'], href: wizard },
+  { place: 'Survey', items: ['proposal items', 'access limitations'], href: wizard },
+  { place: 'Report', items: ['sketch plan'], href: '/survey/s/report' },
+])
+// A phone survey is read-only on the web: only the report editor is linked
+assert.deepEqual(incomplete({ phone_survey: true })[0].groups!.map((g) => g.href), [null, null, null, '/survey/s/report'])
+
+assert.equal(buildReviewIssues({ ...clean, email: null })[0].action?.href, '/enquiries?highlight=e')
+assert.equal(buildReviewIssues({ ...clean, survey_completed: false })[0].action?.href, '/jobs/e')
 console.log('PASS each blocking and warning case, and nothing when clean')
 
 assert.throws(() => assert.deepEqual(ids({ email: null }), []))

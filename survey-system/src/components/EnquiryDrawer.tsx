@@ -23,8 +23,9 @@ import type { SurveyBooking } from '@/lib/calendar-data'
 import { createSurveyFeePayment, getPaymentsForEnquiry, markPaymentPaid } from '@/lib/payment-data'
 import type { Payment, PaymentMethod } from '@/lib/payment-data'
 import { loadPricingConfig } from '@/lib/pricing-data'
-import { humanizeActivityTitle } from '@/lib/status-labels'
+import { ENQUIRY_STATUS_LABELS, humanizeActivityTitle } from '@/lib/status-labels'
 import { ConfirmDialog } from '@/components/ui/confirm-dialog'
+import { useConfirm } from '@/components/ui/use-confirm'
 import { CfReferencePrompt } from '@/components/CfReferencePrompt'
 import { SlotPicker } from '@/components/calendar/SlotPicker'
 import type { SelectedSlot } from '@/components/calendar/SlotPicker'
@@ -77,15 +78,15 @@ import {
 // ---------------------------------------------------------------------------
 
 const STATUS_CONFIG: Record<EnquiryStatus, { label: string; color: string }> = {
-  new:              { label: 'New',             color: '#3B82F6' },
-  awaiting_payment: { label: 'Awaiting Payment', color: '#F59E0B' },
-  booked:           { label: 'Booked',          color: '#8B5CF6' },
-  survey_complete:  { label: 'Survey Complete', color: '#14B8A6' },
-  sent:             { label: 'Sent',            color: '#F97316' },
-  won:              { label: 'Won',             color: '#22C55E' },
-  closed:           { label: 'Closed',          color: '#6366F1' },
-  on_hold:          { label: 'On Hold',         color: '#6B7280' },
-  lost:             { label: 'Lost',            color: '#EF4444' },
+  new:              { label: ENQUIRY_STATUS_LABELS.new, color: '#3B82F6' },
+  awaiting_payment: { label: ENQUIRY_STATUS_LABELS.awaiting_payment, color: '#F59E0B' },
+  booked:           { label: ENQUIRY_STATUS_LABELS.booked, color: '#8B5CF6' },
+  survey_complete:  { label: ENQUIRY_STATUS_LABELS.survey_complete, color: '#14B8A6' },
+  sent:             { label: ENQUIRY_STATUS_LABELS.sent, color: '#F97316' },
+  won:              { label: ENQUIRY_STATUS_LABELS.won, color: '#22C55E' },
+  closed:           { label: ENQUIRY_STATUS_LABELS.closed, color: '#6366F1' },
+  on_hold:          { label: ENQUIRY_STATUS_LABELS.on_hold, color: '#6B7280' },
+  lost:             { label: ENQUIRY_STATUS_LABELS.lost, color: '#EF4444' },
 }
 
 const PRIORITY_CONFIG: Record<EnquiryPriority, { label: string; color: string; bgClass: string }> = {
@@ -663,6 +664,8 @@ export default function EnquiryDrawer({
   createMode = false,
   onCreated,
 }: EnquiryDrawerProps) {
+  const { confirm: ask, dialog: confirmDialog } = useConfirm()
+
   // Slide animation
   const [isVisible, setIsVisible] = useState(false)
 
@@ -916,10 +919,10 @@ export default function EnquiryDrawer({
         priority: createForm.priority,
       })
 
-      toast.success('Lead created')
+      toast.success('Job created')
       onCreated?.(newEnquiry)
     } catch (err) {
-      setCreateError(err instanceof Error ? err.message : 'Failed to create lead')
+      setCreateError(err instanceof Error ? err.message : 'Failed to create job')
     } finally {
       setCreateSubmitting(false)
     }
@@ -1169,15 +1172,14 @@ export default function EnquiryDrawer({
       newStatus === 'won'
         ? '\n\nThis records the job as won and stamps the won date used in reporting.'
         : newStatus === 'closed'
-          ? '\n\nThis closes the lead — the end of the pipeline.'
+          ? '\n\nThis is the last stage. The job is finished.'
           : ''
-    if (
-      !window.confirm(
-        `Move "${enquiry.client_name || 'this lead'}" from ${STATUS_CONFIG[enquiry.status].label} to ${STATUS_CONFIG[newStatus].label}?${consequence}`
-      )
-    ) {
-      return
-    }
+    const agreed = await ask({
+      title: 'Move job?',
+      message: `Move "${enquiry.client_name || 'this job'}" from ${STATUS_CONFIG[enquiry.status].label} to ${STATUS_CONFIG[newStatus].label}?${consequence}`,
+      confirmLabel: `Move to ${STATUS_CONFIG[newStatus].label}`,
+    })
+    if (!agreed) return
 
     setSavingStatus(true)
     try {
@@ -1327,12 +1329,12 @@ export default function EnquiryDrawer({
         }
         if (sync.customerSharedWith > 0) {
           toast.info(
-            `Customer record is shared with ${sync.customerSharedWith} other lead${sync.customerSharedWith === 1 ? '' : 's'} — it was not changed`
+            `Customer record is shared with ${sync.customerSharedWith} other job${sync.customerSharedWith === 1 ? '' : 's'} — it was not changed`
           )
         }
       } catch (err) {
         console.error('Contact detail sync failed:', err)
-        toast.error('Saved to the lead, but syncing to survey/calendar failed')
+        toast.error('Saved to the job, but syncing to survey/calendar failed')
       }
     }
   }, [enquiry, onBoardSync])
@@ -1677,7 +1679,7 @@ export default function EnquiryDrawer({
             <div className="flex-shrink-0 border-b border-white/10 p-4 lg:p-5">
               <div className="flex items-start justify-between gap-3">
                 <h2 className="text-xl font-bold text-white leading-tight">
-                  New Lead
+                  New job
                 </h2>
                 <button
                   onClick={handleClose}
@@ -1746,7 +1748,7 @@ export default function EnquiryDrawer({
                   )}
                   <p className="text-xs text-white/30 mt-1">
                     {linkedCreateCustomer
-                      ? 'This lead will be linked to the existing customer record. Enter the site address for the property being surveyed below.'
+                      ? 'This job will be linked to the existing customer record. Enter the site address for the property being surveyed below.'
                       : 'Optional — link a returning customer instead of creating a duplicate record'}
                   </p>
                 </div>
@@ -2000,7 +2002,7 @@ export default function EnquiryDrawer({
                   {createSubmitting ? (
                     <><Loader2 className="w-4 h-4 animate-spin" /> Creating...</>
                   ) : (
-                    <><Plus className="w-4 h-4" /> Create Lead</>
+                    <><Plus className="w-4 h-4" /> Create job</>
                   )}
                 </button>
               </div>
@@ -2218,7 +2220,7 @@ export default function EnquiryDrawer({
                   <div className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse" />
                   <span className="text-[10px] font-bold uppercase tracking-wider text-blue-400">Next</span>
                 </div>
-                <p className="text-sm text-white/70 mb-3">Book a survey for this lead</p>
+                <p className="text-sm text-white/70 mb-3">Book a survey for this job</p>
                 <button
                   onClick={() => startConvertFlow()}
                   className="btn-primary w-full py-2 text-sm flex items-center justify-center gap-2"
@@ -2231,7 +2233,7 @@ export default function EnquiryDrawer({
                     onClick={() => onRequestStatusChange(enquiry, 'on_hold')}
                     className="btn-secondary flex-1 py-1.5 text-xs"
                   >
-                    Put On Hold
+                    Put on hold
                   </button>
                   <button
                     onClick={() => onRequestStatusChange(enquiry, 'lost')}
@@ -2459,7 +2461,7 @@ export default function EnquiryDrawer({
               <div className="rounded-xl border border-red-400/20 bg-red-500/5 p-3.5">
                 <div className="flex items-center gap-2">
                   <AlertCircle className="w-4 h-4 text-red-400" />
-                  <span className="text-sm font-medium text-red-300">Lead lost</span>
+                  <span className="text-sm font-medium text-red-300">Job lost</span>
                 </div>
                 {enquiry.loss_reason && (
                   <p className="text-xs text-white/40 mt-1">{enquiry.loss_reason}</p>
@@ -2761,7 +2763,7 @@ export default function EnquiryDrawer({
                     <span>
                       <span className="block text-sm text-white/80 font-medium">No survey fee</span>
                       <span className="block text-xs text-white/40 mt-0.5">
-                        For free revisits and re-inspections. The booking is confirmed immediately and the lead moves straight to Booked — no payment is requested.
+                        For free revisits and re-inspections. The booking is confirmed immediately and the job moves straight to Booked — no payment is requested.
                       </span>
                     </span>
                   </label>
@@ -2876,10 +2878,10 @@ export default function EnquiryDrawer({
                 </div>
               </section>
 
-              {/* Enquiry Details */}
+              {/* Job details */}
               <section>
                 <h3 className="text-xs font-semibold text-white/40 uppercase tracking-wider mb-3">
-                  Enquiry Details
+                  Job details
                 </h3>
                 <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4 space-y-4">
                   <InlineSelectField
@@ -2951,7 +2953,7 @@ export default function EnquiryDrawer({
                       <div className="flex justify-between items-center">
                         <span className="text-xs text-white/40 flex items-center gap-1.5">
                           <Clock className="w-3 h-3" />
-                          Enquiry age
+                          Job age
                         </span>
                         <span className="text-sm text-white/60">{enquiryAge}</span>
                       </div>
@@ -3049,11 +3051,11 @@ export default function EnquiryDrawer({
                 </div>
               </section>
 
-              {/* On Hold Info (conditional) */}
+              {/* On hold details (conditional) */}
               {enquiry.status === 'on_hold' && (
                 <section>
                   <h3 className="text-xs font-semibold text-white/40 uppercase tracking-wider mb-3">
-                    On Hold Information
+                    On hold
                   </h3>
                   <div className="rounded-xl border border-amber-500/20 bg-amber-500/5 p-4 space-y-3">
                     {currentHoldTemplate && (
@@ -3565,19 +3567,24 @@ export default function EnquiryDrawer({
                           {enquiry.status !== 'closed' && (
                             <button
                               onClick={async () => {
-                                if (!confirm('Mark this lead as closed? This cannot be undone.')) return
+                                const agreed = await ask({
+                                  title: 'Mark as handed over?',
+                                  message: 'This is the last stage for this job. It cannot be undone.',
+                                  confirmLabel: 'Mark as handed over',
+                                })
+                                if (!agreed) return
                                 try {
                                   await markEnquiryClosed(enquiry.id, currentUserId)
                                   onBoardSync({ ...enquiry, status: 'closed' } as Enquiry, enquiry.status)
-                                  toast.success('Lead closed')
+                                  toast.success('Job handed over')
                                 } catch (err) {
-                                  console.error('Failed to close enquiry:', err)
-                                  toast.error('Failed to close lead')
+                                  console.error('Failed to mark job as handed over:', err)
+                                  toast.error('Could not mark the job as handed over')
                                 }
                               }}
                               className="btn-secondary text-xs px-3 py-1.5 w-full border-indigo-500/30 text-indigo-300 hover:bg-indigo-500/10"
                             >
-                              Handover Complete
+                              Mark as handed over
                             </button>
                           )}
                         </div>
@@ -3585,12 +3592,12 @@ export default function EnquiryDrawer({
                     </div>
                   )}
 
-                  {/* Closed status card */}
+                  {/* Handed over status card */}
                   {enquiry.status === 'closed' && (
                     <div className="rounded-xl border border-indigo-500/20 bg-indigo-500/[0.03] p-4">
                       <div className="flex items-center gap-2 mb-2">
                         <CheckCircle2 className="w-4 h-4 text-indigo-400/60" />
-                        <h4 className="text-sm font-semibold text-indigo-300/80">Closed</h4>
+                        <h4 className="text-sm font-semibold text-indigo-300/80">Handed over</h4>
                       </div>
                       <p className="text-xs text-indigo-300/60 text-center">
                         Handed over to Contractor Foreman
@@ -3616,6 +3623,7 @@ export default function EnquiryDrawer({
         clientName={enquiry?.client_name}
         onClose={() => setCfPromptEnquiryId(null)}
       />
+      {confirmDialog}
     </div>
   )
 }

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import type { TodayTask } from '@/lib/today'
 import { Collapse } from './Collapse'
 import { focusRing } from './format'
@@ -14,9 +14,11 @@ interface TaskGroupProps extends TaskHandlers {
   tasks: TodayTask[]
   hidden: Record<string, Hidden>
   busy: string | null
+  /** Sits under the rows */
+  footer?: ReactNode
 }
 
-export function TaskGroup({ title, tasks, hidden, busy, ...handlers }: TaskGroupProps) {
+export function TaskGroup({ title, tasks, hidden, busy, footer, ...handlers }: TaskGroupProps) {
   const [all, setAll] = useState(false)
   const present = tasks.filter((t) => !hidden[taskId(t)]?.gone)
   if (present.length === 0) return null
@@ -45,6 +47,7 @@ export function TaskGroup({ title, tasks, hidden, busy, ...handlers }: TaskGroup
           {all ? 'Show fewer' : `Show ${more} more`}
         </button>
       )}
+      {footer}
     </section>
   )
 }

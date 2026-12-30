@@ -142,7 +142,7 @@ export default function ReportEditorPage() {
   const [sendResult, setSendResult] = useState<{ success: boolean; message: string } | null>(null)
   const [customerEmail, setCustomerEmail] = useState<string | null>(null)
   const [projectNumber, setProjectNumber] = useState<string | null>(null)
-  // Pending styled-dialog confirmation (replaces native window.confirm)
+  // Pending styled-dialog confirmation (instead of the browser's native box)
   const [confirmAction, setConfirmAction] = useState<null | 'finalise' | 'unpublish' | 'regenerate'>(null)
   // Live wizard state used to detect data added AFTER report generation
   // (TT-2026-0035: defect photos + extended comments arrived post-generation)
@@ -363,8 +363,8 @@ export default function ReportEditorPage() {
 
   function handleUpdateStatus(newStatus: ReportStatus) {
     if (!report) return
-    // Finalisation locks the report — confirm via styled dialog (native
-    // confirm() is blockable/invisible and off-convention)
+    // Finalisation locks the report — use the styled dialog (the
+    // browser's native one is blockable and invisible under automation)
     if (newStatus === 'finalised') {
       setConfirmAction('finalise')
       return

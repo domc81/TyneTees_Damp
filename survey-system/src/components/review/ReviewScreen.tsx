@@ -11,6 +11,7 @@ import { PriceDrivers } from './PriceDrivers'
 import { QuotationPaper } from './QuotationPaper'
 import { PaperSkeleton, ReportPaper } from './ReportPaper'
 import { ReviewMenu } from './ReviewMenu'
+import { ScrollPane } from './ScrollPane'
 import { useReview } from './useReview'
 
 const paperLink = `inline-flex min-h-11 items-center rounded text-sm text-white/70 underline hover:text-white ${focusRing}`
@@ -21,7 +22,7 @@ function Papers() {
     <div className="mt-6 grid gap-6 xl:grid-cols-2">
       {[0, 1].map((i) => (
         <div key={i} className="theme-native">
-          <div className="relative h-[60vh] overflow-hidden rounded-2xl shadow-lg">
+          <div className="relative h-[60vh] overflow-hidden rounded-2xl shadow-lg xl:h-[calc(100vh-11rem)] xl:min-h-[32rem]">
             <PaperSkeleton />
           </div>
         </div>
@@ -98,7 +99,7 @@ export default function ReviewScreen({ enquiryId }: { enquiryId: string }) {
           <p className="mt-1 text-sm text-white/60">{[job.address, job.job_number].filter(Boolean).join(' · ')}</p>
         </div>
         <ReviewMenu
-          jobHref={`/enquiries?highlight=${job.enquiry_id}`}
+          jobHref={`/jobs/${job.enquiry_id}`}
           onRebuild={editable && report && !busy ? () => setConfirmRebuild(true) : undefined}
           onUpdateQuote={editable && !busy ? () => void review.updateQuote() : undefined}
         />
@@ -107,7 +108,7 @@ export default function ReviewScreen({ enquiryId }: { enquiryId: string }) {
       {!job.survey_id ? (
         <div className="py-12">
           <p className="text-lg text-white">There is no survey for this job yet, so there is nothing to send.</p>
-          <Link href={`/enquiries?highlight=${job.enquiry_id}`} className={`btn-primary mt-6 inline-flex min-h-11 items-center ${focusRing}`}>
+          <Link href={`/jobs/${job.enquiry_id}`} className={`btn-primary mt-6 inline-flex min-h-11 items-center ${focusRing}`}>
             Open job
           </Link>
         </div>
@@ -154,33 +155,37 @@ export default function ReviewScreen({ enquiryId }: { enquiryId: string }) {
           )}
 
           {!preparing && (quotation || report) && (
-            <div className="mt-6 grid items-start gap-8 xl:grid-cols-2 xl:gap-6">
-              {quotation && (
-                <div className="min-w-0">
-                  <div className="flex flex-wrap items-center gap-x-4">
-                    <h2 className="mr-auto text-lg font-semibold text-white">Quotation</h2>
-                    <Link href={`/survey/${job.survey_id}/costing`} className={paperLink}>Full costing</Link>
-                    <a href={`/api/quotation-pdf/${quotation.id}`} target="_blank" rel="noreferrer" className={paperLink}>PDF</a>
+            <>
+              <div className="mt-6 grid items-start gap-8 xl:grid-cols-2 xl:gap-6">
+                {quotation && (
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-x-4">
+                      <h2 className="mr-auto text-lg font-semibold text-white">Quotation</h2>
+                      <Link href={`/survey/${job.survey_id}/costing`} className={paperLink}>Full costing</Link>
+                      <a href={`/api/quotation-pdf/${quotation.id}`} target="_blank" rel="noreferrer" className={paperLink}>PDF</a>
+                    </div>
+                    <ScrollPane label="Quotation">
+                      <QuotationPaper quotation={quotation} />
+                    </ScrollPane>
                   </div>
-                  <QuotationPaper quotation={quotation} />
-                  {editable && price && <PriceDrivers price={price} busy={busy} onSave={review.changePrice} />}
-                </div>
-              )}
-              {report && (
-                <div className="min-w-0 xl:sticky xl:top-36">
-                  <div className="flex flex-wrap items-center gap-x-4">
-                    <h2 className="mr-auto text-lg font-semibold text-white">Report</h2>
-                    <Link href={report.editor_url} className={paperLink}>Edit report</Link>
-                    <a href={report.preview_url} target="_blank" rel="noreferrer" className={paperLink}>Open full size</a>
+                )}
+                {report && (
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-x-4">
+                      <h2 className="mr-auto text-lg font-semibold text-white">Report</h2>
+                      <Link href={report.editor_url} className={paperLink}>Edit report</Link>
+                      <a href={report.preview_url} target="_blank" rel="noreferrer" className={paperLink}>Open full size</a>
+                    </div>
+                    {working === 'rebuild' ? (
+                      <p role="status" className="py-4 text-white/70">Rebuilding the report. This takes about a minute.</p>
+                    ) : (
+                      <ReportPaper key={review.reportVersion} url={report.preview_url} />
+                    )}
                   </div>
-                  {working === 'rebuild' ? (
-                    <p role="status" className="py-4 text-white/70">Rebuilding the report. This takes about a minute.</p>
-                  ) : (
-                    <ReportPaper key={review.reportVersion} url={report.preview_url} />
-                  )}
-                </div>
-              )}
-            </div>
+                )}
+              </div>
+              {quotation && editable && price && <PriceDrivers price={price} busy={busy} onSave={review.changePrice} />}
+            </>
           )}
         </>
       )}

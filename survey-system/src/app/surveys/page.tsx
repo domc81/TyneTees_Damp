@@ -135,10 +135,10 @@ export default function ProjectsPage() {
                   <Link
                     href="/enquiries?new=1"
                     className="btn-primary flex items-center gap-2 w-fit"
-                    title="All surveys start as a lead in the pipeline"
+                    title="Every survey starts as a job in the pipeline"
                   >
                     <Plus className="w-5 h-5" />
-                    New Lead
+                    New job
                   </Link>
                 )}
               </div>

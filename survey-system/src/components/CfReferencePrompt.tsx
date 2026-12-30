@@ -103,7 +103,7 @@ export function CfReferencePrompt({ enquiryId, clientName, onClose }: CfReferenc
         <div>
           <h2 className="text-lg font-bold text-white">Add CF Project Reference</h2>
           <p className="text-sm text-white/60 mt-2 leading-relaxed">
-            {clientName ? `"${clientName}" is` : 'This lead is'} now won. If you&apos;ve created the
+            {clientName ? `"${clientName}" is` : 'This job is'} now won. If you&apos;ve created the
             project in Contractor Foreman, record its reference against survey{' '}
             <span className="font-mono text-white/80">{projectNumber}</span> so you can cross-reference
             it later.

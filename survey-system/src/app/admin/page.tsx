@@ -1,135 +1,118 @@
 'use client'
 
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import {
-  Database,
-  Package,
-  Clock,
-  Layers,
-  Settings,
-  ChevronRight,
-  ShieldCheck,
-} from 'lucide-react'
-import { ProtectedRoute } from '@/components/ProtectedRoute'
+import { ChevronRight } from 'lucide-react'
 import Layout from '@/components/layout'
+import { ProtectedRoute } from '@/components/ProtectedRoute'
+import { loadPriceBook } from '@/components/prices/load'
+import { useSetup } from '@/components/setup/useSetup'
+import { focusRing, plural } from '@/components/today/format'
+import { useAuth } from '@/context/AuthContext'
+import { formatPrice, isUsed, LABOUR_RATE } from '@/lib/price-book'
 
-const adminSections = [
-  {
-    id: 'materials',
-    title: 'Materials Catalog',
-    description: 'Manage supplier materials, pricing, and coverage details',
-    icon: Package,
-    href: '/admin/materials',
-    color: 'text-blue-400',
-    bgColor: 'bg-blue-500/10',
-    count: '35+ items',
-  },
-  {
-    id: 'costing-templates',
-    title: 'Costing Templates',
-    description: 'View and edit all pricing line templates per survey type',
-    icon: Layers,
-    href: '/admin/costing',
-    color: 'text-emerald-400',
-    bgColor: 'bg-emerald-500/10',
-    count: '220+ templates',
-  },
-  {
-    id: 'pricing-config',
-    title: 'Pricing Configuration',
-    description: 'Labour rates, markups, wastage, travel and fixed costs',
-    icon: Clock,
-    href: '/admin/rates',
-    color: 'text-purple-400',
-    bgColor: 'bg-purple-500/10',
-    count: '14 parameters',
-  },
-]
+interface Entry {
+  title: string
+  href: string
+  detail: string
+}
+
+function Row({ title, href, detail }: Entry) {
+  return (
+    <li>
+      <Link href={href} className={`flex min-h-16 items-center gap-4 rounded py-3 hover:bg-white/5 ${focusRing}`}>
+        <span className="min-w-0 flex-1">
+          <span className="block text-base font-medium text-white">{title}</span>
+          <span className="block text-sm text-white/60">{detail}</span>
+        </span>
+        <ChevronRight className="h-4 w-4 shrink-0 text-white/60" aria-hidden="true" />
+      </Link>
+    </li>
+  )
+}
+
+/** The two live facts under Price book. Left out if they cannot be read; the link still works. */
+function usePriceFacts() {
+  const [facts, setFacts] = useState<{ rate: number; materials: number } | null>(null)
+  useEffect(() => {
+    loadPriceBook()
+      .then((data) =>
+        setFacts({
+          rate: data.config[LABOUR_RATE.key],
+          materials: data.materials.filter((m) => isUsed(m, data.used)).length,
+        })
+      )
+      .catch((err) => console.error('Price facts failed:', err))
+  }, [])
+  return facts
+}
+
+function AdminHome() {
+  const { isAdmin } = useAuth()
+  const facts = usePriceFacts()
+  const { items } = useSetup()
+
+  const rows: Entry[] = [
+    ...(isAdmin ? [{ title: 'Team', href: '/admin/team', detail: 'Who can sign in and what they can do' }] : []),
+    { title: 'Availability', href: '/admin/availability', detail: 'When surveyors can be booked' },
+    { title: 'Company', href: '/settings/company', detail: 'Name, logo, addresses and terms' },
+    { title: 'Notifications', href: '/settings/notifications', detail: 'Emails and alerts' },
+    {
+      title: 'Setup',
+      href: '/admin/setup',
+      detail: items ? `${items.filter((i) => i.done).length} of ${items.length} done` : 'What still needs setting up',
+    },
+  ]
+
+  return (
+    <div className="mx-auto max-w-2xl">
+      <h1 className="text-2xl font-semibold tracking-tight text-white">Admin</h1>
+
+      <Link href="/admin/prices" className={`mt-4 flex items-end justify-between gap-4 rounded border-y border-white/10 py-6 hover:bg-white/5 ${focusRing}`}>
+        <span className="min-w-0">
+          <span className="block text-lg font-semibold text-white">Price book</span>
+          {facts ? (
+            <>
+              <span className="mt-2 block text-white">
+                <span className="text-5xl font-semibold tabular-nums tracking-tighter">{formatPrice(facts.rate)}</span>{' '}
+                <span className="text-lg font-medium">an hour</span>
+              </span>
+              <span className="mt-1 block text-sm text-white/70">
+                Labour rate, markups and {facts.materials} {plural(facts.materials, 'material', 'materials')}
+              </span>
+            </>
+          ) : (
+            <span className="mt-1 block text-sm text-white/70">Labour rate, markups and material prices</span>
+          )}
+        </span>
+        <ChevronRight className="h-5 w-5 shrink-0 text-white/60" aria-hidden="true" />
+      </Link>
+
+      <ul className="divide-y divide-white/10">
+        {rows.map((row) => (
+          <Row key={row.href} {...row} />
+        ))}
+      </ul>
+
+      {isAdmin && (
+        <details className="mt-8 border-t border-white/10">
+          <summary className={`flex min-h-11 cursor-pointer items-center rounded text-sm text-white/70 ${focusRing}`}>Advanced</summary>
+          <ul className="divide-y divide-white/10">
+            <Row title="All rates" href="/admin/rates" detail="Every rate, including travel and contractor figures" />
+            <Row title="All materials" href="/admin/materials" detail="Add, edit or switch off materials" />
+            <Row title="Costing templates" href="/admin/costing" detail="How each line of a quote is worked out" />
+          </ul>
+        </details>
+      )}
+    </div>
+  )
+}
 
 export default function AdminPage() {
   return (
     <ProtectedRoute>
       <Layout>
-        <div className="space-y-6 max-w-5xl">
-          {/* Page Header */}
-          <div className="flex items-center justify-between">
-            <div>
-              <h2 className="text-2xl font-bold text-white flex items-center gap-3">
-                <Database className="w-6 h-6 text-brand-400" />
-                Database Admin
-              </h2>
-              <p className="text-sm text-white/60 mt-1">Manage pricing databases and system configurations</p>
-            </div>
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20">
-              <ShieldCheck className="w-4 h-4 text-amber-400" />
-              <span className="text-sm font-medium text-amber-300">Admin Only</span>
-            </div>
-          </div>
-
-          {/* Warning Banner */}
-          <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20">
-            <div className="flex items-start gap-3">
-              <ShieldCheck className="w-5 h-5 text-amber-400 mt-0.5" />
-              <div>
-                <h3 className="font-semibold text-amber-300">Admin Access Required</h3>
-                <p className="text-sm text-amber-400/80 mt-1">
-                  Changes made here affect all pricing calculations across the system.
-                  When authentication is enabled, only admin users will have access to this section.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* Admin Sections Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            {adminSections.map((section) => {
-              const Icon = section.icon
-              return (
-                <Link
-                  key={section.id}
-                  href={section.href}
-                  className="section-card p-6 hover:shadow-lg transition-all duration-200 group"
-                >
-                  <div className="flex items-start gap-4">
-                    <div className={`p-3 rounded-xl ${section.bgColor}`}>
-                      <Icon className={`w-6 h-6 ${section.color}`} />
-                    </div>
-                    <div className="flex-1">
-                      <div className="flex items-center justify-between">
-                        <h3 className="font-semibold text-white group-hover:text-brand-300 transition-colors">
-                          {section.title}
-                        </h3>
-                        <ChevronRight className="w-5 h-5 text-white/30 group-hover:text-brand-400 transition-colors" />
-                      </div>
-                      <p className="text-sm text-white/50 mt-1">{section.description}</p>
-                      <span className="inline-block mt-3 text-xs font-medium text-white/40 bg-white/5 px-2 py-1 rounded">
-                        {section.count}
-                      </span>
-                    </div>
-                  </div>
-                </Link>
-              )
-            })}
-          </div>
-
-          {/* Quick Stats */}
-          <div className="section-card p-6">
-            <h3 className="font-semibold text-white mb-4 flex items-center gap-2">
-              <Settings className="w-5 h-5 text-white/50" />
-              System Overview
-            </h3>
-            <div className="grid grid-cols-2 gap-4">
-              <div className="p-4 bg-white/5 rounded-xl">
-                <p className="text-2xl font-bold text-white">35+</p>
-                <p className="text-sm text-white/50">Materials</p>
-              </div>
-              <div className="p-4 bg-white/5 rounded-xl">
-                <p className="text-2xl font-bold text-white">14</p>
-                <p className="text-sm text-white/50">Pricing Parameters</p>
-              </div>
-            </div>
-          </div>
-        </div>
+        <AdminHome />
       </Layout>
     </ProtectedRoute>
   )
