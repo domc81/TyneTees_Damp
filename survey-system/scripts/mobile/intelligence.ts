@@ -107,7 +107,8 @@ async function main() {
       .filter((p) => p.kind === 'work')
       .every((p) => Object.keys(p.values).every((k) => getItem(p.itemId)?.fields.some((f) => f.field === k)))
     ok('extract: every field is in the catalogue', known, proposals)
-    console.log(`  ${proposals.length} proposals, ${res.body?.rejected} rejected${res.body?.usage ? `, ${JSON.stringify(res.body.usage)}` : ''}`)
+    ok('extract: urgency is not inferred', !proposals.some((p) => p.kind === 'finding' && /urgency|severity/.test(p.field)), proposals)
+  console.log(`  ${proposals.length} proposals, ${res.body?.rejected} rejected${res.body?.usage ? `, ${JSON.stringify(res.body.usage)}` : ''}`)
 
     const attack = await post('extract', { survey_id: mine, transcript: INJECTION, room })
     const got: any[] = attack.body?.proposals ?? []

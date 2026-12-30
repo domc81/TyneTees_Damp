@@ -165,6 +165,7 @@ Reply with ONLY JSON: {"proposals":[...]}. Each proposal is one change, in one o
 
 Rules:
 - Propose only what the surveyor SAID. Never work out or guess a quantity, and never fill in a length or area that was not spoken. Leave "values" empty if no value was spoken.
+- How urgent or severe something is, and what caused it, are the surveyor's judgement. Propose them only when they are said outright ("urgent", "severe", "that is a red"), never because of a reading, a symptom or a remedy.
 - Use only the ids, fields and choices listed in the form. Anything with no matching field is ignored. Never return notes.
 - Lengths and heights are in metres: "330 mil" is 0.33, "skirting level" is a height of 0.1, "a metre" is 1.0.
 - "inject" or "injection" means the damp proof course item with type traditional. "membrane to one point two" means the membrane item with height 1.2 m.
