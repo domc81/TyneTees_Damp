@@ -1,7 +1,7 @@
 import { CircleCheck, OctagonAlert, TriangleAlert } from 'lucide-react-native'
-import { Pressable, StyleSheet, View } from 'react-native'
+import { StyleSheet, View } from 'react-native'
 import { useTheme, type UrgencyKey } from '@/theme'
-import { haptics } from './haptics'
+import { PressableScale } from './PressableScale'
 import { Text } from './Text'
 
 // Wording follows FINDING_URGENCY_OPTIONS in the web app's survey-wizard.types.ts
@@ -27,35 +27,48 @@ export function TrafficLight({ value, onChange, testID = 'traffic-light' }: Traf
           const on = v === value
           const swatch = colors.tone[v]
           return (
-            <Pressable
+            <PressableScale
               key={v}
               testID={`${testID}-${v}`}
               accessibilityRole="radio"
               accessibilityLabel={label}
               accessibilityHint={description}
               accessibilityState={{ checked: on }}
-              onPress={() => {
-                haptics.select()
-                onChange(v)
-              }}
-              style={({ pressed }) => [
+              haptic="select"
+              onPress={() => onChange(v)}
+              style={(pressed) => [
                 styles.segment,
                 {
-                  minHeight: size.key + space.lg,
+                  minHeight: size.traffic,
                   gap: space.xs,
-                  padding: space.xs,
+                  paddingHorizontal: space.xs,
+                  paddingVertical: space.md,
                   borderRadius: radius.lg,
-                  borderWidth: size.stroke,
-                  borderColor: on ? swatch.solid : 'transparent',
-                  backgroundColor: on ? swatch.soft : pressed ? colors.accentSoft : colors.sunken,
+                  borderWidth: on ? size.border : size.hairline,
+                  borderColor: on ? swatch.solid : colors.border,
+                  backgroundColor: on ? swatch.soft : pressed ? colors.sunken : colors.surface,
                 },
               ]}
             >
-              <Icon size={size.icon.xl} color={swatch.solid} strokeWidth={on ? 2.5 : 2} />
-              <Text variant="caption" color={on ? v : 'ink'} numberOfLines={1} adjustsFontSizeToFit>
+              {on ? (
+                <View
+                  style={[
+                    styles.dot,
+                    {
+                      top: space.xs,
+                      width: size.dot,
+                      height: size.dot,
+                      borderRadius: radius.pill,
+                      backgroundColor: swatch.solid,
+                    },
+                  ]}
+                />
+              ) : null}
+              <Icon size={size.icon.lg} color={swatch.solid} strokeWidth={on ? 2.5 : 2} />
+              <Text variant="label" color={on ? v : 'ink'} numberOfLines={1} adjustsFontSizeToFit>
                 {label}
               </Text>
-            </Pressable>
+            </PressableScale>
           )
         })}
       </View>
@@ -71,4 +84,5 @@ export function TrafficLight({ value, onChange, testID = 'traffic-light' }: Traf
 const styles = StyleSheet.create({
   row: { flexDirection: 'row' },
   segment: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  dot: { position: 'absolute' },
 })

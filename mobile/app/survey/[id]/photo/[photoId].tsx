@@ -117,7 +117,7 @@ export default function PhotoScreen() {
   const dark = palette.dark.ground
   if (!photo) {
     return (
-      <View style={{ flex: 1, backgroundColor: dark, justifyContent: 'center', padding: space.xl }}>
+      <View style={{ flex: 1, backgroundColor: dark, justifyContent: 'center', padding: space.xxl }}>
         <Stack.Screen options={{ title: 'Photo' }} />
         <Text style={{ color: palette.dark.ink, textAlign: 'center' }}>
           {loading ? 'Opening the photo' : 'This photo is not on this phone.'}

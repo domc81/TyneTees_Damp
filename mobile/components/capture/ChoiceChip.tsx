@@ -1,6 +1,6 @@
 import { Check } from 'lucide-react-native'
-import { Pressable } from 'react-native'
-import { haptics, Text } from '@/components/ui'
+import { useState } from 'react'
+import { PopIn, PressableScale, Text, useChipSkin } from '@/components/ui'
 import { useTheme } from '@/theme'
 
 /** A chip whose label wraps: for long descriptions. */
@@ -15,35 +15,42 @@ export function ChoiceChip({
   onPress: () => void
   testID?: string
 }) {
-  const { colors, radius, space, size } = useTheme()
+  const { radius, space, size } = useTheme()
+  const skin = useChipSkin(selected)
+  const [touched, setTouched] = useState(false)
   return (
-    <Pressable
+    <PressableScale
       testID={testID}
       accessibilityRole="checkbox"
       accessibilityLabel={label}
       accessibilityState={{ checked: selected }}
+      haptic="select"
       onPress={() => {
-        haptics.select()
+        setTouched(true)
         onPress()
       }}
-      style={({ pressed }) => ({
-        flexDirection: 'row',
-        alignItems: 'center',
-        maxWidth: '100%',
-        minHeight: size.targetSm,
-        gap: space.sm,
-        paddingHorizontal: space.lg,
-        paddingVertical: space.sm,
-        borderRadius: radius.lg,
-        borderWidth: size.stroke,
-        borderColor: selected ? colors.accent : 'transparent',
-        backgroundColor: selected || pressed ? colors.accentSoft : colors.sunken,
-      })}
+      style={(pressed) => [
+        skin.box(pressed),
+        {
+          flexDirection: 'row',
+          alignItems: 'center',
+          maxWidth: '100%',
+          minHeight: size.targetSm,
+          gap: space.sm,
+          paddingHorizontal: space.lg,
+          paddingVertical: space.sm,
+          borderRadius: radius.lg,
+        },
+      ]}
     >
-      {selected ? <Check size={size.icon.sm} color={colors.accentInk} /> : null}
-      <Text variant="label" color={selected ? 'accentInk' : 'ink'} style={{ flexShrink: 1 }}>
+      {selected ? (
+        <PopIn animate={touched}>
+          <Check size={size.icon.sm} color={skin.fg} />
+        </PopIn>
+      ) : null}
+      <Text variant="label" style={{ flexShrink: 1, color: skin.fg }}>
         {label}
       </Text>
-    </Pressable>
+    </PressableScale>
   )
 }

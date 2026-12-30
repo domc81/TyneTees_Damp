@@ -1,8 +1,31 @@
-import type { LucideIcon } from 'lucide-react-native'
-import { Pressable, StyleSheet, View } from 'react-native'
+import { Check, type LucideIcon } from 'lucide-react-native'
+import { useState } from 'react'
+import { StyleSheet, View } from 'react-native'
 import { useTheme, type Tone } from '@/theme'
-import { haptics } from './haptics'
+import { PopIn } from './PopIn'
+import { PressableScale } from './PressableScale'
 import { Text } from './Text'
+
+/** Fill, edge and ink of a selectable chip. */
+export function useChipSkin(selected: boolean, tone?: Tone) {
+  const { scheme, colors, size } = useTheme()
+  const swatch = tone && colors.tone[tone]
+  return {
+    fg: selected ? (swatch?.ink ?? colors.accentInk) : colors.ink,
+    iconColor: swatch ? swatch.solid : selected ? colors.accentInk : colors.ink,
+    box: (pressed: boolean) => ({
+      borderWidth: selected ? size.border : size.hairline,
+      borderColor: selected ? (swatch?.solid ?? colors.accent) : colors.border,
+      backgroundColor: selected
+        ? (swatch?.soft ?? colors.accentSoft)
+        : pressed
+          ? colors.sunken
+          : scheme === 'dark'
+            ? colors.surface2
+            : colors.surface,
+    }),
+  }
+}
 
 export type ChipProps = {
   label: string
@@ -16,39 +39,46 @@ export type ChipProps = {
 }
 
 export function Chip({ label, selected, onPress, icon: Icon, tone, disabled, role = 'button', testID }: ChipProps) {
-  const { colors, radius, space, size } = useTheme()
-  const swatch = tone && colors.tone[tone]
-  const fg = selected ? (swatch?.ink ?? colors.accentInk) : colors.ink
+  const { radius, space, size } = useTheme()
+  const skin = useChipSkin(selected, tone)
+  const [touched, setTouched] = useState(false)
+  const slop = (size.targetSm - size.chip) / 2
   return (
-    <Pressable
+    <PressableScale
       testID={testID}
       accessibilityRole={role}
       accessibilityLabel={label}
       accessibilityState={role === 'button' ? { selected, disabled } : { checked: selected, disabled }}
       disabled={disabled}
+      hitSlop={{ top: slop, bottom: slop }}
+      haptic="select"
       onPress={() => {
-        haptics.select()
+        setTouched(true)
         onPress()
       }}
-      style={({ pressed }) => [
+      style={(pressed) => [
         styles.chip,
+        skin.box(pressed),
         {
-          minHeight: size.targetSm,
+          minHeight: size.chip,
           borderRadius: radius.pill,
           paddingHorizontal: space.lg,
-          gap: space.sm,
-          borderWidth: size.stroke,
-          borderColor: selected ? (swatch?.solid ?? colors.accent) : 'transparent',
-          backgroundColor: selected ? (swatch?.soft ?? colors.accentSoft) : pressed ? colors.accentSoft : colors.sunken,
+          paddingVertical: space.xs,
+          gap: space.sm - space.xxs,
           opacity: disabled ? 0.45 : 1,
         },
       ]}
     >
-      {Icon ? <Icon size={size.icon.md} color={swatch ? swatch.solid : fg} /> : null}
-      <Text variant="label" numberOfLines={1} style={[styles.label, { color: fg }]}>
+      {selected ? (
+        <PopIn animate={touched}>
+          <Check size={size.icon.sm} color={skin.fg} strokeWidth={size.stroke + 0.5} />
+        </PopIn>
+      ) : null}
+      {Icon ? <Icon size={size.icon.chevron} color={skin.iconColor} /> : null}
+      <Text variant="label" numberOfLines={1} style={[styles.label, { color: skin.fg }]}>
         {label}
       </Text>
-    </Pressable>
+    </PressableScale>
   )
 }
 

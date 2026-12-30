@@ -82,8 +82,8 @@ export default function SignIn() {
             maxWidth: size.contentMax / 1.5,
             paddingHorizontal: gap.gutter,
             paddingTop: insets.top + space.sm,
-            paddingBottom: insets.bottom + space.xl,
-            gap: compact ? space.lg : space.xl,
+            paddingBottom: insets.bottom + space.xxl,
+            gap: compact ? space.lg : space.xxl,
           },
         ]}
       >

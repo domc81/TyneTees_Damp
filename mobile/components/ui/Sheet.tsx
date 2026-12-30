@@ -1,10 +1,10 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { KeyboardAvoidingView, Modal, Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native'
 import { Gesture, GestureDetector, GestureHandlerRootView } from 'react-native-gesture-handler'
-import Animated, { useAnimatedStyle, useSharedValue, withSpring, withTiming } from 'react-native-reanimated'
+import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { scheduleOnRN } from 'react-native-worklets'
-import { useTheme } from '@/theme'
+import { useMotion, useTheme } from '@/theme'
 import { Text } from './Text'
 import { ToastHost } from './Toast'
 
@@ -13,14 +13,20 @@ export type SheetProps = {
   /** Drag down, backdrop or Android back. The parent must then set visible=false. */
   onClose: () => void
   title: string
+  /** `overline` for a field label above a value */
+  titleVariant?: 'title' | 'overline'
+  /** Beside the title: a mini plan or a pill */
+  titleRight?: ReactNode
   children: ReactNode
   /** Pinned under the scrolling content */
   footer?: ReactNode
   testID?: string
 }
 
-export function Sheet({ visible, onClose, title, children, footer, testID }: SheetProps) {
-  const { colors, radius, space, size, elevation, motion } = useTheme()
+export function Sheet(props: SheetProps) {
+  const { visible, onClose, title, titleVariant = 'title', titleRight, children, footer, testID } = props
+  const { colors, radius, space, size, elevation, motion: presets } = useTheme()
+  const motion = useMotion()
   const insets = useSafeAreaInsets()
   const { height } = useWindowDimensions()
   const [mounted, setMounted] = useState(visible)
@@ -30,24 +36,27 @@ export function Sheet({ visible, onClose, title, children, footer, testID }: She
 
   useEffect(() => {
     if (visible) {
-      y.set(withSpring(0, motion.spring))
+      y.set(motion.spring('gentle')(0))
       return
     }
     y.set(
-      withTiming(height, { duration: motion.duration.base }, (done) => {
+      motion.timing(motion.duration.base)(height, (done) => {
         'worklet'
         if (done) scheduleOnRN(setMounted, false)
       })
     )
   }, [visible, height, motion, y])
 
+  // The gesture runs on the UI thread, so it cannot call the helper
+  const { reduced } = motion
+  const { gentle } = presets.spring
   const drag = Gesture.Pan()
     .onUpdate((e) => {
       y.set(Math.max(0, e.translationY))
     })
     .onEnd((e) => {
       if (e.translationY > 120 || e.velocityY > 800) scheduleOnRN(onClose)
-      else y.set(withSpring(0, motion.spring))
+      else y.set(reduced ? 0 : withSpring(0, gentle))
     })
 
   const slide = useAnimatedStyle(() => ({ transform: [{ translateY: y.get() }] }))
@@ -88,7 +97,7 @@ export function Sheet({ visible, onClose, title, children, footer, testID }: She
               {
                 maxWidth: size.contentMax,
                 maxHeight: height * 0.9,
-                backgroundColor: colors.surface,
+                backgroundColor: colors.surface3,
                 borderTopLeftRadius: radius.sheet,
                 borderTopRightRadius: radius.sheet,
                 paddingLeft: insets.left,
@@ -99,16 +108,24 @@ export function Sheet({ visible, onClose, title, children, footer, testID }: She
             ]}
           >
             <GestureDetector gesture={drag}>
-              <View style={{ paddingTop: space.md, paddingHorizontal: space.xl, paddingBottom: space.md, gap: space.lg }}>
+              <View style={{ paddingTop: space.sm, paddingHorizontal: space.xl, paddingBottom: space.md, gap: space.md }}>
                 <View
                   style={[
                     styles.handle,
-                    { ...size.handle, borderRadius: radius.pill, backgroundColor: colors.separator },
+                    { ...size.handle, borderRadius: radius.pill, backgroundColor: colors.faint },
                   ]}
                 />
-                <Text variant="heading" accessibilityRole="header">
-                  {title}
-                </Text>
+                <View style={[styles.titleRow, { gap: space.md }]}>
+                  <Text
+                    variant={titleVariant}
+                    color={titleVariant === 'title' ? 'ink' : 'inkMuted'}
+                    accessibilityRole="header"
+                    style={styles.title}
+                  >
+                    {title}
+                  </Text>
+                  {titleRight}
+                </View>
               </View>
             </GestureDetector>
             <ScrollView
@@ -117,7 +134,7 @@ export function Sheet({ visible, onClose, title, children, footer, testID }: She
               bounces={false}
               contentContainerStyle={{
                 paddingHorizontal: space.xl,
-                paddingBottom: footer ? space.md : insets.bottom + space.xl,
+                paddingBottom: footer ? space.md : insets.bottom + space.xxl,
                 gap: space.md,
               }}
             >
@@ -150,4 +167,6 @@ const styles = StyleSheet.create({
   bottom: { flex: 1, justifyContent: 'flex-end' },
   sheet: { width: '100%', alignSelf: 'center', flexShrink: 1 },
   handle: { alignSelf: 'center' },
+  titleRow: { flexDirection: 'row', alignItems: 'center' },
+  title: { flex: 1 },
 })

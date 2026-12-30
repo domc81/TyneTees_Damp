@@ -56,7 +56,7 @@ export default function AllSurveys() {
           maxWidth: size.contentMax,
           paddingHorizontal: gap.gutter,
           paddingTop: space.sm,
-          paddingBottom: (keyboard || insets.bottom) + space.xl,
+          paddingBottom: (keyboard || insets.bottom) + space.xxl,
         },
       ]}
       sections={sections}
@@ -66,7 +66,7 @@ export default function AllSurveys() {
       keyboardDismissMode="on-drag"
       scrollEventThrottle={16}
       onScroll={(e) => {
-        const next = e.nativeEvent.contentOffset.y > space.xxxl
+        const next = e.nativeEvent.contentOffset.y > space.huge
         if (next === titled.current) return
         titled.current = next
         navigation.setOptions({ title: next ? 'All surveys' : '' })
@@ -91,7 +91,7 @@ export default function AllSurveys() {
         )
       }
       renderSectionHeader={({ section }) => (
-        <Text variant="heading" accessibilityRole="header" style={{ paddingTop: space.xl, paddingBottom: space.sm }}>
+        <Text variant="heading" accessibilityRole="header" style={{ paddingTop: space.xxl, paddingBottom: space.sm }}>
           {section.title}
         </Text>
       )}

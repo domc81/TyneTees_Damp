@@ -28,7 +28,19 @@
     },
     "production": {
       "channel": "production",
-      "autoIncrement": true
+      "autoIncrement": true,
+      "credentialsSource": "local"
+    }
+  },
+  "submit": {
+    "production": {
+      "ios": {
+        "ascAppId": "6853875356",
+        "appleTeamId": "4DXN5LA38K",
+        "ascApiKeyPath": "/home/dominic/.credentials/asc-api-key.p8",
+        "ascApiKeyId": "S3KT57GCBT",
+        "ascApiKeyIssuerId": "f6b79ce0-6fe9-491e-8acb-25cc0c108451"
+      }
     }
   }
 }

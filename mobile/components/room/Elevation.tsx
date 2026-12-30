@@ -27,7 +27,7 @@ export function Elevation({ height, length, readings, onPlace, onEdit }: Props) 
   const { colors, radius, space, size } = useTheme()
   const window = useWindowDimensions().width
   const [measured, setMeasured] = useState<number>()
-  const card = measured ?? Math.min(window, size.contentMax) - space.xl * 2
+  const card = measured ?? Math.min(window, size.contentMax) - space.xxl * 2
   const ruler = size.targetSm
   const width = card - ruler
   // To scale, within what stays usable on a phone
@@ -39,7 +39,7 @@ export function Elevation({ height, length, readings, onPlace, onEdit }: Props) 
 
   return (
     <View onLayout={(e) => setMeasured(e.nativeEvent.layout.width || undefined)}>
-      <View style={{ height: drawn, marginVertical: space.xl }}>
+      <View style={{ height: drawn, marginVertical: space.xxl }}>
         <View pointerEvents="none" style={StyleSheet.absoluteFill}>
           <Svg width={card} height={drawn + space.md} style={styles.visible}>
             <Rect x={ruler} y={0} width={width} height={drawn} fill={colors.sunken} />
@@ -79,7 +79,7 @@ export function Elevation({ height, length, readings, onPlace, onEdit }: Props) 
                 {
                   left: x - size.targetSm / 2,
                   top: y(reading.height_m) - size.targetSm / 2,
-                  width: size.targetSm + space.xxl,
+                  width: size.targetSm + space.huge,
                   height: size.targetSm,
                   gap: space.xs,
                   paddingLeft: (size.targetSm - size.icon.md) / 2,

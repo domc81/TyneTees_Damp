@@ -5,14 +5,12 @@ import { Pressable, StyleSheet, View, useWindowDimensions } from 'react-native'
 import Animated, {
   useAnimatedProps,
   useAnimatedStyle,
-  useReducedMotion,
   useSharedValue,
-  withSpring,
   type SharedValue,
 } from 'react-native-reanimated'
 import Svg, { Line, Rect } from 'react-native-svg'
 import { haptics, Text } from '@/components/ui'
-import { useTheme } from '@/theme'
+import { useMotion, useTheme } from '@/theme'
 import { formatNumber, issueInfo, topReading, wallSpoken } from './model'
 import { DEPTH, layoutPlan, MARGIN, MAX_DRAW_HEIGHT, sideBox } from './planLayout'
 
@@ -23,12 +21,11 @@ const SIDES: WallSide[] = ['front', 'right', 'rear', 'left']
 type Size = { card: number; w: SharedValue<number>; h: SharedValue<number> }
 
 function useEased(value: number) {
-  const { motion } = useTheme()
-  const reduced = useReducedMotion()
+  const motion = useMotion()
   const shared = useSharedValue(value)
   useEffect(() => {
-    shared.set(reduced ? value : withSpring(value, motion.spring))
-  }, [value, reduced, motion, shared])
+    shared.set(motion.spring('gentle')(value))
+  }, [value, motion, shared])
   return shared
 }
 
@@ -202,11 +199,11 @@ function Thumbnail({ room }: { room: CaptureRoom }) {
 }
 
 function FullPlan({ room, onWall, onRestore, children }: RoomPlanProps) {
-  const { colors, radius, space, size } = useTheme()
+  const { colors, radius, space, size, gap } = useTheme()
   const window = useWindowDimensions().width
   const [measured, setMeasured] = useState<number>()
   // Screen gutters and card padding, until the card has been laid out
-  const card = measured ?? Math.min(window, size.contentMax) - space.xxxl - space.xxl
+  const card = measured ?? Math.min(window, size.contentMax) - gap.gutter * 2 - space.xl * 2
   const g = layoutPlan(room, card)
   const w = useEased(g.width)
   const h = useEased(g.height)

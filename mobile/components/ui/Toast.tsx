@@ -2,10 +2,10 @@ import { Check, TriangleAlert } from 'lucide-react-native'
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { AccessibilityInfo, Pressable, StyleSheet, View } from 'react-native'
 import { Gesture, GestureDetector, GestureHandlerRootView } from 'react-native-gesture-handler'
-import Animated, { FadeInDown, FadeOutDown, useReducedMotion } from 'react-native-reanimated'
+import Animated, { FadeInDown, FadeOutDown } from 'react-native-reanimated'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { scheduleOnRN } from 'react-native-worklets'
-import { useTheme } from '@/theme'
+import { useMotion, useTheme } from '@/theme'
 import { haptics } from './haptics'
 import { Text } from './Text'
 
@@ -115,9 +115,9 @@ export function ToastProvider({ children }: { children: ReactNode }) {
 type SnackbarProps = { toast: ToastOptions; footer: number; onAction: () => void; onDismiss: () => void }
 
 function Snackbar({ toast, footer, onAction, onDismiss }: SnackbarProps) {
-  const { colors, radius, space, size, elevation, motion, gap } = useTheme()
+  const { colors, radius, space, size, elevation, gap } = useTheme()
+  const motion = useMotion()
   const insets = useSafeAreaInsets()
-  const reduced = useReducedMotion()
   const swipe = Gesture.Pan().onEnd((e) => {
     if (e.translationY > 24 || Math.abs(e.translationX) > 60) scheduleOnRN(onDismiss)
   })
@@ -128,7 +128,7 @@ function Snackbar({ toast, footer, onAction, onDismiss }: SnackbarProps) {
       style={[
         styles.dock,
         {
-          bottom: footer ? footer + space.sm : insets.bottom + space.md,
+          bottom: footer ? footer + space.md : insets.bottom + space.md,
           left: insets.left + gap.gutter,
           right: insets.right + gap.gutter,
         },
@@ -137,20 +137,24 @@ function Snackbar({ toast, footer, onAction, onDismiss }: SnackbarProps) {
       <GestureDetector gesture={swipe}>
         <Animated.View
           testID="toast"
-          entering={reduced ? undefined : FadeInDown.duration(motion.duration.base)}
-          exiting={reduced ? undefined : FadeOutDown.duration(motion.duration.fast)}
+          entering={
+            motion.reduced
+              ? undefined
+              : FadeInDown.duration(motion.duration.base).withInitialValues({ transform: [{ translateY: space.lg }] })
+          }
+          exiting={motion.reduced ? undefined : FadeOutDown.duration(motion.duration.fast)}
           style={[
             styles.bar,
             {
               maxWidth: size.contentMax,
-              minHeight: size.target,
+              minHeight: size.toast,
               gap: space.md,
               paddingLeft: space.lg,
-              paddingRight: space.sm,
+              paddingRight: toast.actionLabel ? space.sm : space.lg,
               paddingVertical: space.xs,
               borderRadius: radius.lg,
               backgroundColor: colors.toast.bg,
-              ...elevation.overlay,
+              ...elevation.floating,
             },
           ]}
         >
@@ -176,7 +180,7 @@ function Snackbar({ toast, footer, onAction, onDismiss }: SnackbarProps) {
                 },
               ]}
             >
-              <Text variant="bodyStrong" style={{ color: colors.toast.action }}>
+              <Text variant="button" style={{ color: colors.toast.action }}>
                 {toast.actionLabel}
               </Text>
             </Pressable>

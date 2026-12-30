@@ -36,20 +36,56 @@ In screen tests, `expo-router/testing-library` installs its own Reanimated mock,
 
 ## Shipping
 
+Ship by update unless native code changed. A build is only needed for a new native module, native fields in `app.json`, or an SDK upgrade.
+
+| Installed build | Channel | Runtime version |
+|---|---|---|
+| Android APK `f57d2085-8723-4c71-ae10-b6affb25b694` | `preview` | `b6624dce87470e9df9bf1143f42181d235ff793f` |
+| iOS TestFlight `5bf5e1e7-3cb5-4436-892f-79ccead6a7a2` | `production` | `aca57cc0857d7b5bc60d04245c4bc4254a7476e2` |
+
+Update this table whenever a build replaces one of these.
+
 `EXPO_TOKEN` is in `~/.credentials/.expo-eas`. Load it without printing it:
 
 ```sh
 export EXPO_TOKEN="$(grep '^EXPO_TOKEN=' ~/.credentials/.expo-eas | cut -d= -f2-)"
 ```
 
-| Change | Command |
-|---|---|
-| JavaScript only | `eas update --channel preview --platform android` |
-| Native (new native module, native fields in `app.json`, SDK upgrade) | `eas build -p android --profile preview --non-interactive` |
+### Updates
 
-`runtimeVersion` uses the `fingerprint` policy, so an update only reaches builds with matching native code.
+Publish every update to both channels, for both platforms:
 
-`eas build -p ios --profile preview` makes a simulator build only. TestFlight needs an App Store Connect record, which does not exist yet.
+```sh
+eas update --channel preview --environment preview --message "<what changed>" --non-interactive
+eas update --channel production --environment production --message "<what changed>" --non-interactive
+```
+
+The output must show the runtime versions in the table. If it does not, phones ignore the update without any error. `runtimeVersion` uses the `fingerprint` policy: a hash of everything native, which also includes `eas.json`, `mobile/.gitignore` and the `scripts` in `package.json`. To check before publishing:
+
+```sh
+npx expo-updates runtimeversion:resolve --platform ios      # and android
+```
+
+`fingerprint.config.js` keeps signing and store settings in `eas.json` out of that hash. An app picks up an update on the second launch after it is published.
+
+### Android build
+
+```sh
+eas build -p android --profile preview --non-interactive
+```
+
+### iOS build and TestFlight
+
+Signing files are in `~/.credentials/ttdp-ios/`. The App Store Connect record (`6853875356`), the internal TestFlight group and its testers already exist.
+
+```sh
+scripts/ios-credentials.sh                                   # writes credentials.json (ignored by git)
+eas build -p ios --profile production --non-interactive
+rm credentials.json
+eas submit -p ios --profile production --id <build id> --non-interactive
+```
+
+Apple takes a few minutes to process the build before testers see it. `eas build -p ios --profile preview` makes a simulator build only.
 
 ## Debugging
 

@@ -4,7 +4,7 @@ import { Text } from '@/components/ui'
 import { useTheme } from '@/theme'
 
 export function AccountButton({ initials }: { initials: string }) {
-  const { colors, radius, space, size } = useTheme()
+  const { colors, radius, size } = useTheme()
   return (
     <Pressable
       testID="account-button"
@@ -19,7 +19,7 @@ export function AccountButton({ initials }: { initials: string }) {
       <View
         style={[
           styles.center,
-          { width: space.xxl, height: space.xxl, borderRadius: radius.pill, backgroundColor: colors.accentSoft },
+          { width: size.avatar, height: size.avatar, borderRadius: radius.pill, backgroundColor: colors.accentSoft },
         ]}
       >
         <Text variant="label" color="accentInk" maxFontSizeMultiplier={1}>

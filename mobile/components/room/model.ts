@@ -1,18 +1,16 @@
 // Words, names and small rules shared by the room screens.
 import { FLOOR_LEVELS, ROOM_NAMES, type CaptureRoom, type CaptureWall, type WallSide } from '@core'
 import { formatNumber } from '@/components/capture/format'
-import { Bug, CloudFog, Droplet, TreeDeciduous, type LucideIcon } from 'lucide-react-native'
+import type { LucideIcon } from 'lucide-react-native'
+import { ISSUE_META } from '@/components/ui/IssueBadge'
 import type { IssueKey } from '@/theme'
 import type { FloorLevel, IssueType, RoomType } from '../../../survey-system/src/types/survey-wizard.types'
 
 export { formatNumber }
 
-export const ISSUES: { key: IssueKey; label: string; letter: string; icon: LucideIcon }[] = [
-  { key: 'damp', label: 'Damp', letter: 'D', icon: Droplet },
-  { key: 'condensation', label: 'Condensation', letter: 'C', icon: CloudFog },
-  { key: 'timber_decay', label: 'Timber', letter: 'T', icon: TreeDeciduous },
-  { key: 'woodworm', label: 'Woodworm', letter: 'W', icon: Bug },
-]
+export const ISSUES: { key: IssueKey; label: string; letter: string; icon: LucideIcon }[] = (
+  Object.keys(ISSUE_META) as IssueKey[]
+).map((key) => ({ key, label: ISSUE_META[key].name, letter: ISSUE_META[key].letter, icon: ISSUE_META[key].icon }))
 
 export const issueInfo = (key: IssueType) => ISSUES.find((i) => i.key === key) ?? ISSUES[0]
 

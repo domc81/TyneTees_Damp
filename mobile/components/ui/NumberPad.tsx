@@ -1,10 +1,14 @@
 import { Delete } from 'lucide-react-native'
-import { useState } from 'react'
-import { Pressable, StyleSheet, View } from 'react-native'
-import { useTheme } from '@/theme'
+import { useEffect, useState } from 'react'
+import { StyleSheet, View, useWindowDimensions } from 'react-native'
+import Animated, { useAnimatedStyle, useSharedValue, withSequence } from 'react-native-reanimated'
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
+import { useMotion, useTheme } from '@/theme'
 import { Button } from './Button'
 import { haptics } from './haptics'
 import { decimalSeparator, parseKeypad, pressKey, rangeError, toKeypadText, type KeypadKey } from './keypad'
+import { Numeral } from './Numeral'
+import { PressableScale } from './PressableScale'
 import { Sheet } from './Sheet'
 import { Text } from './Text'
 
@@ -34,17 +38,25 @@ const ROWS: KeypadKey[][] = [
   ['.', '0', 'del'],
 ]
 
+// Height the sheet needs apart from the keys: title, value, footer and padding
+const CHROME = 320
+
 export function NumberPad(props: NumberPadProps) {
   const { visible, title, unit, value, decimals = 2, min, max, onCommit, onClose } = props
   const { signed, onNext, nextLabel = 'Next' } = props
   const testID = props.testID ?? 'numberpad'
   const separator = decimalSeparator()
-  const { colors, radius, space, size } = useTheme()
+  const { space, size, unitType, fontScale } = useTheme()
+  const motion = useMotion()
+  const { width, height } = useWindowDimensions()
+  const insets = useSafeAreaInsets()
   const [shown, setShown] = useState<string>()
   const [text, setText] = useState('')
   // A prefilled value is replaced by the first digit typed, edited by delete
   const [fresh, setFresh] = useState(true)
-  const [error, setError] = useState<string>()
+  // `n` counts refusals, so the same message twice still shakes
+  const [error, setError] = useState<{ message: string; n: number }>()
+  const shake = useSharedValue(0)
 
   // Starts again when opened, or when moved on to another measurement while open
   const key = visible ? JSON.stringify([title, unit, value ?? null]) : undefined
@@ -57,9 +69,25 @@ export function NumberPad(props: NumberPadProps) {
     }
   }
 
-  const press = (key: KeypadKey) => {
+  useEffect(() => {
+    if (!error) return
+    haptics.warn()
+    if (motion.reduced) return
+    const to = motion.timing(motion.duration.shake)
+    const { shakeShift: by } = motion
+    shake.set(withSequence(to(by), to(-by), to(by), to(-by), to(0)))
+  }, [error, motion, shake])
+  const shaking = useAnimatedStyle(() => ({ transform: [{ translateX: shake.get() }] }))
+
+  const press = (k: KeypadKey) => {
     haptics.tap()
-    setText(pressKey(fresh && key !== 'del' && key !== '±' ? '' : text, key, decimals))
+    setText(pressKey(fresh && k !== 'del' && k !== '±' ? '' : text, k, decimals))
+    setFresh(false)
+    setError(undefined)
+  }
+  const clear = () => {
+    haptics.select()
+    setText('')
     setFresh(false)
     setError(undefined)
   }
@@ -67,98 +95,159 @@ export function NumberPad(props: NumberPadProps) {
   const finish = (then: (next: number | undefined) => void) => {
     const next = parseKeypad(text)
     const problem = rangeError(next, min, max)
-    if (problem) return setError(problem)
+    if (problem) return setError((was) => ({ message: problem, n: (was?.n ?? 0) + 1 }))
     haptics.commit()
     onCommit(next)
     then(next)
   }
   const done = () => finish(() => onClose())
 
+  // Too short for keys under the value (a phone on its side): they sit beside it
+  const beside = height < size.keypad.short && width > height
+  const keyHeight = beside
+    ? size.keypad.keyMin
+    : Math.round(
+        Math.min(
+          size.keypad.key,
+          Math.max(size.keypad.keyMin, (height * 0.9 - insets.top - insets.bottom - CHROME) / ROWS.length)
+        )
+      )
+
+  const buttons = onNext ? (
+    <>
+      <Button label={nextLabel} onPress={() => finish(onNext)} testID={`${testID}-next`} />
+      <Button label="Done" variant="quiet" size={48} onPress={done} testID={`${testID}-done`} />
+    </>
+  ) : (
+    <Button label="Done" onPress={done} testID={`${testID}-done`} />
+  )
+
+  const display = (
+    <View style={{ gap: space.xs }}>
+      <Animated.View
+        collapsable={false}
+        accessible
+        accessibilityLiveRegion="polite"
+        accessibilityLabel={text ? `${text.replace('.', separator)} ${unit}` : `Not entered, ${unit}`}
+        style={[styles.value, { gap: space.xs, minHeight: size.keypad.key }, shaking]}
+      >
+        <Numeral
+          valueTestID={`${testID}-value`}
+          size="hero"
+          value={text ? text.replace('.', separator) : '0'}
+          color={text ? 'ink' : 'faint'}
+        />
+        <Text color="inkMuted" maxFontSizeMultiplier={fontScale.numeralHero} style={unitType.hero}>
+          {unit}
+        </Text>
+      </Animated.View>
+      {error ? (
+        <Text variant="label" color="red" accessibilityRole="alert" style={styles.centred}>
+          {error.message}
+        </Text>
+      ) : null}
+    </View>
+  )
+
+  const keys = (
+    <View>
+      {ROWS.map((row) => (
+        <View key={row[0]} style={styles.row}>
+          {row
+            .map((k) => (k === '.' && signed && decimals === 0 ? '±' : k))
+            .map((k) =>
+              k === '.' && decimals === 0 ? (
+                <View key={k} style={styles.cell} />
+              ) : (
+                <Key
+                  key={k}
+                  testID={`${testID}-key-${k}`}
+                  name={k}
+                  face={k === '.' ? separator : k}
+                  height={keyHeight}
+                  onPress={() => press(k)}
+                  onClear={k === 'del' ? clear : undefined}
+                />
+              )
+            )}
+        </View>
+      ))}
+    </View>
+  )
+
   return (
     <Sheet
       visible={visible}
       onClose={onClose}
       title={title}
+      titleVariant="overline"
       testID={testID}
-      footer={
-        onNext ? (
-          <>
-            <Button label={nextLabel} onPress={() => finish(onNext)} testID={`${testID}-next`} />
-            <Button label="Done" variant="quiet" size={48} onPress={done} testID={`${testID}-done`} />
-          </>
-        ) : (
-          <Button label="Done" onPress={done} testID={`${testID}-done`} />
-        )
-      }
+      footer={beside ? undefined : buttons}
     >
-      <View style={[styles.display, { gap: space.sm, minHeight: size.key }]}>
-        <View style={[styles.value, { gap: space.sm }]} accessibilityLiveRegion="polite">
-          <Text variant="numeralDisplay" color={text ? 'ink' : 'inkMuted'} testID={`${testID}-value`}>
-            {text ? text.replace('.', separator) : '–'}
-          </Text>
-          <Text variant="heading" color="inkMuted">
-            {unit}
-          </Text>
+      {beside ? (
+        <View style={[styles.row, { gap: space.xl }]}>
+          <View style={[styles.cell, styles.column, { gap: space.sm }]}>
+            {display}
+            {buttons}
+          </View>
+          <View style={styles.cell}>{keys}</View>
         </View>
-        <Button
-          label="Clear"
-          variant="quiet"
-          size={48}
-          disabled={!text}
-          onPress={() => {
-            setText('')
-            setError(undefined)
-          }}
-          testID={`${testID}-clear`}
-        />
-      </View>
-      {error ? (
-        <Text variant="label" color="red" accessibilityRole="alert">
-          {error}
-        </Text>
-      ) : null}
-      {ROWS.map((row) => (
-        <View key={row[0]} style={[styles.row, { gap: space.sm }]}>
-          {row.map((k) => (k === '.' && signed && decimals === 0 ? '±' : k)).map((key) =>
-            key === '.' && decimals === 0 ? (
-              <View key={key} style={styles.cell} />
-            ) : (
-              <Pressable
-                key={key}
-                testID={`${testID}-key-${key}`}
-                accessibilityRole="button"
-                accessibilityLabel={
-                  key === 'del' ? 'Delete' : key === '.' ? 'Decimal point' : key === '±' ? 'Plus or minus' : key
-                }
-                onPress={() => press(key)}
-                style={({ pressed }) => [
-                  styles.cell,
-                  styles.key,
-                  {
-                    minHeight: size.key,
-                    borderRadius: radius.lg,
-                    backgroundColor: pressed ? colors.accentSoft : colors.sunken,
-                  },
-                ]}
-              >
-                {key === 'del' ? (
-                  <Delete size={size.icon.xl} color={colors.ink} />
-                ) : (
-                  <Text variant="numeral">{key === '.' ? separator : key}</Text>
-                )}
-              </Pressable>
-            )
-          )}
-        </View>
-      ))}
+      ) : (
+        <>
+          {display}
+          {keys}
+        </>
+      )}
     </Sheet>
   )
 }
 
+const NAMES: Partial<Record<KeypadKey, string>> = { del: 'Delete', '.': 'Decimal point', '±': 'Plus or minus' }
+
+type KeyProps = {
+  name: KeypadKey
+  face: string
+  height: number
+  onPress: () => void
+  onClear?: () => void
+  testID: string
+}
+
+/** No fill until touched: a flash under the finger. */
+function Key({ name, face, height, onPress, onClear, testID }: KeyProps) {
+  const { colors, radius, size } = useTheme()
+  const motion = useMotion()
+  const flash = useSharedValue(0)
+  const lit = useAnimatedStyle(() => ({ opacity: flash.get() }))
+  return (
+    <PressableScale
+      testID={testID}
+      kind="none"
+      accessibilityRole="button"
+      accessibilityLabel={NAMES[name] ?? name}
+      accessibilityActions={onClear && [{ name: 'clear', label: 'Clear' }]}
+      onAccessibilityAction={onClear && ((e) => e.nativeEvent.actionName === 'clear' && onClear())}
+      onPress={onPress}
+      onLongPress={onClear}
+      onPressIn={() => flash.set(motion.fade(1, motion.duration.flashIn))}
+      onPressOut={() => flash.set(motion.fade(0, motion.duration.flashOut))}
+      style={[styles.cell, styles.key, { minHeight: height }]}
+    >
+      <Animated.View
+        collapsable={false}
+        pointerEvents="none"
+        style={[StyleSheet.absoluteFill, { backgroundColor: colors.sunken, borderRadius: radius.sm }, lit]}
+      />
+      {name === 'del' ? <Delete size={size.icon.xl - 2} color={colors.ink} /> : <Text variant="numeral">{face}</Text>}
+    </PressableScale>
+  )
+}
+
 const styles = StyleSheet.create({
-  display: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  value: { flexDirection: 'row', alignItems: 'baseline', flexShrink: 1 },
+  value: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'center', flexWrap: 'wrap' },
+  centred: { textAlign: 'center' },
   row: { flexDirection: 'row' },
   cell: { flex: 1 },
+  column: { justifyContent: 'center' },
   key: { alignItems: 'center', justifyContent: 'center' },
 })

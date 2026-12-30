@@ -14,7 +14,7 @@ export function Cover({ children }: { children?: ReactNode }) {
         styles.fill,
         {
           backgroundColor: colors.ground,
-          gap: space.xxl,
+          gap: space.xxxl,
           paddingHorizontal: gap.gutter,
           paddingBottom: insets.bottom,
           paddingTop: insets.top,

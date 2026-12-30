@@ -64,10 +64,10 @@ export function IssueTiles({ room, onOpen }: { room: CaptureRoom; onOpen: (issue
                   borderRadius: radius.card,
                   padding: space.lg,
                   gap: space.xs,
-                  borderWidth: size.stroke,
-                  borderColor: on ? swatch.solid : 'transparent',
-                  backgroundColor: on ? swatch.soft : colors.surface,
                   ...elevation.raised,
+                  borderWidth: size.stroke,
+                  borderColor: on ? swatch.solid : colors.hairline,
+                  backgroundColor: on ? swatch.soft : colors.surface,
                 },
               ]}
             >

@@ -1,13 +1,14 @@
 import type { LucideIcon } from 'lucide-react-native'
-import { ActivityIndicator, Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native'
+import { ActivityIndicator, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native'
 import { useTheme } from '@/theme'
-import { haptics } from './haptics'
+import { PressableScale } from './PressableScale'
 import { Text } from './Text'
 
 export type ButtonProps = {
   label: string
   onPress: () => void
-  variant?: 'primary' | 'secondary' | 'quiet' | 'danger'
+  /** `hero` is the white button that sits on the navy surfaces */
+  variant?: 'primary' | 'secondary' | 'outline' | 'quiet' | 'danger' | 'hero'
   size?: 56 | 48
   icon?: LucideIcon
   loading?: boolean
@@ -21,28 +22,29 @@ export type ButtonProps = {
 export function Button(props: ButtonProps) {
   const { label, onPress, variant = 'primary', size: height = 56, icon: Icon } = props
   const { loading = false, disabled = false, style, testID, accessibilityHint } = props
-  const { colors, radius, space, size, motion } = useTheme()
+  const { colors, radius, space, size, elevation } = useTheme()
   const skin = {
-    primary: { bg: colors.accent, pressed: colors.accentPressed, fg: colors.onAccent },
+    primary: { bg: colors.accentFill, pressed: colors.accentPressed, fg: colors.onAccent },
     secondary: { bg: colors.accentSoft, pressed: colors.sunken, fg: colors.accentInk },
+    outline: { bg: 'transparent', pressed: colors.sunken, fg: colors.ink },
     quiet: { bg: 'transparent', pressed: colors.sunken, fg: colors.accentInk },
-    danger: { bg: colors.tone.red.soft, pressed: colors.sunken, fg: colors.tone.red.ink },
+    danger: { bg: 'transparent', pressed: colors.tone.red.soft, fg: colors.tone.red.ink },
+    hero: { bg: colors.heroButton.bg, pressed: colors.heroButton.pressed, fg: colors.heroButton.ink },
   }[variant]
+  const border = { outline: colors.borderStrong, danger: colors.tone.red.soft }[variant as 'outline' | 'danger']
   const fg = disabled ? colors.inkMuted : skin.fg
 
   return (
-    <Pressable
+    <PressableScale
       testID={testID}
       accessibilityRole="button"
       accessibilityLabel={props.accessibilityLabel ?? label}
       accessibilityHint={accessibilityHint}
       accessibilityState={{ disabled: disabled || loading, busy: loading }}
       disabled={disabled || loading}
-      onPress={() => {
-        haptics.tap()
-        onPress()
-      }}
-      style={({ pressed }) => [
+      haptic="tap"
+      onPress={onPress}
+      style={(pressed) => [
         styles.base,
         {
           minHeight: height,
@@ -50,8 +52,9 @@ export function Button(props: ButtonProps) {
           paddingHorizontal: space.xl,
           paddingVertical: space.sm,
           backgroundColor: disabled ? colors.sunken : pressed ? skin.pressed : skin.bg,
-          transform: [{ scale: pressed ? motion.pressScale : 1 }],
         },
+        border && !disabled ? { borderWidth: size.border, borderColor: border } : null,
+        variant === 'primary' && !disabled && !pressed ? elevation.primary : null,
         style,
       ]}
     >
@@ -68,7 +71,7 @@ export function Button(props: ButtonProps) {
         </Text>
       </View>
       {loading ? <ActivityIndicator color={fg} style={StyleSheet.absoluteFill} /> : null}
-    </Pressable>
+    </PressableScale>
   )
 }
 
