@@ -107,7 +107,7 @@ export function DecisionBar({ data, sent, sending, sendError, blocked, canOfferS
             className={
               sent
                 ? 'mt-4 min-w-0 lg:mt-0'
-                : 'fixed inset-x-0 bottom-0 border-t border-white/10 bg-[var(--background-secondary)] px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 lg:static lg:border-0 lg:bg-transparent lg:p-0'
+                : 'fixed inset-x-0 bottom-0 z-20 border-t border-white/10 bg-[var(--background-secondary)] px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 lg:static lg:z-auto lg:border-0 lg:bg-transparent lg:p-0'
             }
           >
             {action}

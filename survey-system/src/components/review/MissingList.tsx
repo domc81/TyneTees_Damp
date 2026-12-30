@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { ChevronDown } from 'lucide-react'
 import { focusRing, plural } from '@/components/today/format'
 import type { ReviewIssue } from '@/lib/job-review-rules'
 
@@ -39,12 +40,13 @@ export function MissingList({ issue }: { issue: ReviewIssue }) {
   )
 
   return groups.length > OPEN_UP_TO ? (
-    <details data-testid="review-issue">
+    <details data-testid="review-issue" className="group">
       <summary className={`flex min-h-11 w-fit cursor-pointer items-center gap-2 rounded text-sm text-white/70 hover:text-white ${focusRing}`}>
         {issue.message}
         <span className="text-white/60">
           {count} {plural(count, 'thing', 'things')} in {groups.length} places
         </span>
+        <ChevronDown className="h-4 w-4 group-open:rotate-180" aria-hidden="true" />
       </summary>
       {list}
     </details>
