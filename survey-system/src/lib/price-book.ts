@@ -101,7 +101,8 @@ export interface PriceBookData {
 /** A switched off material is left out of costing, so it never counts as used. */
 export const isUsed = (m: Material, used: Set<string>) => m.is_active && !!m.product_key && used.has(m.product_key)
 
-export const packWording = (m: Material) => m.unit_size || m.unit
+/** Follows "Price per"; some stored units already start with "Per". */
+export const packWording = (m: Material) => (m.unit_size || m.unit).replace(/^per\s+/i, '')
 
 /** Only changed values, in storage space. */
 export interface Draft {

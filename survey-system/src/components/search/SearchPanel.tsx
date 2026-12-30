@@ -42,7 +42,7 @@ export function SearchPanel({ query, view, active, inputRef, onQueryChange, onKe
 
   return (
     <>
-      <div className="flex items-center gap-3 border-b border-white/10 pl-4 pr-2 sm:pl-5">
+      <div className="flex items-center gap-3 border-b border-white/10 focus-within:border-brand-400 pl-4 pr-2 sm:pl-5">
         <Search className="h-5 w-5 flex-shrink-0 text-white/60" aria-hidden="true" />
         <input
           ref={inputRef}
@@ -62,7 +62,7 @@ export function SearchPanel({ query, view, active, inputRef, onQueryChange, onKe
           value={query}
           onChange={(event) => onQueryChange(event.target.value)}
           onKeyDown={onKeyDown}
-          className="h-16 min-w-0 flex-1 border-0 bg-transparent text-base text-white placeholder-white/60 outline-none sm:text-lg"
+          className="h-16 min-w-0 flex-1 border-0 bg-transparent text-base text-white placeholder-white/60 focus-visible:!outline-none sm:text-lg"
         />
         <button
           type="button"

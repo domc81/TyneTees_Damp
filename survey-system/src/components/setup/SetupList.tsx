@@ -33,8 +33,8 @@ export default function SetupList() {
       ) : (
         <>
           <p className="mt-3 text-white">
-            <span className="text-6xl font-semibold tabular-nums tracking-tighter">{done}</span>{' '}
-            <span className="text-2xl font-medium tracking-tight">of {items.length} done</span>
+            <span className="text-6xl font-semibold tabular-nums tracking-tighter">{done}</span>
+            <span className="ml-2 text-2xl font-medium tracking-tight">of {items.length} done</span>
           </p>
           <ul className="mt-6 divide-y divide-white/10 border-y border-white/10">
             {items.map((item) => (

@@ -80,8 +80,8 @@ export function PriceBookView(props: PriceBookViewProps) {
         <section aria-label="Rates" className="min-w-0 lg:col-start-1 lg:row-start-1">
           <div className="flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-5">
             <p className="text-white">
-              <span className="text-6xl font-semibold tabular-nums tracking-tighter">{formatPrice(labour)}</span>{' '}
-              <span className="text-xl font-medium">an hour</span>
+              <span className="text-6xl font-semibold tabular-nums tracking-tighter">{formatPrice(labour)}</span>
+              <span className="ml-2 text-xl font-medium">an hour</span>
               <span className="block text-sm text-white/70">{LABOUR_RATE.label}</span>
             </p>
             {isAdmin && input(LABOUR_RATE)}
@@ -95,7 +95,7 @@ export function PriceBookView(props: PriceBookViewProps) {
 
         <div className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
           <div className="lg:sticky lg:top-4">
-            <PreviewPanel preview={props.preview} onRetry={props.onRetryPreview} />
+            <PreviewPanel preview={props.preview} changed={changes > 0} editable={isAdmin} onRetry={props.onRetryPreview} />
           </div>
         </div>
 

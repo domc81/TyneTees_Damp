@@ -287,7 +287,7 @@ export function NotificationBell() {
             {pingBadge && (
               <span className="absolute -top-0.5 -right-0.5 w-[18px] h-[18px] rounded-full bg-red-500 animate-ping opacity-75 pointer-events-none" />
             )}
-            <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-0.5 flex items-center justify-center rounded-full bg-red-500 text-white text-[10px] font-bold leading-none">
+            <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-0.5 flex items-center justify-center rounded-full bg-red-500 text-[#fff] text-[10px] font-bold leading-none">
               {displayCount}
             </span>
           </>

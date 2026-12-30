@@ -74,8 +74,8 @@ function AdminHome() {
           {facts ? (
             <>
               <span className="mt-2 block text-white">
-                <span className="text-5xl font-semibold tabular-nums tracking-tighter">{formatPrice(facts.rate)}</span>{' '}
-                <span className="text-lg font-medium">an hour</span>
+                <span className="text-5xl font-semibold tabular-nums tracking-tighter">{formatPrice(facts.rate)}</span>
+                <span className="ml-2 text-lg font-medium">an hour</span>
               </span>
               <span className="mt-1 block text-sm text-white/70">
                 Labour rate, markups and {facts.materials} {plural(facts.materials, 'material', 'materials')}

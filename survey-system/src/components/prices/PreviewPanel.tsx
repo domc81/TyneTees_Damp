@@ -3,7 +3,15 @@ import type { Preview } from './useLivePreview'
 
 const signed = (n: number) => `${n > 0 ? '+' : '−'}${money(Math.abs(n))}`
 
-export function PreviewPanel({ preview, onRetry }: { preview: Preview; onRetry: () => void }) {
+interface PreviewPanelProps {
+  preview: Preview
+  /** False until a price has been edited: there is nothing to compare yet */
+  changed: boolean
+  editable: boolean
+  onRetry: () => void
+}
+
+export function PreviewPanel({ preview, changed, editable, onRetry }: PreviewPanelProps) {
   const { status, jobs } = preview
   const working = status === 'working'
   const unchanged = status === 'ready' && jobs?.every((j) => j.diff.ex === 0)
@@ -15,10 +23,10 @@ export function PreviewPanel({ preview, onRetry }: { preview: Preview; onRetry: 
       style={{ background: 'var(--tt-modal-bg)', boxShadow: 'var(--tt-modal-shadow)' }}
     >
       <h2 id="preview-title" className="text-lg font-semibold tracking-tight text-white">
-        What this does to five example jobs
+        {changed ? 'What this does to five example jobs' : 'Five example jobs at today’s prices'}
       </h2>
       <p role="status" className="mt-1 text-sm text-white/70">
-        {status === 'failed' ? '' : working ? 'Working it out…' : unchanged ? 'No difference' : 'Prices before VAT'}
+        {status === 'failed' ? '' : working ? 'Working it out…' : !changed ? (editable ? 'Change a price to see what it does to these.' : 'Prices before VAT') : unchanged ? 'No difference' : 'Prices before VAT'}
       </p>
 
       {status === 'failed' ? (
@@ -34,12 +42,24 @@ export function PreviewPanel({ preview, onRetry }: { preview: Preview; onRetry: 
             <div key={i} className="h-12 animate-pulse rounded bg-white/5 motion-reduce:animate-none" />
           ))}
         </div>
+      ) : !changed ? (
+        <ul className="mt-2 divide-y divide-white/10">
+          {jobs.map((job) => (
+            <li key={job.id} className="flex items-baseline justify-between gap-4 py-3">
+              <p className="text-sm text-white">{job.name}</p>
+              <p className="shrink-0 text-right tabular-nums">
+                <span className="block text-base font-semibold text-white">{money(job.today.ex)}</span>
+                <span className="block text-xs text-white/60">{money(job.today.inc)} with VAT</span>
+              </p>
+            </li>
+          ))}
+        </ul>
       ) : (
         <ul className="mt-2 divide-y divide-white/10">
           {jobs.map((job) => (
             <li key={job.id} className="py-3">
               <p className="text-sm text-white">{job.name}</p>
-              <dl className="mt-1 grid grid-cols-3 gap-2 tabular-nums">
+              <dl className="mt-1 grid grid-cols-[1fr_1.4fr_1fr] gap-2 tabular-nums">
                 <div>
                   <dt className="text-xs text-white/60">Today</dt>
                   <dd className="text-sm text-white/70">{money(job.today.ex)}</dd>
@@ -47,7 +67,7 @@ export function PreviewPanel({ preview, onRetry }: { preview: Preview; onRetry: 
                 <div>
                   <dt className="text-xs text-white/60">New</dt>
                   <dd className="text-sm font-semibold text-white">{working ? '…' : money(job.next.ex)}</dd>
-                  {!working && <dd className="text-xs text-white/60">{money(job.next.inc)} with VAT</dd>}
+                  {!working && <dd className="whitespace-nowrap text-xs text-white/60">{money(job.next.inc)} with VAT</dd>}
                 </div>
                 <div className="text-right">
                   <dt className="text-xs text-white/60">Difference</dt>

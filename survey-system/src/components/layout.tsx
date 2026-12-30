@@ -108,7 +108,7 @@ export default function Layout({ children }: LayoutProps) {
       />
 
       {/* Sidebar */}
-      <aside className={`glass-sidebar ${sidebarOpen ? 'open' : ''}`}>
+      <aside className={`glass-sidebar flex flex-col ${sidebarOpen ? 'open' : ''}`}>
         {/* Logo */}
         <div className="p-6 border-b border-white/10">
           <Link href="/" className="flex items-center gap-3">
@@ -121,7 +121,7 @@ export default function Layout({ children }: LayoutProps) {
         </div>
 
         {/* Navigation */}
-        <nav className="flex-1 p-4 space-y-1 overflow-y-auto overscroll-contain">
+        <nav className="min-h-0 flex-1 p-4 space-y-0.5 overflow-y-auto overscroll-contain">
           {navItems.filter((item) => {
             if (!item.roles) return true
             const userRole = isAdmin ? 'admin' : isOffice ? 'office' : 'surveyor'
@@ -172,7 +172,7 @@ export default function Layout({ children }: LayoutProps) {
           </button>
 
           <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-white/5 border border-white/10">
-            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-brand-400 to-brand-600 flex items-center justify-center text-white text-sm font-bold">
+            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-brand-400 to-brand-600 flex items-center justify-center text-[#fff] text-sm font-bold">
               {cardName.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase()}
             </div>
             <div className="flex-1 min-w-0">

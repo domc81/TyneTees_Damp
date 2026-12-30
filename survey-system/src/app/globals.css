@@ -605,7 +605,7 @@ input:-webkit-autofill:focus {
 
   /* Nav item */
   .nav-item {
-    @apply flex items-center gap-3 px-4 py-3 rounded-xl
+    @apply flex items-center gap-3 px-4 py-1.5 rounded-xl
            text-white/60 font-medium
            transition-all duration-200 ease-out
            hover:text-white hover:bg-white/10
