@@ -2,7 +2,7 @@
 
 Offline-first app for damp surveyors: today's bookings, survey home with five stages, capture, send to the office. Expo SDK 57, expo-router, TypeScript strict. A standalone npm project inside the web app's repository. Spec and build contract: `../docs/specs/zero-training*.md`.
 
-Property, Outside and Rooms capture answers, photos and voice notes. Works and Review still only list what is outstanding.
+Property, Outside and Rooms capture answers, photos and voice notes. Works turns findings into priced items, and Check & submit sends the survey.
 
 ## Layout
 
@@ -98,6 +98,8 @@ Apple takes a few minutes to process the build before testers see it. `eas build
 **Submitting.** Submit is one more outbox row, sent only after the survey's answers, photos and notes. Offline it waits, and Keep editing withdraws it. If the server answers 422, its checks appear on Check & submit. Once sent, the survey is read-only and every route into it opens What was sent.
 
 **Photos and voice notes.** Files live on the phone and each photo or note has its own queue in the outbox (`subject`), so a stuck upload never holds back the answers. Captures go first. A removed photo is deleted from the server only after the undo period. Marking up a photo uploads the untouched picture as `<id>.orig.jpg` and the marked one as `<id>.jpg`. The strokes stay on the phone that drew them. A voice note becomes text in its notes field once it has been sent; if that fails, the recording is kept and can be retried.
+
+**Suggestions.** Talking (`components/talk/`) and the second look go through `lib/talk-service.ts`. What the model proposes stays in the `proposals` table until the surveyor taps Add; core `checkProposals` runs again on the phone first. If the model fails, the words go to the notes. A meter photo (`components/meter/`) is not kept, and its figure is written only after it is confirmed.
 
 Skia (used to flatten mark-up) is native code: builds made before it was added cannot take these updates.
 

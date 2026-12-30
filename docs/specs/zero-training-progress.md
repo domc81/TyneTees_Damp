@@ -2,11 +2,11 @@
 
 ## RESUME
 
-- **S5 COMPLETE (works, check and submit). Next: S6 (Intelligence).** Code HEAD `956044f`, live (the close-out docs commit rebuilds again: re-read the container name before pushing).
+- **S6 COMPLETE (intelligence). Next: S7.** Code HEAD `5dadce7`, live (the close-out docs commit rebuilds again: re-read the container name before pushing).
 - **Run start:** 2026-12-29T20:02:39Z at `63fa9e0` (comms assertion timestamp).
-- **Safety numbers after S5:** comms 0; `quote_chaser_enabled` false; `pricing_change_log` 2; enquiries 45, surveys 43, customers 36, survey_bookings 46 (S5 added five ZZTEST jobs on the shared customer).
+- **Safety numbers after S6:** comms 0; `quote_chaser_enabled` false; `pricing_change_log` 2; enquiries 45, surveys 43, customers 36, survey_bookings 46.
 - **ZZTEST state:** TT-2026-0037 is reset, booked 2026-12-30 02:15. TT-2026-0039 to 0043 are submitted and booked for 2026-12-30; Today only shows them on that date, so move booking and survey dates to the device's date first. `scripts/mobile/equivalence.ts --reset` empties 0039 to 0042.
-- **Owner actions outstanding:** rotate the platform Resend API key (S2); how surveyors get the APK; optional admin test account; open the TestFlight app twice and confirm the new design.
+- **Owner actions outstanding:** rotate the platform Resend API key (S2); how surveyors get the APK; optional admin test account; open the TestFlight app twice, then try talking and the meter photo on a real phone (S6, not provable here).
 - **Deferred hardening, for the close-out report:** photo originals (`.orig.jpg`) sit in the public bucket. Accepted for this run; do not change.
 
 ### Design rules (binding on every sprint)
@@ -33,8 +33,8 @@
 - Device: `npx agent-device`, always from the repo root. Changing locale or text size restarts the app on Today. After airplane mode, allow 45 s before trusting the sync pill.
 - `MIGRATIONS` in `lib/db.ts` is append only.
 
-### Binding on S6 and later
-1. A suggestion never reaches `toLegacy` until accepted. AI proposals need the same guarantee, with `source: 'ai'` once accepted. Works shows suggested, calculated and changed values through `components/works/FieldControl.tsx`; writes go through `useWorkActions.ts`.
+### Binding on S7 and later
+1. Nothing suggested reaches `toLegacy` until accepted. Model proposals live only in the phone's `proposals` table until an accept tap; core `checkProposals` and `applyProposal` are the only way in, and mark `source: 'ai'`. The meter confirm step must never be skipped: the model reports high confidence when wrong. No brand or model of meter anywhere. Works shows suggested, calculated and changed values through `components/works/FieldControl.tsx`; writes go through `useWorkActions.ts`.
 2. `Screen` puts the gap between its direct children only. A component that returns a fragment renders with no gaps: wrap it in a `View` with `gap.group` (S5 defect 1).
 3. Submit has its own outbox lane and waits for the capture, photos and notes. A submitted survey is read-only in the app: stage, room and works routes redirect to "What was sent". New routes must sit in the guarded Stack in `app/_layout.tsx` and do the same.
 4. An issue turned off keeps its data. Use core `wallIssues`, never `wall.affected` directly. Wall ids are stable; a removed wall is not recreated.
@@ -42,14 +42,15 @@
 6. **S7:** `platform_settings.value` is text; parse it as JSON. Never `select *` from that table. No server costing endpoint exists yet: `costSurvey` in `scripts/parity/run-engine.ts` costs stored rows.
 
 ### Mobile API (`/api/mobile/`, Bearer = Supabase access token)
-`GET me`, `GET jobs`, `GET/PUT surveys/:id` (PUT `{capture}` with `Idempotency-Key` and `If-Match: <updated_at>`), `POST surveys/:id/photos`, `PATCH/DELETE surveys/:id/photos/:photoId`, `POST surveys/:id/submit` (422 `{checks}` if blocked), `POST transcribe`. S4 added `variant=original` on the photo POST (stores `{photoId}.orig.jpg`) and PATCH for caption, category and visibility. Re-uploading an id replaces the file and keeps its metadata. Errors: 401, 403, 404, 400 with `issues[].path`, 409 with current `updated_at`, 413/415, 502/503 retry. Use lower-case UUIDs.
+`GET me`, `GET jobs`, `GET/PUT surveys/:id` (PUT `{capture}` with `Idempotency-Key` and `If-Match: <updated_at>`), `POST surveys/:id/photos`, `PATCH/DELETE surveys/:id/photos/:photoId`, `POST surveys/:id/submit` (422 `{checks}` if blocked), `POST transcribe`, `POST extract`, `POST read-meter`, `POST review` (S6; a model failure is 503 `assistant_unavailable`). S4 added `variant=original` on the photo POST (stores `{photoId}.orig.jpg`) and PATCH for caption, category and visibility. Re-uploading an id replaces the file and keeps its metadata. Errors: 401, 403, 404, 400 with `issues[].path`, 409 with current `updated_at`, 413/415, 502/503 retry. Use lower-case UUIDs.
 
 ### Gate commands (from `survey-system/`)
 ```
-(cd ../mobile && npx tsc --noEmit && npm run lint && npm test)   # 326 tests; plus expo export for android and ios
+(cd ../mobile && npx tsc --noEmit && npm run lint && npm test)   # 371 tests; plus expo export for android and ios
 npx tsx scripts/mobile/live.ts              # 24 steps on live; then --reset
+npx tsx scripts/mobile/intelligence.ts      # live model calls, about $0.03 a run
 npx tsx scripts/mobile/equivalence.ts       # 4/4, costs the four full-coverage surveys from live rows
-for s in coverage roundtrip fixtures rooms options works; do npx tsx scripts/core/$s.ts; done
+for s in coverage roundtrip fixtures rooms options works proposals assistant; do npx tsx scripts/core/$s.ts; done
 npx tsx scripts/parity/run-engine.ts --all --via-capture && (cd .. && python3 parity/compare.py --all)
 (cd .. && python3 parity/oracle/run_oracle.py --all) && npx tsx scripts/parity/run-engine.ts --all && (cd .. && python3 parity/compare.py --all)   # always finish with this one
 npx tsc --noEmit | grep -E 'survey-core|scripts/(core|parity|mobile)|mobile'   # empty
@@ -337,6 +338,53 @@ No failures. Items 20 and 24, owed from S4b, are met: bridge mark on the submiss
 ### Not proven
 - Partial sync at submit (a photo still uploading) and the server-rejection jump links: tests only.
 - Real phone, haptics, smoothness, and an iPhone receiving the update.
+
+## S6 — Intelligence: COMPLETE
+
+Commits `844d8d8`, `6cc188b`, `c6ad875`, `0b44211`, `51a0b9e`, `2eefe8a`, `5dadce7`. No retries used.
+
+| Criterion | Evidence |
+|---|---|
+| 1. Extract | Live: 28 and 14 bound to the front wall's id, membrane at `1.2m`, every key in the catalogue. Control: made-up keys rejected in `proposals.ts` (11/11). An injected instruction yields no unknown item or key |
+| 2. Accept only | `talk.test.ts` "nothing suggested reaches the capture until it is accepted". Device: live row had no readings, work or notes before accepting; afterwards 28 with `source: ai`, DPC and membrane 1.2 m marked `ai`, and the dismissed 14 absent |
+| 3. Read-meter | Live 2 of 3 fixtures (18 and 31.2 right; 24.6 read as 24, high confidence); blank gives null. Eight further drawn displays, straight to the model: 7 right, 28.5 read as 28.9. Device: 24.6 read, row unchanged until "Yes, use 24.6%", then saved with `source: ai` |
+| 4. Forced failure | `talk.test.ts`: extract failing still lets the survey be submitted, the words go to the notes, one toast. `assistant.ts` covers abort at 20 s, malformed JSON, guardrail 404 and over budget. Tests only, not forced on the device |
+| 5. Parity | 15/15 both ways |
+| Regression | Mobile 371/371, 26 suites; core scripts pass; web build 0, lint 18; `live.ts` 24/24 then reset; `equivalence.ts` 4/4; `/login` 200, `/api/mobile/me` 401. Web build, lint, core scripts, `live.ts` and `equivalence.ts` ran before the last prompt-only API commits; `assistant.ts`, `intelligence.ts` (before the final mobile-only commit), parity and all mobile checks ran after them |
+| Updates (no new build; fingerprints match) | `preview` Android `01a2c507-1508-78ea-b440-cfda26d739c1`, iOS `01a2c507-1508-723f-909b-3dbf925f3186`; `production` Android `01a2c508-3f0e-70e6-849e-60c836a10c9a`, iOS `01a2c508-3f0e-74f2-ba01-9a51764c2ff0`. Android `preview` confirmed on the shipped build |
+| Spend | About $0.11 in `usage_events` (`api/mobile/*`), plus roughly $0.07 of direct prompt tests not recorded there |
+
+Screenshots: `/home/dominic/app-dc81/logs/ttdp-mobile/s6-*.png`.
+
+**How the device was tested.** The emulator has no usable microphone or camera. A scratch copy of the APK was repacked so the recorder returned a spoken clip and the meter camera a drawn display; everything after that was real (transcribe, extract, read-meter, sync, live row). It was never committed or shipped. The final update was then opened on the untouched build, where silence gives "Nothing was heard" and a black photo "No number could be read".
+
+### Section 8 checklist
+Reviewed on the new surfaces: tray, listening, waiting, meter, Works marks, second look. No failures, with these qualifications. Item 1: while listening, the round stop button is filled as well as Next. Item 8: the shipped meter viewfinder is black because the emulator camera is. Item 24: checked at 1.35x on the tray, listening, wall sheet and meter result; Works, Check, Whole property and the waiting tray were not re-shot at large text. Whole property and the waiting tray were seen in light only, Works marks in light only. Items 21 and 22 checked in code only. Unchanged screens were not re-shot.
+
+### Defects found and fixed
+1. After a prompt change the meter reader failed every time on the device: "malformed reply", most likely an explanation cut off by the 60-token limit (the raw reply was not captured, and a local copy of the photo read correctly). JSON only, limit 400, and the device has read it since. Asking the model to spell out the segments made it less accurate, so that was dropped.
+2. The recogniser wrote "14 nanometer" for "fourteen at a metre" and the reading was lost.
+3. The model proposed "Red, urgent" when nobody had said so. Urgency and severity are proposed only when spoken.
+4. The scrim behind the tray painted over its rounded top; removed.
+5. An empty recording offered a pointless "Try again", and could hold up submitting.
+6. The note card said the same thing twice.
+7. The second look returned paragraphs. Now at most four short lines.
+8. Status bar icons were dark on the meter camera in light theme.
+
+### Judgement calls
+1. The meter card always says "Check it against the display", whatever confidence the model gives.
+2. Hold to talk is on Room, Works and Whole property. Outside keeps dictation.
+3. The second look runs only when asked, is not saved, and never blocks submit.
+4. No automatic model retry. Transcripts over 4,000 characters go to the notes.
+5. "Inject" maps to DPC type `traditional`, displayed as "Traditional (physical)": existing catalogue wording, worth asking Steven about.
+6. Range limits now apply to typed values as well as proposed ones (DPC thickness at most 2 m, for example).
+7. Accepted readings carry `source: ai` in the data but show no mark on the wall sheet. Editing one by hand removes it.
+8. A proposed item that depends on another in the same batch is rejected rather than guessed.
+
+### Not proven
+- Real speech through a phone microphone, regional accents or site noise; the feel of press and hold; haptics.
+- A real meter through a real camera. All meter images were drawn.
+- Anything on an iPhone, including the camera opening over the number pad.
 
 ## ZZTEST manifest
 
