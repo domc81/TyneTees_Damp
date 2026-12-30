@@ -152,6 +152,8 @@ export function useReview(enquiryId: string) {
       setSendError(message(err))
     }
     await load()
+    // The preview's banner says whether the report is published
+    setReportVersion((v) => v + 1)
     inFlight.current = false
     setSending(false)
   }

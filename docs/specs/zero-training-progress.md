@@ -2,10 +2,10 @@
 
 ## RESUME
 
-- **S6 COMPLETE (intelligence). Next: S7.** Code HEAD `5dadce7`, live (the close-out docs commit rebuilds again: re-read the container name before pushing).
+- **S7 COMPLETE (office flow). Next: S8.** Everything is live (the close-out docs commit rebuilds again: re-read the container name before pushing).
 - **Run start:** 2026-12-29T20:02:39Z at `63fa9e0` (comms assertion timestamp).
-- **Safety numbers after S6:** comms 0; `quote_chaser_enabled` false; `pricing_change_log` 2; enquiries 45, surveys 43, customers 36, survey_bookings 46.
-- **ZZTEST state:** TT-2026-0037 is reset, booked 2026-12-30 02:15. TT-2026-0039 to 0043 are submitted and booked for 2026-12-30; Today only shows them on that date, so move booking and survey dates to the device's date first. `scripts/mobile/equivalence.ts --reset` empties 0039 to 0042.
+- **Safety numbers after S7:** emails since run start 3, all to `delivered@resend.dev`; `quote_chaser_enabled` false; `auto_documents_enabled` true; `pricing_change_log` 2; enquiries 45, surveys 43, customers 36, survey_bookings 46; quotations 55 (53 real), survey_reports 27 (25 real).
+- **ZZTEST state:** 0037 reset, booked. 0038 booked, empty. 0039 and 0040 sent to the sink (quote and report live). 0041 to 0043 submitted, no documents. Bookings are dated 2026-12-29 and 30; the phone's Today needs them on its own date. `equivalence.ts` empties and resubmits 0039 to 0042.
 - **Owner actions outstanding:** rotate the platform Resend API key (S2); how surveyors get the APK; optional admin test account; open the TestFlight app twice, then try talking and the meter photo on a real phone (S6, not provable here).
 - **Deferred hardening, for the close-out report:** photo originals (`.orig.jpg`) sit in the public bucket. Accepted for this run; do not change.
 
@@ -25,9 +25,8 @@
 | iOS TestFlight `5bf5e1e7-3cb5-4436-892f-79ccead6a7a2` | `production` | `aca57cc0857d7b5bc60d04245c4bc4254a7476e2` |
 
 - The runtime version is a fingerprint of `mobile/.gitignore`, `app.json`, `eas.json`, `package.json` scripts and native modules. `fingerprint.config.js` keeps signing and store settings out of it. `assets/fonts/` does not count. Check first with `npx expo-updates runtimeversion:resolve --platform ios|android`.
-- `eas` is not on PATH and a bare call can fail without output: use `npx eas-cli update`, then confirm with `update:list`.
+- `eas` is not on PATH and a bare call can fail without output: use `npx eas-cli update`, then confirm with `update:list`. Relaunch twice to pick it up.
 - **iOS:** no build unless native code changes. If one is needed: `scripts/ios-credentials.sh`, then build and submit as in the README, once, from the sprint's final commit.
-- Relaunch twice to pick up an update.
 - Never toggle `opacity`, `transform` or a background on a plain `View` around a screen change without `collapsable={false}` (S3 defect 1).
 - Asking for a permission or opening the camera briefly backgrounds the app: background handlers must not cancel work that is starting (S4 defects 5 and 6).
 - Device: `npx agent-device`, always from the repo root. Changing locale or text size restarts the app on Today. After airplane mode, allow 45 s before trusting the sync pill.
@@ -39,7 +38,11 @@
 3. Submit has its own outbox lane and waits for the capture, photos and notes. A submitted survey is read-only in the app: stage, room and works routes redirect to "What was sent". New routes must sit in the guarded Stack in `app/_layout.tsx` and do the same.
 4. An issue turned off keeps its data. Use core `wallIssues`, never `wall.affected` directly. Wall ids are stable; a removed wall is not recreated.
 5. An imported mould area never entered keeps its severity-band charge while shown as an unaccepted suggestion (S1 note 8).
-6. **S7:** `platform_settings.value` is text; parse it as JSON. Never `select *` from that table. No server costing endpoint exists yet: `costSurvey` in `scripts/parity/run-engine.ts` costs stored rows.
+6. `platform_settings.value` is text; parse it as JSON. Never `select *` from that table.
+7. **A submit now drafts a quote and a report (model calls).** Set `auto_documents_enabled` to `false` before `live.ts` or `equivalence.ts`, and back to `true` after. `live.ts` also makes its own report, so with the setting on it ends with two.
+8. Server code passes its client explicitly (last argument of the loaders). Never call `setSupabaseOverride` in a route. Costing on the server is `computeCosting` in `lib/server-costing.ts`; it throws rather than price with missing data.
+9. One send path: `approve-report`, then the existing `approve-and-send`. Today rules are in `lib/today-rules.ts`; SQL twin in `scripts/office/live.ts`. Change both together.
+10. `/jobs/[id]` takes the ENQUIRY id. `/jobs/[id]/review` exists; links to a job still go to `/enquiries?highlight=`: S8 must repoint them (`components/today/actions.ts`, `components/review/`, `lib/job-review-rules.ts`).
 
 ### Mobile API (`/api/mobile/`, Bearer = Supabase access token)
 `GET me`, `GET jobs`, `GET/PUT surveys/:id` (PUT `{capture}` with `Idempotency-Key` and `If-Match: <updated_at>`), `POST surveys/:id/photos`, `PATCH/DELETE surveys/:id/photos/:photoId`, `POST surveys/:id/submit` (422 `{checks}` if blocked), `POST transcribe`, `POST extract`, `POST read-meter`, `POST review` (S6; a model failure is 503 `assistant_unavailable`). S4 added `variant=original` on the photo POST (stores `{photoId}.orig.jpg`) and PATCH for caption, category and visibility. Re-uploading an id replaces the file and keeps its metadata. Errors: 401, 403, 404, 400 with `issues[].path`, 409 with current `updated_at`, 413/415, 502/503 retry. Use lower-case UUIDs.
@@ -47,7 +50,9 @@
 ### Gate commands (from `survey-system/`)
 ```
 (cd ../mobile && npx tsc --noEmit && npm run lint && npm test)   # 371 tests; plus expo export for android and ios
-npx tsx scripts/mobile/live.ts              # 24 steps on live; then --reset
+npx tsx scripts/mobile/live.ts              # 24 steps on live; then --reset. auto_documents_enabled=false first
+for s in today review documents; do npx tsx scripts/office/$s.ts; done   # rules, issues, costing to the penny
+npx tsx scripts/office/live.ts today        # 8/8, stages ZZTEST jobs and puts them back. `documents`, `send`, `chasers` need 0039/0040 emptied first and send email to the sink
 npx tsx scripts/mobile/intelligence.ts      # live model calls, about $0.03 a run
 npx tsx scripts/mobile/equivalence.ts       # 4/4, costs the four full-coverage surveys from live rows
 for s in coverage roundtrip fixtures rooms options works proposals assistant; do npx tsx scripts/core/$s.ts; done
@@ -385,6 +390,48 @@ Reviewed on the new surfaces: tray, listening, waiting, meter, Works marks, seco
 - Real speech through a phone microphone, regional accents or site noise; the feel of press and hold; haptics.
 - A real meter through a real camera. All meter images were drawn.
 - Anything on an iPhone, including the camera opening over the number pad.
+
+## S7 — Office flow: COMPLETE
+
+| Criterion | Evidence |
+|---|---|
+| Submit creates one draft and one report | `scripts/office/live.ts documents` 6/6. 0039 and 0040 submitted twice at once, then twice more: 1 draft, 1 unpublished report each. Five starts at once from no quote: one quote |
+| Totals equal the costing page | Stored £18,789.47 and £16,539.95; the live costing page in a browser shows the same totals and deposits. Four surveys also match a verbatim copy of the original page math |
+| Review and send | `send` 5/5: page 200, two presses at once give 200 and 409, one email, enquiry and quote `sent`. Second job sent by clicking the button in a browser |
+| Today rules | `today` 8/8: every rule met, each one just short of it, answered quotes, snooze, not needed, undo. The whole list is compared with a separate SQL version over every job in the database (34 tasks). Wrong expectation caught |
+| Quote reminders | `chasers --live-toggle` 4/4. SQL first proved the only eligible quote in the database was 0040, sink address. Off: eligible 1, sent 0. On: sent 1, then 0. Off again, asserted. Declined quote never eligible |
+| Customer report preview | 200; no area, volume or linear metre text; pattern proven on a control |
+| Failure paths | Nothing to price: no quote, plain message, amber card on Today. A failed price load raises an error instead of using fallbacks |
+| Client isolation | `computeCosting` runs with a shared client that throws on any use; control fails without an explicit client |
+| Regression | live 24/24, equivalence 4/4, core 8/8, parity 15/15 both ways, mobile 371, lint 18, build 0 |
+| Look | `app-dc81/logs/ttdp-mobile/s7-*.png`: Today and Review, light and dark, 1440 and 390; Today also 1024 and 768 (dark); no sideways scroll |
+| Scheduled task | Coolify `quote-chasers`, `0 10 * * *`. Its exact command was run in the container with the toggle off: 0 sent |
+
+### Defects found
+1. Brief defect (mine): the Today card said "could not be priced" when the report failed. It now shows the stored reason.
+2. After a send, the report preview still said "not published". Reloads now.
+3. The report column ended early beside a long quote. It now stays in view while scrolling.
+4. The missing-items warning ran to two lines. Capped at four plus a count.
+
+No criterion needed a retry.
+
+### Judgement calls
+1. Reminder windows are day 3 to 6 and day 7 to 10, so switching reminders on never emails an old quote. Only jobs at `sent` qualify.
+2. "Send reminder" is a person's press, so it works with automatic reminders off. One reminder a day per quote, by either route.
+3. A resubmitted survey reprices its own unsent draft. An existing report is never rewritten automatically; Review offers "Rebuild report".
+4. If pricing fails, no report is written either.
+5. "Not needed" hides a card until the job changes stage.
+6. The old dashboard stays at `/overview` for the office. Surveyors keep it as home.
+7. "Mark paid" on Today uses the existing route, which emails the customer a booking confirmation; the dialog says so.
+8. The live toggle test called the cron with the one quotation id, on top of the SQL proof.
+
+### Open
+- 11 real quotes were sent between March and July but their jobs still sit at `survey_complete`, so Today lists them as "Quote already sent on ...". Someone in the office should move them on; no reminder can reach them meanwhile.
+- 8 real unsent drafts no longer match current prices. Review blocks sending until "Update quote" is pressed.
+- A few old jobs had a report sent and a newer draft quote since: Review shows them as sent, as the duplicate-send guard does.
+- Work names on quotes come from internal keys ("Piv Loft", "Dryaire Cvent", "Dpc Digital"). Existing behaviour, but customers see it: S8 vocabulary, or ask Steven.
+- Not tested live: a real Resend failure during a reminder (the claim is released in code), and the web wizard's own submit in a browser (its route was called directly).
+- Training pages still show the old home screen (S9 docs).
 
 ## ZZTEST manifest
 

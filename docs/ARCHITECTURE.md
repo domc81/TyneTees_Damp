@@ -85,6 +85,11 @@ TyneTees_Damp/
 | `/api/bookings/notify` | Booking notification emails |
 | `/api/cron/booking-reminders` | Daily booking reminder (cron, requires CRON_SECRET) |
 | `/api/cron/release-unpaid-bookings` | Cancel expired provisional bookings (cron, requires CRON_SECRET) |
+| `/api/cron/quote-chasers` | Daily quote reminders (cron, requires CRON_SECRET); sends only when `quote_chaser_enabled` is true. `?dry_run=1`, `?quotation_id=` |
+| `/api/today`, `/api/today/state` | Today task list by role; snooze, dismiss, restore |
+| `/api/jobs/[id]/{review,price,update-quote,approve-report,remind}` | Review & send screen (`[id]` = enquiry id) |
+| `/api/surveys/[id]/documents` | Draft the quotation and report for a submitted survey |
+| `/api/quotations/[id]/extend` | New validity date on an unanswered quotation |
 | `/api/enquiries/[id]/notify-on-hold` | On-hold customer email notification |
 | `/api/generate-report` | LLM report narrative generation (OpenRouter) |
 | `/api/notifications/trigger` | Programmatic in-app notification creation |
