@@ -231,8 +231,8 @@ export async function extractProposals(request: Request, { service, profile }: M
 const MAX_IMAGE = 4 * 1024 * 1024
 
 const METER_PROMPT = `Read the number shown on the digital or analogue display in this photo.
-Reply with ONLY JSON: {"value": number or null, "unit": "%" or null, "confidence": "high" or "low"}.
-On a segment display only the dark segments are lit: ignore faint ones, which turn a 6 into an 8.
+Reply with ONLY JSON and no other words: {"value": number or null, "unit": "%" or null, "confidence": "high" or "low"}.
+Faint segments on a segment display are off: a 6 is not an 8.
 Give null for the value if no number is shown or it cannot be read. Never guess.`
 
 const meterReply = z.object({
@@ -265,7 +265,8 @@ export async function readMeter(request: Request, { service, profile }: MobileUs
     {
       system: METER_PROMPT,
       content: [{ type: 'image_url', image_url: { url: `data:${type};base64,${bytes.toString('base64')}` } }],
-      maxTokens: 60,
+      // Room for a reply that explains itself first
+      maxTokens: 400,
       feature: 'mobile-read-meter',
       schema: meterReply,
     },
@@ -306,7 +307,8 @@ export async function reviewSurvey(request: Request, { service, profile }: Mobil
     {
       system: REVIEW_PROMPT,
       content: `THE SURVEY\n${reviewSummary(capture)}\n\nALREADY FLAGGED\n${flagged.join('\n') || 'nothing'}`,
-      maxTokens: 500,
+      // Room for a reply that explains itself first
+      maxTokens: 400,
       feature: 'mobile-review',
       schema: reviewReply,
     },
