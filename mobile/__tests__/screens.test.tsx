@@ -73,6 +73,12 @@ jest.mock('@/lib/app', () => {
         downloaded: !!job,
         loading: false,
         error: null,
+        submission: {
+          state: job?.survey_completed ? 'sent' : 'none',
+          waitingFor: { answers: 0, photos: 0, voice: 0 },
+          checks: [],
+        },
+        readOnly: !!job?.survey_completed,
         retry: jest.fn(),
         save: jest.fn(),
       }

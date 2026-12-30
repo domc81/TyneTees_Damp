@@ -22,6 +22,7 @@ import type {
   PhotoView,
   Profile,
   Stroke,
+  Submission,
   Visibility,
   VoiceNote,
   VoiceTarget,
@@ -80,6 +81,8 @@ const boot = () =>
     services = null
     throw err
   }))
+
+const NOT_SUBMITTED: Submission = { state: 'none', waitingFor: { answers: 0, photos: 0, voice: 0 }, checks: [] }
 
 const soon = createSyncSoon(SAVE_SYNC_DELAY_MS)
 const syncSoon = ({ sync, connectivity }: Pick<Services, 'sync' | 'connectivity'>) => soon(sync, connectivity)
@@ -273,6 +276,11 @@ export function useSurvey(id: string): {
   error: string | null
   retry(): Promise<void>
   save(next: CaptureV2 | ((current: CaptureV2) => CaptureV2)): Promise<CaptureV2>
+  submission: Submission
+  readOnly: boolean
+  submit(): Promise<void>
+  /** "Keep editing": false if the submit has already gone or is going now. */
+  withdraw(): Promise<boolean>
 } {
   const app = useServices()
   const load = useMemo(() => app && (() => app.repo.getSurvey(id)), [app, id])
@@ -304,7 +312,18 @@ export function useSurvey(id: string): {
     [capture, data]
   )
   const mine = fetching?.id === id ? fetching : null
+  const submission = data?.submission ?? NOT_SUBMITTED
   return {
+    submission,
+    readOnly: ['waiting', 'sending', 'stuck', 'sent'].includes(submission.state),
+    submit: useCallback(async () => {
+      if (!app) throw new Error('The app is still starting')
+      // A note still recording belongs to what is being submitted.
+      await app.voice.stop().catch(() => {})
+      await app.repo.submit(id)
+      void app.sync.syncNow()
+    }, [app, id]),
+    withdraw: useCallback(async () => (await app?.repo.withdraw(id)) ?? false, [app, id]),
     job: data?.job ?? null,
     capture,
     photos: data?.photos ?? [],
@@ -469,6 +488,13 @@ export function useVoice(
     stop: useCallback(async () => app?.voice.stop(), [app]),
     cancel: useCallback(async () => app?.voice.cancel(), [app]),
     retry: useCallback(async (id: string) => app?.voice.retry(id), [app]),
-    discard: useCallback(async (id: string) => app?.voice.discard(id), [app]),
+    discard: useCallback(
+      async (id: string) => {
+        await app?.voice.discard(id)
+        // A submit may have been waiting for this note.
+        if (app) syncSoon(app)
+      },
+      [app]
+    ),
   }
 }

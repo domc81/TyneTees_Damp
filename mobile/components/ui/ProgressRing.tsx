@@ -14,10 +14,12 @@ export type ProgressRingProps = {
   size?: 'large' | 'small'
   /** On the navy surfaces */
   onHero?: boolean
+  /** A figure for the middle other than `done`, e.g. how many are left; `label` is what is spoken */
+  centre?: { value: number; unit: string; label: string }
   testID?: string
 }
 
-export function ProgressRing({ done, total, size: kind = 'large', onHero = false, testID }: ProgressRingProps) {
+export function ProgressRing({ done, total, size: kind = 'large', onHero = false, centre, testID }: ProgressRingProps) {
   const { colors, size } = useTheme()
   const motion = useMotion()
   const large = kind === 'large'
@@ -52,7 +54,7 @@ export function ProgressRing({ done, total, size: kind = 'large', onHero = false
       testID={testID}
       accessible
       accessibilityRole="progressbar"
-      accessibilityLabel={`${done} of ${total} done`}
+      accessibilityLabel={centre?.label ?? `${done} of ${total} done`}
       accessibilityValue={{ min: 0, max: total, now: done }}
       style={[styles.box, { width: box, height: box }]}
     >
@@ -85,8 +87,8 @@ export function ProgressRing({ done, total, size: kind = 'large', onHero = false
       </Svg>
       {complete ? null : (
         <Numeral
-          value={done}
-          unit={large ? `of ${total}` : undefined}
+          value={centre?.value ?? done}
+          unit={centre?.unit ?? (large ? `of ${total}` : undefined)}
           size={large ? 'display' : 'small'}
           color={ink}
           roll={large}

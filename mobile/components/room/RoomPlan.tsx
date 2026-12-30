@@ -1,5 +1,6 @@
 // The room as a drawing: tap a wall to work on it.
 import { planGeometry, wallIssues, wallSide, type CaptureRoom, type WallSide } from '@core'
+import type { IssueType } from '../../../survey-system/src/types/survey-wizard.types'
 import { useEffect, useId, useState, type ReactNode } from 'react'
 import { Pressable, StyleSheet, View, useWindowDimensions } from 'react-native'
 import Animated, {
@@ -24,7 +25,12 @@ const CLOCKWISE: WallSide[] = ['rear', 'right', 'front', 'left']
 const UNDERLAY = 0.28
 const DIMMED = 0.6
 
-type Size = { card: number; canvas: number; w: SharedValue<number>; h: SharedValue<number> }
+type Size = {
+  card: number
+  canvas: number
+  w: SharedValue<number>
+  h: SharedValue<number>
+}
 
 function useEased(value: number) {
   const motion = useMotion()
@@ -145,7 +151,19 @@ function Area({ side, card, canvas, w, h, children }: Size & { side: WallSide; c
 }
 
 /** Holds a label at its place, gliding there when the room is resized. */
-function Glide({ x, y, width, height, children }: { x: number; y: number; width: number; height: number; children: ReactNode }) {
+function Glide({
+  x,
+  y,
+  width,
+  height,
+  children,
+}: {
+  x: number
+  y: number
+  width: number
+  height: number
+  children: ReactNode
+}) {
   const left = useEased(x)
   const top = useEased(y)
   const style = useAnimatedStyle(() => ({ transform: [{ translateX: left.get() }, { translateY: top.get() }] }))
@@ -246,12 +264,11 @@ function Label({ item }: { item: PlanItem }) {
           </Text>
         </View>
       )
-    case 'name':
     case 'ceiling':
       return (
         <Text
-          variant={item.kind === 'name' ? 'heading' : 'caption'}
-          color={item.kind === 'name' ? 'ink' : 'inkMuted'}
+          variant="caption"
+          color="inkMuted"
           numberOfLines={1}
           maxFontSizeMultiplier={PLAN_TEXT_CAP}
           style={{ paddingHorizontal: space.xxs }}
@@ -268,6 +285,8 @@ export type RoomPlanProps = {
   room: CaptureRoom
   /** A small still picture with no words */
   thumbnail?: boolean
+  /** Walls a thumbnail bands because work is planned on them */
+  treated?: string[]
   /** Edge of the thumbnail */
   thumbSize?: number
   /** The wall being worked on: it is underlaid and the others step back */
@@ -275,6 +294,8 @@ export type RoomPlanProps = {
   /** Sides being measured, underlaid even before the walls exist */
   highlight?: WallSide[]
   onWall?: (wallId: string) => void
+  /** A small plan for choosing walls: only the chosen ones are coloured, and only the lengths shown */
+  pick?: { chosen: string[]; issue: IssueType | 'property'; testID: string }
   onRestore?: (side: WallSide) => void
   /** Sits in the middle of an unmeasured room */
   children?: ReactNode
@@ -284,7 +305,7 @@ export function RoomPlan(props: RoomPlanProps) {
   return props.thumbnail ? <Thumbnail {...props} /> : <FullPlan {...props} />
 }
 
-function Thumbnail({ room, selected, thumbSize }: RoomPlanProps) {
+function Thumbnail({ room, selected, treated, thumbSize }: RoomPlanProps) {
   const { colors, size, space } = useTheme()
   const edge = thumbSize ?? space.giant
   const pad = space.sm
@@ -293,6 +314,7 @@ function Thumbnail({ room, selected, thumbSize }: RoomPlanProps) {
   const y0 = (edge - g.height) / 2
   const drawn = g.walls.length + g.open.length > 0
   const chosen = g.walls.find((line) => line.wallId === selected)
+  const banded = g.walls.filter((line) => line === chosen || treated?.includes(line.wallId))
   return (
     <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
       <Svg width={edge} height={edge}>
@@ -305,17 +327,19 @@ function Thumbnail({ room, selected, thumbSize }: RoomPlanProps) {
           stroke={drawn ? 'none' : colors.inkMuted}
           strokeDasharray={[space.xs, space.xs]}
         />
-        {chosen ? (
+        {banded.map((line) => (
           <Line
-            x1={x0 + chosen.x1}
-            y1={y0 + chosen.y1}
-            x2={x0 + chosen.x2}
-            y2={y0 + chosen.y2}
+            key={`band-${line.wallId}`}
+            testID={`band-${line.wallId}`}
+            x1={x0 + line.x1}
+            y1={y0 + line.y1}
+            x2={x0 + line.x2}
+            y2={y0 + line.y2}
             stroke={colors.accent}
             strokeOpacity={UNDERLAY}
             strokeWidth={space.md}
           />
-        ) : null}
+        ))}
         {g.walls.map((line) => {
           const issue = wallIssues(room, room.walls[line.index])[0]
           return (
@@ -343,7 +367,7 @@ function Thumbnail({ room, selected, thumbSize }: RoomPlanProps) {
   )
 }
 
-function FullPlan({ room, selected, highlight, onWall, onRestore, children }: RoomPlanProps) {
+function FullPlan({ room, selected, highlight, onWall, onRestore, children, pick }: RoomPlanProps) {
   const { colors, radius, space, size, gap, level } = useTheme()
   const motion = useMotion()
   const window = useWindowDimensions()
@@ -351,7 +375,7 @@ function FullPlan({ room, selected, highlight, onWall, onRestore, children }: Ro
   const [measured, setMeasured] = useState<number>()
   // Screen gutters, until the card has been laid out
   const card = measured ?? Math.min(window.width, size.contentMax) - gap.gutter * 2
-  const tallest = Math.min(CANVAS.max, Math.max(CANVAS.min, window.height * CANVAS.share))
+  const tallest = pick ? CANVAS.min : Math.min(CANVAS.max, Math.max(CANVAS.min, window.height * CANVAS.share))
   const canvas = planHeight(room, card, tallest, window.fontScale)
   const g = planScene(room, card, canvas, window.fontScale)
   const { paper, dots } = usePaper(card, canvas)
@@ -385,18 +409,25 @@ function FullPlan({ room, selected, highlight, onWall, onRestore, children }: Ro
 
   const walls = g.walls.map((line) => {
     const wall = room.walls[line.index]
-    return { ...line, side: line.side!, wall: { ...wall, affected: wallIssues(room, wall) } }
+    const chosenFor = pick && pick.issue !== 'property' && pick.chosen.includes(wall.id) ? [pick.issue] : []
+    return {
+      ...line,
+      side: line.side!,
+      wall: { ...wall, affected: pick ? chosenFor : wallIssues(room, wall) },
+    }
   })
+  const neutral = pick ? colors.faint : colors.plan.wall
+  const items = pick ? g.items.filter((i) => i.kind === 'pill' || i.kind === 'wallName') : g.items
   const cornerColour = (a: WallSide, b: WallSide) => {
     const pair = walls.filter((x) => x.side === a || x.side === b)
     if (!pair.length) return undefined
     const issue = pair.flatMap((x) => x.wall.affected)[0]
-    return issue ? colors.tone[issue].solid : colors.plan.wall
+    return issue ? colors.tone[issue].solid : neutral
   }
 
   return (
     <View
-      testID="room-plan"
+      testID={pick ? pick.testID : 'room-plan'}
       collapsable={false}
       onLayout={(e) => {
         const width = e.nativeEvent.layout.width - size.hairline * 2
@@ -460,9 +491,7 @@ function FullPlan({ room, selected, highlight, onWall, onRestore, children }: Ro
             />
           ))}
           {walls.map(({ wallId, side, wall }) => {
-            const colours = wall.affected.length
-              ? wall.affected.map((i) => colors.tone[i].solid)
-              : [colors.plan.wall]
+            const colours = wall.affected.length ? wall.affected.map((i) => colors.tone[i].solid) : [neutral]
             // Several issues: parallel stripes across the wall's thickness
             const stripe = WALL / colours.length
             return colours.map((colour, i) => (
@@ -490,10 +519,18 @@ function FullPlan({ room, selected, highlight, onWall, onRestore, children }: Ro
         {walls.map(({ wallId, side, wall }) => (
           <Area key={wallId} {...shared} side={side}>
             <Pressable
-              testID={`plan-wall-${side}`}
-              accessibilityRole="button"
-              accessibilityLabel={wallSpoken(wall, wallSide(room, room.walls.findIndex((x) => x.id === wallId)))}
-              accessibilityState={{ selected: wallId === selected }}
+              testID={pick ? `${pick.testID}-${side}` : `plan-wall-${side}`}
+              accessibilityRole={pick ? 'checkbox' : 'button'}
+              accessibilityLabel={wallSpoken(
+                wall,
+                wallSide(
+                  room,
+                  room.walls.findIndex((x) => x.id === wallId)
+                )
+              )}
+              accessibilityState={
+                pick ? { checked: pick.chosen.includes(wallId) } : { selected: wallId === selected }
+              }
               onPress={() => {
                 haptics.tap()
                 onWall?.(wallId)
@@ -502,7 +539,7 @@ function FullPlan({ room, selected, highlight, onWall, onRestore, children }: Ro
             />
           </Area>
         ))}
-        {g.items.map((item) =>
+        {items.map((item) =>
           item.kind === 'putback' ? null : (
             <Glide key={item.key} x={item.x} y={item.y} width={item.width} height={item.height}>
               <Label item={item} />

@@ -12,6 +12,8 @@ import {
   PHOTO_DELETE,
   PHOTO_ORIGINAL,
   PHOTO_PUT,
+  SURVEY_SUBMIT,
+  unsent,
   VOICE_SEND,
   type OutboxRow,
   type PhotoRow,
@@ -258,10 +260,45 @@ export function createSync({ db, repo, session, fetch, now, random, uuid, config
       await retryLater(epoch, row)
       return 'stop'
     },
+    async [SURVEY_SUBMIT](epoch, row) {
+      const res = await request(`surveys/${row.survey_id}/submit`, { method: 'POST' })
+      const data = await body(res)
+      const { status } = res
+      const rejected = status === 422 && Array.isArray(data?.checks)
+      if ((status === 200 && data?.completed) || rejected) {
+        await write(epoch, async (tx) => {
+          await tx.run('DELETE FROM outbox WHERE seq = ?', [row.seq])
+          if (rejected) {
+            await tx.run('UPDATE surveys SET submit_checks = ? WHERE id = ?', [JSON.stringify(data.checks), row.survey_id])
+          } else {
+            await tx.run(
+              `UPDATE surveys SET job = json_set(job, '$.survey_completed', json('true')), submit_checks = NULL
+               WHERE id = ?`,
+              [row.survey_id]
+            )
+          }
+        })
+        return 'next'
+      }
+      if (status === 401) {
+        await expire(epoch)
+        return 'stop'
+      }
+      if (status >= 400 && status < 500 && status !== 408 && status !== 429) {
+        await block(epoch, row, blockedReason(status, data))
+        return 'next'
+      }
+      await retryLater(epoch, row)
+      return 'stop'
+    },
   }
 
-  /** A removal waits out the undo period, judged from when it was made. */
+  /** A submit goes last; a removal waits out the undo period, judged from when it was made. */
   async function ready(tx: Tx, row: OutboxRow) {
+    if (row.kind === SURVEY_SUBMIT) {
+      const left = await unsent(tx, row.survey_id)
+      return !left.answers && !left.photos && !left.voice
+    }
     if (row.kind !== PHOTO_DELETE) return true
     const photo = await tx.first<{ at: number | null }>('SELECT deleted_at AS at FROM photos WHERE id = ?', [
       row.subject,
@@ -286,6 +323,8 @@ export function createSync({ db, repo, session, fetch, now, random, uuid, config
         }
         if (row.kind === VOICE_SEND) await tx.run("UPDATE voice SET status = 'sending' WHERE id = ?", [row.subject])
         const survey = await snapshot(tx, row.survey_id)
+        // Inside the transaction, so a withdraw cannot slip in before the send.
+        repo.inFlight.add(row.seq)
         return { row: { ...row, attempts: row.attempts + 1 }, version: survey?.version ?? null }
       }
       return null
@@ -315,8 +354,10 @@ export function createSync({ db, repo, session, fetch, now, random, uuid, config
           lastError = errorMessage(err)
           outcome = 'stop'
         }
+      } finally {
+        repo.inFlight.delete(row.seq)
+        repo.changed()
       }
-      repo.changed()
       if (outcome === 'stop') return false
     }
   }

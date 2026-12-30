@@ -272,3 +272,20 @@ test('rooms are added with the next number, deleted and put back in place', asyn
   await press('toast-action')
   await waitFor(async () => expect(await stored('rooms')).toEqual(before))
 })
+
+test('a room with work offers it next, and the list says how much is on', async () => {
+  await open('walls')
+  expect(await screen.findByTestId('room-works')).toBeTruthy()
+  act(() => router.push('/survey/walls/rooms' as never))
+  expect(await screen.findByTestId('room-works-r1')).toHaveTextContent('1 work')
+})
+
+test('a link opens the wall it names', async () => {
+  await open('walls', '/room/r1?wall=w-front')
+  expect(await screen.findByTestId('wall-done')).toBeTruthy()
+})
+
+test('a link opens the findings it names', async () => {
+  await open('walls', '/room/r1?issue=damp')
+  expect(await screen.findByTestId('findings-done')).toBeTruthy()
+})

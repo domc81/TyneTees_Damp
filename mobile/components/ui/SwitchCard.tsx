@@ -106,7 +106,7 @@ export function SwitchCard(props: SwitchCardProps) {
 }
 
 // A picture of a switch: the row around it is the control
-function SwitchTrack({ value }: { value: boolean }) {
+export function SwitchTrack({ value }: { value: boolean }) {
   const { colors, radius, space, size, elevation } = useTheme()
   const motion = useMotion()
   const { width, height, thumb } = size.switchTrack

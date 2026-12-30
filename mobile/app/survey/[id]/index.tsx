@@ -1,5 +1,5 @@
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router'
-import { Check, CloudUpload, MapPin } from 'lucide-react-native'
+import { Check, CloudUpload, MapPin, OctagonAlert, TriangleAlert } from 'lucide-react-native'
 import { useCallback, useState } from 'react'
 import { StyleSheet, View, useWindowDimensions } from 'react-native'
 import { AboutJob } from '@/components/survey/AboutJob'
@@ -19,11 +19,25 @@ import {
   Text,
   useMinimumLoading,
 } from '@/components/ui'
-import { useJobs, useSurvey, useSyncStatus } from '@/lib/app'
+import { useSurvey, useSyncStatus } from '@/lib/app'
 import { nextStage, progress, type Stage, type StageId } from '@/lib/stages'
 import { useTheme } from '@/theme'
 
 const WIDE = 700
+
+/** What the survey says about itself once submit has been pressed. */
+const SENDING = {
+  sent: { text: 'Sent to the office', short: 'Submitted', tone: 'green', icon: Check },
+  waiting: { text: 'Submitted, waiting to send', short: 'Waiting to send', tone: 'amber', icon: CloudUpload },
+  sending: { text: 'Sending to the office', short: 'Sending', tone: 'amber', icon: CloudUpload },
+  stuck: { text: 'Not sent yet', short: 'Not sent yet', tone: 'amber', icon: TriangleAlert },
+  rejected: {
+    text: 'The office system found something else to finish',
+    short: 'Not sent',
+    tone: 'red',
+    icon: OctagonAlert,
+  },
+} as const
 
 /**
  * The stages as last seen. They wait while another screen is on top, so the ring and
@@ -48,7 +62,6 @@ export default function SurveyHome() {
   const survey = useSurvey(id)
   const { job, downloaded, loading, error, retry } = survey
   const stages = useSeenStages(survey.stages)
-  const { jobs } = useJobs()
   const { state } = useSyncStatus()
   const { colors, radius, space, size, gap, type } = useTheme()
   const wide = useWindowDimensions().width >= WIDE
@@ -59,9 +72,17 @@ export default function SurveyHome() {
   const { done, total } = progress(stages)
   const next = nextStage(stages)
   const check = stages.find((s) => s.id === 'check')
-  const submitted = !!job?.survey_completed
-  const waiting = !!jobs.find((j) => j.id === id)?.waiting
-  const go = (stage: StageId) => router.push({ pathname: '/survey/[id]/[stage]', params: { id, stage } })
+  const { submission, readOnly } = survey
+  const submitted = readOnly || !!job?.survey_completed
+  const rejected = !submitted && submission.state === 'rejected'
+  const status = submitted
+    ? SENDING[submission.state === 'none' || submission.state === 'rejected' ? 'sent' : submission.state]
+    : rejected
+      ? SENDING.rejected
+      : null
+  const view = () => router.push({ pathname: '/survey/[id]/sent', params: { id } })
+  const go = (stage: StageId) =>
+    submitted ? view() : router.push({ pathname: '/survey/[id]/[stage]', params: { id, stage } })
   const started = stages.some((s) => s.state !== 'todo')
   const address = job ? shownAddress(job) : ''
 
@@ -86,19 +107,19 @@ export default function SurveyHome() {
 
   const summary = () => {
     const first = next?.outstanding.find((c) => c.severity === 'block')?.message ?? next?.summary
-    const heading = submitted || !next ? 'Submitted' : `Next: ${next.title}`
+    const heading = status?.short ?? (next ? `Next: ${next.title}` : 'Submitted')
     return (
       <Card testID="survey-summary">
         <View style={[styles.row, { gap: space.xl }]}>
           <ProgressRing testID="survey-ring" done={done} total={total} />
           <View style={[styles.fill, { gap: space.xs }]}>
             <Text variant="heading">{heading}</Text>
-            {!submitted && first ? (
+            {!status && first ? (
               <Text variant="label" color="inkMuted">
                 {first}
               </Text>
             ) : null}
-            {!submitted && check && check.summary !== first ? (
+            {!status && check && check.summary !== first ? (
               <Text variant="caption" color="inkSubtle">
                 {check.summary}
               </Text>
@@ -110,10 +131,10 @@ export default function SurveyHome() {
   }
 
   const banner = () => {
-    const Icon = waiting ? CloudUpload : Check
-    const tone = waiting ? 'amber' : 'green'
+    if (!status) return null
+    const { icon: Icon, tone, text } = status
     return (
-      <Card tone={tone}>
+      <Card testID="survey-banner" tone={tone}>
         <View style={[styles.row, { gap: space.md }]}>
           <View
             style={[
@@ -123,9 +144,14 @@ export default function SurveyHome() {
           >
             <Icon size={size.icon.lg} color={colors.scrimInk} strokeWidth={size.stroke + 0.5} />
           </View>
-          <Text variant="bodyStrong" color={tone} style={styles.fill}>
-            {waiting ? 'Submitted, waiting for signal' : 'Sent to the office'}
-          </Text>
+          <View style={[styles.fill, { gap: space.xxs }]}>
+            <Text variant="bodyStrong" color={tone}>
+              {text}
+            </Text>
+            {submission.state === 'stuck' && submission.reason ? (
+              <Text variant="label">{submission.reason}</Text>
+            ) : null}
+          </View>
         </View>
       </Card>
     )
@@ -157,18 +183,35 @@ export default function SurveyHome() {
     }
     return (
       <>
-        {submitted ? banner() : null}
+        {banner()}
         {summary()}
         <SyncStatus />
         <View style={[wide && styles.columns, { gap: gap.group }]}>
           <View style={wide && styles.fill}>
-            <StageList stages={stages} onPress={go} />
+            <StageList
+              stages={submitted ? stages.map((s) => (s.id === 'check' ? { ...s, summary: status!.short } : s)) : stages}
+              onPress={go}
+            />
           </View>
           <View style={wide && styles.fill}>
             <AboutJob job={job} />
           </View>
         </View>
       </>
+    )
+  }
+
+  const footer = () => {
+    if (!ready || opening) return undefined
+    if (submitted) return <Button testID="survey-view" label="View what was sent" onPress={view} />
+    if (rejected) return <Button testID="survey-continue" label="Check & submit" onPress={() => go('check')} />
+    if (!next) return undefined
+    return (
+      <Button
+        testID="survey-continue"
+        label={next.id === 'check' ? next.title : `${started ? 'Continue' : 'Start'} with ${next.title}`}
+        onPress={() => go(next.id)}
+      />
     )
   }
 
@@ -179,15 +222,7 @@ export default function SurveyHome() {
       titleContent={header}
       status={ready && !opening ? undefined : <SyncStatus />}
       headerStatus={<SyncStatus compact />}
-      footer={
-        ready && !opening && !submitted && next ? (
-          <Button
-            testID="survey-continue"
-            label={next.id === 'check' ? next.title : `${started ? 'Continue' : 'Start'} with ${next.title}`}
-            onPress={() => go(next.id)}
-          />
-        ) : undefined
-      }
+      footer={footer()}
     >
       {body()}
     </Screen>

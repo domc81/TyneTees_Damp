@@ -12,5 +12,40 @@
     "customer_id": "9bfa3c25-35d7-4410-a601-fe26fd1da1a4",
     "project_number": "TT-2026-0038",
     "booking_id": "eff7fc83-b182-4b57-ae31-61a056108f7d"
+  },
+  "eq_damp": {
+    "enquiry_id": "1d5c6e8e-6167-4090-8c97-eddd156d329a",
+    "survey_id": "c6a89d7f-a24f-4107-84f5-8a0addd566aa",
+    "customer_id": "9bfa3c25-35d7-4410-a601-fe26fd1da1a4",
+    "project_number": "TT-2026-0039",
+    "booking_id": "888d6736-6c8b-44e1-ab1c-5eeec70ebfbd"
+  },
+  "eq_condensation": {
+    "enquiry_id": "c4a25b3e-21a2-482c-9565-088e294a728d",
+    "survey_id": "948f0b17-67b6-45ee-8cb2-2c5c3c407146",
+    "customer_id": "9bfa3c25-35d7-4410-a601-fe26fd1da1a4",
+    "project_number": "TT-2026-0040",
+    "booking_id": "c7905a7b-303c-4861-84cc-a9f47a8fb32f"
+  },
+  "eq_timber": {
+    "enquiry_id": "712e5239-aa3b-4c09-85da-91421fb836a7",
+    "survey_id": "9bc021c1-18c7-451a-8f12-b1ccf3823340",
+    "customer_id": "9bfa3c25-35d7-4410-a601-fe26fd1da1a4",
+    "project_number": "TT-2026-0041",
+    "booking_id": "1c1d8f77-5bc8-4b70-9925-8cba2c119eec"
+  },
+  "eq_woodworm": {
+    "enquiry_id": "589a3cee-d975-45dd-9ae9-bfafb646d99f",
+    "survey_id": "4af8e36c-6d07-4389-876c-6621e6ab6ce4",
+    "customer_id": "9bfa3c25-35d7-4410-a601-fe26fd1da1a4",
+    "project_number": "TT-2026-0042",
+    "booking_id": "1516777b-ade8-482f-8130-130edc73e85f"
+  },
+  "ui_damp": {
+    "enquiry_id": "c0958615-d90f-4d0c-9331-52e08e863c95",
+    "survey_id": "f9f5b6ea-0431-4a74-8607-ae2b56a78fbd",
+    "customer_id": "9bfa3c25-35d7-4410-a601-fe26fd1da1a4",
+    "project_number": "TT-2026-0043",
+    "booking_id": "2149db82-3223-496c-a260-5ce95f462a57"
   }
 }

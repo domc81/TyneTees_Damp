@@ -233,7 +233,8 @@ test('data from the first version of the app migrates and still sends', async ()
       `INSERT INTO ${table} (${Object.keys(data)}) VALUES (${Object.keys(data).map(() => '?')})`,
       Object.values(data)
     )
-  await insert('surveys', survey)
+  const { submit_checks: _checks, ...v1Survey } = survey
+  await insert('surveys', v1Survey)
   const { subject: _, ...v1Row } = row
   await insert('outbox', v1Row)
   for (const entry of kv) await insert('kv', entry)

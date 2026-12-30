@@ -1,8 +1,14 @@
 // A stateful stand-in for lib/app, so screen tests can read what was saved.
 import { fromLegacy, type CaptureV2 } from '@core'
-import type { PhotoView } from '../../lib/types'
+import type { PhotoView, Submission } from '../../lib/types'
+
+const notSubmitted = (): Submission => ({ state: 'none', waitingFor: { answers: 0, photos: 0, voice: 0 }, checks: [] })
 
 export const store = {
+  submission: notSubmitted(),
+  readOnly: false,
+  submit: jest.fn(async () => {}),
+  withdraw: jest.fn(async () => true),
   capture: fromLegacy({}, []) as CaptureV2,
   photos: [] as PhotoView[],
   listeners: new Set<() => void>(),
@@ -41,6 +47,10 @@ export const photo = (patch: Partial<PhotoView> & { id: string }): PhotoView => 
 export function resetStore() {
   store.capture = fromLegacy({}, [])
   store.photos = []
+  store.submission = notSubmitted()
+  store.readOnly = false
+  store.submit = jest.fn(async () => {})
+  store.withdraw = jest.fn(async () => true)
   store.listeners.clear()
 }
 
@@ -62,7 +72,10 @@ export function appMock() {
   return {
     useSurvey: () => {
       useStore()
-      return { job: null, capture: store.capture, photos: store.photos, stages: [], loading: false, save }
+      const { surveyStages } = jest.requireActual('../../lib/stages')
+      const { capture, photos, submission, readOnly, submit, withdraw } = store
+      const stages = surveyStages(capture, photos, submission.state === 'sent')
+      return { job: null, capture, photos, stages, loading: false, save, submission, readOnly, submit, withdraw }
     },
     usePhotos: () => {
       useStore()

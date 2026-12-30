@@ -172,18 +172,17 @@ test('the overlap check catches labels stacked on each other', () => {
   expect(clashes(stacked, 350, 380).length).toBeGreaterThan(0)
 })
 
-test('wall names go before the ceiling height, and that before the room name', () => {
+test('wall names go before the ceiling height', () => {
   for (const [, shape] of SHAPES) {
     for (const card of [280, 350]) {
       for (const readings of [0, 2, 8]) {
         const kinds = new Set(planScene(busy(shape(), readings), card, 300, 1.3).items.map((i) => i.kind))
         if (kinds.has('wallName')) expect(kinds.has('ceiling')).toBe(true)
-        if (kinds.has('ceiling')) expect(kinds.has('name')).toBe(true)
       }
     }
   }
   const roomy = planScene(busy(sized(4, 4), 0), 350, 440).items.map((i) => i.kind)
-  expect(roomy).toEqual(expect.arrayContaining(['name', 'ceiling', 'area']))
+  expect(roomy).toEqual(expect.arrayContaining(['ceiling', 'area']))
 })
 
 test('the canvas hugs the drawing, between its limits', () => {

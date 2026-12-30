@@ -1,4 +1,4 @@
-import type { CaptureRoom } from '@core'
+import { worksView, type CaptureRoom } from '@core'
 import { router } from 'expo-router'
 import { ChevronRight, Plus } from 'lucide-react-native'
 import { useState } from 'react'
@@ -59,12 +59,16 @@ export function Rooms({ id }: { id: string }) {
             const { length_m, width_m } = room.shape
             const area = length_m && width_m ? formatNumber(length_m * width_m) : undefined
             const size_m = area ? `${formatNumber(length_m!)} × ${formatNumber(width_m!)}` : undefined
+            const works = worksView(capture, room.id).filter((v) => v.active && !v.followUp).length
+            const worksText = works ? `${works} ${works === 1 ? 'work' : 'works'}` : undefined
             return (
               <Card
                 key={room.id}
                 testID={`room-card-${room.id}`}
                 onPress={() => open(room.id)}
-                accessibilityLabel={[room.name, facts, ...room.issues.map((x) => issueInfo(x).label), left].join(', ')}
+                accessibilityLabel={[room.name, facts, ...room.issues.map((x) => issueInfo(x).label), worksText, left]
+                  .filter(Boolean)
+                  .join(', ')}
                 style={i >= SHADOWED ? { boxShadow: 'none' } : undefined}
               >
                 <View style={[styles.row, { gap: space.md }]}>
@@ -92,6 +96,11 @@ export function Rooms({ id }: { id: string }) {
                       {room.issues.map((issue) => (
                         <IssueBadge key={issue} issue={issue} />
                       ))}
+                      {worksText ? (
+                        <Text variant="caption" color="accentInk" testID={`room-works-${room.id}`}>
+                          {worksText}
+                        </Text>
+                      ) : null}
                       <Text variant="caption" color="inkMuted" style={styles.shrink}>
                         {left}
                       </Text>

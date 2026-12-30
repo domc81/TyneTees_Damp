@@ -1,12 +1,15 @@
 // Photos on the device: adding, editing, annotating and removing.
 import { kvGet, kvSet, type Db, type Tx } from './db'
 import {
+  assertEditable,
   enqueue,
+  isReadOnly,
   PHOTO_DELETE,
   PHOTO_ORIGINAL,
   PHOTO_PATCH,
   PHOTO_PUT,
   publicPhotoUrl,
+  READ_ONLY,
   type PhotoRow,
 } from './repo'
 import type {
@@ -113,6 +116,7 @@ export function createMedia({ db, files, picker, imaging, now, uuid, epoch, chan
 
   async function add(surveyId: string, target: PhotoTarget, source: 'camera' | 'library'): Promise<AddResult> {
     const since = epoch()
+    if (await isReadOnly(db, surveyId)) return { status: 'failed', message: READ_ONLY }
     try {
       // Android may kill the app while the camera is open.
       await write(since, (tx) => kvSet(tx, PENDING, JSON.stringify({ surveyId, target })))
@@ -168,6 +172,7 @@ export function createMedia({ db, files, picker, imaging, now, uuid, epoch, chan
     patch: { description?: string; visibility?: Visibility; category?: string }
   ) {
     await write(epoch(), async (tx) => {
+      await assertEditable(tx, surveyId)
       const row = await ensureRow(tx, surveyId, id)
       if (!row) return
       const next = {
@@ -214,6 +219,7 @@ export function createMedia({ db, files, picker, imaging, now, uuid, epoch, chan
   ): Promise<{ ok: true } | { ok: false; message: string }> {
     const since = epoch()
     const fail = (message: string) => ({ ok: false as const, message })
+    if (await isReadOnly(db, surveyId)) return fail(READ_ONLY)
     const row = await write(since, (tx) => ensureRow(tx, surveyId, id))
     if (!row) return fail('This photo is no longer here.')
     if (!strokes.length && !row.strokes) return { ok: true }
@@ -247,7 +253,7 @@ export function createMedia({ db, files, picker, imaging, now, uuid, epoch, chan
       }
       const saved = await write(since, async (tx) => {
         const current = await getRow(tx, id)
-        if (!current) return null
+        if (!current || (await isReadOnly(tx, surveyId))) return null
         await tx.run(
           `UPDATE photos SET local_uri = ?, original_name = ?, strokes = ?, width = ?, height = ?,
              status = 'waiting', error = NULL WHERE id = ?`,
@@ -272,6 +278,7 @@ export function createMedia({ db, files, picker, imaging, now, uuid, epoch, chan
 
   async function remove(surveyId: string, id: string) {
     await write(epoch(), async (tx) => {
+      await assertEditable(tx, surveyId)
       const row = await ensureRow(tx, surveyId, id)
       if (!row || row.deleted_at !== null) return
       await tx.run('UPDATE photos SET deleted_at = ? WHERE id = ?', [now(), id])
@@ -288,6 +295,8 @@ export function createMedia({ db, files, picker, imaging, now, uuid, epoch, chan
         PHOTO_DELETE,
       ])
       if (sending) return
+      const row = await getRow(tx, id)
+      if (row) await assertEditable(tx, row.survey_id)
       await tx.run('DELETE FROM outbox WHERE subject = ? AND kind = ?', [id, PHOTO_DELETE])
       await tx.run('UPDATE photos SET deleted_at = NULL WHERE id = ?', [id])
     })

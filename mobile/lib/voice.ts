@@ -1,7 +1,7 @@
 // Spoken notes: one recording at a time, saved to a file and queued for transcription.
 import type { CaptureV2 } from '@core'
 import type { Db, Tx } from './db'
-import { enqueue, VOICE_SEND } from './repo'
+import { enqueue, isReadOnly, VOICE_SEND } from './repo'
 import type { MediaFiles, Recorder, VoiceNote, VoiceTarget } from './types'
 import { createEmitter, createMutex, stable } from './util'
 
@@ -116,6 +116,7 @@ export function createVoice({ db, files, recorder, now, uuid, epoch, changed, qu
     start: (surveyId: string, target: VoiceTarget) =>
       lock(async (): Promise<'ok' | 'denied' | 'blocked' | 'failed'> => {
         try {
+          if (await isReadOnly(db, surveyId)) return 'failed'
           const permission = await recorder.permission()
           if (permission !== 'ok') return permission
           await finish(true)

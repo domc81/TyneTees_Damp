@@ -1,4 +1,4 @@
-import type { CaptureV2 } from '@core'
+import type { CaptureV2, CheckItem } from '@core'
 
 export interface Job {
   id: string
@@ -182,6 +182,15 @@ export interface VoiceNote {
   seconds: number
   status: 'waiting' | 'sending' | 'failed' | 'empty'
   error?: string
+}
+
+export interface Submission {
+  state: 'none' | 'waiting' | 'sending' | 'stuck' | 'rejected' | 'sent'
+  waitingFor: { answers: number; photos: number; voice: number }
+  /** Why it is stuck, in plain English. */
+  reason?: string
+  /** Why the server rejected it. */
+  checks: CheckItem[]
 }
 
 export class NetworkError extends Error {

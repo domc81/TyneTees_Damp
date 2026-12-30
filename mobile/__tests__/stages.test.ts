@@ -1,4 +1,4 @@
-import { nextStage, progress, surveyStages } from '../lib/stages'
+import { blockers, nextStage, progress, surveyStages, warnings } from '../lib/stages'
 import { blank } from './helpers/server'
 
 const front = [{ step: 'site_details', category: 'property_front' }]
@@ -39,4 +39,22 @@ test('missing property answers belong to Property, not Whole property', () => {
   const [property, , , whole] = surveyStages(capture, front)
   expect(property).toMatchObject({ state: 'started', summary: '3 things left' })
   expect(whole.state).toBe('done')
+})
+
+test('every blocker is listed once, and the count matches', () => {
+  const stages = surveyStages(blank(), [])
+  const ids = blockers(stages).map((c) => c.id)
+  expect(ids).toEqual(expect.arrayContaining(['outside:urgency', 'no_rooms', 'front_photo']))
+  expect(new Set(ids).size).toBe(ids.length)
+  expect(stages[4].summary).toBe(`${ids.length} things left`)
+  expect(stages[1]).toMatchObject({ summary: 'Not checked yet', outstanding: [{ id: 'outside:urgency' }] })
+  expect(stages[2].outstanding.map((c) => c.id)).toEqual(['no_rooms'])
+  expect(warnings(stages).every((c) => c.severity === 'warn')).toBe(true)
+})
+
+test('a submitted survey has nothing blocking and every stage done', () => {
+  const stages = surveyStages(blank(), [], true)
+  expect(blockers(stages)).toEqual([])
+  expect(stages.map((s) => s.state)).toEqual(['done', 'done', 'done', 'done', 'done'])
+  expect(stages[4].summary).toBe('Submitted')
 })

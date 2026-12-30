@@ -1,4 +1,4 @@
-import { fromLegacy, type CaptureV2 } from '@core'
+import { fromLegacy, type CaptureV2, type CheckItem } from '@core'
 import type { FetchLike, Job, Profile } from '../../lib/types'
 
 export const config = { apiBaseUrl: 'https://api.test', supabaseUrl: 'https://auth.test', supabaseAnonKey: 'anon' }
@@ -56,6 +56,13 @@ export function fakeServer() {
     photos: new Map<string, ServerPhoto>(),
     /** Every photo request that reached the server, e.g. 'original p1'. */
     log: [] as string[],
+    /** Every signed-in API request, in order, e.g. 'PUT surveys/s1'. */
+    requests: [] as string[],
+    /** Force a status for submit. */
+    failSubmit: 0,
+    /** While set, a submit is refused with these. */
+    submitChecks: null as CheckItem[] | null,
+    submitted: 0,
     transcribed: 0,
     transcript: 'damp by the window',
     /** Force a status for photo requests or transcription. */
@@ -112,6 +119,7 @@ export function fakeServer() {
         return reply(401, { error: 'Sign in again' })
       }
       const path = url.slice(`${config.apiBaseUrl}/api/mobile/`.length)
+      server.requests.push(`${method} ${path}`)
       if (path === 'me') return reply(200, { profile: server.user })
       if (path === 'jobs') return reply(200, { jobs: [...surveys.values()].map((s) => s.job) })
 
@@ -123,6 +131,19 @@ export function fakeServer() {
       const [, id, sub, photoId] = path.split('/')
       const s = surveys.get(id)
       if (!s) return reply(404, { error: 'Survey not found' })
+      if (sub === 'submit') {
+        if (server.failSubmit) return reply(server.failSubmit, { error: 'Refused' })
+        const already = !!s.job.survey_completed
+        if (!already) {
+          if (s.job.capture_source !== 'native') {
+            return reply(409, { error: 'Save the survey from the app before submitting' })
+          }
+          if (server.submitChecks) return reply(422, { error: 'Not ready', checks: server.submitChecks })
+          s.job = { ...s.job, survey_completed: true }
+          server.submitted++
+        }
+        return reply(200, { completed: true, already_completed: already, warnings: [] })
+      }
       if (sub === 'photos') {
         if (server.failPhotos) return reply(server.failPhotos, { error: 'Refused' })
         if (method === 'POST') {
@@ -165,6 +186,7 @@ export function fakeServer() {
         }
         s.capture = JSON.parse(init.body as string).capture
         s.version++
+        s.job = { ...s.job, capture_source: 'native' }
         if (key) s.keys = [...s.keys, key].slice(-20)
         server.applied++
       }

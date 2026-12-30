@@ -29,6 +29,8 @@ const REQUIRED_SITE = [
 
 function stageOf(check: CheckItem): StageId {
   if (check.id === 'front_photo' || check.id.startsWith('property:')) return 'property'
+  if (check.id.startsWith('outside:')) return 'outside'
+  if (check.id === 'no_rooms') return 'rooms'
   if (check.roomId) return 'rooms'
   if (check.id.startsWith('non_finite')) {
     if (check.field?.startsWith('capture.site')) return 'property'
@@ -45,13 +47,21 @@ export function surveyStages(capture: CaptureV2, photos: CheckPhoto[], completed
   for (const [field, message] of REQUIRED_SITE) {
     if (!capture.site[field]) checks.push({ id: `property:${field}`, severity: 'block', message, field })
   }
-  const of = (id: StageId) => checks.filter((c) => stageOf(c) === id)
+  if (!capture.external.urgency) {
+    checks.push({ id: 'outside:urgency', severity: 'block', message: 'Choose the overall rating.', field: 'urgency' })
+  }
+  if (!capture.rooms.length && !checks.some((c) => c.id === 'no_rooms')) {
+    checks.push({ id: 'no_rooms', severity: 'block', message: 'Add at least one room.' })
+  }
+  // Once submitted there is nothing left that can block.
+  const open = completed ? checks.filter((c) => c.severity !== 'block') : checks
+  const of = (id: StageId) => open.filter((c) => stageOf(c) === id)
   const blocks = (list: CheckItem[]) => list.filter((c) => c.severity === 'block').length
 
   const stage = (id: StageId, done: boolean, started: boolean, summary: string): Stage => ({
     id,
     title: TITLES[id],
-    state: done ? 'done' : started ? 'started' : 'todo',
+    state: done || completed ? 'done' : started ? 'started' : 'todo',
     summary,
     outstanding: of(id),
   })
@@ -64,6 +74,7 @@ export function surveyStages(capture: CaptureV2, photos: CheckPhoto[], completed
     !!(site.property_type || site.construction_type || site.approx_build_year || site.weather || site.temperature_c)
 
   const outsideBlocks = blocks(of('outside'))
+  const onlyRating = of('outside').every((c) => c.severity !== 'block' || c.id === 'outside:urgency')
   const rated = !!out.urgency
   const outsideStarted =
     rated ||
@@ -97,9 +108,9 @@ export function surveyStages(capture: CaptureV2, photos: CheckPhoto[], completed
     ),
     stage(
       'outside',
-      rated && outsideBlocks === 0,
+      outsideBlocks === 0 && rated,
       outsideStarted,
-      outsideBlocks ? things(outsideBlocks) : rated ? 'Complete' : outsideStarted ? 'Overall rating needed' : 'Not checked yet'
+      !onlyRating ? things(outsideBlocks) : rated ? 'Complete' : outsideStarted ? 'Overall rating needed' : 'Not checked yet'
     ),
     stage(
       'rooms',
@@ -110,12 +121,18 @@ export function surveyStages(capture: CaptureV2, photos: CheckPhoto[], completed
     stage('whole', wholeBlocks === 0, wholeStarted, wholeBlocks ? things(wholeBlocks) : 'Complete'),
   ]
 
-  const left = blocks(checks) + (rooms ? 0 : 1) + (rated ? 0 : 1)
+  const left = blocks(checks)
   stages.push(
     stage('check', completed, false, completed ? 'Submitted' : left ? things(left) : 'Ready to submit')
   )
   return stages
 }
+
+export const blockers = (stages: Stage[]): CheckItem[] =>
+  stages.flatMap((s) => s.outstanding.filter((c) => c.severity === 'block'))
+
+export const warnings = (stages: Stage[]): CheckItem[] =>
+  stages.flatMap((s) => s.outstanding.filter((c) => c.severity === 'warn'))
 
 export const nextStage = (stages: Stage[]): Stage | null => stages.find((s) => s.state !== 'done') ?? null
 

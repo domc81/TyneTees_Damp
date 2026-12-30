@@ -1,6 +1,6 @@
-import { applyDerivations, type CaptureV2 } from '@core'
+import { applyDerivations, type CaptureV2, type CheckItem } from '@core'
 import type { Db, Tx } from './db'
-import type { Job, MediaKind, Photo, PhotoView, Stroke, Visibility } from './types'
+import type { Job, MediaKind, Photo, PhotoView, Stroke, Submission, Visibility } from './types'
 import { createEmitter, stable, type Emitter } from './util'
 
 export const CAPTURE_PUT = 'capture.put'
@@ -9,6 +9,9 @@ export const PHOTO_ORIGINAL = 'photo.original'
 export const PHOTO_PATCH = 'photo.patch'
 export const PHOTO_DELETE = 'photo.delete'
 export const VOICE_SEND = 'voice.send'
+export const SURVEY_SUBMIT = 'survey.submit'
+
+export const READ_ONLY = 'This survey has been submitted, so it cannot be changed.'
 
 /** Media rows of a removed photo wait (in case of undo); only its delete is sent. */
 export const LIVE = `(subject IS NULL OR kind = '${PHOTO_DELETE}'
@@ -57,6 +60,7 @@ export interface SurveyRecord {
   capture: CaptureV2 | null
   photos: PhotoView[]
   downloaded: boolean
+  submission: Submission
 }
 
 export interface Blocked {
@@ -92,7 +96,49 @@ export async function hasOutbox(tx: Tx, surveyId: string): Promise<boolean> {
   return !!(await tx.first('SELECT 1 AS x FROM outbox WHERE survey_id = ? AND subject IS NULL LIMIT 1', [surveyId]))
 }
 
+/** Submitted, or waiting to be: the user may no longer change it. */
+export async function isReadOnly(tx: Tx, surveyId: string): Promise<boolean> {
+  return !!(await tx.first(
+    `SELECT 1 AS x FROM surveys s WHERE id = ? AND (json_extract(job, '$.survey_completed')
+       OR EXISTS (SELECT 1 FROM outbox o WHERE o.survey_id = s.id AND o.kind = ?))`,
+    [surveyId, SURVEY_SUBMIT]
+  ))
+}
+
+export async function assertEditable(tx: Tx, surveyId: string) {
+  if (await isReadOnly(tx, surveyId)) throw new Error(READ_ONLY)
+}
+
+/** What must reach the server before this survey can be submitted. */
+export async function unsent(tx: Tx, surveyId: string): Promise<Submission['waitingFor']> {
+  return (await tx.first<Submission['waitingFor']>(
+    `SELECT
+       (SELECT COUNT(*) FROM outbox WHERE survey_id = ?1 AND subject IS NULL) AS answers,
+       (SELECT COUNT(*) FROM (
+          SELECT id FROM photos WHERE survey_id = ?1 AND status <> 'uploaded' AND deleted_at IS NULL
+          UNION SELECT subject FROM outbox WHERE survey_id = ?1 AND kind LIKE 'photo.%' AND ${LIVE})) AS photos,
+       (SELECT COUNT(*) FROM voice WHERE survey_id = ?1 AND status <> 'empty') AS voice`,
+    [surveyId]
+  ))!
+}
+
+async function stuckReason(tx: Tx, surveyId: string): Promise<string | null> {
+  const found = async (sql: string) => !!(await tx.first(sql, [surveyId]))
+  if (await found('SELECT 1 AS x FROM outbox WHERE survey_id = ? AND subject IS NULL AND blocked_reason IS NOT NULL')) {
+    return 'Your answers could not be sent.'
+  }
+  if (await found("SELECT 1 AS x FROM photos WHERE survey_id = ? AND status = 'failed' AND deleted_at IS NULL")) {
+    return 'A photo could not be sent.'
+  }
+  if (await found("SELECT 1 AS x FROM voice WHERE survey_id = ? AND status = 'failed'")) {
+    return 'A voice note could not be sent.'
+  }
+  return null
+}
+
+/** Also counts as an edit, so it clears an earlier rejection. */
 export async function enqueue(tx: Tx, surveyId: string, kind: string, subject: string, key: string, now: number) {
+  await tx.run('UPDATE surveys SET submit_checks = NULL WHERE id = ?', [surveyId])
   await tx.run('INSERT INTO outbox (survey_id, kind, key, payload, subject, created_at) VALUES (?, ?, ?, ?, ?, ?)', [
     surveyId,
     kind,
@@ -107,7 +153,8 @@ export async function enqueue(tx: Tx, surveyId: string, kind: string, subject: s
 export async function countPending(tx: Tx): Promise<number> {
   const row = await tx.first<{ n: number }>(
     `SELECT (SELECT COUNT(*) FROM outbox WHERE subject IS NULL) + (SELECT COUNT(*) FROM (
-       SELECT subject AS id FROM outbox WHERE subject IS NOT NULL AND ${LIVE}
+       SELECT CASE WHEN kind = '${SURVEY_SUBMIT}' THEN '${SURVEY_SUBMIT}:' || survey_id ELSE subject END AS id
+         FROM outbox WHERE subject IS NOT NULL AND ${LIVE}
        UNION SELECT id FROM photos WHERE status <> 'uploaded' AND deleted_at IS NULL)) AS n`
   )
   return row!.n
@@ -127,7 +174,7 @@ export async function saveCaptureTx(
   const capture = applyDerivations(wanted).capture
   if (stable(capture) === stable(current)) return current
 
-  await tx.run('UPDATE surveys SET capture = ? WHERE id = ?', [JSON.stringify(capture), surveyId])
+  await tx.run('UPDATE surveys SET capture = ?, submit_checks = NULL WHERE id = ?', [JSON.stringify(capture), surveyId])
   // A later edit supersedes a rejected snapshot.
   await tx.run('DELETE FROM outbox WHERE survey_id = ? AND kind = ? AND blocked_reason IS NOT NULL', [
     surveyId,
@@ -202,7 +249,26 @@ export function createRepo({
     }
   }
 
+  /** Outbox rows being sent right now. Memory only: a relaunch has nothing in flight. */
+  const inFlight = new Set<number>()
+
+  async function submissionOf(tx: Tx, surveyId: string, job: Job, stored: string | null): Promise<Submission> {
+    const waitingFor = await unsent(tx, surveyId)
+    const queued = await tx.first<OutboxRow>('SELECT * FROM outbox WHERE survey_id = ? AND kind = ?', [
+      surveyId,
+      SURVEY_SUBMIT,
+    ])
+    const checks = JSON.parse(stored ?? '[]') as CheckItem[]
+    const base = { waitingFor, checks: [] }
+    if (job.survey_completed) return { ...base, state: 'sent' }
+    if (!queued) return stored ? { ...base, state: 'rejected', checks } : { ...base, state: 'none' }
+    if (inFlight.has(queued.seq)) return { ...base, state: 'sending' }
+    const reason = (await stuckReason(tx, surveyId)) ?? queued.blocked_reason
+    return reason ? { ...base, state: 'stuck', reason } : { ...base, state: 'waiting' }
+  }
+
   return {
+    inFlight,
     subscribe: emitter.subscribe,
     changed: emitter.emit,
     pendingCount: () => countPending(db),
@@ -229,8 +295,13 @@ export function createRepo({
     async getSurvey(id: string): Promise<SurveyRecord | null> {
       // One transaction so the capture and the photo list belong together.
       return db.transaction(async (tx) => {
-        const row = await tx.first<{ job: string; capture: string | null; photos: string | null }>(
-          'SELECT job, capture, photos FROM surveys WHERE id = ?',
+        const row = await tx.first<{
+          job: string
+          capture: string | null
+          photos: string | null
+          submit_checks: string | null
+        }>(
+          'SELECT job, capture, photos, submit_checks FROM surveys WHERE id = ?',
           [id]
         )
         if (!row) return null
@@ -238,8 +309,10 @@ export function createRepo({
         const local = await tx.all<PhotoRow>('SELECT * FROM photos WHERE survey_id = ? ORDER BY rowid', [id])
         const mine = new Map(local.map((p) => [p.id, p]))
         const theirs = new Set(server.map((p) => p.id))
+        const job = JSON.parse(row.job) as Job
         return {
-          job: JSON.parse(row.job) as Job,
+          job,
+          submission: await submissionOf(tx, id, job, row.submit_checks),
           capture: row.capture ? (JSON.parse(row.capture) as CaptureV2) : null,
           photos: [
             ...server.flatMap((p) => {
@@ -259,9 +332,51 @@ export function createRepo({
       surveyId: string,
       next: CaptureV2 | ((current: CaptureV2) => CaptureV2)
     ): Promise<CaptureV2> {
-      const saved = await db.transaction((tx) => saveCaptureTx(tx, surveyId, next, { uuid, now }))
+      const saved = await db.transaction(async (tx) => {
+        await assertEditable(tx, surveyId)
+        return saveCaptureTx(tx, surveyId, next, { uuid, now })
+      })
       emitter.emit()
       return saved
+    },
+
+    /** Queues the submit; the sync engine holds it until everything else has gone. */
+    async submit(surveyId: string): Promise<void> {
+      await db.transaction(async (tx) => {
+        const again = await tx.run(
+          'UPDATE outbox SET blocked_reason = NULL, next_attempt_at = 0 WHERE survey_id = ? AND kind = ?',
+          [surveyId, SURVEY_SUBMIT]
+        )
+        if (again.changes) return
+        const row = await tx.first<{ job: string; capture: string | null }>(
+          'SELECT job, capture FROM surveys WHERE id = ?',
+          [surveyId]
+        )
+        if (!row?.capture) throw new Error('This survey is not downloaded to this device')
+        const job = JSON.parse(row.job) as Job
+        if (job.survey_completed) return
+        // The server refuses a submit until the app has saved the capture once.
+        if (job.capture_source !== 'native' && !(await hasOutbox(tx, surveyId))) {
+          await insertCapturePut(tx, surveyId, JSON.parse(row.capture), uuid(), now())
+        }
+        await enqueue(tx, surveyId, SURVEY_SUBMIT, 'submit', uuid(), now())
+      })
+      emitter.emit()
+    },
+
+    /** False if there is nothing left to take back. */
+    async withdraw(surveyId: string): Promise<boolean> {
+      const withdrawn = await db.transaction(async (tx) => {
+        const row = await tx.first<OutboxRow>('SELECT * FROM outbox WHERE survey_id = ? AND kind = ?', [
+          surveyId,
+          SURVEY_SUBMIT,
+        ])
+        if (!row || inFlight.has(row.seq)) return false
+        await tx.run('DELETE FROM outbox WHERE seq = ?', [row.seq])
+        return true
+      })
+      emitter.emit()
+      return withdrawn
     },
 
     async syncCounts(): Promise<{ waiting: number; blocked: Blocked[] }> {

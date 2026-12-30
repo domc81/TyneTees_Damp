@@ -106,6 +106,8 @@ export const MIGRATIONS: string[] = [
      status TEXT NOT NULL DEFAULT 'waiting',
      error TEXT
    );`,
+  // The server's reasons for refusing the last submit, until the next edit.
+  `ALTER TABLE surveys ADD COLUMN submit_checks TEXT;`,
 ]
 
 export class NewerDatabaseError extends Error {

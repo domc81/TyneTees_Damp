@@ -33,7 +33,7 @@ export type PlanItem = Box & { key: string; side?: WallSide } & (
     | { kind: 'area'; text: string; numeral: 'display' | 'regular' }
     | { kind: 'badge'; issues: IssueType[]; more: number }
     | { kind: 'reading'; text: string; highest: boolean }
-    | { kind: 'name' | 'ceiling'; text: string }
+    | { kind: 'ceiling'; text: string }
     /** Upright names run up the side walls */
     | { kind: 'wallName'; text: string; upright: boolean }
   )
@@ -122,7 +122,7 @@ const grow = (box: Box, by: number): Box => ({
 /**
  * The plan's labels, placed one at a time in order of importance so that none
  * covers another. What no longer fits is left out: wall names go first, then the
- * ceiling height, then the room name. The area, the issue letters (which mark an
+ * ceiling height. The area, the issue letters (which mark an
  * affected wall without colour) and then the readings come before any of them.
  */
 export function planScene(room: CaptureRoom, cardWidth: number, canvasHeight = CANVAS.min, fontScale = 1) {
@@ -365,17 +365,12 @@ export function planScene(room: CaptureRoom, cardWidth: number, canvasHeight = C
   }
 
   const ceiling = room.shape.height_m ? `ceiling ${formatNumber(room.shape.height_m)} m` : undefined
-  const name = centred(room.name, type.heading, (height) =>
-    areaBox ? areaBox.y - height : y0 + (h - height) / 2
-  )
-  // An unmeasured room keeps its middle for the button that measures it
-  if (name && (area || g.walls.length)) items.push({ kind: 'name', key: 'name', text: room.name, ...name })
-  const low = name && ceiling && areaBox
+  const low = ceiling && areaBox
     ? centred(ceiling, type.caption, () => areaBox.y + areaBox.height)
     : undefined
   if (low && ceiling) items.push({ kind: 'ceiling', key: 'ceiling', text: ceiling, ...low })
 
-  if (name && (!ceiling || !areaBox || low)) {
+  if (!ceiling || !areaBox || low) {
     const before = items.length
     const all = walls.every(({ side, wall }) => {
       const text = wall.label
