@@ -2,20 +2,34 @@
 
 ## RESUME
 
-- **S4 COMPLETE. Next: S5.** S4 code HEAD `84efdf5`, live in `es4ws4gosc4g84gkosk4c008-20261229T234010` (the close-out docs commit rebuilds again: re-read the name before pushing).
+- **S4b COMPLETE (design language v2). Next: S5.** Code HEAD `aee646b`, live in `es4ws4gosc4g84gkosk4c008-20261230T012055` (the close-out docs commit rebuilds again: re-read the name before pushing).
 - **Run start:** 2026-12-29T20:02:39Z at `63fa9e0` (comms assertion timestamp).
-- **Safety numbers after S4:** comms 0; `quote_chaser_enabled` false; `pricing_change_log` 2; enquiries 40, surveys 38, customers 36, survey_bookings 41.
-- **ZZTEST TT-2026-0037** is booked for 2026-12-29 and reset (nothing captured, no files). Today only shows it on that date: move booking and survey date to the device's date (GMT) first. Ids in the manifest.
-- **`docs/specs/zero-training-design.md` (design v2) is untracked and was not written by S4.** It appeared at 00:26 during the run. The planner decides whether it is committed and whether S5 follows it.
-- **Owner actions outstanding:** rotate the platform Resend API key (S2); App Store Connect record; how surveyors get the APK; optional admin test account; accept or change public photo originals (S4 judgement 2).
+- **Safety numbers after S4b:** comms 0; `quote_chaser_enabled` false; `pricing_change_log` 2; enquiries 40, surveys 38, customers 36, survey_bookings 41.
+- **ZZTEST TT-2026-0037** is booked for 2026-12-30 02:15-03:15 (survey date 2026-12-30) and reset: nothing captured, no files. Today only shows it on that date, so move both to the device's date (GMT) first. Ids in the manifest.
+- **Owner actions outstanding:** rotate the platform Resend API key (S2); how surveyors get the APK; optional admin test account; open the TestFlight app twice and confirm the new design (S4b, cannot be seen from here).
+- **Deferred hardening, for the close-out report:** photo originals (`.orig.jpg`) sit in the public bucket. Accepted as they are for this run; do not change.
 
-### The app (`mobile/`, read `mobile/README.md`)
-- EAS project `@dominic_clauzel/ttdp-surveys`, channel `preview`. **Android build `f57d2085-8723-4c71-ae10-b6affb25b694`** (version code 4): https://expo.dev/artifacts/eas/zvu9H_jvxIq7QY8-asILQU7HMPhmpVKx0AHwSKWzGKs.apk
-- **Update on top: group `93ceed8a-581f-40ce-843b-40e7c02adfbb`, Android `01a2c42d-a6f9-76ec-bc5d-2c45768745c2`**, from `84efdf5`. Relaunch twice to pick it up. S5's contract asks for a new build.
-- **TRAP: the runtime version is a fingerprint, and `mobile/.gitignore` is part of it.** Changing it or any native input cuts installed phones off from updates without an error. After each `eas update`, "Runtime version" must equal the build's: `b6624dce87470e9df9bf1143f42181d235ff793f`.
+### Design rules (binding on every sprint from S5)
+1. Build every screen in `docs/specs/zero-training-design.md`, and re-run its section 8 checklist (24 items) from device screenshots, light and dark, plus 1.3x text. Treat it like a parity gate. Check & submit still owes item 24; the submission screen owes item 20.
+2. Colours, type, spacing and motion come from `mobile/theme/`; `design.test.ts` and the contrast test enforce it. The typeface is Inter through `theme/fonts.ts` (`face()`): a raw `TextInput` needs `fontFamily` from `type.*`.
+3. **Both themes must set the same border keys** on any view that clips. A border width that disappears on a theme change blanks everything inside the view on Android (S4b defect 1). Switch theme with the screen open when testing.
+4. Gradients go through `GradientFill`. A percent-sized `Svg` keeps its first size on Android.
+5. All movement goes through `useMotion()`, which handles reduced motion.
+
+### The app (`mobile/`, read `mobile/README.md`, section Shipping)
+- **Ship by update to BOTH channels, both platforms.** "Runtime version" in the output must equal the installed build's, or phones ignore the update without an error.
+
+| Installed build | Channel | Runtime version |
+|---|---|---|
+| Android `f57d2085-8723-4c71-ae10-b6affb25b694` | `preview` | `b6624dce87470e9df9bf1143f42181d235ff793f` |
+| iOS TestFlight `5bf5e1e7-3cb5-4436-892f-79ccead6a7a2` | `production` | `aca57cc0857d7b5bc60d04245c4bc4254a7476e2` |
+
+- The runtime version is a fingerprint of `mobile/.gitignore`, `app.json`, `eas.json`, `package.json` scripts and native modules. `fingerprint.config.js` keeps signing and store settings out of it. `assets/fonts/` does not count. Check first with `npx expo-updates runtimeversion:resolve --platform ios|android`.
+- **iOS:** no build unless native code changes. If one is needed: `scripts/ios-credentials.sh`, then build and submit as in the README, once, from the sprint's final commit.
+- Relaunch twice to pick up an update.
 - Never toggle `opacity`, `transform` or a background on a plain `View` around a screen change without `collapsable={false}` (S3 defect 1).
-- Asking for a permission or opening the camera briefly backgrounds the app: background handlers must not cancel work that is starting, and connectivity can read offline on return (S4 defects 5 and 6).
-- Device: `npx agent-device`, always from the repo root. Changing the locale restarts the app. The emulator camera works; for library picks, take a photo in the stock camera app first.
+- Asking for a permission or opening the camera briefly backgrounds the app: background handlers must not cancel work that is starting (S4 defects 5 and 6).
+- Device: `npx agent-device`, always from the repo root. Changing locale or text size restarts the app on Today. After airplane mode, allow 45 s before trusting the sync pill.
 - `MIGRATIONS` in `lib/db.ts` is append only.
 
 ### Binding on S5
@@ -32,7 +46,7 @@
 
 ### Gate commands (from `survey-system/`)
 ```
-(cd ../mobile && npx tsc --noEmit && npm run lint && npm test)   # 133 tests; plus expo export for android and ios
+(cd ../mobile && npx tsc --noEmit && npm run lint && npm test)   # 188 tests; plus expo export for android and ios
 npx tsx scripts/mobile/live.ts              # 24 steps on live; then --reset
 for s in coverage roundtrip fixtures rooms options; do npx tsx scripts/core/$s.ts; done
 npx tsx scripts/parity/run-engine.ts --all --via-capture && (cd .. && python3 parity/compare.py --all)
@@ -205,6 +219,78 @@ Errors and bug-hunt: camera refusal explained inline with Open settings (device)
 - A spoken transcript: the emulator microphone is silent, so the device run returned "Nothing was heard".
 - Anything on iOS beyond the export, a real phone, memory with large photos on a low-end phone, plan animation smoothness, and screen readers.
 - Another viewer may see the old picture for up to 60 s after a photo is redrawn (cache).
+
+## S4b — Design language v2: COMPLETE
+
+Commits `2977511`, `9ee02cf`, `0592e4d`, `75bd739`, `aee646b`. No criterion needed a formal retry; the defects below came from the device review. Nothing in `survey-system/` or `parity/` changed.
+
+| Criterion | Evidence |
+|---|---|
+| Mobile gate | tsc and lint clean, 188/188 tests (133 before; no assertion weakened), both exports 0 |
+| Contrast | Test asserts AA for every role pair in both themes; must-fail control is white on `#0C8CE9` |
+| Reduced motion | Device with animations off: Survey home, Property, sync pill and sheet intact. Fade limits checked in code |
+| Large text | Device at 1.35x: Today, All surveys, Survey home, Property, Outside, Rooms, Room, wall sheet, findings, keypad |
+| S4 functions | Device, then SQL: room 4.2 x 3 x 2.4, Front wall damp, readings 28 at 0.3 m and 19 at 1 m, urgency amber, photo `831fc821-971b-41f1-aae2-05bb764fd8f5` marked up, both files stored |
+| Updates, `aee646b` | `preview`: Android `01a2c49c-044f-7fe6-9548-defe17f3bcc0`, iOS `01a2c49c-044f-7667-ba56-ce834521abf9`. `production`: Android `01a2c49d-055e-7e15-b028-7fc43fb7db2e`, iOS `01a2c49d-055e-7e13-b866-7eb1da2c1afe`. Runtimes match the installed builds; account screen on the device reads `01a2c49c` |
+| iOS build | Not needed: fingerprint equals TestFlight build `5bf5e1e7` |
+| Typeface | Inter arrived by update and shows on the device, so it is adopted (OFL, licence committed) |
+| Regression | Parity 15/15; core scripts pass; web build 0, lint 18 warnings; `live.ts` 24/24, then reset; `/login` 200, `/` 200, `/api/mobile/me` 401; no error lines; web survey page 200 |
+| Safety | Comms 0, chaser false, `pricing_change_log` 2, rows 40/38/36/41 |
+
+Screenshots: `/home/dominic/app-dc81/logs/ttdp-mobile/s4b-*.png` (`D-` dark, `X-` 1.35x, `R-` animations off).
+
+### Section 8 checklist
+**20 met outright, 4 met with a qualification (1, 2, 22, 24), none failed.**
+
+| Item | Verdict |
+|---|---|
+| 1 One filled primary | Never more than one. Account, All surveys and the photo-source sheet have none: they are lists |
+| 2 One hero-scale element | Never more than one. The same list screens have none |
+| 3 Numerals and units | Met |
+| 4 Quiet sync line | Met. Pill seen for sending, offline, waiting and needs attention |
+| 5 Red | Met |
+| 6 Issue colours | Met, always with letter or icon |
+| 7 Dark surfaces | Met. All four values sampled |
+| 8 No pure grey | Met. Sampled on 10 screens; only shadow edges within 2 of white |
+| 9 Button blue | Met. `#0A72C2` on every filled button; `#0C8CE9` only on marks |
+| 10 Inputs | Met. Rest and focus seen in both themes |
+| 11, 12 Survey home | Met |
+| 13 Hero card | Met. Watermark 6% |
+| 14 Room plan | Met |
+| 15 Greyscale | Met. Converted screenshots: selected wall by its nodes and underlay, affected wall by band and letter |
+| 16 Keypad | Met |
+| 17 Capsules | Met |
+| 18 Photos | Met |
+| 19 No blur | Met (code) |
+| 20 Bridge mark | Met. The app-switcher cover counts as the lock screen; the submission screen is S5 |
+| 21 Reduced motion | Met. Code for the timings, device for the layouts |
+| 22 Press and digit roll | Code only: a screenshot cannot show motion, nor an emulator a haptic |
+| 23 No literals | Met (`design.test.ts`) |
+| 24 Large text | Met at 1.35x on the four screens that exist; Check & submit is S5 |
+
+### Defects found and fixed
+1. **The Today card went blank when the phone changed from dark to light** (automatic dark mode does this daily). Android turns a removed border width into NaN and clips the content away. Fixed in the tokens; the new test fails on the old code. Device only.
+2. The hero gradient did not fill the card: Android keeps a percent-sized `Svg` at its first size.
+3. The recording panel's Finish button was hidden behind the bottom bar.
+4. "Condensation" broke across lines; the wall details stepper collapsed; the plan was small, with crowded labels and a truncated room name.
+5. At large text the hero lost the postcode and the search hint was clipped.
+6. The sync pill wrapped to two lines, and the collapsing header ignored reduced motion.
+7. iOS updates would have been ignored: `eas.json` had changed the fingerprint. Pinned in `fingerprint.config.js`.
+
+### Judgement calls
+1. The room screen's primary is "Done with this room" (was "Add another room"), as in spec section 6.
+2. Reading rings are neutral: no moisture thresholds exist and none were invented.
+3. Traffic lights stack as full-width rows when "Recommended" would have to shrink.
+4. Left out because the data does not exist: outside photos per elevation, sizes in the sync sheet, photos in the wall sheet, affected height on the elevation, voice notes in the photo viewer.
+5. Crowded or large-text plans drop wall names first, then ceiling height. Three or more issues on a wall show one letter and "+n".
+6. Room area is length x width, as core computes it, including for L-shapes. Owner may confirm.
+7. If the fonts ever fail to load, text falls back to the system font without weights.
+8. For the attention-sheet test the ZZTEST booking and survey were briefly reassigned, then restored.
+
+### Not proven
+- An iPhone receiving the update, a real phone, haptics, smoothness, fingerprint or face unlock. PIN lock and unlock were seen on the device for the first time.
+- Changing the phone's text size restarts the app on Today. Saved work survives; an unfinished recording was not tested. Fixing it needs a native build.
+- Add a wall, custom-defect and temperature sheets in dark.
 
 ## ZZTEST manifest
 

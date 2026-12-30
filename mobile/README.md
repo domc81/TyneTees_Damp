@@ -13,7 +13,7 @@ Property, Outside and Rooms capture answers, photos and voice notes. Works and R
 | `components/capture/` | Shared capture fields, photos, mark-up, voice notes |
 | `components/stages/`, `components/room/` | Stage screens; the room plan, walls and findings |
 | `components/`, `components/survey/` | Screen pieces; job, name and address helpers in `survey/job.ts` |
-| `theme/` | Colours, type, spacing. No literal colours or sizes elsewhere |
+| `theme/` | Colours, type, spacing, motion, and the Inter typeface (`fonts.ts`, files in `assets/fonts/`). No literal colours or sizes elsewhere |
 | `lib/` | Session, lock, SQLite repository, sync, React hooks (`app.tsx`) |
 | `__tests__/` | Jest and React Native Testing Library |
 
