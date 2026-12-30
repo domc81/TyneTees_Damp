@@ -167,7 +167,7 @@ export default function ReviewScreen({ enquiryId }: { enquiryId: string }) {
                 </div>
               )}
               {report && (
-                <div className="min-w-0">
+                <div className="min-w-0 xl:sticky xl:top-36">
                   <div className="flex flex-wrap items-center gap-x-4">
                     <h2 className="mr-auto text-lg font-semibold text-white">Report</h2>
                     <Link href={report.editor_url} className={paperLink}>Edit report</Link>

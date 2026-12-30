@@ -6,7 +6,7 @@ export function ReportPaper({ url }: { url: string }) {
   const [loaded, setLoaded] = useState(false)
   return (
     <div className="theme-native">
-      <div className="relative h-[60vh] overflow-hidden rounded-2xl bg-white shadow-lg md:h-[75vh]">
+      <div className="relative h-[60vh] overflow-hidden rounded-2xl bg-white shadow-lg md:h-[75vh] xl:h-[calc(100vh-13rem)]">
         {!loaded && <PaperSkeleton />}
         <iframe src={url} title="Survey report as the customer will see it" onLoad={() => setLoaded(true)} className="h-full w-full" />
       </div>

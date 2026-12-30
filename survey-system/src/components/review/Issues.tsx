@@ -15,7 +15,10 @@ interface IssuesProps {
 function Fix({ issue, busy, onFix }: { issue: ReviewIssue } & Omit<IssuesProps, 'issues'>) {
   const action = issue.action
   if (!action) return null
-  const style = `btn-secondary inline-flex min-h-11 items-center px-4 py-2 text-sm ${focusRing}`
+  const style =
+    issue.severity === 'warn'
+      ? `inline-flex min-h-11 items-center rounded text-sm text-white/70 underline hover:text-white ${focusRing}`
+      : `btn-secondary inline-flex min-h-11 items-center px-4 py-2 text-sm ${focusRing}`
   if (action.kind === 'link') {
     return (
       <Link href={action.href ?? '/'} className={style}>

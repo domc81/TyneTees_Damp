@@ -63,8 +63,8 @@ export default function TodayHome() {
           <h1 className="text-white">
             {remaining > 0 ? (
               <>
-                <span className="text-6xl font-semibold tabular-nums tracking-tighter">{remaining}</span>{' '}
-                <span className="text-2xl font-medium tracking-tight">
+                <span className="text-6xl font-semibold tabular-nums tracking-tighter">{remaining}</span>
+                <span className="ml-3 text-2xl font-medium tracking-tight">
                   {plural(remaining, 'thing needs you', 'things need you')}
                 </span>
               </>

@@ -110,12 +110,12 @@ export function buildReviewIssues(input: IssueInput): ReviewIssue[] {
   }
 
   if (input.report) {
-    const missing = input.completeness.flatMap((w) => missingLabel(w.id, input.room_names) ?? [])
+    const missing = Array.from(new Set(input.completeness.flatMap((w) => missingLabel(w.id, input.room_names) ?? [])))
     if (missing.length > 0) {
       issues.push({
         id: 'incomplete',
         severity: 'warn',
-        message: `Missing: ${Array.from(new Set(missing)).join(', ')}`,
+        message: `Missing: ${missing.slice(0, 4).join(', ')}${missing.length > 4 ? ` and ${missing.length - 4} more` : ''}`,
         action: { label: 'Edit report', kind: 'link', href: `${survey}/report` },
       })
     }
