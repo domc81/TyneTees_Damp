@@ -26,6 +26,7 @@ The owner's answers to the as-is findings, in his own words. Each shapes the tar
 - D18 — 2026-12-31 — Installer notes: "Notes must go in to the operations as they are important info for the contractors when jobs start. They must be visible by the admin team and able to carry over to the project for installers." — JOURNEYS, SCREENS, DATA
 - D19 — 2026-12-31 — "Day before email for a survey is good." — JOURNEYS, SCREENS, INTERFACES
 - D20 — 2026-12-31 — "Journeys and Screens approved." The screen list is approved as a list; each screen stays DRAFT until its picture is approved. — JOURNEYS, SCREENS
+- D21 — 2026-12-31 — Images in the platform and the app: "we can use free open images or generated ones, for the platform and app that is fine. The rule I set was more for a public facing website for a bricks and mortar business as it is trust building." Every image's source is still recorded in LOOK. — LOOK
 - D11 — 2026-12-31 — Open read on quotes, payments and photos: "Fix now". Done the same day outside the blueprint, see `survey-system/supabase/migrations/20261231000001_close_anon_read.sql`. — none (as-is fault)
 
 ## Decided before the blueprint
