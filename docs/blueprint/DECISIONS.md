@@ -4,7 +4,7 @@
 
 ## Blueprint decisions
 
-The owner's answers to the as-is findings, in his own words. Each shapes the target files named; none of those is drafted yet.
+The owner's answers to the as-is findings, in his own words. Each shapes the target files named.
 
 - D1 — 2026-12-31 — "This platform is not used in production yet." The jobs in it are tests by the owner and Steven "to try and make sure the numbers and finances match what he was able to create on his old XLSM spreadsheets". — BRIEF, DATA
 - D2 — 2026-12-31 — "I think the end goal is surveys happen on the app only." — SURFACES, JOURNEYS, SCREENS
@@ -17,6 +17,8 @@ The owner's answers to the as-is findings, in his own words. Each shapes the tar
 - D8 — 2026-12-31 — Each task has one screen, the new one: "New only". Today, the job page, Review and send and the Price book are the homes. The older job drawer, survey hub, send buttons, price screens and Overview go, and anything only they can do moves to the new screen. (Chosen from three options put to him.) — JOURNEYS, SCREENS, OWNERS
 - D9 — 2026-12-31 — The customer payment page goes: "Remove the page". The office still records the survey fee as paid by hand; payments return with the future project delivery module. Settles D4. — SURFACES, SCREENS, DATA
 - D10 — 2026-12-31 — On the web a surveyor sees "Survey and report only": read-only, their own surveys and the report sent to the customer; no quote, prices, costs or margins. — SURFACES, SCREENS, INTERFACES
+- D12 — 2026-12-31 — Handover and operations stay, on the web: "These features are for the platform itself but not for the native app so different uses. They are back office functions and operations for the web platform while a pure surveyor will only use the native survey app." — BRIEF, SURFACES, JOURNEYS
+- D13 — 2026-12-31 — The web survey wizard goes "With the rebuild": the target has no wizard and it is removed when the surveyor's web home is built. — SURFACES, SCREENS
 - D11 — 2026-12-31 — Open read on quotes, payments and photos: "Fix now". Done the same day outside the blueprint, see `survey-system/supabase/migrations/20261231000001_close_anon_read.sql`. — none (as-is fault)
 
 ## Decided before the blueprint

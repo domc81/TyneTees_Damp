@@ -1,24 +1,30 @@
 # TyneTees_Damp — Surfaces
 
-**Status:** AS-IS 2026-12-31
+**Status:** DRAFT
 
-What exists today, read from the code at commit `d37cf56`. The belongs-here tests below are inferred from what each surface holds now; the product has never had written ones, and several jobs sit on more than one surface (see the findings report).
+This is the target, drafted from the owner's decisions of 31 December 2026 (`DECISIONS.md` D1 to D13). Twelve surfaces. The as-is version, with fourteen, is in git at commit `babef16`. The belongs-here tests are proposed for the owner's approval; they decide which surface any future screen goes on.
 
 | Surface | Who uses it | Setting | Form | How they are known | Belongs-here test |
 | --- | --- | --- | --- | --- | --- |
-| Native surveyor app | Surveyor | On site, in a customer's home, one hand, 30 to 90 minutes a survey, often no signal | Phone app, Android and iPhone (`mobile/`, Expo) | Account, with fingerprint or face unlock | Inferred: it records a property during a visit and nothing else |
-| Surveyor web wizard | Surveyor | Same as the app; kept as the fallback | Web page that installs to the home screen and works offline (`survey-system/src/app/survey/[projectId]/wizard/page.tsx`) | Account, role surveyor | Inferred: the same job as the app. It is read-only for any survey started in the app |
-| Office web app | Office, admin | Desk, all day, many jobs open | Web pages behind sign-in: Today, pipeline, job page, review, survey pages, calendar (`survey-system/src/app/`) | Account, role office or admin | Inferred: anything that moves a job forward or sends something to a customer |
-| Admin and settings pages | Admin; office can read some | Desk, occasional | Web pages under `/admin` and `/settings` | Account, role admin for changes | Inferred: anything that changes prices, people, company details or how email is sent |
-| Training pages | Any staff | Desk, once | Static web articles under `/training` | Account, any role | Inferred: explains a screen. The guides describe the old screens |
-| Customer quote page | Customer | At home on a phone, minutes, arriving from an email | Web page on a private link (`survey-system/src/app/q/[token]/page.tsx`) | One-off link | The customer reads the price and answers yes or no |
-| Customer report page | Customer | Same | Web page on a private link (`survey-system/src/app/report/[reportId]/page.tsx`); also the staff preview | One-off link | The customer reads what was found |
-| Customer payment page | Customer | Same | Web page on a private link (`survey-system/src/app/pay/[token]/page.tsx`) | One-off link | Tells the customer what is owed. It cannot take a payment, and nothing in the product sends its link |
-| Email to the customer | Customer | Inbox | Twelve email templates through Resend (`survey-system/src/lib/email-templates.ts`) | Email address on the job | Carries a link or a confirmation; never the detail itself |
-| Staff notification bell | Office, admin, surveyor | Inside the web app | In-app list, updated live (`survey-system/src/components/NotificationBell.tsx`) | Account | Tells staff something happened on a job |
-| Printed work instruction | Operative | On site, on paper | Printed page from the operations screen (`survey-system/src/app/survey/[projectId]/operations/page.tsx`) | None: handed over by the office | Scope, materials and pay for the person doing the work; never customer prices |
-| Contractor Foreman hand-off | Another system | After a job is won | Files downloaded by the office and uploaded by hand (`survey-system/src/app/survey/[projectId]/handover/page.tsx`) | None | Gets a won job into the system that runs the work |
-| Native app interface | The native app | Whenever the phone has signal | Ten routes under `/api/mobile` | Staff sign-in token | Only what the app needs; the phone never reads the database directly |
-| Timed jobs | The server | Three times a day | Three routes called by Coolify scheduled tasks | Shared secret | Does something on a clock: release unpaid bookings, remind about quotes, remind about tomorrow's survey |
+| Native surveyor app | Surveyor | At the property, one hand, 30 to 90 minutes a survey, often no signal | Phone app, Android and iPhone | Account, with fingerprint or face unlock | It is something the surveyor does at the property to record it. Nothing about prices, customers' answers or the office |
+| Surveyor web home | Surveyor | At a desk, afterwards | Web pages behind sign-in, read-only | Account, role surveyor | It lets a surveyor look back at a survey they did or the report that went to the customer. Nothing can be changed here, and no quote, price, cost or margin is shown (D3, D10) |
+| Office web app | Office, admin | Desk, all day, many jobs open | Web pages behind sign-in | Account, role office or admin | It moves one job forward, sends something to a customer, or prepares won work for handover and the operatives (D12). One screen per task (D8) |
+| Admin pages | Admin | Desk, occasional | Web pages behind sign-in | Account, role admin | It changes how the business is set up: prices, people, working hours, company details, how email is sent |
+| Customer quote page | Customer | At home on a phone, minutes, arriving from an email | Web page on a private link | One-off link | The customer reads the price and answers yes or no |
+| Customer report page | Customer | Same | Web page on a private link | One-off link | The customer reads what was found and what is proposed. No measurements |
+| Email to the customer | Customer | Inbox | Email | Email address on the job | It carries a link or confirms something that happened. Never the detail itself |
+| Staff notification bell | Office, admin, surveyor | Inside the web platform | In-app list | Account | It tells a member of staff that something happened on a job and takes them to that job's one page |
+| Printed work instruction | Operative | On site, on paper | Printed page | None: handed over by the office | Scope, materials and pay for the person doing the work. Never the customer's price or the company's margin |
+| Contractor Foreman hand-off | Another system | After a job is won | Files downloaded by the office and uploaded by hand | None | It gets a won job into the system that runs the work, until the delivery module replaces it |
+| Native app interface | The native app | Whenever the phone has signal | Routes the app talks to | Staff sign-in token | Only what the app needs. The phone never reads the database directly |
+| Timed jobs | The server | On a clock | Scheduled routes | Shared secret | It does something because of the time, not because a person pressed something |
+
+## What goes, and why
+
+| Surface today | Decision |
+| --- | --- |
+| Surveyor web wizard | Goes with the rebuild. Surveys happen in the app only (D2, D13) |
+| Training pages | Go. "They go against the core ethos of why and how we build" (D5) |
+| Customer payment page | Goes. Payments come back with the delivery module (D9) |
 
 There is no public website, no customer account, no operative login, no text messaging and no push notifications.
