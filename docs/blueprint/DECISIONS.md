@@ -19,6 +19,8 @@ The owner's answers to the as-is findings, in his own words. Each shapes the tar
 - D10 — 2026-12-31 — On the web a surveyor sees "Survey and report only": read-only, their own surveys and the report sent to the customer; no quote, prices, costs or margins. — SURFACES, SCREENS, INTERFACES
 - D12 — 2026-12-31 — Handover and operations stay, on the web: "These features are for the platform itself but not for the native app so different uses. They are back office functions and operations for the web platform while a pure surveyor will only use the native survey app." — BRIEF, SURFACES, JOURNEYS
 - D13 — 2026-12-31 — The web survey wizard goes "With the rebuild": the target has no wizard and it is removed when the surveyor's web home is built. — SURFACES, SCREENS
+- D14 — 2026-12-31 — The app keeps showing the surveyor what will be quoted before they submit: "Yes the surveyor should see that I think." (The list of works; the app shows no prices today.) — SURFACES, SCREENS
+- D15 — 2026-12-31 — "Brief and Surfaces approved." — BRIEF, SURFACES
 - D11 — 2026-12-31 — Open read on quotes, payments and photos: "Fix now". Done the same day outside the blueprint, see `survey-system/supabase/migrations/20261231000001_close_anon_read.sql`. — none (as-is fault)
 
 ## Decided before the blueprint

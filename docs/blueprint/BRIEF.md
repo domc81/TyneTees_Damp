@@ -1,8 +1,8 @@
 # TyneTees_Damp — Brief
 
-**Status:** DRAFT
+**Status:** APPROVED 2026-12-31
 
-This is the target: what the product is meant to be. It is drafted from the owner's decisions of 31 December 2026 (`DECISIONS.md` D1 to D13) and the earlier decisions listed there. The as-is version of this file is in git at commit `babef16`.
+This is the target: what the product is meant to be, approved by the owner on 31 December 2026. It comes from the owner's decisions of 31 December 2026 (`DECISIONS.md` D1 to D13) and the earlier decisions listed there. The as-is version of this file is in git at commit `babef16`.
 
 ## What this is
 

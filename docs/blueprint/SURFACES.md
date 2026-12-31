@@ -1,12 +1,12 @@
 # TyneTees_Damp — Surfaces
 
-**Status:** DRAFT
+**Status:** APPROVED 2026-12-31
 
-This is the target, drafted from the owner's decisions of 31 December 2026 (`DECISIONS.md` D1 to D13). Twelve surfaces. The as-is version, with fourteen, is in git at commit `babef16`. The belongs-here tests are proposed for the owner's approval; they decide which surface any future screen goes on.
+This is the target, approved by the owner on 31 December 2026, from the owner's decisions of 31 December 2026 (`DECISIONS.md` D1 to D13). Twelve surfaces. The as-is version, with fourteen, is in git at commit `babef16`. The belongs-here tests decide which surface any future screen goes on.
 
 | Surface | Who uses it | Setting | Form | How they are known | Belongs-here test |
 | --- | --- | --- | --- | --- | --- |
-| Native surveyor app | Surveyor | At the property, one hand, 30 to 90 minutes a survey, often no signal | Phone app, Android and iPhone | Account, with fingerprint or face unlock | It is something the surveyor does at the property to record it. Nothing about prices, customers' answers or the office |
+| Native surveyor app | Surveyor | At the property, one hand, 30 to 90 minutes a survey, often no signal | Phone app, Android and iPhone | Account, with fingerprint or face unlock | It is something the surveyor does at the property to record it, including seeing the list of works that will be quoted before they submit (D14). No prices, customers' answers or office tasks |
 | Surveyor web home | Surveyor | At a desk, afterwards | Web pages behind sign-in, read-only | Account, role surveyor | It lets a surveyor look back at a survey they did or the report that went to the customer. Nothing can be changed here, and no quote, price, cost or margin is shown (D3, D10) |
 | Office web app | Office, admin | Desk, all day, many jobs open | Web pages behind sign-in | Account, role office or admin | It moves one job forward: booking, costing and quantities, quotes, reports, sending, and handover and operations for won work (D12). One screen per task (D8). Full list below |
 | Admin pages | Admin | Desk, occasional | Web pages behind sign-in | Account, role admin | It changes how the business is set up: prices, people, working hours, company details, how email is sent |
