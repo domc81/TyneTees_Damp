@@ -1,0 +1,42 @@
+# TyneTees_Damp — Decisions
+
+**Status:** AS-IS 2026-12-31
+
+## Blueprint decisions
+
+The owner's answers to the as-is findings, in his own words. Each shapes the target files named; none of those is drafted yet.
+
+- D1 — 2026-12-31 — "This platform is not used in production yet." The jobs in it are tests by the owner and Steven "to try and make sure the numbers and finances match what he was able to create on his old XLSM spreadsheets". — BRIEF, DATA
+- D2 — 2026-12-31 — "I think the end goal is surveys happen on the app only." — SURFACES, JOURNEYS, SCREENS
+- D3 — 2026-12-31 — "On the web surveyors need a home where they can review the surveys and reports they have generated." — SURFACES, JOURNEYS, SCREENS
+- D4 — 2026-12-31 — Payment page: "I am unsure yet - currently this is just a survey platform so technically there is no need for a payments page. That was added with a view to eventually building a full project management and delivery module for the platform." Open; put back to the owner. — BRIEF, SURFACES
+- D5 — 2026-12-31 — Training pages go: "there should be no need for any form of training documents at all. They go against the core ethos of why and how we build." — SURFACES, SCREENS
+- D6 — 2026-12-31 — "Deliberately two looks but a shared theme so it is unmistakably Tyne Tees Damp Proofing." — LOOK
+- D7 — 2026-12-31 — "The feel should be clean, technical but simple. Stylish. I think pictures add weight to this but we will have to see where and how." Where pictures appear is still to be chosen on the canvas. — BRIEF, LOOK
+
+- D8 — 2026-12-31 — Each task has one screen, the new one: "New only". Today, the job page, Review and send and the Price book are the homes. The older job drawer, survey hub, send buttons, price screens and Overview go, and anything only they can do moves to the new screen. (Chosen from three options put to him.) — JOURNEYS, SCREENS, OWNERS
+- D9 — 2026-12-31 — The customer payment page goes: "Remove the page". The office still records the survey fee as paid by hand; payments return with the future project delivery module. Settles D4. — SURFACES, SCREENS, DATA
+- D10 — 2026-12-31 — On the web a surveyor sees "Survey and report only": read-only, their own surveys and the report sent to the customer; no quote, prices, costs or margins. — SURFACES, SCREENS, INTERFACES
+- D11 — 2026-12-31 — Open read on quotes, payments and photos: "Fix now". Done the same day outside the blueprint, see `survey-system/supabase/migrations/20261231000001_close_anon_read.sql`. — none (as-is fault)
+
+## Decided before the blueprint
+
+These were made by the owner or the client before 31 December 2026 and are already recorded elsewhere. They are cited so they are not asked again; they shape the as-is and will be carried into the target unless the owner changes them. They keep the labels of the document they come from.
+
+| Date | Decision | Source | File it shapes |
+| --- | --- | --- | --- |
+| 2026-07-05 | Every survey starts as a job in the pipeline; there is no separate "new survey" form | `AGENTS.md` (Conventions) | JOURNEYS, SCREENS |
+| 2026-07-05 | The platform will replace Contractor Foreman; parked until its used features are mapped | `docs/PROJECT_STATE.md` (CF replacement) | BRIEF, SURFACES |
+| 2026-07-11 | The Excel workbooks are the pricing master; no costing change ships without the parity suite passing | `AGENTS.md` (Gotchas) | OWNERS, DATA |
+| 2026-07-11 | The client edits every price himself, without a developer | `docs/PROJECT_STATE.md` (Current focus) | JOURNEYS, SCREENS |
+| 2026-07 | Customer documents hide measurements; customers arrive only by email link | `AGENTS.md` (Gotchas); `docs/UX_AUDIT_MAP.md` | SURFACES, LOOK |
+| 2026-07 | No payment provider yet; fees and deposits are marked paid by hand | `docs/PROJECT_STATE.md` (Payment provider integration) | BRIEF, DATA |
+| 2026-07 | Operatives receive instructions and do not log in | `docs/PROJECT_STATE.md` (Review phases still open) | SURFACES |
+| 2026-12-29 | Zero-training D1: users are trained surveyors; the app never replaces the diagnosis or the choice of remedy | `docs/specs/zero-training.md` | BRIEF |
+| 2026-12-29 | Zero-training D2: nothing may depend on a brand of meter, laser or camera | `docs/specs/zero-training.md` | BRIEF, INTERFACES |
+| 2026-12-29 | Zero-training D3: quantity rules come only from the existing pricing and the workbooks | `docs/specs/zero-training.md` | OWNERS |
+| 2026-12-29 | Zero-training D4: the app covers damp, condensation, timber and woodworm | `docs/specs/zero-training.md` | SURFACES |
+| 2026-12-29 | Zero-training D6: office direction "sounds good": a decision list as home, automatic quote and report, one Review and send, automatic chasing | `docs/specs/zero-training.md` | JOURNEYS, SCREENS |
+| 2026-12-29 | Zero-training D7: "modern, stylish, functional, intuitive, using the latest and best available platform features" | `docs/specs/zero-training.md` | BRIEF, LOOK |
+| 2026-12-29 | The owner declined a decision interview for that build: "I do not want to make any [decisions] other than your goal is to meet the criteria I set". Design choices D8 to D18 were therefore made by the build and are listed there "for confirmation at build review"; that confirmation is not recorded | `docs/specs/zero-training.md` line 4 and "Defaulted decisions" | LOOK, SCREENS |
+| 2026-12-30 | Quote reminders stay off until the owner switches them on; nothing reaches a customer unless the office presses send | `docs/specs/zero-training.md` (D17, D18) | INTERFACES |
