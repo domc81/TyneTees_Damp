@@ -1,8 +1,8 @@
 # TyneTees_Damp — Journeys
 
-**Status:** DRAFT
+**Status:** APPROVED 2026-12-31
 
-The target journeys, drafted from the approved BRIEF and SURFACES and the owner's decisions D1 to D15. Each task is done in one place (D8). Where a step is new or differs from today in a way the owner has not yet been asked about, it is marked **Proposed** and listed at the end. The as-is journeys, with their detours, are in git at commit `babef16`.
+The target journeys, approved by the owner on 31 December 2026 (D16 to D20). They come from the approved BRIEF and SURFACES and his decisions D1 to D15. Each task is done in one place (D8). Five steps that differ from today were put to him as proposals P1 to P5; he accepted all five, and they are listed at the end. The as-is journeys, with their detours, are in git at commit `babef16`.
 
 Three rules hold in every journey: the job's stage moves only as a result of the step shown, never by a separate edit; Today is a list of what needs doing, and each of its buttons opens the job page at that action; nothing reaches a customer unless a step says so.
 
@@ -14,9 +14,10 @@ Three rules hold in every journey: the job's stage moves only as a result of the
 | --- | --- | --- | --- | --- |
 | 1 | Office web app | Presses "New job" on Today | Opens a new job page | no |
 | 2 | Office web app | Types the customer, site and problem; picks an existing customer if there is one | Creates the job at stage New | no |
-| 3 | Office web app | Presses "Book survey" on the job page; picks the surveyor, the time, and fee or no fee | Creates the survey and the booking. With a fee: the slot is held and the job is Awaiting payment. Without: the job is Booked | **Proposed:** a booking email to the customer straight away (today nothing is sent until the fee is marked paid) |
+| 3 | Office web app | Presses "Book survey" on the job page; picks the surveyor, the time, and fee or no fee | Creates the survey and the booking. With a fee: the slot is held and the job is Awaiting payment. Without: the job is Booked | Survey booked email to the customer straight away (P1) |
 | 4 | Outside the product | Takes the survey fee through the company's own payment system | Nothing | n/a |
 | 5 | Office web app | Presses "Mark paid" on the job page | Booking confirmed, job Booked | Booking confirmed email to the customer |
+| 6 | Email to the customer | Nothing: the day before the survey the product acts on its own | Sends a reminder of the time and the surveyor | Survey reminder email to the customer (D19) |
 
 ## J2 Survey a property in the app
 
@@ -95,7 +96,7 @@ Automatic reminders stay off until the owner switches them on.
 | 2 | Office web app | Presses "Mark first payment paid" on the job page | Records it; asks for the Contractor Foreman reference (can be skipped) | no |
 | 3 | Office web app | Opens the handover pack | Offers the customer file, the estimate file, the photos, the summary, the quote and the report | no |
 | 4 | Contractor Foreman hand-off | Downloads the files and uploads them to Contractor Foreman by hand | Nothing | Files leave by hand |
-| 5 | Office web app | Opens Operations, assigns sections to operatives, prints the work instruction | Works out pay, travel and the materials to buy, with quantities | Paper to the operative |
+| 5 | Office web app | Opens Operations, reads or adds the site notes for the installers, assigns sections to operatives, prints the work instruction | Works out pay, travel and the materials to buy, with quantities; puts the site notes on the work instruction and in the handover pack (D18) | Paper to the operative |
 | 6 | Office web app | Presses "Mark as handed over" | Job moves to Handed over | no |
 
 ## J8 Change a price
@@ -116,7 +117,7 @@ The Price book becomes the only price screen, so it must reach everything the th
 
 | Step | Surface | What the user does | What the product does | Leaves the product? |
 | --- | --- | --- | --- | --- |
-| 1 | Admin pages | Team: adds the person, their email and their role | Creates the account | **Proposed:** an email to the person with a link to set their own password (today a temporary password is shown on screen to pass on) |
+| 1 | Admin pages | Team: adds the person, their email and their role | Creates the account | An email to the person with a link to set their own password (P2) |
 | 2 | Admin pages | Availability: sets a surveyor's weekly hours and absences | Booking slots follow these hours | no |
 | 3 | Office web app, Surveyor web home or Native surveyor app | The new person sets a password and signs in | Takes them to their own home: Today for office and admin, My surveys for a surveyor | no |
 
@@ -129,7 +130,7 @@ The Price book becomes the only price screen, so it must reach everything the th
 | 1 | Office web app | Presses "Put on hold" or "Mark lost" on the job page | Asks for a reason | no |
 | 2 | Office web app | Confirms | Moves the job; for on hold, may tell the customer | On-hold email to the customer, if chosen |
 
-**Proposed:** the pipeline board shows jobs by stage and opens them, but a job is no longer moved by dragging. Stage changes happen on the job page, which offers only the moves that make sense.
+The pipeline board shows jobs by stage and opens them, but a job is no longer moved by dragging (P3). Stage changes happen on the job page, which offers only the moves that make sense.
 
 ## J11 Move or cancel a booking
 
@@ -140,7 +141,7 @@ The Price book becomes the only price screen, so it must reach everything the th
 | 1 | Office web app | Opens the calendar and the booking | Shows the booking with the customer, address and notes | no |
 | 2 | Office web app | Picks a new time, or cancels with a reason | Moves or releases the slot; a cancelled booking returns the job to New | Booking changed or cancelled email to the customer |
 
-When an unpaid survey fee runs out, the product releases the slot itself, returns the job to New, and **proposed:** tells the office by the bell and on Today (today it tells nobody).
+When an unpaid survey fee runs out, the product releases the slot itself, returns the job to New, and tells the office by the bell and on Today (P4).
 
 ## J12 Set up the business
 
@@ -158,10 +159,10 @@ When an unpaid survey fee runs out, the product releases the slot itself, return
 
 | Step | Surface | What the user does | What the product does | Leaves the product? |
 | --- | --- | --- | --- | --- |
-| 1 | Office web app, Surveyor web home or Native surveyor app | Presses "Forgot password" and gives their email | Says an email is on its way | **Proposed:** a reset email (today it is never sent) |
+| 1 | Office web app, Surveyor web home or Native surveyor app | Presses "Forgot password" and gives their email | Says an email is on its way | A reset email (P5) |
 | 2 | Email | Opens the link and sets a new password | Signs them in | no |
 
-## Proposed steps for the owner to confirm
+## Proposals the owner accepted (31 December 2026)
 
 | # | Journey | Proposal | Today |
 | --- | --- | --- | --- |

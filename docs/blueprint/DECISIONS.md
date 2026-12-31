@@ -21,6 +21,11 @@ The owner's answers to the as-is findings, in his own words. Each shapes the tar
 - D13 — 2026-12-31 — The web survey wizard goes "With the rebuild": the target has no wizard and it is removed when the surveyor's web home is built. — SURFACES, SCREENS
 - D14 — 2026-12-31 — The app keeps showing the surveyor what will be quoted before they submit: "Yes the surveyor should see that I think." (The list of works; the app shows no prices today.) — SURFACES, SCREENS
 - D15 — 2026-12-31 — "Brief and Surfaces approved." — BRIEF, SURFACES
+- D16 — 2026-12-31 — Proposals P1 to P5 accepted ("Yes", "Agree", "Agree", "Yes", "Yes"): email the customer as soon as a survey is booked; a new person sets their own password from an emailed link; jobs are moved from the job page only and the board no longer drags; the office is told when an unpaid fee runs out; a forgotten password can be reset by email. — JOURNEYS, SCREENS, INTERFACES
+- D17 — 2026-12-31 — "Lose the workload table." — SCREENS
+- D18 — 2026-12-31 — Installer notes: "Notes must go in to the operations as they are important info for the contractors when jobs start. They must be visible by the admin team and able to carry over to the project for installers." — JOURNEYS, SCREENS, DATA
+- D19 — 2026-12-31 — "Day before email for a survey is good." — JOURNEYS, SCREENS, INTERFACES
+- D20 — 2026-12-31 — "Journeys and Screens approved." The screen list is approved as a list; each screen stays DRAFT until its picture is approved. — JOURNEYS, SCREENS
 - D11 — 2026-12-31 — Open read on quotes, payments and photos: "Fix now". Done the same day outside the blueprint, see `survey-system/supabase/migrations/20261231000001_close_anon_read.sql`. — none (as-is fault)
 
 ## Decided before the blueprint

@@ -1,8 +1,8 @@
 # TyneTees_Damp — Screens
 
-**Status:** DRAFT
+**Status:** APPROVED 2026-12-31
 
-The target list of screens, taken from the target journeys in `JOURNEYS.md` (J1 to J13). Every screen here serves a journey step; a screen that exists today and serves none is not on the list. 57 rows, down from 85. No screen has been drawn: pictures come after the look step, and each row stays DRAFT until the owner approves its mock-up. IDs are kept where a screen survives; new screens have new IDs. The as-is list is in git at commit `babef16`.
+The target list of screens, approved as a list by the owner on 31 December 2026 (D20), taken from the target journeys in `JOURNEYS.md` (J1 to J13). Every screen here serves a journey step; a screen that exists today and serves none is not on the list. 58 rows, down from 85. No screen has been drawn: pictures come after the look step, and each row stays DRAFT until the owner approves its mock-up. IDs are kept where a screen survives; new screens have new IDs. The as-is list is in git at commit `babef16`.
 
 ## Office web app
 
@@ -22,7 +22,7 @@ The target list of screens, taken from the target journeys in `JOURNEYS.md` (J1 
 | W15 | Calendar | Office web app | Diary of bookings by surveyor | Open a booking | J11: 1 | Calendar | none yet | DRAFT |
 | O04 | Booking | Office web app | One booking: move it or cancel it | Save the new time | J11: 1, 2 | Dialog | none yet | DRAFT |
 | W12 | Handover pack | Office web app | Downloads the pack for Contractor Foreman | Download all | J7: 3, 4 | Record page | none yet | DRAFT |
-| W14 | Operations | Office web app | Operative assignments, pay, travel, materials to buy with quantities | Print work instruction | J7: 5 | Record page | none yet | DRAFT |
+| W14 | Operations | Office web app | Site notes for the installers, operative assignments, pay, travel, materials to buy with quantities | Print work instruction | J7: 5 | Record page | none yet | DRAFT |
 | O05 | Job search | Office web app | Finds a job by name, postcode or number | Open the job | J4: 1; J10: 1 | Search | none yet | DRAFT |
 | O09 | Notification bell | Office web app | Lists what has happened; opens that job's page | Open the job | J2: 10; J5: 2, 3, 4 | List | none yet | DRAFT |
 
@@ -90,6 +90,7 @@ The target list of screens, taken from the target journeys in `JOURNEYS.md` (J1 
 | E01 | Report and quote email | Email to the customer | Carries the two links and the quote PDF | Read your report | J4: 5; J5: 1 | Email | none yet | DRAFT |
 | E03 | Quote reminder | Email to the customer | Nudges an unanswered quote | View your quotation | J6: 2 | Email | none yet | DRAFT |
 | E04 | Survey booked / booking confirmed | Email to the customer | Says when the survey is and who is coming | None | J1: 3, 5 | Email | none yet | DRAFT |
+| E05 | Survey reminder | Email to the customer | The day before: the time and who is coming | None | J1: 6 | Email | none yet | DRAFT |
 | E06 | Booking changed or cancelled | Email to the customer | Tells the customer the new time, or that it is cancelled | None | J11: 2 | Email | none yet | DRAFT |
 | E07 | On hold | Email to the customer | Says why the job is waiting | None | J10: 2 | Email | none yet | DRAFT |
 | E08 | Quote accepted or declined | Email to the customer | Confirms the answer | None | J5: 4 | Email | none yet | DRAFT |
@@ -99,7 +100,7 @@ The target list of screens, taken from the target journeys in `JOURNEYS.md` (J1 
 
 | ID | Screen | Surface | The one job it does | Main action | Journey steps served | Pattern | Mock-up | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| P01 | Work instruction | Printed work instruction | Scope, materials and pay for the operative. No customer price, no margin | None | J7: 5 | Printed sheet | none yet | DRAFT |
+| P01 | Work instruction | Printed work instruction | Scope, site notes, materials and pay for the operative. No customer price, no margin | None | J7: 5 | Printed sheet | none yet | DRAFT |
 
 ## Screens today that are not in the target
 
@@ -114,13 +115,15 @@ The target list of screens, taken from the target journeys in `JOURNEYS.md` (J1 
 | Web wizard and its five steps | Surveys happen in the app only (D2, D13) |
 | Training index and four guides | D5 |
 | Customer payment page; payment link email | D9 |
+| Workload table | D17 |
+| Installer info page | Its notes move into Operations (D18) |
 | Materials (read-only list) | Showed every cost to every role; the Price book covers it for admin |
 | Change password (forced) | Replaced by Set password from an emailed link, if P2 is accepted |
 
-## For the owner to decide
+## Decided on the three open screens (31 December 2026)
 
-| Screen today | Question |
+| Screen today | Decision |
 | --- | --- |
-| Workload (table of each surveyor's workload) | No journey uses it. Keep it for the admin, or let it go? |
-| Installer info (site notes for the installers) | Nothing reads these notes today, not even the work instruction. Fold the notes into Operations, or let it go? |
-| Booking reminder email (the day before a survey) | It exists and runs daily. Keep it? It is not in a journey above because nobody presses anything |
+| Workload table | Goes: "Lose the workload table" (D17) |
+| Installer info | Its notes move into Operations, visible to the admin team, and carry over to the installers on the work instruction and in the handover pack (D18). The separate page goes |
+| Survey reminder email, the day before | Stays: "Day before email for a survey is good" (D19). Row E05 |
