@@ -651,6 +651,6 @@ How to read "Workbook cell": the script changed that one input in the full-cover
 
 | Stage | Order | Work or group | Label the surveyor sees | Unit | How it is entered | Required | Workbook cell | Read from |
 |---|---|---|---|---|---|---|---|---|
-| Office | 8 | Asbestos Testing | **NEW** Price for this job (the asbestos test, set by the office) | £ | typed by the office | to be decided: starts at the price-book figure, or must be typed | none: a recorded exception to the workbook match on every survey type (D51). Damp F132 and Condensation F78 hold a fixed price today | D51 |
+| Office | 8 | Asbestos Testing | **NEW** Price for this job (the asbestos test, set by the office) | £ | typed by the office | starts empty (D52); whether sending waits for it is not decided | none: a recorded exception to the workbook match on every survey type (D51). Damp F132 and Condensation F78 hold a fixed price today | D51 |
 | Office | 9 | Office-added line | **NEW** A priced line the office adds before the quote is sent (what it is, price) | £ | typed by the office | no | none: outside the workbooks (D45) | D45 |
 <!-- capture-register:end -->

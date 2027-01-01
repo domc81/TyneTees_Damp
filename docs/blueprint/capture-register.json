@@ -5202,7 +5202,7 @@
    "label": "Price for this job (the asbestos test, set by the office)",
    "unit": "£",
    "how": "typed by the office",
-   "required": "to be decided: starts at the price-book figure, or must be typed",
+   "required": "starts empty (D52); whether sending waits for it is not decided",
    "cell": "none: a recorded exception to the workbook match on every survey type (D51). Damp F132 and Condensation F78 hold a fixed price today",
    "source": "D51",
    "order": 8,
