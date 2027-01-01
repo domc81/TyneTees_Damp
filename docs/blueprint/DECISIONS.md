@@ -26,6 +26,7 @@ The owner's answers to the as-is findings, in his own words. Each shapes the tar
 - D18 — 2026-12-31 — Installer notes: "Notes must go in to the operations as they are important info for the contractors when jobs start. They must be visible by the admin team and able to carry over to the project for installers." — JOURNEYS, SCREENS, DATA
 - D19 — 2026-12-31 — "Day before email for a survey is good." — JOURNEYS, SCREENS, INTERFACES
 - D20 — 2026-12-31 — "Journeys and Screens approved." The screen list is approved as a list; each screen stays DRAFT until its picture is approved. — JOURNEYS, SCREENS
+- D27 — 2027-01-01 — Kind of atmosphere picture, after seeing P, G1, G2, G3: "I like a mix of the G1 and G2 and think both styles could earn their place in the correct section or area". G1 is the generated photograph of a brick terrace; G2 is the generated surveyor's line drawing on navy. Where each goes is settled in the directions. Closes D26. — LOOK
 - D26 — 2027-01-01 — Kind of atmosphere picture, photographs or generated: "I will have to see the difference to make a decision here". Open until he has seen both. — LOOK
 - D25 — 2027-01-01 — Pictures in the app: "We can use images to bring the app to life on certain areas that justify but not everywhere. It should not copy the web platform." — LOOK
 - D24 — 2027-01-01 — Property photo on job rows and the job page: "Yes but it means we will have to make the outside photo of the property a mandatory on the survey." The front photo is required before a survey can be submitted. — LOOK, JOURNEYS J2, SCREENS M04a
