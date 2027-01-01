@@ -1,0 +1,399 @@
+/**
+ * Capture register: every input the surveyor app takes, read from the code.
+ *
+ *   cd survey-system && npx tsx scripts/blueprint/capture-register.ts
+ *
+ * Writes docs/blueprint/capture-register.json and the "Capture register"
+ * section of docs/blueprint/DATA.md (between the two markers). Nothing here is
+ * typed by hand except NEW_FROM_DECISIONS, which lists inputs the owner has
+ * decided on that the code does not have yet.
+ *
+ * Three sources:
+ *  1. The work catalogue (src/lib/survey-core/catalogue): works, their figures, findings.
+ *  2. The app's own screens (mobile/): every control with a label, in source order.
+ *  3. The costing itself: each catalogue input is changed in the full-coverage
+ *     parity jobs and the priced lines that move are looked up in the workbook
+ *     cell maps (parity/oracle/cellmaps). That is the "workbook cell" column.
+ *
+ * Read-only against the database. Changes no survey, price or template.
+ */
+import * as fs from 'fs'
+import * as path from 'path'
+import ts from 'typescript'
+import { createClient } from '@supabase/supabase-js'
+import { setSupabaseOverride } from '../../src/lib/supabase-client'
+import { loadPricingConfig } from '../../src/lib/pricing-data'
+import { CATALOGUE, FINDINGS, type WorkField, type WorkItem } from '../../src/lib/survey-core/catalogue'
+import { buildRooms, buildWizardData, costSurvey, loadSectionMeta, type Scenario } from '../parity/run-engine'
+
+const REPO = path.resolve(__dirname, '../../..')
+const PARITY = path.join(REPO, 'parity')
+const MOBILE = path.join(REPO, 'mobile')
+const OUT_JSON = path.join(REPO, 'docs/blueprint/capture-register.json')
+const DATA_MD = path.join(REPO, 'docs/blueprint/DATA.md')
+const CREDS_FILE = '/home/dominic/.credentials/.ttdp-supabase-credentials'
+const START = '<!-- capture-register:start -->'
+const END = '<!-- capture-register:end -->'
+
+export interface Row {
+  stage: string
+  screen: string
+  order: number
+  group: string
+  label: string
+  unit: string
+  how: string
+  required: string
+  cell: string
+  source: string
+  isNew: boolean
+}
+
+// ---------------------------------------------------------------------------
+// Inputs the owner has decided on that are not in the code yet. The only
+// hand-written rows; each names its decision in docs/blueprint/DECISIONS.md.
+// ---------------------------------------------------------------------------
+const NEW_FROM_DECISIONS: Omit<Row, 'order' | 'isNew'>[] = [
+  { stage: 'Room', screen: 'M05a Room plan', group: 'Room shape', label: 'Room shape: rectangle, L-shape, with alcoves, with a bay', unit: '', how: 'chosen', required: 'no', cell: 'none: picture only (D39)', source: 'D38, D40' },
+  { stage: 'Room', screen: 'M05a Room plan', group: 'Room shape', label: 'Which wall the bay or alcove is on', unit: '', how: 'chosen', required: 'no', cell: 'none: picture only (D39)', source: 'D40' },
+  { stage: 'Room', screen: 'M05a Room plan', group: 'Plan features', label: 'Door, placed on a wall', unit: '', how: 'placed on the plan', required: 'no', cell: 'none: reference only (D38)', source: 'D37, D38' },
+  { stage: 'Room', screen: 'M05a Room plan', group: 'Plan features', label: 'Window, placed on a wall', unit: '', how: 'placed on the plan', required: 'no', cell: 'none: reference only (D38)', source: 'D37, D38' },
+  { stage: 'Room', screen: 'M05a Room plan', group: 'Plan features', label: 'Fireplace, placed on a wall', unit: '', how: 'placed on the plan', required: 'no', cell: 'none: reference only (D38)', source: 'D37, D38' },
+  { stage: '4 Whole property', screen: 'M04d Whole property', group: 'Floor protection boards', label: 'Where the boards go (for the installers)', unit: '', how: 'typed, free text', required: 'no', cell: 'none: never priced (D45)', source: 'D45' },
+  { stage: 'Office', screen: 'W09 Costing', group: 'Office-added line', label: 'A priced line the office adds before the quote is sent (what it is, price)', unit: '£', how: 'typed by the office', required: 'no', cell: 'none: outside the workbooks (D45)', source: 'D45' },
+]
+
+// ---------------------------------------------------------------------------
+// 2. The app's screens
+// ---------------------------------------------------------------------------
+const SCREEN_FILES: { file: string; stage: string; screen: string }[] = [
+  { file: 'components/stages/Property.tsx', stage: '1 Property', screen: 'M04a Property' },
+  { file: 'components/stages/Outside.tsx', stage: '2 Outside', screen: 'M04b Outside' },
+  { file: 'components/stages/Rooms.tsx', stage: '3 Rooms', screen: 'M04c Rooms' },
+  { file: 'components/room/Dimensions.tsx', stage: 'Room', screen: 'M05 Room: sizes' },
+  { file: 'components/room/Issues.tsx', stage: 'Room', screen: 'M05 Room: issues' },
+  { file: 'components/room/RoomSheets.tsx', stage: 'Room', screen: 'M05 Room: sheets' },
+  { file: 'components/room/WallSheet.tsx', stage: 'Room', screen: 'M05 Room: one wall' },
+  { file: 'components/stages/Whole.tsx', stage: '4 Whole property', screen: 'M04d Whole property: travel' },
+  { file: 'app/survey/[id]/photo/[photoId].tsx', stage: 'Photo', screen: 'M07 Photo' },
+]
+
+const CONTROLS: Record<string, string> = {
+  NumberField: 'typed, number',
+  TextField: 'typed, text',
+  NotesField: 'typed or spoken',
+  ChipGroup: 'chosen',
+  Segmented: 'chosen',
+  TrafficLight: 'chosen',
+  DefectTile: 'chosen',
+  IssueTile: 'chosen',
+  Chip: 'chosen',
+  SwitchCard: 'switch',
+  Stepper: 'typed, count',
+  StepCapsule: 'typed, count',
+  DayPicker: 'chosen, date',
+  PhotoStrip: 'photo',
+  MeterCamera: 'read by camera, then confirmed',
+  Elevation: 'tapped on the wall drawing',
+  NumberPad: 'typed, number',
+}
+const WRAPPERS = new Set(['Field', 'Question', 'Section', 'Card', 'Sheet'])
+
+function attr(el: ts.JsxOpeningLikeElement, name: string): string | undefined {
+  for (const a of el.attributes.properties) {
+    if (!ts.isJsxAttribute(a) || a.name.getText() !== name || !a.initializer) continue
+    if (ts.isStringLiteral(a.initializer)) return a.initializer.text
+    if (ts.isJsxExpression(a.initializer) && a.initializer.expression) {
+      const e = a.initializer.expression
+      if (ts.isStringLiteral(e) || ts.isNoSubstitutionTemplateLiteral(e)) return e.text
+      return `{${e.getText().replace(/\s+/g, ' ').slice(0, 60)}}`
+    }
+  }
+  return undefined
+}
+
+function screenRows(): Row[] {
+  const rows: Row[] = []
+  for (const { file, stage, screen } of SCREEN_FILES) {
+    const full = path.join(MOBILE, file)
+    if (!fs.existsSync(full)) {
+      rows.push({ stage, screen, order: 0, group: '', label: `SOURCE FILE MISSING: mobile/${file}`, unit: '', how: '', required: '', cell: '', source: `mobile/${file}`, isNew: false })
+      continue
+    }
+    const sf = ts.createSourceFile(full, fs.readFileSync(full, 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
+    let order = 0
+    const visit = (node: ts.Node, group: string) => {
+      let here = group
+      const open = ts.isJsxElement(node) ? node.openingElement : ts.isJsxSelfClosingElement(node) ? node : undefined
+      if (open) {
+        const tag = open.tagName.getText()
+        const label = attr(open, 'label') ?? attr(open, 'title')
+        if (WRAPPERS.has(tag) && label) here = label
+        if (tag === 'Heading' && ts.isJsxElement(node)) {
+          const text = node.children.map((c) => c.getText()).join('').trim()
+          if (text) heading = text
+        }
+        if (CONTROLS[tag]) {
+          const spoken = attr(open, 'accessibilityLabel')
+          let name = label || spoken || ''
+          // A control with no label of its own takes the line of text just above it
+          if (!name && node.parent && ts.isJsxElement(node.parent)) {
+            const before = node.parent.children.slice(0, node.parent.children.indexOf(node as any))
+            for (const sib of before.reverse()) {
+              if (ts.isJsxElement(sib) && sib.openingElement.tagName.getText() === 'Text') {
+                name = sib.children.map((c) => c.getText()).join('').trim()
+                break
+              }
+            }
+          }
+          if (!name || name.startsWith('{')) name = name ? `(one per item in a list: ${name.slice(1, -1)})` : here || heading
+          const line = sf.getLineAndCharacterOfPosition(open.getStart()).line + 1
+          rows.push({
+            stage,
+            screen,
+            order: ++order,
+            group: here && here !== name ? here : heading,
+            label: name || `(no label in the code: ${tag})`,
+            unit: attr(open, 'unit') ?? '',
+            how: CONTROLS[tag],
+            required: '',
+            cell: 'none: not a priced figure',
+            source: `mobile/${file}:${line}`,
+            isNew: false,
+          })
+        }
+      }
+      // A list of field definitions written as data, e.g. room sizes
+      if (ts.isObjectLiteralExpression(node)) {
+        const get = (k: string) => {
+          const p = node.properties.find((x) => ts.isPropertyAssignment(x) && x.name.getText() === k) as ts.PropertyAssignment | undefined
+          return p && ts.isStringLiteral(p.initializer) ? p.initializer.text : undefined
+        }
+        if (get('key') && get('label')) {
+          const line = sf.getLineAndCharacterOfPosition(node.getStart()).line + 1
+          rows.push({ stage, screen, order: ++order, group: '', label: get('label')!, unit: get('unit') ?? 'm', how: 'typed, number', required: '', cell: 'feeds worked-out figures (areas and lengths)', source: `mobile/${file}:${line}`, isNew: false })
+        }
+      }
+      ts.forEachChild(node, (c) => visit(c, here))
+    }
+    let heading = ''
+    visit(sf, '')
+  }
+  return rows
+}
+
+// ---------------------------------------------------------------------------
+// 3. Workbook cells, by changing each input and seeing which priced lines move
+// ---------------------------------------------------------------------------
+const WORKBOOK_NAME: Record<string, string> = { damp_v48: 'Damp', condensation_v37: 'Condensation', timber_v33: 'Timber', woodworm_v26: 'Woodworm' }
+
+function readCreds() {
+  const raw = fs.readFileSync(CREDS_FILE, 'utf8')
+  const get = (key: string) => raw.match(new RegExp(`^(?:export\\s+)?${key}=["']?([^"'\\n]+)["']?$`, 'm'))?.[1].trim()
+  const url = get('TTDP_SUPABASE_URL')
+  const serviceKey = get('TTDP_SUPABASE_SERVICE_ROLE_KEY')
+  if (!url || !serviceKey) throw new Error('TTDP Supabase credentials not found')
+  return { url, serviceKey }
+}
+
+const templateKey: Record<string, string> = {}
+for (const t of JSON.parse(fs.readFileSync(path.join(PARITY, 'fixtures', 'costing_line_templates.json'), 'utf8'))) templateKey[t.id] = t.line_key
+
+type Lines = Record<string, string>
+async function priced(s: Scenario, config: any, meta: any): Promise<{ lines: Lines; travel: string }> {
+  const { results, summary } = await costSurvey(buildWizardData(s), buildRooms(s), config, meta)
+  const acc: Record<string, number[]> = {}
+  for (const result of Object.values(results) as any[]) {
+    for (const line of result.lines) {
+      const key = templateKey[line.templateId] ?? line.templateId
+      const a = (acc[key] ??= [0, 0, 0])
+      a[0] += line.input.inputQuantity
+      a[1] += line.result.materialTotal
+      a[2] += line.result.labourHours
+    }
+  }
+  const lines: Lines = {}
+  for (const [k, a] of Object.entries(acc)) lines[k] = a.map((n) => n.toFixed(4)).join('|')
+  return { lines, travel: JSON.stringify(summary.travel) }
+}
+
+function containers(s: Scenario, iface: string): Record<string, any>[] {
+  const aw: any = (s.wizard.additional_works ??= {})
+  if (iface === 'additional') return [aw]
+  if (iface === 'piv') return aw.condensation_piv ? [aw.condensation_piv] : []
+  return s.wizard.rooms.map((r: any) => r[iface]).filter(Boolean)
+}
+
+function bump(value: any, options: string[]): any {
+  if (typeof value === 'number') return value === 0 ? 3 : value * 2 + 1
+  if (typeof value === 'boolean') return !value
+  if (typeof value === 'string') return options.find((o) => o !== value) ?? value
+  if (Array.isArray(value)) {
+    return value.map((v) => (typeof v === 'number' ? v * 2 + 1 : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, typeof x === 'number' ? x * 2 + 1 : x])) : v))
+  }
+  return value
+}
+
+async function cellsFor(bindings: { iface: string; field: string; options: string[] }[]) {
+  const { url, serviceKey } = readCreds()
+  const client = createClient(url, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } })
+  setSupabaseOverride(client as any)
+  const config = await loadPricingConfig()
+  const meta = await loadSectionMeta(client)
+  const out: Record<string, Set<string>> = {}
+  const seen: Record<string, boolean> = {}
+  const files = fs.readdirSync(path.join(PARITY, 'scenarios')).filter((f) => f.startsWith('full-coverage') && f.endsWith('.json')).sort()
+  for (const file of files) {
+    const text = fs.readFileSync(path.join(PARITY, 'scenarios', file), 'utf8')
+    const base: Scenario = JSON.parse(text)
+    const map = JSON.parse(fs.readFileSync(path.join(PARITY, 'oracle', 'cellmaps', `${base.workbook}.json`), 'utf8'))
+    const rowOf: Record<string, number[]> = {}
+    for (const l of Object.values(map.lines) as any[]) for (const k of l.line_keys ?? []) (rowOf[k] ??= []).push(l.row)
+    const book = WORKBOOK_NAME[base.workbook] ?? base.workbook
+    const before = await priced(base, config, meta)
+    for (const b of bindings) {
+      const id = `${b.iface}.${b.field}`
+      const trial: Scenario = JSON.parse(text)
+      const homes = containers(trial, b.iface).filter((c) => b.field in c)
+      if (!homes.length) continue
+      seen[id] = true
+      for (const c of homes) c[b.field] = bump(c[b.field], b.options)
+      let after
+      try {
+        after = await priced(trial, config, meta)
+      } catch {
+        continue
+      }
+      const set = (out[id] ??= new Set())
+      for (const k of new Set([...Object.keys(before.lines), ...Object.keys(after.lines)])) {
+        if (before.lines[k] === after.lines[k]) continue
+        const rows = rowOf[k]
+        if (rows) for (const r of rows) set.add(`${book} F${r}`)
+        else set.add(`${book} line ${k} (no cell in the map)`)
+      }
+      if (before.travel !== after.travel && (b.field === 'distance_from_office' || b.field === 'num_men_travelling')) {
+        const t = Object.fromEntries(map.travel_inputs ?? [])
+        const cell = map.travel_inputs?.[b.field === 'distance_from_office' ? 'distance_one_way_miles' : 'men_travelling'] ?? t[b.field]
+        if (cell) set.add(`${book} ${cell}`)
+      }
+    }
+    console.log(`cells: ${file} done`)
+  }
+  const text: Record<string, string> = {}
+  for (const b of bindings) {
+    const id = `${b.iface}.${b.field}`
+    const set = out[id]
+    text[id] = !seen[id]
+      ? 'NOT TESTED: not set in any full-coverage job'
+      : set && set.size
+        ? tidy([...set])
+        : 'no priced line moved (description only, or a gate for other figures)'
+  }
+  return text
+}
+
+/** "Damp F21, Damp F22, Timber F30" -> "Damp F21, F22; Timber F30" */
+function tidy(cells: string[]): string {
+  const by: Record<string, string[]> = {}
+  for (const c of cells) {
+    const [book, ...rest] = c.split(' ')
+    ;(by[book] ??= []).push(rest.join(' '))
+  }
+  const num = (s: string) => Number(s.replace(/\D/g, '')) || 0
+  return Object.entries(by)
+    .map(([book, list]) => `${book} ${list.sort((a, b) => num(a) - num(b)).join(', ')}`)
+    .join('; ')
+}
+
+// ---------------------------------------------------------------------------
+// 1. The catalogue
+// ---------------------------------------------------------------------------
+const ISSUE_NAME: Record<string, string> = { damp: 'Damp', condensation: 'Condensation', timber_decay: 'Timber decay', woodworm: 'Woodworm', property: 'Whole property' }
+
+function howOf(f: WorkField): string {
+  if (f.derive?.kind === 'calculated') return `worked out (${f.derive.note})`
+  if (f.derive?.kind === 'suggested') return `suggested, surveyor confirms (${f.derive.note})`
+  if (f.kind === 'choice') return `chosen: ${(f.options ?? []).map((o) => o.label).join(' / ')}`
+  if (f.kind === 'boolean') return 'chosen: Yes / No'
+  if (f.kind === 'lengths') return 'typed, one or more lengths'
+  if (f.kind === 'joists') return 'typed, rows of size, number and length'
+  if (f.kind === 'ducting') return 'typed, rows of part and number'
+  if (f.kind === 'count') return 'typed, count'
+  return 'typed, number'
+}
+
+const requiredOf = (f: WorkField, item: WorkItem) => {
+  const parts = [f.required ? 'yes' : item.requireAnyField?.includes(f.field) ? 'one of this work\'s figures' : 'no']
+  if (f.showWhen) parts.push(`shown when ${f.showWhen.field} ${f.showWhen.not ? 'is not' : 'is'} ${[f.showWhen.equals].flat().join(' or ')}`)
+  return parts.join('; ')
+}
+
+async function main() {
+  const bindings: { iface: string; field: string; options: string[] }[] = []
+  for (const item of CATALOGUE) {
+    if (item.onField) bindings.push({ iface: item.iface, field: item.onField, options: [] })
+    for (const f of item.fields) bindings.push({ iface: f.iface ?? item.iface, field: f.field, options: (f.options ?? []).map((o) => o.value) })
+  }
+  for (const [issue, fields] of Object.entries(FINDINGS)) for (const f of fields) bindings.push({ iface: issue, field: f.field, options: (f.options ?? []).map((o) => o.value) })
+  const cells = await cellsFor(bindings)
+
+  const rows: Row[] = screenRows()
+  for (const issue of ['damp', 'condensation', 'timber_decay', 'woodworm'] as const) {
+    let order = 0
+    for (const f of FINDINGS[issue]) {
+      rows.push({
+        stage: 'Room', screen: `M05 Room: ${ISSUE_NAME[issue]} findings`, order: ++order, group: 'Findings', label: f.label, unit: f.unit ?? '',
+        how: f.kind === 'number' ? 'typed, number' : `chosen${f.kind === 'multi' ? ' (several)' : ''}: ${(f.options ?? []).map((o) => o.label).join(' / ') || 'Yes / No'}`,
+        required: [f.required ? 'yes' : 'no', f.showWhen ? `shown when ${f.showWhen.field} ${f.showWhen.not ? 'is not' : 'is'} ${[f.showWhen.equals].flat().join(' or ')}` : ''].filter(Boolean).join('; '),
+        cell: cells[`${issue}.${f.field}`], source: `catalogue finding ${issue}.${f.field}`, isNew: false,
+      })
+    }
+  }
+  for (const issue of ['damp', 'condensation', 'timber_decay', 'woodworm', 'property'] as const) {
+    let order = 0
+    const property = issue === 'property'
+    const stage = property ? '4 Whole property' : 'Room'
+    const screen = property ? 'M04d Whole property' : `M06 Works: ${ISSUE_NAME[issue]}`
+    for (const item of CATALOGUE.filter((i) => i.issue === issue)) {
+      const only = item.pricedForIssues ? `; offered on ${item.pricedForIssues.map((i) => ISSUE_NAME[i]).join(', ')} jobs` : ''
+      rows.push({
+        stage, screen, order: ++order, group: item.label, label: `${item.label} (the switch)`, unit: '',
+        how: item.companionOf ? 'no switch: on with the work it goes with' : 'switch',
+        required: `no${only}`,
+        cell: item.onField ? cells[`${item.iface}.${item.onField}`] : 'priced from the figures below', source: `catalogue ${item.id}`, isNew: false,
+      })
+      if (item.scope === 'walls' && !item.companionOf) {
+        rows.push({ stage, screen, order: ++order, group: item.label, label: 'Which walls?', unit: '', how: 'chosen from the room\'s walls', required: 'yes', cell: 'feeds the worked-out figures below', source: `catalogue ${item.id} (scope walls)`, isNew: false })
+      }
+      for (const f of item.fields) {
+        rows.push({
+          stage, screen, order: ++order, group: item.label, label: f.label, unit: f.unit ?? '', how: howOf(f), required: requiredOf(f, item),
+          cell: cells[`${f.iface ?? item.iface}.${f.field}`], source: `catalogue ${item.id}.${f.field}`, isNew: false,
+        })
+      }
+    }
+  }
+  NEW_FROM_DECISIONS.forEach((r, i) => rows.push({ ...r, order: i + 1, isNew: true }))
+
+  fs.writeFileSync(OUT_JSON, JSON.stringify({ generated: new Date().toISOString().slice(0, 10), rows }, null, 1))
+
+  const esc = (s: string) => String(s ?? '').replace(/\|/g, '\\|')
+  const screens = [...new Set(rows.map((r) => r.screen))]
+  let md = `${START}\n## Capture register\n\nGenerated by \`survey-system/scripts/blueprint/capture-register.ts\` on ${new Date().toISOString().slice(0, 10)}. Do not edit by hand: run the script. ${rows.length} rows, ${rows.filter((r) => r.isNew).length} marked NEW.\n\n`
+  md += `How to read "Workbook cell": the script changed that one input in the full-coverage test jobs and lists the quantity cells (column F of the COSTING sheet) of every priced line that moved. "NOT TESTED" means no full-coverage job sets that input, so the script could not prove a cell.\n`
+  for (const screen of screens) {
+    const list = rows.filter((r) => r.screen === screen)
+    md += `\n### ${screen}\n\n| Stage | Order | Work or group | Label the surveyor sees | Unit | How it is entered | Required | Workbook cell | Read from |\n|---|---|---|---|---|---|---|---|---|\n`
+    for (const r of list) md += `| ${esc(r.stage)} | ${r.order} | ${esc(r.group)} | ${r.isNew ? '**NEW** ' : ''}${esc(r.label)} | ${esc(r.unit)} | ${esc(r.how)} | ${esc(r.required)} | ${esc(r.cell)} | ${esc(r.source)} |\n`
+  }
+  md += `${END}\n`
+  const data = fs.readFileSync(DATA_MD, 'utf8')
+  const next = data.includes(START) ? data.slice(0, data.indexOf(START)) + md + data.slice(data.indexOf(END) + END.length + 1) : `${data.trimEnd()}\n\n${md}`
+  fs.writeFileSync(DATA_MD, next)
+  console.log(`rows ${rows.length}; new ${rows.filter((r) => r.isNew).length}; not tested ${rows.filter((r) => r.cell?.startsWith('NOT TESTED')).length}`)
+}
+
+main().catch((e) => {
+  console.error(e)
+  process.exit(1)
+})
