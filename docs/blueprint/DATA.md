@@ -654,3 +654,24 @@ How to read "Workbook cell": the script changed that one input in the full-cover
 | Office | 8 | Asbestos Testing | **NEW** Price for this job (the asbestos test, set by the office) | £ | typed by the office | yes, where a test was asked for: starts empty (D52) and Review and send says "The asbestos test has no price yet" until it is typed (D53) | none: a recorded exception to the workbook match on every survey type (D51). Damp F132 and Condensation F78 hold a fixed price today | D51 |
 | Office | 9 | Office-added line | **NEW** A priced line the office adds before the quote is sent (what it is, price) | £ | typed by the office | no | none: outside the workbooks (D45) | D45 |
 <!-- capture-register:end -->
+
+## Tables the code scan found that nothing uses (2 January 2027)
+
+Found by the scripted read (`inventory.json`, blueprint standard v1.7) and checked read-only on 2 January 2027: each of these twelve tables was created by the first migration (`survey-system/supabase/migrations/00000000000000_initial_schema.sql`), holds 0 rows, and is read or written by no file in the web platform or the app. Surveys keep this information in `surveys.survey_data` and `survey_rooms.room_data` instead. They are a finding for the backlog (unused tables to remove), not records of the product.
+
+| Table | Rows | Used by |
+| --- | --- | --- |
+| `survey_costing_lines` | 0 | nothing |
+| `survey_damp_report` | 0 | nothing |
+| `survey_damp_wall_readings` | 0 | nothing |
+| `survey_condensation_report` | 0 | nothing |
+| `survey_condensation_rooms` | 0 | nothing |
+| `survey_timber_report` | 0 | nothing |
+| `survey_timber_rooms` | 0 | nothing |
+| `survey_woodworm_report` | 0 | nothing |
+| `survey_images` | 0 | nothing |
+| `survey_customer_summary` | 0 | nothing |
+| `survey_overheads` | 0 | nothing |
+| `survey_caf1` | 0 | nothing |
+
+Two more items in the scan are not tables of the product: `invites`, defined in `survey-system/supabase/setup-authentication.sql`, does not exist in the database; and an item the scan names `CREATE` is its misreading of `survey-system/supabase/migrations/20260227000001_survey_installer_info.sql`, which creates `survey_installer_info` (Installer notes, above).

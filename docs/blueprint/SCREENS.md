@@ -133,3 +133,40 @@ The list of screens: 58 approved by the owner on 31 December 2026 (D20) and five
 | Workload table | Goes: "Lose the workload table" (D17) |
 | Installer info | Its notes move into Operations, visible to the admin team, and carry over to the installers on the work instruction and in the handover pack (D18). The separate page goes |
 | Survey reminder email, the day before | Stays: "Day before email for a survey is good" (D19). Row E05 |
+
+## Screens the code scan found that no row above names by file (2 January 2027)
+
+Blueprint standard v1.7 runs a script over the code (`inventory.json`) and fails if anything it finds is named nowhere in the blueprint. These thirty files are screens today; each is matched to its target row, or marked as going, with the decision. Nothing here is a new decision.
+
+| File today | Address today | Target row | Stays or goes |
+| --- | --- | --- | --- |
+| `mobile/app/index.tsx` | / (app) | M01 Today | stays |
+| `mobile/app/account.tsx` | /account (app) | M09 Account | stays |
+| `mobile/app/lock.tsx` | /lock (app) | M11 Lock | stays |
+| `mobile/app/sign-in.tsx` | /sign-in (app) | M10 Sign in | stays |
+| `mobile/app/survey/[id]/[stage].tsx` | /survey/[id]/[stage] (app) | M04a Property, M04b Outside, M04c Rooms, M04d Whole property, M04e Check and submit: one file draws all five stages | stays |
+| `mobile/app/survey/[id]/sent.tsx` | /survey/[id]/sent (app) | M08 Sent | stays |
+| `mobile/app/survey/[id]/works/[roomId].tsx` | /survey/[id]/works/[roomId] (app) | M06 Works | stays |
+| `survey-system/src/app/page.tsx` | / | W01 Today | stays |
+| `survey-system/src/app/overview/page.tsx` | /overview | none | goes: Today is the office home (D8) |
+| `survey-system/src/app/admin/availability/page.tsx` | /admin/availability | W23 Availability | stays |
+| `survey-system/src/app/admin/costing/page.tsx` | /admin/costing | W18 Price book | goes into the Price book (D8) |
+| `survey-system/src/app/admin/materials/page.tsx` | /admin/materials | W18 Price book | goes into the Price book (D8) |
+| `survey-system/src/app/admin/rates/page.tsx` | /admin/rates | W18 Price book | goes into the Price book (D8) |
+| `survey-system/src/app/admin/workload/page.tsx` | /admin/workload | none | goes (D17) |
+| `survey-system/src/app/materials/page.tsx` | /materials | none | goes: it showed every cost to every role; the Price book covers it for admin |
+| `survey-system/src/app/login/page.tsx` | /login | W34 Sign in | stays |
+| `survey-system/src/app/forgot-password/page.tsx` | /forgot-password | W35 Forgot password | stays |
+| `survey-system/src/app/update-password/page.tsx` | /update-password | W36 Set password | stays |
+| `survey-system/src/app/change-password/page.tsx` | /change-password | W36 Set password | goes: replaced by Set password from an emailed link |
+| `survey-system/src/app/survey/[projectId]/installer-info/page.tsx` | /survey/[projectId]/installer-info | W14 Operations | goes: its notes move into Operations (D18) |
+| `survey-system/src/app/survey/[projectId]/operations/page.tsx` | /survey/[projectId]/operations | W14 Operations | stays |
+| `survey-system/src/app/survey/[projectId]/quotation/[quotationId]/page.tsx` | /survey/[projectId]/quotation/[quotationId] | W05 Review and send; O16 Send again | goes: the quote is reviewed and sent from Review and send (D8) |
+| `survey-system/src/app/survey/[projectId]/report/page.tsx` | /survey/[projectId]/report | W11 Report editor | stays, redrawn (D51) |
+| `survey-system/src/app/survey/[projectId]/wizard/page.tsx` | /survey/[projectId]/wizard | none | goes with the rebuild (D2, D13) |
+| `survey-system/src/app/surveys/[surveyId]/page.tsx` | /surveys/[surveyId] | W04 Job page for the office; H02 Survey (read-only) for the surveyor | goes: the job page and search cover the survey hub (D8) |
+| `survey-system/src/app/training/page.tsx` | /training | none | goes (D5) |
+| `survey-system/src/app/training/getting-started/page.tsx` | /training/getting-started | none | goes (D5) |
+| `survey-system/src/app/training/office-staff/page.tsx` | /training/office-staff | none | goes (D5) |
+| `survey-system/src/app/training/surveyor/page.tsx` | /training/surveyor | none | goes (D5) |
+| `survey-system/src/app/training/admin/page.tsx` | /training/admin | none | goes (D5) |

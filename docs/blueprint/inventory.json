@@ -1,0 +1,3639 @@
+{
+ "generated": "2027-01-01 22:36 UTC by blueprint-scan.py",
+ "commit": "faf377f",
+ "packages": {
+  "mobile": [
+   "expo"
+  ],
+  "survey-system": [
+   "next"
+  ]
+ },
+ "not_read": [
+  "Schedules held outside the repository (host crontab, the deploy platform's scheduled tasks).",
+  "The live database: tables, row counts, access rules and anything changed by hand.",
+  "Outside services' own settings (message templates, webhooks, dashboards).",
+  "Environment values: names are listed, values are never read.",
+  "Anything a recognised pattern does not match: a stack this scanner does not know needs a project scanner (--merge)."
+ ],
+ "summary": {
+  "door": 119,
+  "env": 14,
+  "input-site": 52,
+  "job": 3,
+  "record": 50,
+  "repeat": 10,
+  "route": 52,
+  "screen": 51,
+  "send": 6,
+  "service": 9,
+  "token": 66,
+  "raw_design_values": 779,
+  "files_with_raw_design_values": 54
+ },
+ "raw_values_top": [
+  {
+   "path": "survey-system/src/lib/email-templates.ts",
+   "count": 143
+  },
+  {
+   "path": "survey-system/src/app/q/[token]/client.tsx",
+   "count": 96
+  },
+  {
+   "path": "survey-system/src/app/q/[token]/page.tsx",
+   "count": 85
+  },
+  {
+   "path": "survey-system/src/components/review/QuotationPaper.tsx",
+   "count": 39
+  },
+  {
+   "path": "survey-system/src/app/calendar/page.tsx",
+   "count": 31
+  },
+  {
+   "path": "survey-system/src/components/report/CondensationCausesSection.tsx",
+   "count": 28
+  },
+  {
+   "path": "survey-system/src/components/report/ScopeOfWorksSection.tsx",
+   "count": 24
+  },
+  {
+   "path": "survey-system/src/lib/quotation-pdf-renderer.tsx",
+   "count": 24
+  },
+  {
+   "path": "survey-system/src/components/report/RoomFindingsSection.tsx",
+   "count": 23
+  },
+  {
+   "path": "survey-system/src/components/EnquiryDrawer.tsx",
+   "count": 22
+  },
+  {
+   "path": "survey-system/src/components/report/CoverSection.tsx",
+   "count": 19
+  },
+  {
+   "path": "survey-system/src/components/report/WoodwormTreatmentSection.tsx",
+   "count": 19
+  },
+  {
+   "path": "survey-system/src/app/enquiries/page.tsx",
+   "count": 17
+  },
+  {
+   "path": "survey-system/src/app/report/[reportId]/page.tsx",
+   "count": 17
+  },
+  {
+   "path": "survey-system/src/components/report/TreatmentMethodologySection.tsx",
+   "count": 16
+  },
+  {
+   "path": "survey-system/src/components/report/ReportFooter.tsx",
+   "count": 15
+  },
+  {
+   "path": "survey-system/src/components/report/ReportGuideSection.tsx",
+   "count": 15
+  },
+  {
+   "path": "survey-system/supabase/functions/send-quotation/index.ts",
+   "count": 12
+  },
+  {
+   "path": "survey-system/src/components/PublicErrorFallback.tsx",
+   "count": 11
+  },
+  {
+   "path": "survey-system/src/components/report/PropertySection.tsx",
+   "count": 10
+  },
+  {
+   "path": "survey-system/src/lib/survey-core/plan.ts",
+   "count": 10
+  },
+  {
+   "path": "survey-system/src/components/report/SurveyorProfileSection.tsx",
+   "count": 8
+  },
+  {
+   "path": "survey-system/src/components/report/SurveyContextSection.tsx",
+   "count": 7
+  },
+  {
+   "path": "survey-system/src/components/dashboard/DashboardHome.tsx",
+   "count": 6
+  },
+  {
+   "path": "survey-system/src/components/report/ExecutiveSummarySection.tsx",
+   "count": 6
+  }
+ ],
+ "files": {
+  "tracked": 963,
+  "read": 635,
+  "unclassified_by_dir": {
+   "survey-system/src/lib": 97,
+   "survey-system/src/components": 91,
+   "survey-system/supabase/migrations": 46,
+   "mobile/components/ui": 38,
+   "mobile/__tests__": 26,
+   "mobile/lib": 21,
+   "survey-system/src/app": 21,
+   "mobile/components/capture": 13,
+   "mobile/components/room": 10,
+   "survey-system/scripts/office": 10,
+   "mobile/components/survey": 9,
+   "survey-system/scripts/core": 9,
+   "mobile/components/check": 8,
+   "mobile/components/talk": 8,
+   "survey-system/scripts/mobile": 7,
+   "mobile": 6,
+   "mobile/components/stages": 6,
+   "mobile/theme": 6,
+   "mobile/__tests__/helpers": 5,
+   "survey-system/src/types": 5,
+   "mobile/components/works": 4,
+   "survey-system": 4,
+   "mobile/components": 3,
+   "mobile/components/meter": 3,
+   "survey-system/src/context": 3,
+   "survey-system/src/hooks": 3,
+   "parity/audit": 2,
+   "parity/oracle": 2,
+   "mobile/app": 1,
+   "parity": 1,
+   "parity/scenarios": 1,
+   "supabase/migrations": 1,
+   "survey-system/scripts/blueprint": 1,
+   "survey-system/scripts/parity": 1,
+   "survey-system/scripts/smoke": 1,
+   "survey-system/src": 1,
+   "survey-system/supabase/functions": 1,
+   "survey-system/supabase": 1,
+   "workbook_extraction": 1
+  }
+ },
+ "items": [
+  {
+   "kind": "screen",
+   "id": "/account",
+   "where": "mobile",
+   "path": "mobile/app/account.tsx",
+   "line": 1,
+   "detail": "Expo Router screen"
+  },
+  {
+   "kind": "screen",
+   "id": "/",
+   "where": "mobile",
+   "path": "mobile/app/index.tsx",
+   "line": 1,
+   "detail": "Expo Router screen"
+  },
+  {
+   "kind": "door",
+   "id": "mobile/app/index.tsx \u2192 /survey/[id]",
+   "where": "mobile",
+   "path": "mobile/app/index.tsx",
+   "line": 0,
+   "detail": "/survey/[id]"
+  },
+  {
+   "kind": "door",
+   "id": "mobile/app/index.tsx \u2192 /surveys",
+   "where": "mobile",
+   "path": "mobile/app/index.tsx",
+   "line": 0,
+   "detail": "/surveys"
+  },
+  {
+   "kind": "screen",
+   "id": "/lock",
+   "where": "mobile",
+   "path": "mobile/app/lock.tsx",
+   "line": 1,
+   "detail": "Expo Router screen"
+  },
+  {
+   "kind": "screen",
+   "id": "/sign-in",
+   "where": "mobile",
+   "path": "mobile/app/sign-in.tsx",
+   "line": 1,
+   "detail": "Expo Router screen"
+  },
+  {
+   "kind": "door",
+   "id": "mobile/app/sign-in.tsx \u2192 /",
+   "where": "mobile",
+   "path": "mobile/app/sign-in.tsx",
+   "line": 0,
+   "detail": "/"
+  },
+  {
+   "kind": "input-site",
+   "id": "mobile/app/sign-in.tsx",
+   "where": "mobile",
+   "path": "mobile/app/sign-in.tsx",
+   "line": 0,
+   "detail": "3 input controls"
+  },
+  {
+   "kind": "screen",
+   "id": "/survey/[id]/[stage]",
+   "where": "mobile",
+   "path": "mobile/app/survey/[id]/[stage].tsx",
+   "line": 1,
+   "detail": "Expo Router screen"
+  },
+  {
+   "kind": "door",
+   "id": "mobile/app/survey/[id]/[stage].tsx \u2192 /survey/[id]",
+   "where": "mobile",
+   "path": "mobile/app/survey/[id]/[stage].tsx",
+   "line": 0,
+   "detail": "/survey/[id]"
+  },
+  {
+   "kind": "door",
+   "id": "mobile/app/survey/[id]/[stage].tsx \u2192 /survey/[id]/sent",
+   "where": "mobile",
+   "path": "mobile/app/survey/[id]/[stage].tsx",
+   "line": 0,
+   "detail": "/survey/[id]/sent"
+  },
+  {
+   "kind": "screen",
+   "id": "/survey/[id]",
+   "where": "mobile",
+   "path": "mobile/app/survey/[id]/index.tsx",
+   "line": 1,
+   "detail": "Expo Router screen"
+  },
+  {
+   "kind": "door",
+   "id": "mobile/app/survey/[id]/index.tsx \u2192 /survey/[id]/[stage]",
+   "where": "mobile",
+   "path": "mobile/app/survey/[id]/index.tsx",
+   "line": 0,
+   "detail": "/survey/[id]/[stage]"
+  },
+  {
+   "kind": "door",
+   "id": "mobile/app/survey/[id]/index.tsx \u2192 /survey/[id]/sent",
+   "where": "mobile",
+   "path": "mobile/app/survey/[id]/index.tsx",
+   "line": 0,
+   "detail": "/survey/[id]/sent"
+  },
+  {
+   "kind": "screen",
+   "id": "/survey/[id]/photo/[photoId]",
+   "where": "mobile",
+   "path": "mobile/app/survey/[id]/photo/[photoId].tsx",
+   "line": 1,
+   "detail": "Expo Router screen"
+  },
+  {
+   "kind": "door",
+   "id": "mobile/app/survey/[id]/photo/[photoId].tsx \u2192 /survey/[id]",
+   "where": "mobile",
+   "path": "mobile/app/survey/[id]/photo/[photoId].tsx",
+   "line": 0,
+   "detail": "/survey/[id]"
+  },
+  {
+   "kind": "input-site",
+   "id": "mobile/app/survey/[id]/photo/[photoId].tsx",
+   "where": "mobile",
+   "path": "mobile/app/survey/[id]/photo/[photoId].tsx",
+   "line": 0,
+   "detail": "1 input controls"
+  },
+  {
+   "kind": "screen",
+   "id": "/survey/[id]/room/[roomId]",
+   "where": "mobile",
+   "path": "mobile/app/survey/[id]/room/[roomId].tsx",
+   "line": 1,
+   "detail": "Expo Router screen"
+  },
+  {
+   "kind": "door",
+   "id": "mobile/app/survey/[id]/room/[roomId].tsx \u2192 /survey/[id]/[stage]",
+   "where": "mobile",
+   "path": "mobile/app/survey/[id]/room/[roomId].tsx",
+   "line": 0,
+   "detail": "/survey/[id]/[stage]"
+  },
+  {
+   "kind": "door",
+   "id": "mobile/app/survey/[id]/room/[roomId].tsx \u2192 /survey/[id]/room/[roomId]",
+   "where": "mobile",
+   "path": "mobile/app/survey/[id]/room/[roomId].tsx",
+   "line": 0,
+   "detail": "/survey/[id]/room/[roomId]"
+  },
+  {
+   "kind": "door",
+   "id": "mobile/app/survey/[id]/room/[roomId].tsx \u2192 /survey/[id]/sent",
+   "where": "mobile",
+   "path": "mobile/app/survey/[id]/room/[roomId].tsx",
+   "line": 0,
+   "detail": "/survey/[id]/sent"
+  },
+  {
+   "kind": "door",
+   "id": "mobile/app/survey/[id]/room/[roomId].tsx \u2192 /survey/[id]/works/[roomId]",
+   "where": "mobile",
+   "path": "mobile/app/survey/[id]/room/[roomId].tsx",
+   "line": 0,
+   "detail": "/survey/[id]/works/[roomId]"
+  },
+  {
+   "kind": "screen",
+   "id": "/survey/[id]/sent",
+   "where": "mobile",
+   "path": "mobile/app/survey/[id]/sent.tsx",
+   "line": 1,
+   "detail": "Expo Router screen"
+  },
+  {
+   "kind": "door",
+   "id": "mobile/app/survey/[id]/sent.tsx \u2192 /",
+   "where": "mobile",
+   "path": "mobile/app/survey/[id]/sent.tsx",
+   "line": 0,
+   "detail": "/"
+  },
+  {
+   "kind": "door",
+   "id": "mobile/app/survey/[id]/sent.tsx \u2192 /survey/[id]",
+   "where": "mobile",
+   "path": "mobile/app/survey/[id]/sent.tsx",
+   "line": 0,
+   "detail": "/survey/[id]"
+  },
+  {
+   "kind": "door",
+   "id": "mobile/app/survey/[id]/sent.tsx \u2192 /survey/[id]/[stage]",
+   "where": "mobile",
+   "path": "mobile/app/survey/[id]/sent.tsx",
+   "line": 0,
+   "detail": "/survey/[id]/[stage]"
+  },
+  {
+   "kind": "door",
+   "id": "mobile/app/survey/[id]/sent.tsx \u2192 /survey/[id]/sent",
+   "where": "mobile",
+   "path": "mobile/app/survey/[id]/sent.tsx",
+   "line": 0,
+   "detail": "/survey/[id]/sent"
+  },
+  {
+   "kind": "screen",
+   "id": "/survey/[id]/works/[roomId]",
+   "where": "mobile",
+   "path": "mobile/app/survey/[id]/works/[roomId].tsx",
+   "line": 1,
+   "detail": "Expo Router screen"
+  },
+  {
+   "kind": "door",
+   "id": "mobile/app/survey/[id]/works/[roomId].tsx \u2192 /survey/[id]/[stage]",
+   "where": "mobile",
+   "path": "mobile/app/survey/[id]/works/[roomId].tsx",
+   "line": 0,
+   "detail": "/survey/[id]/[stage]"
+  },
+  {
+   "kind": "door",
+   "id": "mobile/app/survey/[id]/works/[roomId].tsx \u2192 /survey/[id]/room/[roomId]",
+   "where": "mobile",
+   "path": "mobile/app/survey/[id]/works/[roomId].tsx",
+   "line": 0,
+   "detail": "/survey/[id]/room/[roomId]"
+  },
+  {
+   "kind": "door",
+   "id": "mobile/app/survey/[id]/works/[roomId].tsx \u2192 /survey/[id]/sent",
+   "where": "mobile",
+   "path": "mobile/app/survey/[id]/works/[roomId].tsx",
+   "line": 0,
+   "detail": "/survey/[id]/sent"
+  },
+  {
+   "kind": "screen",
+   "id": "/surveys",
+   "where": "mobile",
+   "path": "mobile/app/surveys.tsx",
+   "line": 1,
+   "detail": "Expo Router screen"
+  },
+  {
+   "kind": "door",
+   "id": "mobile/app/surveys.tsx \u2192 /survey/[id]",
+   "where": "mobile",
+   "path": "mobile/app/surveys.tsx",
+   "line": 0,
+   "detail": "/survey/[id]"
+  },
+  {
+   "kind": "input-site",
+   "id": "mobile/app/surveys.tsx",
+   "where": "mobile",
+   "path": "mobile/app/surveys.tsx",
+   "line": 0,
+   "detail": "1 input controls"
+  },
+  {
+   "kind": "door",
+   "id": "mobile/components/Avatar.tsx \u2192 /account",
+   "where": "mobile",
+   "path": "mobile/components/Avatar.tsx",
+   "line": 0,
+   "detail": "/account"
+  },
+  {
+   "kind": "input-site",
+   "id": "mobile/components/TextField.tsx",
+   "where": "mobile",
+   "path": "mobile/components/TextField.tsx",
+   "line": 0,
+   "detail": "2 input controls"
+  },
+  {
+   "kind": "input-site",
+   "id": "mobile/components/capture/CustomDefectSheet.tsx",
+   "where": "mobile",
+   "path": "mobile/components/capture/CustomDefectSheet.tsx",
+   "line": 0,
+   "detail": "2 input controls"
+  },
+  {
+   "kind": "input-site",
+   "id": "mobile/components/capture/NotesField.tsx",
+   "where": "mobile",
+   "path": "mobile/components/capture/NotesField.tsx",
+   "line": 0,
+   "detail": "1 input controls"
+  },
+  {
+   "kind": "door",
+   "id": "mobile/components/capture/PhotoThumb.tsx \u2192 /survey/[id]/photo/[photoId]",
+   "where": "mobile",
+   "path": "mobile/components/capture/PhotoThumb.tsx",
+   "line": 0,
+   "detail": "/survey/[id]/photo/[photoId]"
+  },
+  {
+   "kind": "door",
+   "id": "mobile/components/check/SecondLook.tsx \u2192 /survey/[id]/room/[roomId]",
+   "where": "mobile",
+   "path": "mobile/components/check/SecondLook.tsx",
+   "line": 0,
+   "detail": "/survey/[id]/room/[roomId]"
+  },
+  {
+   "kind": "door",
+   "id": "mobile/components/check/target.ts \u2192 /survey/[id]/[stage]",
+   "where": "mobile",
+   "path": "mobile/components/check/target.ts",
+   "line": 0,
+   "detail": "/survey/[id]/[stage]"
+  },
+  {
+   "kind": "door",
+   "id": "mobile/components/check/target.ts \u2192 /survey/[id]/room/[roomId]",
+   "where": "mobile",
+   "path": "mobile/components/check/target.ts",
+   "line": 0,
+   "detail": "/survey/[id]/room/[roomId]"
+  },
+  {
+   "kind": "door",
+   "id": "mobile/components/check/target.ts \u2192 /survey/[id]/works/[roomId]",
+   "where": "mobile",
+   "path": "mobile/components/check/target.ts",
+   "line": 0,
+   "detail": "/survey/[id]/works/[roomId]"
+  },
+  {
+   "kind": "input-site",
+   "id": "mobile/components/room/RoomSheets.tsx",
+   "where": "mobile",
+   "path": "mobile/components/room/RoomSheets.tsx",
+   "line": 0,
+   "detail": "2 input controls"
+  },
+  {
+   "kind": "input-site",
+   "id": "mobile/components/room/WallSheet.tsx",
+   "where": "mobile",
+   "path": "mobile/components/room/WallSheet.tsx",
+   "line": 0,
+   "detail": "1 input controls"
+  },
+  {
+   "kind": "door",
+   "id": "mobile/components/stages/Check.tsx \u2192 /survey/[id]/[stage]",
+   "where": "mobile",
+   "path": "mobile/components/stages/Check.tsx",
+   "line": 0,
+   "detail": "/survey/[id]/[stage]"
+  },
+  {
+   "kind": "door",
+   "id": "mobile/components/stages/Check.tsx \u2192 /survey/[id]/room/[roomId]",
+   "where": "mobile",
+   "path": "mobile/components/stages/Check.tsx",
+   "line": 0,
+   "detail": "/survey/[id]/room/[roomId]"
+  },
+  {
+   "kind": "door",
+   "id": "mobile/components/stages/Check.tsx \u2192 /survey/[id]/sent",
+   "where": "mobile",
+   "path": "mobile/components/stages/Check.tsx",
+   "line": 0,
+   "detail": "/survey/[id]/sent"
+  },
+  {
+   "kind": "door",
+   "id": "mobile/components/stages/Outside.tsx \u2192 /survey/[id]/[stage]",
+   "where": "mobile",
+   "path": "mobile/components/stages/Outside.tsx",
+   "line": 0,
+   "detail": "/survey/[id]/[stage]"
+  },
+  {
+   "kind": "door",
+   "id": "mobile/components/stages/Property.tsx \u2192 /survey/[id]/[stage]",
+   "where": "mobile",
+   "path": "mobile/components/stages/Property.tsx",
+   "line": 0,
+   "detail": "/survey/[id]/[stage]"
+  },
+  {
+   "kind": "door",
+   "id": "mobile/components/stages/Rooms.tsx \u2192 /survey/[id]/[stage]",
+   "where": "mobile",
+   "path": "mobile/components/stages/Rooms.tsx",
+   "line": 0,
+   "detail": "/survey/[id]/[stage]"
+  },
+  {
+   "kind": "door",
+   "id": "mobile/components/stages/Rooms.tsx \u2192 /survey/[id]/room/[roomId]",
+   "where": "mobile",
+   "path": "mobile/components/stages/Rooms.tsx",
+   "line": 0,
+   "detail": "/survey/[id]/room/[roomId]"
+  },
+  {
+   "kind": "door",
+   "id": "mobile/components/stages/Whole.tsx \u2192 /survey/[id]/[stage]",
+   "where": "mobile",
+   "path": "mobile/components/stages/Whole.tsx",
+   "line": 0,
+   "detail": "/survey/[id]/[stage]"
+  },
+  {
+   "kind": "door",
+   "id": "mobile/components/survey/SyncStatus.tsx \u2192 /sign-in",
+   "where": "mobile",
+   "path": "mobile/components/survey/SyncStatus.tsx",
+   "line": 0,
+   "detail": "/sign-in"
+  },
+  {
+   "kind": "door",
+   "id": "mobile/components/survey/SyncStatus.tsx \u2192 /survey/[id]",
+   "where": "mobile",
+   "path": "mobile/components/survey/SyncStatus.tsx",
+   "line": 0,
+   "detail": "/survey/[id]"
+  },
+  {
+   "kind": "door",
+   "id": "mobile/components/works/WorkBody.tsx \u2192 /survey/[id]/room/[roomId]",
+   "where": "mobile",
+   "path": "mobile/components/works/WorkBody.tsx",
+   "line": 0,
+   "detail": "/survey/[id]/room/[roomId]"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/scripts/office/backlog.ts \u2192 /enquiries?book=chase",
+   "where": "survey-system",
+   "path": "survey-system/scripts/office/backlog.ts",
+   "line": 0,
+   "detail": "/enquiries?book=chase"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/scripts/office/backlog.ts \u2192 /jobs/open1/review",
+   "where": "survey-system",
+   "path": "survey-system/scripts/office/backlog.ts",
+   "line": 0,
+   "detail": "/jobs/open1/review"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/scripts/office/backlog.ts \u2192 /jobs/yes",
+   "where": "survey-system",
+   "path": "survey-system/scripts/office/backlog.ts",
+   "line": 0,
+   "detail": "/jobs/yes"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/scripts/office/vocabulary.ts",
+   "where": "survey-system",
+   "path": "survey-system/scripts/office/vocabulary.ts",
+   "line": 0,
+   "detail": "1 input controls"
+  },
+  {
+   "kind": "screen",
+   "id": "/admin/availability",
+   "where": "survey-system",
+   "path": "survey-system/src/app/admin/availability/page.tsx",
+   "line": 1,
+   "detail": "Next.js page"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/app/admin/availability/page.tsx \u2192 /",
+   "where": "survey-system",
+   "path": "survey-system/src/app/admin/availability/page.tsx",
+   "line": 0,
+   "detail": "/"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/app/admin/availability/page.tsx \u2192 /admin",
+   "where": "survey-system",
+   "path": "survey-system/src/app/admin/availability/page.tsx",
+   "line": 0,
+   "detail": "/admin"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/app/admin/availability/page.tsx \u2192 /admin/team",
+   "where": "survey-system",
+   "path": "survey-system/src/app/admin/availability/page.tsx",
+   "line": 0,
+   "detail": "/admin/team"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/app/admin/availability/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/admin/availability/page.tsx",
+   "line": 0,
+   "detail": "9 input controls"
+  },
+  {
+   "kind": "screen",
+   "id": "/admin/costing",
+   "where": "survey-system",
+   "path": "survey-system/src/app/admin/costing/page.tsx",
+   "line": 1,
+   "detail": "Next.js page"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/app/admin/costing/page.tsx \u2192 /admin",
+   "where": "survey-system",
+   "path": "survey-system/src/app/admin/costing/page.tsx",
+   "line": 0,
+   "detail": "/admin"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/app/admin/costing/page.tsx \u2192 /admin/rates",
+   "where": "survey-system",
+   "path": "survey-system/src/app/admin/costing/page.tsx",
+   "line": 0,
+   "detail": "/admin/rates"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/app/admin/costing/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/admin/costing/page.tsx",
+   "line": 0,
+   "detail": "3 input controls"
+  },
+  {
+   "kind": "screen",
+   "id": "/admin/materials",
+   "where": "survey-system",
+   "path": "survey-system/src/app/admin/materials/page.tsx",
+   "line": 1,
+   "detail": "Next.js page"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/app/admin/materials/page.tsx \u2192 /admin",
+   "where": "survey-system",
+   "path": "survey-system/src/app/admin/materials/page.tsx",
+   "line": 0,
+   "detail": "/admin"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/app/admin/materials/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/admin/materials/page.tsx",
+   "line": 0,
+   "detail": "11 input controls"
+  },
+  {
+   "kind": "screen",
+   "id": "/admin",
+   "where": "survey-system",
+   "path": "survey-system/src/app/admin/page.tsx",
+   "line": 1,
+   "detail": "Next.js page"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/app/admin/page.tsx \u2192 /admin/costing",
+   "where": "survey-system",
+   "path": "survey-system/src/app/admin/page.tsx",
+   "line": 0,
+   "detail": "/admin/costing"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/app/admin/page.tsx \u2192 /admin/materials",
+   "where": "survey-system",
+   "path": "survey-system/src/app/admin/page.tsx",
+   "line": 0,
+   "detail": "/admin/materials"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/app/admin/page.tsx \u2192 /admin/prices",
+   "where": "survey-system",
+   "path": "survey-system/src/app/admin/page.tsx",
+   "line": 0,
+   "detail": "/admin/prices"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/app/admin/page.tsx \u2192 /admin/rates",
+   "where": "survey-system",
+   "path": "survey-system/src/app/admin/page.tsx",
+   "line": 0,
+   "detail": "/admin/rates"
+  },
+  {
+   "kind": "screen",
+   "id": "/admin/prices",
+   "where": "survey-system",
+   "path": "survey-system/src/app/admin/prices/page.tsx",
+   "line": 1,
+   "detail": "Next.js page"
+  },
+  {
+   "kind": "screen",
+   "id": "/admin/rates",
+   "where": "survey-system",
+   "path": "survey-system/src/app/admin/rates/page.tsx",
+   "line": 1,
+   "detail": "Next.js page"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/app/admin/rates/page.tsx \u2192 /",
+   "where": "survey-system",
+   "path": "survey-system/src/app/admin/rates/page.tsx",
+   "line": 0,
+   "detail": "/"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/app/admin/rates/page.tsx \u2192 /admin",
+   "where": "survey-system",
+   "path": "survey-system/src/app/admin/rates/page.tsx",
+   "line": 0,
+   "detail": "/admin"
+  },
+  {
+   "kind": "screen",
+   "id": "/admin/setup",
+   "where": "survey-system",
+   "path": "survey-system/src/app/admin/setup/page.tsx",
+   "line": 1,
+   "detail": "Next.js page"
+  },
+  {
+   "kind": "screen",
+   "id": "/admin/team",
+   "where": "survey-system",
+   "path": "survey-system/src/app/admin/team/page.tsx",
+   "line": 1,
+   "detail": "Next.js page"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/app/admin/team/page.tsx \u2192 /",
+   "where": "survey-system",
+   "path": "survey-system/src/app/admin/team/page.tsx",
+   "line": 0,
+   "detail": "/"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/app/admin/team/page.tsx \u2192 /admin",
+   "where": "survey-system",
+   "path": "survey-system/src/app/admin/team/page.tsx",
+   "line": 0,
+   "detail": "/admin"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/app/admin/team/page.tsx \u2192 /admin/availability?surveyor=",
+   "where": "survey-system",
+   "path": "survey-system/src/app/admin/team/page.tsx",
+   "line": 0,
+   "detail": "/admin/availability?surveyor="
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/app/admin/team/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/admin/team/page.tsx",
+   "line": 0,
+   "detail": "14 input controls"
+  },
+  {
+   "kind": "screen",
+   "id": "/admin/workload",
+   "where": "survey-system",
+   "path": "survey-system/src/app/admin/workload/page.tsx",
+   "line": 1,
+   "detail": "Next.js page"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/app/admin/workload/page.tsx \u2192 /admin",
+   "where": "survey-system",
+   "path": "survey-system/src/app/admin/workload/page.tsx",
+   "line": 0,
+   "detail": "/admin"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/app/admin/workload/page.tsx \u2192 /calendar?surveyor=",
+   "where": "survey-system",
+   "path": "survey-system/src/app/admin/workload/page.tsx",
+   "line": 0,
+   "detail": "/calendar?surveyor="
+  },
+  {
+   "kind": "route",
+   "id": "/api/admin/prices/preview",
+   "where": "survey-system",
+   "path": "survey-system/src/app/api/admin/prices/preview/route.ts",
+   "line": 1,
+   "detail": "POST"
+  },
+  {
+   "kind": "route",
+   "id": "/api/admin/setup",
+   "where": "survey-system",
+   "path": "survey-system/src/app/api/admin/setup/route.ts",
+   "line": 1,
+   "detail": "GET"
+  },
+  {
+   "kind": "route",
+   "id": "/api/admin/team",
+   "where": "survey-system",
+   "path": "survey-system/src/app/api/admin/team/route.ts",
+   "line": 1,
+   "detail": "PATCH POST"
+  },
+  {
+   "kind": "route",
+   "id": "/api/bookings/notify",
+   "where": "survey-system",
+   "path": "survey-system/src/app/api/bookings/notify/route.ts",
+   "line": 1,
+   "detail": "POST"
+  },
+  {
+   "kind": "route",
+   "id": "/api/client-error",
+   "where": "survey-system",
+   "path": "survey-system/src/app/api/client-error/route.ts",
+   "line": 1,
+   "detail": "POST"
+  },
+  {
+   "kind": "job",
+   "id": "/api/cron/booking-reminders",
+   "where": "survey-system",
+   "path": "survey-system/src/app/api/cron/booking-reminders/route.ts",
+   "line": 1,
+   "detail": "POST"
+  },
+  {
+   "kind": "job",
+   "id": "/api/cron/quote-chasers",
+   "where": "survey-system",
+   "path": "survey-system/src/app/api/cron/quote-chasers/route.ts",
+   "line": 1,
+   "detail": "POST"
+  },
+  {
+   "kind": "job",
+   "id": "/api/cron/release-unpaid-bookings",
+   "where": "survey-system",
+   "path": "survey-system/src/app/api/cron/release-unpaid-bookings/route.ts",
+   "line": 1,
+   "detail": "POST"
+  },
+  {
+   "kind": "route",
+   "id": "/api/enquiries/[id]/notify-on-hold",
+   "where": "survey-system",
+   "path": "survey-system/src/app/api/enquiries/[id]/notify-on-hold/route.ts",
+   "line": 1,
+   "detail": "POST"
+  },
+  {
+   "kind": "route",
+   "id": "/api/generate-report",
+   "where": "survey-system",
+   "path": "survey-system/src/app/api/generate-report/route.ts",
+   "line": 1,
+   "detail": "POST"
+  },
+  {
+   "kind": "route",
+   "id": "/api/jobs/[id]/approve-report",
+   "where": "survey-system",
+   "path": "survey-system/src/app/api/jobs/[id]/approve-report/route.ts",
+   "line": 1,
+   "detail": "POST"
+  },
+  {
+   "kind": "route",
+   "id": "/api/jobs/[id]/price",
+   "where": "survey-system",
+   "path": "survey-system/src/app/api/jobs/[id]/price/route.ts",
+   "line": 1,
+   "detail": "PATCH"
+  },
+  {
+   "kind": "route",
+   "id": "/api/jobs/[id]/remind",
+   "where": "survey-system",
+   "path": "survey-system/src/app/api/jobs/[id]/remind/route.ts",
+   "line": 1,
+   "detail": "POST"
+  },
+  {
+   "kind": "route",
+   "id": "/api/jobs/[id]/review",
+   "where": "survey-system",
+   "path": "survey-system/src/app/api/jobs/[id]/review/route.ts",
+   "line": 1,
+   "detail": "GET"
+  },
+  {
+   "kind": "route",
+   "id": "/api/jobs/[id]",
+   "where": "survey-system",
+   "path": "survey-system/src/app/api/jobs/[id]/route.ts",
+   "line": 1,
+   "detail": "GET"
+  },
+  {
+   "kind": "route",
+   "id": "/api/jobs/[id]/update-quote",
+   "where": "survey-system",
+   "path": "survey-system/src/app/api/jobs/[id]/update-quote/route.ts",
+   "line": 1,
+   "detail": "POST"
+  },
+  {
+   "kind": "route",
+   "id": "/api/mobile/extract",
+   "where": "survey-system",
+   "path": "survey-system/src/app/api/mobile/extract/route.ts",
+   "line": 1,
+   "detail": "POST"
+  },
+  {
+   "kind": "route",
+   "id": "/api/mobile/jobs",
+   "where": "survey-system",
+   "path": "survey-system/src/app/api/mobile/jobs/route.ts",
+   "line": 1,
+   "detail": "GET"
+  },
+  {
+   "kind": "route",
+   "id": "/api/mobile/me",
+   "where": "survey-system",
+   "path": "survey-system/src/app/api/mobile/me/route.ts",
+   "line": 1,
+   "detail": "GET"
+  },
+  {
+   "kind": "route",
+   "id": "/api/mobile/read-meter",
+   "where": "survey-system",
+   "path": "survey-system/src/app/api/mobile/read-meter/route.ts",
+   "line": 1,
+   "detail": "POST"
+  },
+  {
+   "kind": "route",
+   "id": "/api/mobile/review",
+   "where": "survey-system",
+   "path": "survey-system/src/app/api/mobile/review/route.ts",
+   "line": 1,
+   "detail": "POST"
+  },
+  {
+   "kind": "route",
+   "id": "/api/mobile/surveys/[id]/photos/[photoId]",
+   "where": "survey-system",
+   "path": "survey-system/src/app/api/mobile/surveys/[id]/photos/[photoId]/route.ts",
+   "line": 1,
+   "detail": "DELETE PATCH"
+  },
+  {
+   "kind": "route",
+   "id": "/api/mobile/surveys/[id]/photos",
+   "where": "survey-system",
+   "path": "survey-system/src/app/api/mobile/surveys/[id]/photos/route.ts",
+   "line": 1,
+   "detail": "POST"
+  },
+  {
+   "kind": "route",
+   "id": "/api/mobile/surveys/[id]",
+   "where": "survey-system",
+   "path": "survey-system/src/app/api/mobile/surveys/[id]/route.ts",
+   "line": 1,
+   "detail": "GET PUT"
+  },
+  {
+   "kind": "route",
+   "id": "/api/mobile/surveys/[id]/submit",
+   "where": "survey-system",
+   "path": "survey-system/src/app/api/mobile/surveys/[id]/submit/route.ts",
+   "line": 1,
+   "detail": "POST"
+  },
+  {
+   "kind": "route",
+   "id": "/api/mobile/transcribe",
+   "where": "survey-system",
+   "path": "survey-system/src/app/api/mobile/transcribe/route.ts",
+   "line": 1,
+   "detail": "POST"
+  },
+  {
+   "kind": "route",
+   "id": "/api/notifications/trigger",
+   "where": "survey-system",
+   "path": "survey-system/src/app/api/notifications/trigger/route.ts",
+   "line": 1,
+   "detail": "POST"
+  },
+  {
+   "kind": "route",
+   "id": "/api/pay/[token]",
+   "where": "survey-system",
+   "path": "survey-system/src/app/api/pay/[token]/route.ts",
+   "line": 1,
+   "detail": "GET"
+  },
+  {
+   "kind": "route",
+   "id": "/api/payments/[paymentId]/mark-paid",
+   "where": "survey-system",
+   "path": "survey-system/src/app/api/payments/[paymentId]/mark-paid/route.ts",
+   "line": 1,
+   "detail": "POST"
+  },
+  {
+   "kind": "route",
+   "id": "/api/payments/[paymentId]/send-confirmation",
+   "where": "survey-system",
+   "path": "survey-system/src/app/api/payments/[paymentId]/send-confirmation/route.ts",
+   "line": 1,
+   "detail": "POST"
+  },
+  {
+   "kind": "route",
+   "id": "/api/payments/send-link",
+   "where": "survey-system",
+   "path": "survey-system/src/app/api/payments/send-link/route.ts",
+   "line": 1,
+   "detail": "POST"
+  },
+  {
+   "kind": "route",
+   "id": "/api/polish-observation",
+   "where": "survey-system",
+   "path": "survey-system/src/app/api/polish-observation/route.ts",
+   "line": 1,
+   "detail": "POST"
+  },
+  {
+   "kind": "route",
+   "id": "/api/q/[token]/pdf",
+   "where": "survey-system",
+   "path": "survey-system/src/app/api/q/[token]/pdf/route.ts",
+   "line": 1,
+   "detail": "GET"
+  },
+  {
+   "kind": "route",
+   "id": "/api/q/[token]/respond",
+   "where": "survey-system",
+   "path": "survey-system/src/app/api/q/[token]/respond/route.ts",
+   "line": 1,
+   "detail": "POST"
+  },
+  {
+   "kind": "route",
+   "id": "/api/q/[token]/view",
+   "where": "survey-system",
+   "path": "survey-system/src/app/api/q/[token]/view/route.ts",
+   "line": 1,
+   "detail": "POST"
+  },
+  {
+   "kind": "route",
+   "id": "/api/quotation-pdf/[quotationId]",
+   "where": "survey-system",
+   "path": "survey-system/src/app/api/quotation-pdf/[quotationId]/route.ts",
+   "line": 1,
+   "detail": "GET"
+  },
+  {
+   "kind": "route",
+   "id": "/api/quotations/[id]/extend",
+   "where": "survey-system",
+   "path": "survey-system/src/app/api/quotations/[id]/extend/route.ts",
+   "line": 1,
+   "detail": "POST"
+  },
+  {
+   "kind": "route",
+   "id": "/api/quotations/[id]/send",
+   "where": "survey-system",
+   "path": "survey-system/src/app/api/quotations/[id]/send/route.ts",
+   "line": 1,
+   "detail": "POST"
+  },
+  {
+   "kind": "route",
+   "id": "/api/report/[reportId]",
+   "where": "survey-system",
+   "path": "survey-system/src/app/api/report/[reportId]/route.ts",
+   "line": 1,
+   "detail": "GET"
+  },
+  {
+   "kind": "route",
+   "id": "/api/report/[reportId]/view",
+   "where": "survey-system",
+   "path": "survey-system/src/app/api/report/[reportId]/view/route.ts",
+   "line": 1,
+   "detail": "POST"
+  },
+  {
+   "kind": "route",
+   "id": "/api/reports/[id]/send",
+   "where": "survey-system",
+   "path": "survey-system/src/app/api/reports/[id]/send/route.ts",
+   "line": 1,
+   "detail": "POST"
+  },
+  {
+   "kind": "route",
+   "id": "/api/search",
+   "where": "survey-system",
+   "path": "survey-system/src/app/api/search/route.ts",
+   "line": 1,
+   "detail": "GET"
+  },
+  {
+   "kind": "route",
+   "id": "/api/settings/company/locations",
+   "where": "survey-system",
+   "path": "survey-system/src/app/api/settings/company/locations/route.ts",
+   "line": 1,
+   "detail": "GET POST PUT"
+  },
+  {
+   "kind": "route",
+   "id": "/api/settings/company/logo",
+   "where": "survey-system",
+   "path": "survey-system/src/app/api/settings/company/logo/route.ts",
+   "line": 1,
+   "detail": "POST"
+  },
+  {
+   "kind": "route",
+   "id": "/api/settings/company",
+   "where": "survey-system",
+   "path": "survey-system/src/app/api/settings/company/route.ts",
+   "line": 1,
+   "detail": "GET PATCH"
+  },
+  {
+   "kind": "route",
+   "id": "/api/settings/notifications",
+   "where": "survey-system",
+   "path": "survey-system/src/app/api/settings/notifications/route.ts",
+   "line": 1,
+   "detail": "GET POST"
+  },
+  {
+   "kind": "route",
+   "id": "/api/settings/notifications/test-email",
+   "where": "survey-system",
+   "path": "survey-system/src/app/api/settings/notifications/test-email/route.ts",
+   "line": 1,
+   "detail": "POST"
+  },
+  {
+   "kind": "route",
+   "id": "/api/surveys/[id]/approve-and-send",
+   "where": "survey-system",
+   "path": "survey-system/src/app/api/surveys/[id]/approve-and-send/route.ts",
+   "line": 1,
+   "detail": "POST"
+  },
+  {
+   "kind": "route",
+   "id": "/api/surveys/[id]/documents",
+   "where": "survey-system",
+   "path": "survey-system/src/app/api/surveys/[id]/documents/route.ts",
+   "line": 1,
+   "detail": "POST"
+  },
+  {
+   "kind": "route",
+   "id": "/api/surveys/[id]/photos-zip",
+   "where": "survey-system",
+   "path": "survey-system/src/app/api/surveys/[id]/photos-zip/route.ts",
+   "line": 1,
+   "detail": "GET"
+  },
+  {
+   "kind": "route",
+   "id": "/api/surveys/[id]/quotation",
+   "where": "survey-system",
+   "path": "survey-system/src/app/api/surveys/[id]/quotation/route.ts",
+   "line": 1,
+   "detail": "POST"
+  },
+  {
+   "kind": "route",
+   "id": "/api/today/mark-sent",
+   "where": "survey-system",
+   "path": "survey-system/src/app/api/today/mark-sent/route.ts",
+   "line": 1,
+   "detail": "POST"
+  },
+  {
+   "kind": "route",
+   "id": "/api/today",
+   "where": "survey-system",
+   "path": "survey-system/src/app/api/today/route.ts",
+   "line": 1,
+   "detail": "GET"
+  },
+  {
+   "kind": "route",
+   "id": "/api/today/state",
+   "where": "survey-system",
+   "path": "survey-system/src/app/api/today/state/route.ts",
+   "line": 1,
+   "detail": "POST"
+  },
+  {
+   "kind": "route",
+   "id": "/api/transcribe",
+   "where": "survey-system",
+   "path": "survey-system/src/app/api/transcribe/route.ts",
+   "line": 1,
+   "detail": "POST"
+  },
+  {
+   "kind": "screen",
+   "id": "/calendar",
+   "where": "survey-system",
+   "path": "survey-system/src/app/calendar/page.tsx",
+   "line": 1,
+   "detail": "Next.js page"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/app/calendar/page.tsx \u2192 /admin/availability",
+   "where": "survey-system",
+   "path": "survey-system/src/app/calendar/page.tsx",
+   "line": 0,
+   "detail": "/admin/availability"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/app/calendar/page.tsx \u2192 /surveys/",
+   "where": "survey-system",
+   "path": "survey-system/src/app/calendar/page.tsx",
+   "line": 0,
+   "detail": "/surveys/"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/app/calendar/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/calendar/page.tsx",
+   "line": 0,
+   "detail": "2 input controls"
+  },
+  {
+   "kind": "screen",
+   "id": "/change-password",
+   "where": "survey-system",
+   "path": "survey-system/src/app/change-password/page.tsx",
+   "line": 1,
+   "detail": "Next.js page"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/app/change-password/page.tsx \u2192 /",
+   "where": "survey-system",
+   "path": "survey-system/src/app/change-password/page.tsx",
+   "line": 0,
+   "detail": "/"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/app/change-password/page.tsx \u2192 /login",
+   "where": "survey-system",
+   "path": "survey-system/src/app/change-password/page.tsx",
+   "line": 0,
+   "detail": "/login"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/app/change-password/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/change-password/page.tsx",
+   "line": 0,
+   "detail": "2 input controls"
+  },
+  {
+   "kind": "screen",
+   "id": "/enquiries",
+   "where": "survey-system",
+   "path": "survey-system/src/app/enquiries/page.tsx",
+   "line": 1,
+   "detail": "Next.js page"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/app/enquiries/page.tsx \u2192 /jobs/",
+   "where": "survey-system",
+   "path": "survey-system/src/app/enquiries/page.tsx",
+   "line": 0,
+   "detail": "/jobs/"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/app/enquiries/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/enquiries/page.tsx",
+   "line": 0,
+   "detail": "9 input controls"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/app/error.tsx \u2192 /",
+   "where": "survey-system",
+   "path": "survey-system/src/app/error.tsx",
+   "line": 0,
+   "detail": "/"
+  },
+  {
+   "kind": "screen",
+   "id": "/forgot-password",
+   "where": "survey-system",
+   "path": "survey-system/src/app/forgot-password/page.tsx",
+   "line": 1,
+   "detail": "Next.js page"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/app/forgot-password/page.tsx \u2192 /login",
+   "where": "survey-system",
+   "path": "survey-system/src/app/forgot-password/page.tsx",
+   "line": 0,
+   "detail": "/login"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/app/forgot-password/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/forgot-password/page.tsx",
+   "line": 0,
+   "detail": "1 input controls"
+  },
+  {
+   "kind": "screen",
+   "id": "/jobs/[id]",
+   "where": "survey-system",
+   "path": "survey-system/src/app/jobs/[id]/page.tsx",
+   "line": 1,
+   "detail": "Next.js page"
+  },
+  {
+   "kind": "screen",
+   "id": "/jobs/[id]/review",
+   "where": "survey-system",
+   "path": "survey-system/src/app/jobs/[id]/review/page.tsx",
+   "line": 1,
+   "detail": "Next.js page"
+  },
+  {
+   "kind": "screen",
+   "id": "/login",
+   "where": "survey-system",
+   "path": "survey-system/src/app/login/page.tsx",
+   "line": 1,
+   "detail": "Next.js page"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/app/login/page.tsx \u2192 /",
+   "where": "survey-system",
+   "path": "survey-system/src/app/login/page.tsx",
+   "line": 0,
+   "detail": "/"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/app/login/page.tsx \u2192 /change-password",
+   "where": "survey-system",
+   "path": "survey-system/src/app/login/page.tsx",
+   "line": 0,
+   "detail": "/change-password"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/app/login/page.tsx \u2192 /forgot-password",
+   "where": "survey-system",
+   "path": "survey-system/src/app/login/page.tsx",
+   "line": 0,
+   "detail": "/forgot-password"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/app/login/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/login/page.tsx",
+   "line": 0,
+   "detail": "2 input controls"
+  },
+  {
+   "kind": "screen",
+   "id": "/materials",
+   "where": "survey-system",
+   "path": "survey-system/src/app/materials/page.tsx",
+   "line": 1,
+   "detail": "Next.js page"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/app/materials/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/materials/page.tsx",
+   "line": 0,
+   "detail": "2 input controls"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/app/not-found.tsx \u2192 /",
+   "where": "survey-system",
+   "path": "survey-system/src/app/not-found.tsx",
+   "line": 0,
+   "detail": "/"
+  },
+  {
+   "kind": "screen",
+   "id": "/overview",
+   "where": "survey-system",
+   "path": "survey-system/src/app/overview/page.tsx",
+   "line": 1,
+   "detail": "Next.js page"
+  },
+  {
+   "kind": "screen",
+   "id": "/",
+   "where": "survey-system",
+   "path": "survey-system/src/app/page.tsx",
+   "line": 1,
+   "detail": "Next.js page"
+  },
+  {
+   "kind": "screen",
+   "id": "/pay/[token]",
+   "where": "survey-system",
+   "path": "survey-system/src/app/pay/[token]/page.tsx",
+   "line": 1,
+   "detail": "Next.js page"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/app/q/[token]/client.tsx \u2192 /api/q/",
+   "where": "survey-system",
+   "path": "survey-system/src/app/q/[token]/client.tsx",
+   "line": 0,
+   "detail": "/api/q/"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/app/q/[token]/client.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/q/[token]/client.tsx",
+   "line": 0,
+   "detail": "7 input controls"
+  },
+  {
+   "kind": "screen",
+   "id": "/q/[token]",
+   "where": "survey-system",
+   "path": "survey-system/src/app/q/[token]/page.tsx",
+   "line": 1,
+   "detail": "Next.js page"
+  },
+  {
+   "kind": "screen",
+   "id": "/report/[reportId]",
+   "where": "survey-system",
+   "path": "survey-system/src/app/report/[reportId]/page.tsx",
+   "line": 1,
+   "detail": "Next.js page"
+  },
+  {
+   "kind": "screen",
+   "id": "/settings/company",
+   "where": "survey-system",
+   "path": "survey-system/src/app/settings/company/page.tsx",
+   "line": 1,
+   "detail": "Next.js page"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/app/settings/company/page.tsx \u2192 /settings",
+   "where": "survey-system",
+   "path": "survey-system/src/app/settings/company/page.tsx",
+   "line": 0,
+   "detail": "/settings"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/app/settings/company/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/settings/company/page.tsx",
+   "line": 0,
+   "detail": "21 input controls"
+  },
+  {
+   "kind": "screen",
+   "id": "/settings/notifications",
+   "where": "survey-system",
+   "path": "survey-system/src/app/settings/notifications/page.tsx",
+   "line": 1,
+   "detail": "Next.js page"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/app/settings/notifications/page.tsx \u2192 /settings",
+   "where": "survey-system",
+   "path": "survey-system/src/app/settings/notifications/page.tsx",
+   "line": 0,
+   "detail": "/settings"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/app/settings/notifications/page.tsx \u2192 /settings/company",
+   "where": "survey-system",
+   "path": "survey-system/src/app/settings/notifications/page.tsx",
+   "line": 0,
+   "detail": "/settings/company"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/app/settings/notifications/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/settings/notifications/page.tsx",
+   "line": 0,
+   "detail": "7 input controls"
+  },
+  {
+   "kind": "screen",
+   "id": "/settings",
+   "where": "survey-system",
+   "path": "survey-system/src/app/settings/page.tsx",
+   "line": 1,
+   "detail": "Next.js page"
+  },
+  {
+   "kind": "screen",
+   "id": "/survey/[projectId]/costing",
+   "where": "survey-system",
+   "path": "survey-system/src/app/survey/[projectId]/costing/page.tsx",
+   "line": 1,
+   "detail": "Next.js page"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/app/survey/[projectId]/costing/page.tsx \u2192 /survey/",
+   "where": "survey-system",
+   "path": "survey-system/src/app/survey/[projectId]/costing/page.tsx",
+   "line": 0,
+   "detail": "/survey/"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/app/survey/[projectId]/costing/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/survey/[projectId]/costing/page.tsx",
+   "line": 0,
+   "detail": "1 input controls"
+  },
+  {
+   "kind": "screen",
+   "id": "/survey/[projectId]/handover",
+   "where": "survey-system",
+   "path": "survey-system/src/app/survey/[projectId]/handover/page.tsx",
+   "line": 1,
+   "detail": "Next.js page"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/app/survey/[projectId]/handover/page.tsx \u2192 /survey/",
+   "where": "survey-system",
+   "path": "survey-system/src/app/survey/[projectId]/handover/page.tsx",
+   "line": 0,
+   "detail": "/survey/"
+  },
+  {
+   "kind": "screen",
+   "id": "/survey/[projectId]/installer-info",
+   "where": "survey-system",
+   "path": "survey-system/src/app/survey/[projectId]/installer-info/page.tsx",
+   "line": 1,
+   "detail": "Next.js page"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/app/survey/[projectId]/installer-info/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/survey/[projectId]/installer-info/page.tsx",
+   "line": 0,
+   "detail": "5 input controls"
+  },
+  {
+   "kind": "screen",
+   "id": "/survey/[projectId]/operations",
+   "where": "survey-system",
+   "path": "survey-system/src/app/survey/[projectId]/operations/page.tsx",
+   "line": 1,
+   "detail": "Next.js page"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/app/survey/[projectId]/operations/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/survey/[projectId]/operations/page.tsx",
+   "line": 0,
+   "detail": "2 input controls"
+  },
+  {
+   "kind": "screen",
+   "id": "/survey/[projectId]/quotation/[quotationId]",
+   "where": "survey-system",
+   "path": "survey-system/src/app/survey/[projectId]/quotation/[quotationId]/page.tsx",
+   "line": 1,
+   "detail": "Next.js page"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/app/survey/[projectId]/quotation/[quotationId]/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/survey/[projectId]/quotation/[quotationId]/page.tsx",
+   "line": 0,
+   "detail": "3 input controls"
+  },
+  {
+   "kind": "screen",
+   "id": "/survey/[projectId]/report",
+   "where": "survey-system",
+   "path": "survey-system/src/app/survey/[projectId]/report/page.tsx",
+   "line": 1,
+   "detail": "Next.js page"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/app/survey/[projectId]/report/page.tsx \u2192 /report/",
+   "where": "survey-system",
+   "path": "survey-system/src/app/survey/[projectId]/report/page.tsx",
+   "line": 0,
+   "detail": "/report/"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/app/survey/[projectId]/report/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/survey/[projectId]/report/page.tsx",
+   "line": 0,
+   "detail": "4 input controls"
+  },
+  {
+   "kind": "screen",
+   "id": "/survey/[projectId]/wizard",
+   "where": "survey-system",
+   "path": "survey-system/src/app/survey/[projectId]/wizard/page.tsx",
+   "line": 1,
+   "detail": "Next.js page"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/app/survey/[projectId]/wizard/page.tsx \u2192 /survey/",
+   "where": "survey-system",
+   "path": "survey-system/src/app/survey/[projectId]/wizard/page.tsx",
+   "line": 0,
+   "detail": "/survey/"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/app/survey/[projectId]/wizard/page.tsx \u2192 /surveys",
+   "where": "survey-system",
+   "path": "survey-system/src/app/survey/[projectId]/wizard/page.tsx",
+   "line": 0,
+   "detail": "/surveys"
+  },
+  {
+   "kind": "screen",
+   "id": "/surveys/[surveyId]",
+   "where": "survey-system",
+   "path": "survey-system/src/app/surveys/[surveyId]/page.tsx",
+   "line": 1,
+   "detail": "Next.js page"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/app/surveys/[surveyId]/page.tsx \u2192 /jobs/",
+   "where": "survey-system",
+   "path": "survey-system/src/app/surveys/[surveyId]/page.tsx",
+   "line": 0,
+   "detail": "/jobs/"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/app/surveys/[surveyId]/page.tsx \u2192 /survey/",
+   "where": "survey-system",
+   "path": "survey-system/src/app/surveys/[surveyId]/page.tsx",
+   "line": 0,
+   "detail": "/survey/"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/app/surveys/[surveyId]/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/surveys/[surveyId]/page.tsx",
+   "line": 0,
+   "detail": "1 input controls"
+  },
+  {
+   "kind": "screen",
+   "id": "/surveys",
+   "where": "survey-system",
+   "path": "survey-system/src/app/surveys/page.tsx",
+   "line": 1,
+   "detail": "Next.js page"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/app/surveys/page.tsx \u2192 /enquiries?new=1",
+   "where": "survey-system",
+   "path": "survey-system/src/app/surveys/page.tsx",
+   "line": 0,
+   "detail": "/enquiries?new=1"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/app/surveys/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/surveys/page.tsx",
+   "line": 0,
+   "detail": "3 input controls"
+  },
+  {
+   "kind": "screen",
+   "id": "/training/admin",
+   "where": "survey-system",
+   "path": "survey-system/src/app/training/admin/page.tsx",
+   "line": 1,
+   "detail": "Next.js page"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/app/training/admin/page.tsx \u2192 /training/getting-started",
+   "where": "survey-system",
+   "path": "survey-system/src/app/training/admin/page.tsx",
+   "line": 0,
+   "detail": "/training/getting-started"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/app/training/admin/page.tsx \u2192 /training/office-staff",
+   "where": "survey-system",
+   "path": "survey-system/src/app/training/admin/page.tsx",
+   "line": 0,
+   "detail": "/training/office-staff"
+  },
+  {
+   "kind": "screen",
+   "id": "/training/getting-started",
+   "where": "survey-system",
+   "path": "survey-system/src/app/training/getting-started/page.tsx",
+   "line": 1,
+   "detail": "Next.js page"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/app/training/getting-started/page.tsx \u2192 /training/admin",
+   "where": "survey-system",
+   "path": "survey-system/src/app/training/getting-started/page.tsx",
+   "line": 0,
+   "detail": "/training/admin"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/app/training/getting-started/page.tsx \u2192 /training/office-staff",
+   "where": "survey-system",
+   "path": "survey-system/src/app/training/getting-started/page.tsx",
+   "line": 0,
+   "detail": "/training/office-staff"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/app/training/getting-started/page.tsx \u2192 /training/surveyor",
+   "where": "survey-system",
+   "path": "survey-system/src/app/training/getting-started/page.tsx",
+   "line": 0,
+   "detail": "/training/surveyor"
+  },
+  {
+   "kind": "screen",
+   "id": "/training/office-staff",
+   "where": "survey-system",
+   "path": "survey-system/src/app/training/office-staff/page.tsx",
+   "line": 1,
+   "detail": "Next.js page"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/app/training/office-staff/page.tsx \u2192 /training/getting-started",
+   "where": "survey-system",
+   "path": "survey-system/src/app/training/office-staff/page.tsx",
+   "line": 0,
+   "detail": "/training/getting-started"
+  },
+  {
+   "kind": "screen",
+   "id": "/training",
+   "where": "survey-system",
+   "path": "survey-system/src/app/training/page.tsx",
+   "line": 1,
+   "detail": "Next.js page"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/app/training/page.tsx \u2192 /training/admin",
+   "where": "survey-system",
+   "path": "survey-system/src/app/training/page.tsx",
+   "line": 0,
+   "detail": "/training/admin"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/app/training/page.tsx \u2192 /training/getting-started",
+   "where": "survey-system",
+   "path": "survey-system/src/app/training/page.tsx",
+   "line": 0,
+   "detail": "/training/getting-started"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/app/training/page.tsx \u2192 /training/office-staff",
+   "where": "survey-system",
+   "path": "survey-system/src/app/training/page.tsx",
+   "line": 0,
+   "detail": "/training/office-staff"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/app/training/page.tsx \u2192 /training/surveyor",
+   "where": "survey-system",
+   "path": "survey-system/src/app/training/page.tsx",
+   "line": 0,
+   "detail": "/training/surveyor"
+  },
+  {
+   "kind": "screen",
+   "id": "/training/surveyor",
+   "where": "survey-system",
+   "path": "survey-system/src/app/training/surveyor/page.tsx",
+   "line": 1,
+   "detail": "Next.js page"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/app/training/surveyor/page.tsx \u2192 /training/getting-started",
+   "where": "survey-system",
+   "path": "survey-system/src/app/training/surveyor/page.tsx",
+   "line": 0,
+   "detail": "/training/getting-started"
+  },
+  {
+   "kind": "screen",
+   "id": "/update-password",
+   "where": "survey-system",
+   "path": "survey-system/src/app/update-password/page.tsx",
+   "line": 1,
+   "detail": "Next.js page"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/app/update-password/page.tsx \u2192 /login",
+   "where": "survey-system",
+   "path": "survey-system/src/app/update-password/page.tsx",
+   "line": 0,
+   "detail": "/login"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/app/update-password/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/update-password/page.tsx",
+   "line": 0,
+   "detail": "2 input controls"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/components/CfReferencePrompt.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/CfReferencePrompt.tsx",
+   "line": 0,
+   "detail": "1 input controls"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/components/EnquiryDrawer.tsx \u2192 /survey/",
+   "where": "survey-system",
+   "path": "survey-system/src/components/EnquiryDrawer.tsx",
+   "line": 0,
+   "detail": "/survey/"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/components/EnquiryDrawer.tsx \u2192 /surveys/",
+   "where": "survey-system",
+   "path": "survey-system/src/components/EnquiryDrawer.tsx",
+   "line": 0,
+   "detail": "/surveys/"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/components/EnquiryDrawer.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/EnquiryDrawer.tsx",
+   "line": 0,
+   "detail": "35 input controls"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/components/NotificationBell.tsx \u2192 /calendar",
+   "where": "survey-system",
+   "path": "survey-system/src/components/NotificationBell.tsx",
+   "line": 0,
+   "detail": "/calendar"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/components/ProtectedRoute.tsx \u2192 /",
+   "where": "survey-system",
+   "path": "survey-system/src/components/ProtectedRoute.tsx",
+   "line": 0,
+   "detail": "/"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/components/ProtectedRoute.tsx \u2192 /change-password",
+   "where": "survey-system",
+   "path": "survey-system/src/components/ProtectedRoute.tsx",
+   "line": 0,
+   "detail": "/change-password"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/components/ProtectedRoute.tsx \u2192 /login",
+   "where": "survey-system",
+   "path": "survey-system/src/components/ProtectedRoute.tsx",
+   "line": 0,
+   "detail": "/login"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/components/RoleGuard.tsx \u2192 /",
+   "where": "survey-system",
+   "path": "survey-system/src/components/RoleGuard.tsx",
+   "line": 0,
+   "detail": "/"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/components/admin/NumberField.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/admin/NumberField.tsx",
+   "line": 0,
+   "detail": "1 input controls"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/components/calendar/SurveyorSelect.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/calendar/SurveyorSelect.tsx",
+   "line": 0,
+   "detail": "1 input controls"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/components/dashboard/DashboardHome.tsx \u2192 /enquiries",
+   "where": "survey-system",
+   "path": "survey-system/src/components/dashboard/DashboardHome.tsx",
+   "line": 0,
+   "detail": "/enquiries"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/components/dashboard/DashboardHome.tsx \u2192 /enquiries?new=1",
+   "where": "survey-system",
+   "path": "survey-system/src/components/dashboard/DashboardHome.tsx",
+   "line": 0,
+   "detail": "/enquiries?new=1"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/components/dashboard/DashboardHome.tsx \u2192 /jobs/",
+   "where": "survey-system",
+   "path": "survey-system/src/components/dashboard/DashboardHome.tsx",
+   "line": 0,
+   "detail": "/jobs/"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/components/dashboard/DashboardHome.tsx \u2192 /surveys",
+   "where": "survey-system",
+   "path": "survey-system/src/components/dashboard/DashboardHome.tsx",
+   "line": 0,
+   "detail": "/surveys"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/components/dashboard/DashboardHome.tsx \u2192 /surveys/",
+   "where": "survey-system",
+   "path": "survey-system/src/components/dashboard/DashboardHome.tsx",
+   "line": 0,
+   "detail": "/surveys/"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/components/installer-info/InstallerPhotoUpload.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/installer-info/InstallerPhotoUpload.tsx",
+   "line": 0,
+   "detail": "2 input controls"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/components/job/JobScreen.tsx \u2192 /",
+   "where": "survey-system",
+   "path": "survey-system/src/components/job/JobScreen.tsx",
+   "line": 0,
+   "detail": "/"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/components/job/JobView.tsx \u2192 /",
+   "where": "survey-system",
+   "path": "survey-system/src/components/job/JobView.tsx",
+   "line": 0,
+   "detail": "/"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/components/layout.tsx \u2192 /",
+   "where": "survey-system",
+   "path": "survey-system/src/components/layout.tsx",
+   "line": 0,
+   "detail": "/"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/components/layout.tsx \u2192 /login",
+   "where": "survey-system",
+   "path": "survey-system/src/components/layout.tsx",
+   "line": 0,
+   "detail": "/login"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/components/prices/MaterialList.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/prices/MaterialList.tsx",
+   "line": 0,
+   "detail": "1 input controls"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/components/prices/PriceBookView.tsx \u2192 /admin",
+   "where": "survey-system",
+   "path": "survey-system/src/components/prices/PriceBookView.tsx",
+   "line": 0,
+   "detail": "/admin"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/components/review/DecisionBar.tsx \u2192 /",
+   "where": "survey-system",
+   "path": "survey-system/src/components/review/DecisionBar.tsx",
+   "line": 0,
+   "detail": "/"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/components/review/DecisionBar.tsx \u2192 /jobs/",
+   "where": "survey-system",
+   "path": "survey-system/src/components/review/DecisionBar.tsx",
+   "line": 0,
+   "detail": "/jobs/"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/components/review/DecisionBar.tsx \u2192 /survey/",
+   "where": "survey-system",
+   "path": "survey-system/src/components/review/DecisionBar.tsx",
+   "line": 0,
+   "detail": "/survey/"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/components/review/PriceDrivers.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/review/PriceDrivers.tsx",
+   "line": 0,
+   "detail": "2 input controls"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/components/review/ReviewScreen.tsx \u2192 /",
+   "where": "survey-system",
+   "path": "survey-system/src/components/review/ReviewScreen.tsx",
+   "line": 0,
+   "detail": "/"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/components/review/ReviewScreen.tsx \u2192 /api/quotation-pdf/",
+   "where": "survey-system",
+   "path": "survey-system/src/components/review/ReviewScreen.tsx",
+   "line": 0,
+   "detail": "/api/quotation-pdf/"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/components/review/ReviewScreen.tsx \u2192 /jobs/",
+   "where": "survey-system",
+   "path": "survey-system/src/components/review/ReviewScreen.tsx",
+   "line": 0,
+   "detail": "/jobs/"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/components/review/ReviewScreen.tsx \u2192 /survey/",
+   "where": "survey-system",
+   "path": "survey-system/src/components/review/ReviewScreen.tsx",
+   "line": 0,
+   "detail": "/survey/"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/components/search/SearchPanel.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/search/SearchPanel.tsx",
+   "line": 0,
+   "detail": "1 input controls"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/components/settings/CompanyLocationsSection.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/settings/CompanyLocationsSection.tsx",
+   "line": 0,
+   "detail": "8 input controls"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/components/setup/SetupList.tsx \u2192 /admin",
+   "where": "survey-system",
+   "path": "survey-system/src/components/setup/SetupList.tsx",
+   "line": 0,
+   "detail": "/admin"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/components/today/MarkPaidDialog.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/today/MarkPaidDialog.tsx",
+   "line": 0,
+   "detail": "1 input controls"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/components/today/TodayHome.tsx \u2192 /enquiries?new=1",
+   "where": "survey-system",
+   "path": "survey-system/src/components/today/TodayHome.tsx",
+   "line": 0,
+   "detail": "/enquiries?new=1"
+  },
+  {
+   "kind": "door",
+   "id": "survey-system/src/components/training/TrainingArticle.tsx \u2192 /training",
+   "where": "survey-system",
+   "path": "survey-system/src/components/training/TrainingArticle.tsx",
+   "line": 0,
+   "detail": "/training"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/components/ui/confirm-dialog.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/ui/confirm-dialog.tsx",
+   "line": 0,
+   "detail": "1 input controls"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/components/ui/input.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/ui/input.tsx",
+   "line": 0,
+   "detail": "1 input controls"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/components/wizard/AdditionalWorksStep.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/wizard/AdditionalWorksStep.tsx",
+   "line": 0,
+   "detail": "26 input controls"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/components/wizard/CondensationFields.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/wizard/CondensationFields.tsx",
+   "line": 0,
+   "detail": "10 input controls"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/components/wizard/DampFields.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/wizard/DampFields.tsx",
+   "line": 0,
+   "detail": "45 input controls"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/components/wizard/ExternalInspectionStep.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/wizard/ExternalInspectionStep.tsx",
+   "line": 0,
+   "detail": "7 input controls"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/components/wizard/PhotoCapture.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/wizard/PhotoCapture.tsx",
+   "line": 0,
+   "detail": "6 input controls"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/components/wizard/ReviewStep.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/wizard/ReviewStep.tsx",
+   "line": 0,
+   "detail": "2 input controls"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/components/wizard/RoomInspectionStep.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/wizard/RoomInspectionStep.tsx",
+   "line": 0,
+   "detail": "4 input controls"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/components/wizard/SiteDetailsStep.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/wizard/SiteDetailsStep.tsx",
+   "line": 0,
+   "detail": "7 input controls"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/components/wizard/TimberFields.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/wizard/TimberFields.tsx",
+   "line": 0,
+   "detail": "45 input controls"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/components/wizard/WoodwormFields.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/wizard/WoodwormFields.tsx",
+   "line": 0,
+   "detail": "34 input controls"
+  },
+  {
+   "kind": "record",
+   "id": "customers",
+   "where": "survey-system",
+   "path": "survey-system/supabase/migrations/00000000000000_initial_schema.sql",
+   "line": 143,
+   "detail": "SQL table"
+  },
+  {
+   "kind": "record",
+   "id": "enquiries",
+   "where": "survey-system",
+   "path": "survey-system/supabase/migrations/00000000000000_initial_schema.sql",
+   "line": 165,
+   "detail": "SQL table"
+  },
+  {
+   "kind": "record",
+   "id": "surveys",
+   "where": "survey-system",
+   "path": "survey-system/supabase/migrations/00000000000000_initial_schema.sql",
+   "line": 207,
+   "detail": "SQL table"
+  },
+  {
+   "kind": "record",
+   "id": "survey_rooms",
+   "where": "survey-system",
+   "path": "survey-system/supabase/migrations/00000000000000_initial_schema.sql",
+   "line": 249,
+   "detail": "SQL table"
+  },
+  {
+   "kind": "record",
+   "id": "photos",
+   "where": "survey-system",
+   "path": "survey-system/supabase/migrations/00000000000000_initial_schema.sql",
+   "line": 298,
+   "detail": "SQL table"
+  },
+  {
+   "kind": "record",
+   "id": "costing_sections",
+   "where": "survey-system",
+   "path": "survey-system/supabase/migrations/00000000000000_initial_schema.sql",
+   "line": 342,
+   "detail": "SQL table"
+  },
+  {
+   "kind": "record",
+   "id": "costing_line_templates",
+   "where": "survey-system",
+   "path": "survey-system/supabase/migrations/00000000000000_initial_schema.sql",
+   "line": 351,
+   "detail": "SQL table"
+  },
+  {
+   "kind": "record",
+   "id": "costing_section_adjustments",
+   "where": "survey-system",
+   "path": "survey-system/supabase/migrations/00000000000000_initial_schema.sql",
+   "line": 370,
+   "detail": "SQL table"
+  },
+  {
+   "kind": "record",
+   "id": "pricing_config",
+   "where": "survey-system",
+   "path": "survey-system/supabase/migrations/00000000000000_initial_schema.sql",
+   "line": 378,
+   "detail": "SQL table"
+  },
+  {
+   "kind": "record",
+   "id": "materials_catalog",
+   "where": "survey-system",
+   "path": "survey-system/supabase/migrations/00000000000000_initial_schema.sql",
+   "line": 387,
+   "detail": "SQL table"
+  },
+  {
+   "kind": "record",
+   "id": "survey_costing_lines",
+   "where": "survey-system",
+   "path": "survey-system/supabase/migrations/00000000000000_initial_schema.sql",
+   "line": 405,
+   "detail": "SQL table"
+  },
+  {
+   "kind": "record",
+   "id": "survey_damp_report",
+   "where": "survey-system",
+   "path": "survey-system/supabase/migrations/00000000000000_initial_schema.sql",
+   "line": 428,
+   "detail": "SQL table"
+  },
+  {
+   "kind": "record",
+   "id": "survey_damp_wall_readings",
+   "where": "survey-system",
+   "path": "survey-system/supabase/migrations/00000000000000_initial_schema.sql",
+   "line": 449,
+   "detail": "SQL table"
+  },
+  {
+   "kind": "record",
+   "id": "survey_condensation_report",
+   "where": "survey-system",
+   "path": "survey-system/supabase/migrations/00000000000000_initial_schema.sql",
+   "line": 462,
+   "detail": "SQL table"
+  },
+  {
+   "kind": "record",
+   "id": "survey_condensation_rooms",
+   "where": "survey-system",
+   "path": "survey-system/supabase/migrations/00000000000000_initial_schema.sql",
+   "line": 476,
+   "detail": "SQL table"
+  },
+  {
+   "kind": "record",
+   "id": "survey_timber_report",
+   "where": "survey-system",
+   "path": "survey-system/supabase/migrations/00000000000000_initial_schema.sql",
+   "line": 489,
+   "detail": "SQL table"
+  },
+  {
+   "kind": "record",
+   "id": "survey_timber_rooms",
+   "where": "survey-system",
+   "path": "survey-system/supabase/migrations/00000000000000_initial_schema.sql",
+   "line": 497,
+   "detail": "SQL table"
+  },
+  {
+   "kind": "record",
+   "id": "survey_woodworm_report",
+   "where": "survey-system",
+   "path": "survey-system/supabase/migrations/00000000000000_initial_schema.sql",
+   "line": 524,
+   "detail": "SQL table"
+  },
+  {
+   "kind": "record",
+   "id": "survey_images",
+   "where": "survey-system",
+   "path": "survey-system/supabase/migrations/00000000000000_initial_schema.sql",
+   "line": 538,
+   "detail": "SQL table"
+  },
+  {
+   "kind": "record",
+   "id": "survey_customer_summary",
+   "where": "survey-system",
+   "path": "survey-system/supabase/migrations/00000000000000_initial_schema.sql",
+   "line": 550,
+   "detail": "SQL table"
+  },
+  {
+   "kind": "record",
+   "id": "survey_overheads",
+   "where": "survey-system",
+   "path": "survey-system/supabase/migrations/00000000000000_initial_schema.sql",
+   "line": 562,
+   "detail": "SQL table"
+  },
+  {
+   "kind": "record",
+   "id": "survey_caf1",
+   "where": "survey-system",
+   "path": "survey-system/supabase/migrations/00000000000000_initial_schema.sql",
+   "line": 574,
+   "detail": "SQL table"
+  },
+  {
+   "kind": "record",
+   "id": "survey_subcontractor_costs",
+   "where": "survey-system",
+   "path": "survey-system/supabase/migrations/00000000000000_initial_schema.sql",
+   "line": 593,
+   "detail": "SQL table"
+  },
+  {
+   "kind": "record",
+   "id": "report_templates",
+   "where": "survey-system",
+   "path": "survey-system/supabase/migrations/00000000000000_initial_schema.sql",
+   "line": 610,
+   "detail": "SQL table"
+  },
+  {
+   "kind": "record",
+   "id": "survey_reports",
+   "where": "survey-system",
+   "path": "survey-system/supabase/migrations/00000000000000_initial_schema.sql",
+   "line": 623,
+   "detail": "SQL table"
+  },
+  {
+   "kind": "record",
+   "id": "user_profiles",
+   "where": "survey-system",
+   "path": "survey-system/supabase/migrations/20260226000001_user_profiles.sql",
+   "line": 11,
+   "detail": "SQL table"
+  },
+  {
+   "kind": "record",
+   "id": "CREATE",
+   "where": "survey-system",
+   "path": "survey-system/supabase/migrations/20260227000001_survey_installer_info.sql",
+   "line": 13,
+   "detail": "SQL table"
+  },
+  {
+   "kind": "record",
+   "id": "quotations",
+   "where": "survey-system",
+   "path": "survey-system/supabase/migrations/20260301000004_quotation_schema.sql",
+   "line": 52,
+   "detail": "SQL table"
+  },
+  {
+   "kind": "record",
+   "id": "quotation_sections",
+   "where": "survey-system",
+   "path": "survey-system/supabase/migrations/20260301000004_quotation_schema.sql",
+   "line": 109,
+   "detail": "SQL table"
+  },
+  {
+   "kind": "record",
+   "id": "quotation_views",
+   "where": "survey-system",
+   "path": "survey-system/supabase/migrations/20260301000004_quotation_schema.sql",
+   "line": 128,
+   "detail": "SQL table"
+  },
+  {
+   "kind": "record",
+   "id": "surveyor_availability",
+   "where": "survey-system",
+   "path": "survey-system/supabase/migrations/20260302000004_calendar_booking_availability_notifications.sql",
+   "line": 39,
+   "detail": "SQL table"
+  },
+  {
+   "kind": "record",
+   "id": "availability_blocks",
+   "where": "survey-system",
+   "path": "survey-system/supabase/migrations/20260302000004_calendar_booking_availability_notifications.sql",
+   "line": 68,
+   "detail": "SQL table"
+  },
+  {
+   "kind": "record",
+   "id": "survey_bookings",
+   "where": "survey-system",
+   "path": "survey-system/supabase/migrations/20260302000004_calendar_booking_availability_notifications.sql",
+   "line": 93,
+   "detail": "SQL table"
+  },
+  {
+   "kind": "record",
+   "id": "notifications",
+   "where": "survey-system",
+   "path": "survey-system/supabase/migrations/20260302000004_calendar_booking_availability_notifications.sql",
+   "line": 144,
+   "detail": "SQL table"
+  },
+  {
+   "kind": "record",
+   "id": "platform_settings",
+   "where": "survey-system",
+   "path": "survey-system/supabase/migrations/20260302000007_platform_settings_notification_preferences.sql",
+   "line": 14,
+   "detail": "SQL table"
+  },
+  {
+   "kind": "record",
+   "id": "notification_preferences",
+   "where": "survey-system",
+   "path": "survey-system/supabase/migrations/20260302000007_platform_settings_notification_preferences.sql",
+   "line": 43,
+   "detail": "SQL table"
+  },
+  {
+   "kind": "record",
+   "id": "communication_log",
+   "where": "survey-system",
+   "path": "survey-system/supabase/migrations/20260302000008_communication_log.sql",
+   "line": 13,
+   "detail": "SQL table"
+  },
+  {
+   "kind": "record",
+   "id": "report_views",
+   "where": "survey-system",
+   "path": "survey-system/supabase/migrations/20260302000009_report_view_tracking.sql",
+   "line": 23,
+   "detail": "SQL table"
+  },
+  {
+   "kind": "record",
+   "id": "quotation_acceptances",
+   "where": "survey-system",
+   "path": "survey-system/supabase/migrations/20260302000010_quotation_acceptances.sql",
+   "line": 13,
+   "detail": "SQL table"
+  },
+  {
+   "kind": "record",
+   "id": "enquiry_activity",
+   "where": "survey-system",
+   "path": "survey-system/supabase/migrations/20260303000001_enquiry_pipeline_schema.sql",
+   "line": 14,
+   "detail": "SQL table"
+  },
+  {
+   "kind": "record",
+   "id": "on_hold_message_templates",
+   "where": "survey-system",
+   "path": "survey-system/supabase/migrations/20260303000001_enquiry_pipeline_schema.sql",
+   "line": 15,
+   "detail": "SQL table"
+  },
+  {
+   "kind": "record",
+   "id": "payments",
+   "where": "survey-system",
+   "path": "survey-system/supabase/migrations/20260701000001_payments_and_lifecycle.sql",
+   "line": 16,
+   "detail": "SQL table"
+  },
+  {
+   "kind": "record",
+   "id": "pricing_change_log",
+   "where": "survey-system",
+   "path": "survey-system/supabase/migrations/20260711000007_pricing_rls_audit_baselines.sql",
+   "line": 106,
+   "detail": "SQL table"
+  },
+  {
+   "kind": "record",
+   "id": "pricing_smoke_baselines",
+   "where": "survey-system",
+   "path": "survey-system/supabase/migrations/20260711000007_pricing_rls_audit_baselines.sql",
+   "line": 209,
+   "detail": "SQL table"
+  },
+  {
+   "kind": "record",
+   "id": "client_errors",
+   "where": "survey-system",
+   "path": "survey-system/supabase/migrations/20260712000001_client_errors.sql",
+   "line": 10,
+   "detail": "SQL table"
+  },
+  {
+   "kind": "record",
+   "id": "company_locations",
+   "where": "survey-system",
+   "path": "survey-system/supabase/migrations/20260712000002_company_locations.sql",
+   "line": 15,
+   "detail": "SQL table"
+  },
+  {
+   "kind": "record",
+   "id": "job_task_state",
+   "where": "survey-system",
+   "path": "survey-system/supabase/migrations/20261229000003_job_tasks.sql",
+   "line": 2,
+   "detail": "SQL table"
+  },
+  {
+   "kind": "record",
+   "id": "survey_documents",
+   "where": "survey-system",
+   "path": "survey-system/supabase/migrations/20261230000001_auto_documents.sql",
+   "line": 3,
+   "detail": "SQL table"
+  },
+  {
+   "kind": "record",
+   "id": "quote_reminders",
+   "where": "survey-system",
+   "path": "survey-system/supabase/migrations/20261230000002_quote_reminders.sql",
+   "line": 3,
+   "detail": "SQL table"
+  },
+  {
+   "kind": "record",
+   "id": "invites",
+   "where": "survey-system",
+   "path": "survey-system/supabase/setup-authentication.sql",
+   "line": 206,
+   "detail": "SQL table"
+  },
+  {
+   "kind": "send",
+   "id": "sendBookingConfirmedEmail",
+   "where": "survey-system",
+   "path": "survey-system/src/lib/booking-confirmation-email.ts",
+   "line": 0,
+   "detail": "defined in 1 file(s), called from 2 other file(s)"
+  },
+  {
+   "kind": "send",
+   "id": "sendCustomerAcceptanceEmail",
+   "where": "survey-system",
+   "path": "survey-system/src/app/api/q/[token]/respond/route.ts",
+   "line": 0,
+   "detail": "defined in 1 file(s), called from 0 other file(s)"
+  },
+  {
+   "kind": "send",
+   "id": "sendCustomerDeclineEmail",
+   "where": "survey-system",
+   "path": "survey-system/src/app/api/q/[token]/respond/route.ts",
+   "line": 0,
+   "detail": "defined in 1 file(s), called from 0 other file(s)"
+  },
+  {
+   "kind": "send",
+   "id": "sendEmail",
+   "where": "survey-system",
+   "path": "survey-system/src/lib/email-service.ts",
+   "line": 0,
+   "detail": "defined in 2 file(s), called from 11 other file(s)"
+  },
+  {
+   "kind": "send",
+   "id": "sendReminder",
+   "where": "survey-system",
+   "path": "survey-system/src/lib/quote-chaser.ts",
+   "line": 0,
+   "detail": "defined in 1 file(s), called from 2 other file(s)"
+  },
+  {
+   "kind": "send",
+   "id": "sendSeedUrls",
+   "where": "survey-system",
+   "path": "survey-system/src/lib/offline/prefetch.ts",
+   "line": 0,
+   "detail": "defined in 1 file(s), called from 0 other file(s)"
+  },
+  {
+   "kind": "service",
+   "id": "api.deepgram.com",
+   "where": "",
+   "path": "survey-system/src/lib/transcription.ts",
+   "line": 0,
+   "detail": "named in 1 file(s)"
+  },
+  {
+   "kind": "service",
+   "id": "deno.land",
+   "where": "",
+   "path": "survey-system/supabase/functions/generate-report/index.ts",
+   "line": 0,
+   "detail": "named in 2 file(s)"
+  },
+  {
+   "kind": "service",
+   "id": "esm.sh",
+   "where": "",
+   "path": "survey-system/supabase/functions/generate-report/index.ts",
+   "line": 0,
+   "detail": "named in 2 file(s)"
+  },
+  {
+   "kind": "service",
+   "id": "openrouter.ai",
+   "where": "",
+   "path": "survey-system/src/app/api/polish-observation/route.ts",
+   "line": 0,
+   "detail": "named in 3 file(s)"
+  },
+  {
+   "kind": "service",
+   "id": "storage.supabase.co",
+   "where": "",
+   "path": "survey-system/supabase/functions/send-quotation/index.ts",
+   "line": 0,
+   "detail": "named in 1 file(s)"
+  },
+  {
+   "kind": "service",
+   "id": "ttdp.dc81.io",
+   "where": "",
+   "path": "survey-system/scripts/mobile/env.ts",
+   "line": 0,
+   "detail": "named in 2 file(s)"
+  },
+  {
+   "kind": "service",
+   "id": "www.google.com",
+   "where": "",
+   "path": "mobile/components/survey/useOpenLink.ts",
+   "line": 0,
+   "detail": "named in 2 file(s)"
+  },
+  {
+   "kind": "service",
+   "id": "www.preservationshop.co.uk",
+   "where": "",
+   "path": "survey-system/src/lib/material-purchase-list.ts",
+   "line": 0,
+   "detail": "named in 1 file(s)"
+  },
+  {
+   "kind": "service",
+   "id": "www.tynetees.com",
+   "where": "",
+   "path": "survey-system/src/app/settings/company/page.tsx",
+   "line": 0,
+   "detail": "named in 1 file(s)"
+  },
+  {
+   "kind": "env",
+   "id": "CRON_SECRET",
+   "where": "",
+   "path": "survey-system/src/lib/cron-auth.ts",
+   "line": 0,
+   "detail": "read in 1 file(s)"
+  },
+  {
+   "kind": "env",
+   "id": "DC81_USAGE_INGEST_KEY",
+   "where": "",
+   "path": "survey-system/src/lib/usage.ts",
+   "line": 0,
+   "detail": "read in 1 file(s)"
+  },
+  {
+   "kind": "env",
+   "id": "DC81_USAGE_INGEST_URL",
+   "where": "",
+   "path": "survey-system/src/lib/usage.ts",
+   "line": 0,
+   "detail": "read in 1 file(s)"
+  },
+  {
+   "kind": "env",
+   "id": "DC81_USAGE_PROJECT",
+   "where": "",
+   "path": "survey-system/src/lib/usage.ts",
+   "line": 0,
+   "detail": "read in 1 file(s)"
+  },
+  {
+   "kind": "env",
+   "id": "DEEPGRAM_API_KEY",
+   "where": "",
+   "path": "survey-system/src/lib/transcription.ts",
+   "line": 0,
+   "detail": "read in 1 file(s)"
+  },
+  {
+   "kind": "env",
+   "id": "MOBILE_API_BASE",
+   "where": "",
+   "path": "survey-system/scripts/mobile/env.ts",
+   "line": 0,
+   "detail": "read in 1 file(s)"
+  },
+  {
+   "kind": "env",
+   "id": "NEXT_PUBLIC_APP_URL",
+   "where": "",
+   "path": "survey-system/src/app/api/payments/send-link/route.ts",
+   "line": 0,
+   "detail": "read in 10 file(s)"
+  },
+  {
+   "kind": "env",
+   "id": "NEXT_PUBLIC_SITE_URL",
+   "where": "",
+   "path": "survey-system/src/app/api/payments/send-link/route.ts",
+   "line": 0,
+   "detail": "read in 6 file(s)"
+  },
+  {
+   "kind": "env",
+   "id": "NEXT_PUBLIC_SUPABASE_ANON_KEY",
+   "where": "",
+   "path": "survey-system/src/app/api/quotation-pdf/[quotationId]/route.ts",
+   "line": 0,
+   "detail": "read in 5 file(s)"
+  },
+  {
+   "kind": "env",
+   "id": "NEXT_PUBLIC_SUPABASE_URL",
+   "where": "",
+   "path": "survey-system/next.config.mjs",
+   "line": 0,
+   "detail": "read in 45 file(s)"
+  },
+  {
+   "kind": "env",
+   "id": "NODE_ENV",
+   "where": "",
+   "path": "survey-system/next.config.mjs",
+   "line": 0,
+   "detail": "read in 1 file(s)"
+  },
+  {
+   "kind": "env",
+   "id": "OPENROUTER_API_KEY",
+   "where": "",
+   "path": "survey-system/scripts/core/assistant.ts",
+   "line": 0,
+   "detail": "read in 5 file(s)"
+  },
+  {
+   "kind": "env",
+   "id": "RESEND_API_KEY",
+   "where": "",
+   "path": "survey-system/src/app/api/settings/notifications/route.ts",
+   "line": 0,
+   "detail": "read in 2 file(s)"
+  },
+  {
+   "kind": "env",
+   "id": "SUPABASE_SERVICE_ROLE_KEY",
+   "where": "",
+   "path": "survey-system/scripts/office/documents.ts",
+   "line": 0,
+   "detail": "read in 38 file(s)"
+  },
+  {
+   "kind": "repeat",
+   "id": "NumberField",
+   "where": "",
+   "path": "mobile/components/capture/NumberField.tsx",
+   "line": 0,
+   "detail": "exported from 2 files: mobile/components/capture/NumberField.tsx, survey-system/src/components/admin/NumberField.tsx"
+  },
+  {
+   "kind": "repeat",
+   "id": "createClient",
+   "where": "",
+   "path": "survey-system/src/lib/supabase-client.ts",
+   "line": 0,
+   "detail": "exported from 2 files: survey-system/src/lib/supabase-client.ts, survey-system/src/lib/supabase-server.ts"
+  },
+  {
+   "kind": "repeat",
+   "id": "dayLabel",
+   "where": "",
+   "path": "mobile/components/survey/job.ts",
+   "line": 0,
+   "detail": "exported from 2 files: mobile/components/survey/job.ts, survey-system/src/lib/london-date.ts"
+  },
+  {
+   "kind": "repeat",
+   "id": "enqueue",
+   "where": "",
+   "path": "mobile/lib/repo.ts",
+   "line": 0,
+   "detail": "exported from 2 files: mobile/lib/repo.ts, survey-system/src/lib/offline/outbox.ts"
+  },
+  {
+   "kind": "repeat",
+   "id": "getPhotoUrl",
+   "where": "",
+   "path": "survey-system/src/lib/supabase-data.ts",
+   "line": 0,
+   "detail": "exported from 2 files: survey-system/src/lib/supabase-data.ts, survey-system/src/lib/survey-photo-service.ts"
+  },
+  {
+   "kind": "repeat",
+   "id": "greeting",
+   "where": "",
+   "path": "mobile/components/survey/job.ts",
+   "line": 0,
+   "detail": "exported from 2 files: mobile/components/survey/job.ts, survey-system/src/components/today/format.ts"
+  },
+  {
+   "kind": "repeat",
+   "id": "matches",
+   "where": "",
+   "path": "mobile/components/survey/job.ts",
+   "line": 0,
+   "detail": "exported from 2 files: mobile/components/survey/job.ts, survey-system/src/lib/survey-core/util.ts"
+  },
+  {
+   "kind": "repeat",
+   "id": "size",
+   "where": "",
+   "path": "mobile/theme/tokens.ts",
+   "line": 0,
+   "detail": "exported from 2 files: mobile/theme/tokens.ts, survey-system/src/app/icon.tsx"
+  },
+  {
+   "kind": "repeat",
+   "id": "useSyncStatus",
+   "where": "",
+   "path": "mobile/lib/app.tsx",
+   "line": 0,
+   "detail": "exported from 2 files: mobile/lib/app.tsx, survey-system/src/hooks/useSyncStatus.ts"
+  },
+  {
+   "kind": "repeat",
+   "id": "useTheme",
+   "where": "",
+   "path": "mobile/theme/index.ts",
+   "line": 0,
+   "detail": "exported from 2 files: mobile/theme/index.ts, survey-system/src/context/ThemeContext.tsx"
+  },
+  {
+   "kind": "token",
+   "id": "--background",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 2 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--background-secondary",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 2 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--fc-border-color",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 1 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--fc-button-active-bg-color",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 1 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--fc-button-active-border-color",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 1 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--fc-button-bg-color",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 1 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--fc-button-border-color",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 1 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--fc-button-hover-bg-color",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 1 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--fc-button-hover-border-color",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 1 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--fc-button-text-color",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 1 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--fc-event-border-color",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 1 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--fc-event-text-color",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 1 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--fc-highlight-color",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 1 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--fc-neutral-bg-color",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 1 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--fc-neutral-text-color",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 1 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--fc-non-business-color",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 2 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--fc-now-indicator-color",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 1 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--fc-page-bg-color",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 1 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--fc-small-font-size",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 1 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--fc-today-bg-color",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 2 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--font-geist-mono",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 1 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--font-geist-sans",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 1 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--font-inter",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 1 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--foreground",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 2 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--tt-actions-idle",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 2 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--tt-amber-300",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 2 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--tt-amber-400",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 2 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--tt-blue-300",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 2 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--tt-blue-400",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 2 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--tt-brand-200",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 2 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--tt-brand-300",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 2 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--tt-brand-400",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 2 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--tt-card-shadow",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 2 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--tt-cyan-300",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 2 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--tt-cyan-400",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 2 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--tt-emerald-300",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 2 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--tt-emerald-400",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 2 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--tt-focus",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 2 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--tt-gray-300",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 2 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--tt-gray-400",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 2 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--tt-green-300",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 2 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--tt-green-400",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 2 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--tt-hex-mix",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 2 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--tt-indigo-300",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 2 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--tt-indigo-400",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 2 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--tt-ink",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 2 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--tt-modal-bg",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 2 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--tt-modal-shadow",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 2 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--tt-orange-300",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 2 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--tt-orange-400",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 2 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--tt-pink-300",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 2 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--tt-pink-400",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 2 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--tt-purple-300",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 2 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--tt-purple-400",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 2 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--tt-red-300",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 2 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--tt-red-400",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 2 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--tt-rose-300",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 2 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--tt-rose-400",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 2 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--tt-sky-300",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 2 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--tt-sky-400",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 2 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--tt-slate-300",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 2 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--tt-slate-400",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 2 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--tt-teal-300",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 2 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--tt-teal-400",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 2 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--tt-violet-300",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 2 time(s)"
+  },
+  {
+   "kind": "token",
+   "id": "--tt-violet-400",
+   "where": "",
+   "path": "",
+   "line": 0,
+   "detail": "defined 2 time(s)"
+  }
+ ]
+}
