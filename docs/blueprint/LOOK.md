@@ -1,6 +1,6 @@
 # TyneTees_Damp — Look
 
-**Status:** DRAFT
+**Status:** APPROVED 2027-01-01
 
 The target look, drawn from the owner's choices on 1 January 2027 (D21 to D28). How the product looks today is recorded in this file at commit `babef16`. Nothing here is built.
 
