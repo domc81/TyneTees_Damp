@@ -25,7 +25,7 @@ Three rules hold in every journey: the job's stage moves only as a result of the
 
 | Step | Surface | What the user does | What the product does | Leaves the product? |
 | --- | --- | --- | --- | --- |
-| 1 | Native surveyor app | Opens the app; unlocks | Shows Today with the next survey; today's and tomorrow's surveys are already on the phone | no |
+| 1 | Native surveyor app | Opens the app; unlocks | Shows Today with the next survey; the surveys for up to the next 7 days are already on the phone (D53) | no |
 | 2 | Native surveyor app | Taps "Start survey" | Opens the survey home: five stages with progress | no |
 | 3 | Native surveyor app | Property: taps property type, construction, era; takes the front photo, which is required (D24) | Saves on the phone at every change; the survey cannot be submitted without the front photo | no |
 | 4 | Native surveyor app | Outside: taps defects, photographs them, sets the traffic light, may talk it through | Offers what it heard as suggestions to accept or dismiss | Audio to the speech service; text to the AI |
@@ -60,7 +60,7 @@ New (D3, D10). Nothing can be changed here and no quote, price, cost or margin i
 | 2 | Office web app | Adjusts a section price or leaves a section out, if needed | Rewrites the draft quote | no |
 | 3 | Office web app | Opens the full costing, if more is needed, and returns. Where the surveyor asked for an asbestos test, sets its price for this job (D51) | Shows every line, quantity, labour, materials and markup. It has no send button | no |
 | 4 | Office web app | Opens the report editor, if more is needed, and returns | Edits wording, photos and sections. It has no send button | no |
-| 5 | Office web app | Presses "Send to customer" | Publishes the report, marks both sent, moves the job to Sent; refuses a second send unless RESEND is typed | One email to the customer with both links and the quote PDF |
+| 5 | Office web app | Presses "Send to customer" | Publishes the report, marks both sent, moves the job to Sent; refuses a second send unless RESEND is typed; refuses to send while an asbestos test has no price (D53) | One email to the customer with both links and the quote PDF |
 
 ## J5 Customer reads the report and answers the quote
 

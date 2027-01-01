@@ -1,8 +1,8 @@
 # TyneTees_Damp — Surfaces
 
-**Status:** DRAFT
+**Status:** APPROVED 2027-01-01
 
-The twelve surfaces and their belongs-here tests were approved by the owner on 31 December 2026 (D1 to D13); the as-is version, with fourteen, is in git at commit `babef16`. On 1 January 2027 the file was reshaped to blueprint standard v1.6: it now opens with the product's parts and how they connect, and says what each surface holds. The parts, the connections and the per-surface lists are drafted from the owner's own words and the approved journeys and have not been approved, so the file is DRAFT until they are. No surface was added, removed or reworded.
+The twelve surfaces and their belongs-here tests were approved by the owner on 31 December 2026 (D1 to D13); the as-is version, with fourteen, is in git at commit `babef16`. On 1 January 2027 the file was reshaped to blueprint standard v1.6 and the owner approved the three parts and what passes between them, adding that the app shows up to 7 days of surveys ahead (D53). The lists under "What each surface holds" restate the approved surfaces, journeys and decisions thing by thing; no surface was added, removed or reworded.
 
 ## Parts
 
@@ -16,7 +16,7 @@ The twelve surfaces and their belongs-here tests were approved by the owner on 3
 
 | What passes | From | To | When |
 | --- | --- | --- | --- |
-| The surveyor's surveys for today and tomorrow, with the customer, address and office notes | Web platform | Survey app | Whenever the phone has signal |
+| The surveyor's surveys for up to the next 7 days, with the customer, address and office notes, "so a surveyor can plan their week" (D53; today and tomorrow only as built) | Web platform | Survey app | Whenever the phone has signal |
 | The finished survey: property, outside, rooms, works, photos | Survey app | Web platform | The surveyor presses Submit survey, or as soon as the phone next has signal |
 | One email with the report link, the quote link and the quote PDF | Web platform | What the customer gets | The office presses Send to customer |
 | Booking, payment-received, reminder, changed, on-hold and answer-confirmed emails | Web platform | What the customer gets | The event happens, or the day before a survey |
@@ -49,6 +49,7 @@ In the target nothing the office can do today is removed; only the duplicate scr
 | What a person can do here | Stays, moves, goes or new |
 | --- | --- |
 | See today's surveys and every survey assigned to me | stays |
+| See my surveys for up to 7 days ahead, to plan the week | new (D53) |
 | Record the property, the outside, each room, the works for each room and for the whole property | stays |
 | Draw a room's plan, with its shape, doors, windows, fireplaces and readings | stays; room shapes and plan features are new (D37 to D40) |
 | Take photos, draw on them and caption them | stays |

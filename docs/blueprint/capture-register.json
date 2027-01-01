@@ -5202,7 +5202,7 @@
    "label": "Price for this job (the asbestos test, set by the office)",
    "unit": "£",
    "how": "typed by the office",
-   "required": "starts empty (D52); whether sending waits for it is not decided",
+   "required": "yes, where a test was asked for: starts empty (D52) and Review and send says \"The asbestos test has no price yet\" until it is typed (D53)",
    "cell": "none: a recorded exception to the workbook match on every survey type (D51). Damp F132 and Condensation F78 hold a fixed price today",
    "source": "D51",
    "order": 8,
