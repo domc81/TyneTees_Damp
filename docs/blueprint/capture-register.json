@@ -9298,6 +9298,20 @@
    "feeds": "none: reference only (D38)"
   },
   {
+   "stage": "3 Rooms",
+   "screen": "M05b Place the rooms",
+   "group": "Floor map",
+   "label": "Where each room sits on its floor, beside the others",
+   "unit": "",
+   "how": "placed on the floor map",
+   "required": "not decided",
+   "cell": "none: picture only. Draws the sketch plan in the report (D56)",
+   "source": "D56",
+   "order": 6,
+   "isNew": true,
+   "feeds": "none: picture only. Draws the sketch plan in the report (D56)"
+  },
+  {
    "stage": "4 Whole property",
    "screen": "M04d Whole property",
    "group": "Floor protection boards",
@@ -9307,7 +9321,7 @@
    "required": "no",
    "cell": "none: never priced (D45)",
    "source": "D45",
-   "order": 6,
+   "order": 7,
    "isNew": true,
    "feeds": "none: never priced (D45)"
   },
@@ -9321,7 +9335,7 @@
    "required": "no",
    "cell": "none in the Timber or Woodworm workbook: a recorded exception to the workbook match (D50). Damp F132, Condensation F78 today",
    "source": "D50",
-   "order": 7,
+   "order": 8,
    "isNew": true,
    "feeds": "none in the Timber or Woodworm workbook: a recorded exception to the workbook match (D50). Damp F132, Condensation F78 today"
   },
@@ -9335,7 +9349,7 @@
    "required": "yes, where a test was asked for: starts empty (D52) and Review and send says \"The asbestos test has no price yet\" until it is typed (D53)",
    "cell": "none: a recorded exception to the workbook match on every survey type (D51). Damp F132 and Condensation F78 hold a fixed price today",
    "source": "D51",
-   "order": 8,
+   "order": 9,
    "isNew": true,
    "feeds": "none: a recorded exception to the workbook match on every survey type (D51). Damp F132 and Condensation F78 hold a fixed price today"
   },
@@ -9349,7 +9363,7 @@
    "required": "no",
    "cell": "none: outside the workbooks (D45)",
    "source": "D45",
-   "order": 9,
+   "order": 10,
    "isNew": true,
    "feeds": "none: outside the workbooks (D45)"
   }

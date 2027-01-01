@@ -89,6 +89,15 @@ In the target nothing the office can do today is removed; only the duplicate scr
 | Mark as handed over | stays |
 | Add a priced line of the office's own to a costing | new (D45) |
 | Set the price of an asbestos test on a job | new (D51) |
+| Keep office notes on a job | stays (D57) |
+| Search and filter jobs, customers and surveys, on the pipeline and in job search | stays (D57) |
+| Tick "Added to Contractor Foreman" against each handover file | stays (D57) |
+| Terms and conditions, attached to quotes and reports | stays (D57); where they are changed is an open point |
+| Log a call on a job | goes (D57): "it can go for now" |
+| Record an estimated value on a job | goes (D57) |
+| Set a priority on a job | goes (D57) |
+| Set a follow-up date by hand | goes (D57): only of use if the platform sets it itself |
+| Assign a job to a member of staff | not settled (D57) |
 | Read the training pages | goes (D5) |
 | Send the customer a link to pay the survey fee | goes (D9) |
 
