@@ -17,8 +17,8 @@ The target list of screens, approved as a list by the owner on 31 December 2026 
 | O07 | On hold or lost | Office web app | Asks for the reason | Confirm | J10: 1, 2 | Dialog | none yet | DRAFT |
 | O08 | Contractor Foreman reference | Office web app | Asks for the reference when the first payment is recorded | Save, or skip | J7: 2 | Dialog | none yet | DRAFT |
 | W05 | Review and send | Office web app | Shows the draft quote and report side by side and sends both | Send to customer | J4: 1, 2, 5 | Document review | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-RevB | APPROVED 2027-01-01 |
-| W09 | Costing | Office web app | The full costing for one survey: lines, quantities, labour, materials, markup, totals. The office can add its own priced line, for example scaffolding or a different skip, before the quote is sent (D45) | Back to review | J4: 3 | Document editor | none yet | DRAFT |
-| W11 | Report editor | Office web app | Edits the report's wording, photos and sections | Back to review | J4: 4 | Document editor | none yet | DRAFT |
+| W09 | Costing | Office web app | The full costing for one survey: lines, quantities, labour, materials, markup, totals. The office can add its own priced line, for example scaffolding or a different skip, before the quote is sent (D45) | Back to review | J4: 3 | Document editor | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-J4CostA and #artboard-J4CostB (two options, not picked) | DRAFT |
+| W11 | Report editor | Office web app | Edits the report's wording, photos and sections | Back to review | J4: 4 | Document editor | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-J4RepA and #artboard-J4RepB (two options, not picked) | DRAFT |
 | W15 | Calendar | Office web app | Diary of bookings by surveyor | Open a booking | J11: 1 | Calendar | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-CalB | APPROVED 2027-01-01 |
 | O04 | Booking | Office web app | One booking: move it or cancel it | Save the new time | J11: 1, 2 | Dialog | none yet | DRAFT |
 | W12 | Handover pack | Office web app | Downloads the pack for Contractor Foreman | Download all | J7: 3, 4 | Record page | none yet | DRAFT |
@@ -88,7 +88,7 @@ The target list of screens, approved as a list by the owner on 31 December 2026 
 
 | ID | Screen | Surface | The one job it does | Main action | Journey steps served | Pattern | Mock-up | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| E01 | Report and quote email | Email to the customer | Carries the two links and the quote PDF | Read your report | J4: 5; J5: 1 | Email | none yet | DRAFT |
+| E01 | Report and quote email | Email to the customer | Carries the two links and the quote PDF | Read your report | J4: 5; J5: 1 | Email | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-J4Email | DRAFT |
 | E03 | Quote reminder | Email to the customer | Nudges an unanswered quote | View your quotation | J6: 2 | Email | none yet | DRAFT |
 | E04 | Survey booked / booking confirmed | Email to the customer | Two emails (D49): at booking, when the survey is and who is coming, never the fee (D50); at payment, that the payment is received and the survey confirmed | None | J1: 3, 5 | Email | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-J1EmailBooked and #artboard-J1EmailPaid | DRAFT |
 | E05 | Survey reminder | Email to the customer | The day before: the time and who is coming | None | J1: 6 | Email | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-J1EmailReminder | DRAFT |
