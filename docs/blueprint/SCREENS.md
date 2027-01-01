@@ -12,14 +12,14 @@ The target list of screens, approved as a list by the owner on 31 December 2026 
 | W03 | Pipeline | Office web app | Shows every job by stage | Open a job | J10: 1 | Board | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-PipeA | APPROVED 2027-01-01 |
 | W04 | Job page | Office web app | One job from first call to handover: its details, history, documents and its one next action | The next action for its stage | J1: 2, 3, 5; J7: 2, 6; J10: 1, 2 | Record page | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-JobC | APPROVED 2027-01-01 |
 | O02 | New job | Office web app | Takes the customer, site and problem | Create job | J1: 1, 2 | Form | none yet | DRAFT |
-| O03 | Book survey | Office web app | Surveyor, time, fee or no fee | Confirm booking | J1: 3 | Stepped form | none yet | DRAFT |
+| O03 | Book survey | Office web app | Surveyor, time, fee or no fee | Confirm booking | J1: 3 | Stepped form | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-BookB | APPROVED 2027-01-01 |
 | O06 | Mark paid | Office web app | Records how a payment was made | Mark paid | J1: 5; J7: 2 | Dialog | none yet | DRAFT |
 | O07 | On hold or lost | Office web app | Asks for the reason | Confirm | J10: 1, 2 | Dialog | none yet | DRAFT |
 | O08 | Contractor Foreman reference | Office web app | Asks for the reference when the first payment is recorded | Save, or skip | J7: 2 | Dialog | none yet | DRAFT |
-| W05 | Review and send | Office web app | Shows the draft quote and report side by side and sends both | Send to customer | J4: 1, 2, 5 | Document review | none yet | DRAFT |
+| W05 | Review and send | Office web app | Shows the draft quote and report side by side and sends both | Send to customer | J4: 1, 2, 5 | Document review | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-RevB | APPROVED 2027-01-01 |
 | W09 | Costing | Office web app | The full costing for one survey: lines, quantities, labour, materials, markup, totals | Back to review | J4: 3 | Document editor | none yet | DRAFT |
 | W11 | Report editor | Office web app | Edits the report's wording, photos and sections | Back to review | J4: 4 | Document editor | none yet | DRAFT |
-| W15 | Calendar | Office web app | Diary of bookings by surveyor | Open a booking | J11: 1 | Calendar | none yet | DRAFT |
+| W15 | Calendar | Office web app | Diary of bookings by surveyor | Open a booking | J11: 1 | Calendar | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-CalB | APPROVED 2027-01-01 |
 | O04 | Booking | Office web app | One booking: move it or cancel it | Save the new time | J11: 1, 2 | Dialog | none yet | DRAFT |
 | W12 | Handover pack | Office web app | Downloads the pack for Contractor Foreman | Download all | J7: 3, 4 | Record page | none yet | DRAFT |
 | W14 | Operations | Office web app | Site notes for the installers, operative assignments, pay, travel, materials to buy with quantities | Print work instruction | J7: 5 | Record page | none yet | DRAFT |
