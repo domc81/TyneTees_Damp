@@ -14,9 +14,9 @@ Three rules hold in every journey: the job's stage moves only as a result of the
 | --- | --- | --- | --- | --- |
 | 1 | Office web app | Presses "New job" on Today | Opens a new job page | no |
 | 2 | Office web app | Types the customer, site and problem; picks an existing customer if there is one | Creates the job at stage New | no |
-| 3 | Office web app | Presses "Book survey" on the job page; picks the surveyor, the time, and fee or no fee | Creates the survey and the booking. With a fee: the slot is held and the job is Awaiting payment. Without: the job is Booked | Survey booked email to the customer straight away (P1) |
-| 4 | Outside the product | Takes the survey fee through the company's own payment system | Nothing | n/a |
-| 5 | Office web app | Presses "Mark paid" on the job page | Booking confirmed, job Booked | Booking confirmed email to the customer |
+| 3 | Office web app | Presses "Book survey" on the job page; picks the surveyor, the time, and fee or no fee | Creates the survey and the booking. With a fee: the slot is held and the job is Awaiting payment. Without: the job is Booked | Survey booked email to the customer straight away (P1). It never states a fee (D50) |
+| 4 | Outside the product | Tells the customer about any fee, the amount and when it is due, and takes it through the company's own payment system. No platform email or page does this, and none is to be added (D50) | Nothing | n/a |
+| 5 | Office web app | Presses "Mark paid" on the job page | Booking confirmed, job Booked | Payment received, survey confirmed email to the customer (D49) |
 | 6 | Email to the customer | Nothing: the day before the survey the product acts on its own | Sends a reminder of the time and the surveyor | Survey reminder email to the customer (D19) |
 
 ## J2 Survey a property in the app

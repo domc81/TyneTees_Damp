@@ -8,7 +8,7 @@ The target list of screens, approved as a list by the owner on 31 December 2026 
 
 | ID | Screen | Surface | The one job it does | Main action | Journey steps served | Pattern | Mock-up | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| W01 | Today | Office web app | Lists the jobs that need something; each button opens the job page at that action | Open the next job's action | J1: 1; J4: 1; J6: 1, 2; J7: 2 | Task list | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-DirWebC | APPROVED 2027-01-01 |
+| W01 | Today | Office web app | Lists the jobs that need something, with New job, job search and the bell at the top (owner picked option B, D50); each button opens the job page at that action | Open the next job's action | J1: 1; J4: 1; J6: 1, 2; J7: 2 | Task list | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-TodayB | DRAFT |
 | W03 | Pipeline | Office web app | Shows every job by stage | Open a job | J10: 1 | Board | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-PipeA | APPROVED 2027-01-01 |
 | W04 | Job page | Office web app | One job from first call to handover: its details, history, documents and its one next action | The next action for its stage | J1: 2, 3, 5; J7: 2, 6; J10: 1, 2 | Record page | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-JobC | APPROVED 2027-01-01 |
 | O02 | New job | Office web app | Takes the customer, site and problem | Create job | J1: 1, 2 | Form | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-J1NewJob | DRAFT |
@@ -90,7 +90,7 @@ The target list of screens, approved as a list by the owner on 31 December 2026 
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | E01 | Report and quote email | Email to the customer | Carries the two links and the quote PDF | Read your report | J4: 5; J5: 1 | Email | none yet | DRAFT |
 | E03 | Quote reminder | Email to the customer | Nudges an unanswered quote | View your quotation | J6: 2 | Email | none yet | DRAFT |
-| E04 | Survey booked / booking confirmed | Email to the customer | Says when the survey is and who is coming | None | J1: 3, 5 | Email | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-J1EmailBooked | DRAFT |
+| E04 | Survey booked / booking confirmed | Email to the customer | Two emails (D49): at booking, when the survey is and who is coming, never the fee (D50); at payment, that the payment is received and the survey confirmed | None | J1: 3, 5 | Email | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-J1EmailBooked and #artboard-J1EmailPaid | DRAFT |
 | E05 | Survey reminder | Email to the customer | The day before: the time and who is coming | None | J1: 6 | Email | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-J1EmailReminder | DRAFT |
 | E06 | Booking changed or cancelled | Email to the customer | Tells the customer the new time, or that it is cancelled | None | J11: 2 | Email | none yet | DRAFT |
 | E07 | On hold | Email to the customer | Says why the job is waiting | None | J10: 2 | Email | none yet | DRAFT |

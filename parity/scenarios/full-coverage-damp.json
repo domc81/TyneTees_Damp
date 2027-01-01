@@ -243,7 +243,8 @@
           "flooring_area": 6,
           "suspended_floor_insulation_area": 4,
           "joists_difficulty_hours": 4,
-          "decking_difficulty_hours": 5
+          "decking_difficulty_hours": 5,
+          "urgency": "amber"
         }
       },
       {

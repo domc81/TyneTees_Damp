@@ -24,7 +24,11 @@ import { createClient } from '@supabase/supabase-js'
 import { setSupabaseOverride } from '../../src/lib/supabase-client'
 import { loadPricingConfig } from '../../src/lib/pricing-data'
 import { CATALOGUE, FINDINGS, type WorkField, type WorkItem } from '../../src/lib/survey-core/catalogue'
-import * as core from '../../src/lib/survey-core'
+import * as coreLists from '../../src/lib/survey-core'
+import { PHOTO_CATEGORIES } from '../../src/types/survey-photo.types'
+
+// Every list the app screens draw their choices from
+const core: Record<string, any> = { ...coreLists, PHOTO_CATEGORIES }
 import { buildRooms, buildWizardData, costSurvey, loadSectionMeta, type Scenario } from '../parity/run-engine'
 
 const REPO = path.resolve(__dirname, '../../..')
@@ -61,6 +65,7 @@ const NEW_FROM_DECISIONS: Omit<Row, 'order' | 'isNew'>[] = [
   { stage: 'Room', screen: 'M05a Room plan', group: 'Plan features', label: 'Window, placed on a wall', unit: '', how: 'placed on the plan', required: 'no', cell: 'none: reference only (D38)', source: 'D37, D38' },
   { stage: 'Room', screen: 'M05a Room plan', group: 'Plan features', label: 'Fireplace, placed on a wall', unit: '', how: 'placed on the plan', required: 'no', cell: 'none: reference only (D38)', source: 'D37, D38' },
   { stage: '4 Whole property', screen: 'M04d Whole property', group: 'Floor protection boards', label: 'Where the boards go (for the installers)', unit: '', how: 'typed, free text', required: 'no', cell: 'none: never priced (D45)', source: 'D45' },
+  { stage: '4 Whole property', screen: 'M04d Whole property', group: 'Asbestos tests', label: 'Asbestos tests priced on every job, timber and woodworm included (the input exists; the price line on those two is new)', unit: 'tests', how: 'typed, count', required: 'no', cell: 'none in the Timber or Woodworm workbook: a recorded exception to the workbook match (D50). Damp F132, Condensation F78 today', source: 'D50' },
   { stage: 'Office', screen: 'W09 Costing', group: 'Office-added line', label: 'A priced line the office adds before the quote is sent (what it is, price)', unit: '£', how: 'typed by the office', required: 'no', cell: 'none: outside the workbooks (D45)', source: 'D45' },
 ]
 
@@ -176,6 +181,16 @@ function choices(file: string, ident: string): string[] {
   try {
     return labelsOf(literal(file, ident))
   } catch {
+    // A list built from a survey-core list, e.g. `const eras = ... BUILD_ERAS ...`
+    const text = fs.readFileSync(path.join(MOBILE, file), 'utf8')
+    const made = new RegExp(`(?:const|let)\\s+${ident}\\s*=\\s*([^\\n]+)`).exec(text)?.[1] ?? ''
+    for (const name of made.match(/[A-Z][A-Z_]{2,}/g) ?? []) {
+      const list = (core as any)[name]
+      if (Array.isArray(list)) return labelsOf(list)
+      if (list && typeof list === 'object') {
+        return Object.entries(list).map(([step, items]) => `${step.replace(/_/g, ' ')}: ${labelsOf((items as any[]).filter((c) => c.value !== 'external_defect')).join(' / ')}`)
+      }
+    }
     return []
   }
 }
@@ -314,7 +329,7 @@ function screenRows(): Row[] {
           const opts = attr(open, 'options')
           if (opts?.startsWith('{')) {
             const list = choices(file, opts.slice(1, -1))
-            if (list.length) how = `chosen: ${list.join(' / ')}`
+            if (list.length) how = list[0].includes(': ') ? `chosen; the list depends on where the photo was taken. ${list.join('. ')}` : `chosen: ${list.join(' / ')}`
           }
           if (tag === 'TrafficLight') how = `chosen: ${labelsOf(literal('components/ui/TrafficLight.tsx', 'URGENCY_OPTIONS')).join(' / ')}`
           rows.push({
@@ -414,7 +429,7 @@ async function cellsFor(bindings: { iface: string; field: string; options: strin
   const meta = await loadSectionMeta(client)
   const out: Record<string, Set<string>> = {}
   const seen: Record<string, boolean> = {}
-  const files = fs.readdirSync(path.join(PARITY, 'scenarios')).filter((f) => f.startsWith('full-coverage') && f.endsWith('.json')).sort()
+  const files = fs.readdirSync(path.join(PARITY, 'scenarios')).filter((f) => f.endsWith('.json')).sort()
   for (const file of files) {
     const text = fs.readFileSync(path.join(PARITY, 'scenarios', file), 'utf8')
     const base: Scenario = JSON.parse(text)
@@ -456,7 +471,7 @@ async function cellsFor(bindings: { iface: string; field: string; options: strin
     const id = `${b.iface}.${b.field}`
     const set = out[id]
     text[id] = !seen[id]
-      ? 'NOT TESTED: not set in any full-coverage job'
+      ? 'NOT TESTED: not set in any test job'
       : set && set.size
         ? tidy([...set])
         : 'no priced line moved (description only, or a gate for other figures)'
@@ -515,7 +530,7 @@ async function main() {
     for (const f of FINDINGS[issue]) {
       rows.push({
         stage: 'Room', screen: `M05 Room: ${ISSUE_NAME[issue]} findings`, order: ++order, group: 'Findings', label: f.label, unit: f.unit ?? '',
-        how: f.kind === 'number' ? 'typed, number' : `chosen${f.kind === 'multi' ? ' (several)' : ''}: ${(f.options ?? []).map((o) => o.label).join(' / ') || 'Yes / No'}`,
+        how: f.kind === 'number' ? 'typed, number' : f.field === 'urgency' ? `chosen: ${labelsOf(literal('components/ui/TrafficLight.tsx', 'URGENCY_OPTIONS')).join(' / ')}` : `chosen${f.kind === 'multi' ? ' (several)' : ''}: ${(f.options ?? []).map((o) => o.label).join(' / ') || 'Yes / No'}`,
         required: [f.required ? 'yes' : 'no', f.showWhen ? `shown when ${f.showWhen.field} ${f.showWhen.not ? 'is not' : 'is'} ${[f.showWhen.equals].flat().join(' or ')}` : ''].filter(Boolean).join('; '),
         cell: cells[`${issue}.${f.field}`], source: `catalogue finding ${issue}.${f.field}`, isNew: false,
       })

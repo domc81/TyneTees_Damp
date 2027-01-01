@@ -180,7 +180,8 @@
           "flooring_area": 6,
           "suspended_floor_insulation_area": 4,
           "clear_sub_floor_debris_area": 1,
-          "protective_treatment_area": 2
+          "protective_treatment_area": 2,
+          "urgency": "amber"
         }
       },
       {

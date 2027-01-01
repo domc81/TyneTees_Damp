@@ -420,6 +420,14 @@ WIZARDS = {"damp_v48": damp_wizard, "condensation_v37": condensation_wizard,
            "timber_v33": timber_wizard, "woodworm_v26": woodworm_wizard}
 
 
+OBSERVATIONS = {
+    "damp_v48": ("damp", {"urgency": "amber"}),
+    "condensation_v37": ("condensation", {"urgency": "amber", "humidity_reading": 68}),
+    "timber_v33": ("timber_decay", {"urgency": "amber", "sub_floor_ventilation": "inadequate", "joist_condition": "moderate_decay"}),
+    "woodworm_v26": ("woodworm", {"urgency": "amber"}),
+}
+
+
 def main():
     for wb_id, wizard_fn in WIZARDS.items():
         cm = json.loads((CELLMAPS / f"{wb_id}.json").read_text())
@@ -448,6 +456,9 @@ def main():
         # condensation: verified — its totals DO include asbestos (no defect
         # entry needed, unlike the damp sheet); the -5 PIV-loft dial stays
         # as saved in the master (platform implements the default).
+        # Observation answers (no priced line may move; proved by the capture register)
+        issue, answers = OBSERVATIONS[wb_id]
+        sc["wizard"]["rooms"][0][issue].update(answers)
         out = OUT / f"{sc['id']}.json"
         out.write_text(json.dumps(sc, indent=2))
         print(f"wrote {out.name}: {len(sc['oracle']['lines'])} oracle rows")

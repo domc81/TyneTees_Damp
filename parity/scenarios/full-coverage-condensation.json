@@ -131,7 +131,9 @@
           "fan_grille_count": 8,
           "core_hole_count_active": 1,
           "piv_recommended": false,
-          "fan_recommended": false
+          "fan_recommended": false,
+          "urgency": "amber",
+          "humidity_reading": 68
         }
       },
       {

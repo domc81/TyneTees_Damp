@@ -34,7 +34,7 @@
    "group": "When, and what was it like?",
    "label": "Weather",
    "unit": "",
-   "how": "chosen",
+   "how": "chosen: Dry / Light Rain / Heavy Rain / Overcast / Sunny / Cold / Frost / Snow",
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/stages/Property.tsx:113",
@@ -99,7 +99,7 @@
    "group": "Roughly when?",
    "label": "Build years",
    "unit": "",
-   "how": "chosen",
+   "how": "chosen: Pre-1900 / 1900-1919 / 1920-1939 / 1940-1959 / 1960-1979 / 1980-1999 / 2000+",
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/stages/Property.tsx:168",
@@ -1308,7 +1308,7 @@
    "group": "",
    "label": "What does it show?",
    "unit": "",
-   "how": "chosen",
+   "how": "chosen; the list depends on where the photo was taken. site details: Street View / Building Exterior / Property Front / General. external inspection: Building Defect / Roof Defect / Gutter/RWG Defect / Wall Crack / Pointing Defect / DPC Evidence / General. room inspection: Damp Evidence / Timber Damage / Condensation Evidence / Woodworm Evidence / Room Overview / Meter Reading / Dry Reading / No Damp / No Defect Found (Evidence) / General",
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/app/survey/[id]/photo/[photoId].tsx:457",
@@ -1321,9 +1321,9 @@
    "group": "Findings",
    "label": "How urgent is the damp?",
    "unit": "",
-   "how": "chosen: Green — advisory / Amber — recommended / Red — urgent",
+   "how": "chosen: Urgent / Recommended / Advisory",
    "required": "no",
-   "cell": "NOT TESTED: not set in any full-coverage job",
+   "cell": "no priced line moved (description only, or a gate for other figures)",
    "source": "catalogue finding damp.urgency",
    "isNew": false
   },
@@ -1334,9 +1334,9 @@
    "group": "Findings",
    "label": "How urgent is the condensation?",
    "unit": "",
-   "how": "chosen: Green — advisory / Amber — recommended / Red — urgent",
+   "how": "chosen: Urgent / Recommended / Advisory",
    "required": "no",
-   "cell": "NOT TESTED: not set in any full-coverage job",
+   "cell": "no priced line moved (description only, or a gate for other figures)",
    "source": "catalogue finding condensation.urgency",
    "isNew": false
   },
@@ -1375,7 +1375,7 @@
    "unit": "",
    "how": "chosen: Light / Moderate / Severe",
    "required": "no; shown when black_mould_present is true",
-   "cell": "no priced line moved (description only, or a gate for other figures)",
+   "cell": "Condensation F74",
    "source": "catalogue finding condensation.mould_severity",
    "isNew": false
   },
@@ -1401,7 +1401,7 @@
    "unit": "% RH",
    "how": "typed, number",
    "required": "no",
-   "cell": "NOT TESTED: not set in any full-coverage job",
+   "cell": "no priced line moved (description only, or a gate for other figures)",
    "source": "catalogue finding condensation.humidity_reading",
    "isNew": false
   },
@@ -1412,9 +1412,9 @@
    "group": "Findings",
    "label": "How urgent is the timber decay?",
    "unit": "",
-   "how": "chosen: Green — advisory / Amber — recommended / Red — urgent",
+   "how": "chosen: Urgent / Recommended / Advisory",
    "required": "no",
-   "cell": "NOT TESTED: not set in any full-coverage job",
+   "cell": "no priced line moved (description only, or a gate for other figures)",
    "source": "catalogue finding timber_decay.urgency",
    "isNew": false
   },
@@ -1479,7 +1479,7 @@
    "unit": "",
    "how": "chosen: Adequate / Inadequate / Blocked / None",
    "required": "no; shown when sub_floor_inspected is true",
-   "cell": "NOT TESTED: not set in any full-coverage job",
+   "cell": "no priced line moved (description only, or a gate for other figures)",
    "source": "catalogue finding timber_decay.sub_floor_ventilation",
    "isNew": false
   },
@@ -1492,7 +1492,7 @@
    "unit": "",
    "how": "chosen: Sound / Minor decay / Moderate decay / Severe decay",
    "required": "no",
-   "cell": "NOT TESTED: not set in any full-coverage job",
+   "cell": "no priced line moved (description only, or a gate for other figures)",
    "source": "catalogue finding timber_decay.joist_condition",
    "isNew": false
   },
@@ -1516,9 +1516,9 @@
    "group": "Findings",
    "label": "How urgent is the woodworm?",
    "unit": "",
-   "how": "chosen: Green — advisory / Amber — recommended / Red — urgent",
+   "how": "chosen: Urgent / Recommended / Advisory",
    "required": "no",
-   "cell": "NOT TESTED: not set in any full-coverage job",
+   "cell": "no priced line moved (description only, or a gate for other figures)",
    "source": "catalogue finding woodworm.urgency",
    "isNew": false
   },
@@ -1609,7 +1609,7 @@
    "unit": "",
    "how": "chosen: Traditional (physical) / Digital (electro-osmotic)",
    "required": "yes",
-   "cell": "Damp F40",
+   "cell": "Damp F40, F42",
    "source": "catalogue damp.dpc.dpc_type",
    "isNew": false
   },
@@ -1895,7 +1895,7 @@
    "unit": "m²",
    "how": "worked out (Room length × width)",
    "required": "no",
-   "cell": "NOT TESTED: not set in any full-coverage job",
+   "cell": "Damp F70",
    "source": "catalogue damp.floor_resin.floor_area",
    "isNew": false
   },
@@ -3286,7 +3286,7 @@
    "unit": "m²",
    "how": "suggested, surveyor confirms (Room length × width)",
    "required": "yes",
-   "cell": "Timber F94, F95, F96, F97, F98",
+   "cell": "Timber F33, F37, F38, F94, F95, F96, F97, F98",
    "source": "catalogue timber_decay.flooring.flooring_area",
    "isNew": false
   },
@@ -3572,7 +3572,7 @@
    "unit": "m²",
    "how": "suggested, surveyor confirms (Room length × width)",
    "required": "yes",
-   "cell": "Woodworm F80",
+   "cell": "Woodworm F79, F80, F81",
    "source": "catalogue woodworm.loft_fogging.loft_insulation_area",
    "isNew": false
   },
@@ -3585,7 +3585,7 @@
    "unit": "",
    "how": "chosen: Yes / No",
    "required": "no",
-   "cell": "NOT TESTED: not set in any full-coverage job",
+   "cell": "Woodworm F79",
    "source": "catalogue woodworm.loft_fogging.include_lifting_loft_insulation",
    "isNew": false
   },
@@ -3611,7 +3611,7 @@
    "unit": "",
    "how": "chosen: Yes / No",
    "required": "no",
-   "cell": "NOT TESTED: not set in any full-coverage job",
+   "cell": "Woodworm F81",
    "source": "catalogue woodworm.loft_fogging.include_relaying_loft_insulation",
    "isNew": false
   },
@@ -4352,7 +4352,7 @@
    "unit": "m",
    "how": "typed, number",
    "required": "one of this work's figures",
-   "cell": "NOT TESTED: not set in any full-coverage job",
+   "cell": "NOT TESTED: not set in any test job",
    "source": "catalogue property.joist_extras.joist_endwrap_count",
    "isNew": false
   },
@@ -4365,7 +4365,7 @@
    "unit": "m",
    "how": "typed, number",
    "required": "one of this work's figures",
-   "cell": "NOT TESTED: not set in any full-coverage job",
+   "cell": "NOT TESTED: not set in any test job",
    "source": "catalogue property.joist_extras.wall_plate_count",
    "isNew": false
   },
@@ -4378,7 +4378,7 @@
    "unit": "pairs",
    "how": "typed, count",
    "required": "one of this work's figures",
-   "cell": "NOT TESTED: not set in any full-coverage job",
+   "cell": "NOT TESTED: not set in any test job",
    "source": "catalogue property.joist_extras.bower_beam_pairs",
    "isNew": false
   },
@@ -4391,7 +4391,7 @@
    "unit": "pairs",
    "how": "typed, count",
    "required": "one of this work's figures",
-   "cell": "NOT TESTED: not set in any full-coverage job",
+   "cell": "NOT TESTED: not set in any test job",
    "source": "catalogue property.joist_extras.flitch_plate_pairs",
    "isNew": false
   },
@@ -4404,7 +4404,7 @@
    "unit": "",
    "how": "switch",
    "required": "no; offered on Timber decay jobs",
-   "cell": "NOT TESTED: not set in any full-coverage job",
+   "cell": "NOT TESTED: not set in any test job",
    "source": "catalogue property.floor_insulation",
    "isNew": false
   },
@@ -4417,7 +4417,7 @@
    "unit": "m²",
    "how": "typed, number",
    "required": "yes",
-   "cell": "NOT TESTED: not set in any full-coverage job",
+   "cell": "NOT TESTED: not set in any test job",
    "source": "catalogue property.floor_insulation.warmline_insulation_area",
    "isNew": false
   },
@@ -4812,6 +4812,19 @@
    "isNew": true
   },
   {
+   "stage": "4 Whole property",
+   "screen": "M04d Whole property",
+   "group": "Asbestos tests",
+   "label": "Asbestos tests priced on every job, timber and woodworm included (the input exists; the price line on those two is new)",
+   "unit": "tests",
+   "how": "typed, count",
+   "required": "no",
+   "cell": "none in the Timber or Woodworm workbook: a recorded exception to the workbook match (D50). Damp F132, Condensation F78 today",
+   "source": "D50",
+   "order": 7,
+   "isNew": true
+  },
+  {
    "stage": "Office",
    "screen": "W09 Costing",
    "group": "Office-added line",
@@ -4821,7 +4834,7 @@
    "required": "no",
    "cell": "none: outside the workbooks (D45)",
    "source": "D45",
-   "order": 7,
+   "order": 8,
    "isNew": true
   }
  ]

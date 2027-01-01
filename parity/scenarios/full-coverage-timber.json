@@ -227,7 +227,10 @@
           "plasterboard_area": 1,
           "skim_area": 25,
           "warmline_wall_area": 5,
-          "paste_treatment_area": 4
+          "paste_treatment_area": 4,
+          "urgency": "amber",
+          "sub_floor_ventilation": "inadequate",
+          "joist_condition": "moderate_decay"
         }
       },
       {
