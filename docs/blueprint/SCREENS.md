@@ -11,9 +11,9 @@ The target list of screens, approved as a list by the owner on 31 December 2026 
 | W01 | Today | Office web app | Lists the jobs that need something; each button opens the job page at that action | Open the next job's action | J1: 1; J4: 1; J6: 1, 2; J7: 2 | Task list | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-DirWebC | APPROVED 2027-01-01 |
 | W03 | Pipeline | Office web app | Shows every job by stage | Open a job | J10: 1 | Board | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-PipeA | APPROVED 2027-01-01 |
 | W04 | Job page | Office web app | One job from first call to handover: its details, history, documents and its one next action | The next action for its stage | J1: 2, 3, 5; J7: 2, 6; J10: 1, 2 | Record page | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-JobC | APPROVED 2027-01-01 |
-| O02 | New job | Office web app | Takes the customer, site and problem | Create job | J1: 1, 2 | Form | none yet | DRAFT |
+| O02 | New job | Office web app | Takes the customer, site and problem | Create job | J1: 1, 2 | Form | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-J1NewJob | DRAFT |
 | O03 | Book survey | Office web app | Surveyor, time, fee or no fee | Confirm booking | J1: 3 | Stepped form | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-BookB | APPROVED 2027-01-01 |
-| O06 | Mark paid | Office web app | Records how a payment was made | Mark paid | J1: 5; J7: 2 | Dialog | none yet | DRAFT |
+| O06 | Mark paid | Office web app | Records how a payment was made | Mark paid | J1: 5; J7: 2 | Dialog | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-J1MarkPaid | DRAFT |
 | O07 | On hold or lost | Office web app | Asks for the reason | Confirm | J10: 1, 2 | Dialog | none yet | DRAFT |
 | O08 | Contractor Foreman reference | Office web app | Asks for the reference when the first payment is recorded | Save, or skip | J7: 2 | Dialog | none yet | DRAFT |
 | W05 | Review and send | Office web app | Shows the draft quote and report side by side and sends both | Send to customer | J4: 1, 2, 5 | Document review | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-RevB | APPROVED 2027-01-01 |
@@ -90,8 +90,8 @@ The target list of screens, approved as a list by the owner on 31 December 2026 
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | E01 | Report and quote email | Email to the customer | Carries the two links and the quote PDF | Read your report | J4: 5; J5: 1 | Email | none yet | DRAFT |
 | E03 | Quote reminder | Email to the customer | Nudges an unanswered quote | View your quotation | J6: 2 | Email | none yet | DRAFT |
-| E04 | Survey booked / booking confirmed | Email to the customer | Says when the survey is and who is coming | None | J1: 3, 5 | Email | none yet | DRAFT |
-| E05 | Survey reminder | Email to the customer | The day before: the time and who is coming | None | J1: 6 | Email | none yet | DRAFT |
+| E04 | Survey booked / booking confirmed | Email to the customer | Says when the survey is and who is coming | None | J1: 3, 5 | Email | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-J1EmailConfirmed | DRAFT |
+| E05 | Survey reminder | Email to the customer | The day before: the time and who is coming | None | J1: 6 | Email | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-J1EmailReminder | DRAFT |
 | E06 | Booking changed or cancelled | Email to the customer | Tells the customer the new time, or that it is cancelled | None | J11: 2 | Email | none yet | DRAFT |
 | E07 | On hold | Email to the customer | Says why the job is waiting | None | J10: 2 | Email | none yet | DRAFT |
 | E08 | Quote accepted or declined | Email to the customer | Confirms the answer | None | J5: 4 | Email | none yet | DRAFT |
