@@ -27,7 +27,7 @@ Three rules hold in every journey: the job's stage moves only as a result of the
 | --- | --- | --- | --- | --- |
 | 1 | Native surveyor app | Opens the app; unlocks | Shows Today with the next survey; today's and tomorrow's surveys are already on the phone | no |
 | 2 | Native surveyor app | Taps "Start survey" | Opens the survey home: five stages with progress | no |
-| 3 | Native surveyor app | Property: taps property type, construction, era; takes the front photo | Saves on the phone at every change | no |
+| 3 | Native surveyor app | Property: taps property type, construction, era; takes the front photo, which is required (D24) | Saves on the phone at every change; the survey cannot be submitted without the front photo | no |
 | 4 | Native surveyor app | Outside: taps defects, photographs them, sets the traffic light, may talk it through | Offers what it heard as suggestions to accept or dismiss | Audio to the speech service; text to the AI |
 | 5 | Native surveyor app | Rooms: adds a room, enters length, width and height | Draws the plan with four walls | no |
 | 6 | Native surveyor app | Room: taps affected walls, adds meter readings, records findings, takes photos | May read a meter photo and ask the surveyor to confirm the number | Photo to the AI, if used |

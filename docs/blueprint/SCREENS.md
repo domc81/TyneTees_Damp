@@ -41,7 +41,7 @@ The target list of screens, approved as a list by the owner on 31 December 2026 
 | M01 | Today | Native surveyor app | Today's surveys, next one first | Start survey | J2: 1, 2 | Today card | none yet | DRAFT |
 | M02 | All surveys | Native surveyor app | Every survey assigned to me | Open a survey | J2: 1 | List | none yet | DRAFT |
 | M03 | Survey home | Native surveyor app | The five stages and how far along each is | Start or continue the next stage | J2: 2 | Checklist | none yet | DRAFT |
-| M04a | Property | Native surveyor app | Property facts and the front photo | Next: Outside | J2: 3 | Stage form | none yet | DRAFT |
+| M04a | Property | Native surveyor app | Property facts and the front photo (required, D24) | Next: Outside | J2: 3 | Stage form | none yet | DRAFT |
 | M04b | Outside | Native surveyor app | Outside defects, photos, urgency | Next: Rooms | J2: 4 | Stage form | none yet | DRAFT |
 | M04c | Rooms | Native surveyor app | The list of rooms | Add a room, or Next | J2: 5 | List | none yet | DRAFT |
 | M05 | Room | Native surveyor app | One room: size, plan, affected walls, readings, findings, photos | Next: Works | J2: 5, 6 | Plan and form | none yet | DRAFT |
