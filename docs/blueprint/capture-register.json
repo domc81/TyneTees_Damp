@@ -12,7 +12,8 @@
    "required": "yes. The app says: \"Take a photo of the front of the property.\"",
    "cell": "none: not a priced figure",
    "source": "mobile/components/stages/Property.tsx:106",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "1 Property",
@@ -25,7 +26,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/stages/Property.tsx:112",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "1 Property",
@@ -38,7 +40,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/stages/Property.tsx:113",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "1 Property",
@@ -51,7 +54,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/stages/Property.tsx:120",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "1 Property",
@@ -64,7 +68,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/stages/Property.tsx:135",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "1 Property",
@@ -77,7 +82,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/stages/Property.tsx:143",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "1 Property",
@@ -90,7 +96,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/stages/Property.tsx:158",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "1 Property",
@@ -103,7 +110,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/stages/Property.tsx:168",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "2 Outside",
@@ -116,7 +124,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/stages/Outside.tsx:123",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "2 Outside",
@@ -129,7 +138,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/stages/Outside.tsx:123",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "2 Outside",
@@ -142,7 +152,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/stages/Outside.tsx:123",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "2 Outside",
@@ -155,7 +166,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/stages/Outside.tsx:123",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "2 Outside",
@@ -168,7 +180,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/stages/Outside.tsx:123",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "2 Outside",
@@ -181,7 +194,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/stages/Outside.tsx:123",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "2 Outside",
@@ -194,7 +208,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/stages/Outside.tsx:123",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "2 Outside",
@@ -207,7 +222,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/stages/Outside.tsx:123",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "2 Outside",
@@ -220,7 +236,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/stages/Outside.tsx:123",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "2 Outside",
@@ -233,7 +250,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/stages/Outside.tsx:123",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "2 Outside",
@@ -246,7 +264,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/stages/Outside.tsx:123",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "2 Outside",
@@ -259,7 +278,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/stages/Outside.tsx:123",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "2 Outside",
@@ -272,7 +292,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/stages/Outside.tsx:123",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "2 Outside",
@@ -285,7 +306,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/stages/Outside.tsx:123",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "2 Outside",
@@ -298,7 +320,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/stages/Outside.tsx:123",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "2 Outside",
@@ -311,7 +334,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/stages/Outside.tsx:123",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "2 Outside",
@@ -324,7 +348,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/stages/Outside.tsx:123",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "2 Outside",
@@ -337,7 +362,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/stages/Outside.tsx:123",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "2 Outside",
@@ -350,7 +376,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/stages/Outside.tsx:147",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "2 Outside",
@@ -363,7 +390,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/stages/Outside.tsx:164",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "2 Outside",
@@ -376,7 +404,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/stages/Outside.tsx:204",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "2 Outside",
@@ -389,7 +418,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/stages/Outside.tsx:216",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "2 Outside",
@@ -402,7 +432,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/stages/Outside.tsx:224",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "2 Outside",
@@ -415,7 +446,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/stages/Outside.tsx:236",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "2 Outside",
@@ -428,7 +460,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/stages/Outside.tsx:241",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "2 Outside",
@@ -441,7 +474,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/capture/CustomDefectSheet.tsx:100",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "2 Outside",
@@ -454,7 +488,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/capture/CustomDefectSheet.tsx:109",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "2 Outside",
@@ -467,7 +502,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/capture/CustomDefectSheet.tsx:117",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "2 Outside",
@@ -480,7 +516,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/capture/CustomDefectSheet.tsx:124",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "2 Outside",
@@ -493,7 +530,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/capture/CustomDefectSheet.tsx:132",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "2 Outside",
@@ -506,7 +544,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/capture/CustomDefectSheet.tsx:140",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "Room",
@@ -519,7 +558,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/app/survey/[id]/room/[roomId].tsx:136",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "Room",
@@ -532,7 +572,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/app/survey/[id]/room/[roomId].tsx:143",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "Room",
@@ -545,7 +586,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/app/survey/[id]/room/[roomId].tsx:154",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "Room",
@@ -558,7 +600,8 @@
    "required": "no",
    "cell": "feeds worked-out figures (areas and lengths)",
    "source": "mobile/components/room/Dimensions.tsx:14",
-   "isNew": false
+   "isNew": false,
+   "feeds": "feeds worked-out figures (areas and lengths)"
   },
   {
    "stage": "Room",
@@ -571,7 +614,8 @@
    "required": "no",
    "cell": "feeds worked-out figures (areas and lengths)",
    "source": "mobile/components/room/Dimensions.tsx:15",
-   "isNew": false
+   "isNew": false,
+   "feeds": "feeds worked-out figures (areas and lengths)"
   },
   {
    "stage": "Room",
@@ -584,7 +628,8 @@
    "required": "no",
    "cell": "feeds worked-out figures (areas and lengths)",
    "source": "mobile/components/room/Dimensions.tsx:16",
-   "isNew": false
+   "isNew": false,
+   "feeds": "feeds worked-out figures (areas and lengths)"
   },
   {
    "stage": "Room",
@@ -597,7 +642,8 @@
    "required": "once chosen, something must be recorded for it. The app says: \"record what you found for damp.\"",
    "cell": "none: not a priced figure",
    "source": "mobile/components/room/Issues.tsx:51",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "Room",
@@ -610,7 +656,8 @@
    "required": "once chosen, something must be recorded for it. The app says: \"record what you found for damp.\"",
    "cell": "none: not a priced figure",
    "source": "mobile/components/room/Issues.tsx:51",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "Room",
@@ -623,7 +670,8 @@
    "required": "once chosen, something must be recorded for it. The app says: \"record what you found for damp.\"",
    "cell": "none: not a priced figure",
    "source": "mobile/components/room/Issues.tsx:51",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "Room",
@@ -636,7 +684,8 @@
    "required": "once chosen, something must be recorded for it. The app says: \"record what you found for damp.\"",
    "cell": "none: not a priced figure",
    "source": "mobile/components/room/Issues.tsx:51",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "Room",
@@ -649,7 +698,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/room/Issues.tsx:239",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "Room",
@@ -662,7 +712,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/room/RoomSheets.tsx:57",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "Room",
@@ -675,7 +726,8 @@
    "required": "yes. The app says: \"Add at least one room.\"",
    "cell": "none: not a priced figure",
    "source": "mobile/components/room/RoomSheets.tsx:62",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "Room",
@@ -688,7 +740,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/room/RoomSheets.tsx:66",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "Room",
@@ -701,7 +754,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/room/RoomSheets.tsx:99",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "Room",
@@ -714,7 +768,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/room/RoomSheets.tsx:116",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "Room",
@@ -727,7 +782,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/room/WallSheet.tsx:146",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "Room",
@@ -740,7 +796,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/room/WallSheet.tsx:146",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "Room",
@@ -753,7 +810,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/room/WallSheet.tsx:146",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "Room",
@@ -766,7 +824,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/room/WallSheet.tsx:146",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "Room",
@@ -779,7 +838,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/room/WallSheet.tsx:165",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "Room",
@@ -792,7 +852,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/room/WallSheet.tsx:229",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "Room",
@@ -805,7 +866,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/room/WallSheet.tsx:242",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "Room",
@@ -818,7 +880,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/room/WallSheet.tsx:262",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "Room",
@@ -831,7 +894,8 @@
    "required": "yes, on a damp wall with wallpaper when the room has no height. The app says: \"enter the height of Wall 1.\"",
    "cell": "none: not a priced figure",
    "source": "mobile/components/room/WallSheet.tsx:271",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "Room",
@@ -844,7 +908,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/room/WallSheet.tsx:281",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "Room",
@@ -857,7 +922,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/room/WallSheet.tsx:287",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "Room",
@@ -870,7 +936,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/room/WallSheet.tsx:288",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "Room",
@@ -883,7 +950,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/room/WallSheet.tsx:289",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "Room",
@@ -896,7 +964,8 @@
    "required": "yes, on every wall marked damp. The app says: \"add a moisture reading for Wall 1.\"",
    "cell": "none: not a priced figure",
    "source": "mobile/components/room/WallSheet.tsx:304",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "Room",
@@ -909,7 +978,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/room/WallSheet.tsx:323",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "4 Whole property",
@@ -922,7 +992,8 @@
    "required": "yes. The app says: \"Enter the distance from the office (miles).\"",
    "cell": "none: not a priced figure",
    "source": "mobile/components/stages/Whole.tsx:101",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "4 Whole property",
@@ -935,7 +1006,8 @@
    "required": "yes. The app says: \"Enter the number of men travelling.\"",
    "cell": "none: not a priced figure",
    "source": "mobile/components/stages/Whole.tsx:120",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "5 Check",
@@ -948,7 +1020,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/check/Extras.tsx:34",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "5 Check",
@@ -961,7 +1034,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/check/Extras.tsx:34",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "5 Check",
@@ -974,7 +1048,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/check/Extras.tsx:34",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "5 Check",
@@ -987,7 +1062,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/check/Extras.tsx:34",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "5 Check",
@@ -1000,7 +1076,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/check/Extras.tsx:34",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "5 Check",
@@ -1013,7 +1090,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/check/Extras.tsx:34",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "5 Check",
@@ -1026,7 +1104,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/check/Extras.tsx:34",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "5 Check",
@@ -1039,7 +1118,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/check/Extras.tsx:34",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "5 Check",
@@ -1052,7 +1132,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/check/Extras.tsx:34",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "5 Check",
@@ -1065,7 +1146,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/check/Extras.tsx:34",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "5 Check",
@@ -1078,7 +1160,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/check/Extras.tsx:34",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "5 Check",
@@ -1091,7 +1174,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/check/Extras.tsx:34",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "5 Check",
@@ -1104,7 +1188,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/check/Extras.tsx:34",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "5 Check",
@@ -1117,7 +1202,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/check/Extras.tsx:34",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "5 Check",
@@ -1130,7 +1216,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/check/Extras.tsx:34",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "5 Check",
@@ -1143,7 +1230,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/check/Extras.tsx:34",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "5 Check",
@@ -1156,7 +1244,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/check/Extras.tsx:34",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "5 Check",
@@ -1169,7 +1258,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/check/Extras.tsx:34",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "5 Check",
@@ -1182,7 +1272,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/check/Extras.tsx:34",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "5 Check",
@@ -1195,7 +1286,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/check/Extras.tsx:34",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "5 Check",
@@ -1208,7 +1300,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/check/Extras.tsx:34",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "5 Check",
@@ -1221,7 +1314,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/check/Extras.tsx:34",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "5 Check",
@@ -1234,7 +1328,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/check/Extras.tsx:34",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "5 Check",
@@ -1247,7 +1342,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/check/Extras.tsx:34",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "5 Check",
@@ -1260,7 +1356,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/check/Extras.tsx:34",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "5 Check",
@@ -1273,7 +1370,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/components/check/Extras.tsx:71",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "Photo",
@@ -1286,7 +1384,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/app/survey/[id]/photo/[photoId].tsx:436",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "Photo",
@@ -1299,7 +1398,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/app/survey/[id]/photo/[photoId].tsx:448",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "Photo",
@@ -1312,7 +1412,8 @@
    "required": "no",
    "cell": "none: not a priced figure",
    "source": "mobile/app/survey/[id]/photo/[photoId].tsx:457",
-   "isNew": false
+   "isNew": false,
+   "feeds": "none: not a priced figure"
   },
   {
    "stage": "Room",
@@ -1325,7 +1426,8 @@
    "required": "no",
    "cell": "no priced line moved (description only, or a gate for other figures)",
    "source": "catalogue finding damp.urgency",
-   "isNew": false
+   "isNew": false,
+   "feeds": "no priced line moved (description only, or a gate for other figures)"
   },
   {
    "stage": "Room",
@@ -1338,7 +1440,8 @@
    "required": "no",
    "cell": "no priced line moved (description only, or a gate for other figures)",
    "source": "catalogue finding condensation.urgency",
-   "isNew": false
+   "isNew": false,
+   "feeds": "no priced line moved (description only, or a gate for other figures)"
   },
   {
    "stage": "Room",
@@ -1351,7 +1454,8 @@
    "required": "no",
    "cell": "no priced line moved (description only, or a gate for other figures)",
    "source": "catalogue finding condensation.condensation_on_windows",
-   "isNew": false
+   "isNew": false,
+   "feeds": "no priced line moved (description only, or a gate for other figures)"
   },
   {
    "stage": "Room",
@@ -1364,7 +1468,8 @@
    "required": "no",
    "cell": "Condensation F74",
    "source": "catalogue finding condensation.black_mould_present",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Condensation F74"
   },
   {
    "stage": "Room",
@@ -1377,7 +1482,8 @@
    "required": "no; shown when black_mould_present is true",
    "cell": "Condensation F74",
    "source": "catalogue finding condensation.mould_severity",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Condensation F74"
   },
   {
    "stage": "Room",
@@ -1390,7 +1496,8 @@
    "required": "no",
    "cell": "no priced line moved (description only, or a gate for other figures)",
    "source": "catalogue finding condensation.ventilation_adequate",
-   "isNew": false
+   "isNew": false,
+   "feeds": "no priced line moved (description only, or a gate for other figures)"
   },
   {
    "stage": "Room",
@@ -1403,7 +1510,8 @@
    "required": "no",
    "cell": "no priced line moved (description only, or a gate for other figures)",
    "source": "catalogue finding condensation.humidity_reading",
-   "isNew": false
+   "isNew": false,
+   "feeds": "no priced line moved (description only, or a gate for other figures)"
   },
   {
    "stage": "Room",
@@ -1416,7 +1524,8 @@
    "required": "no",
    "cell": "no priced line moved (description only, or a gate for other figures)",
    "source": "catalogue finding timber_decay.urgency",
-   "isNew": false
+   "isNew": false,
+   "feeds": "no priced line moved (description only, or a gate for other figures)"
   },
   {
    "stage": "Room",
@@ -1429,7 +1538,8 @@
    "required": "no",
    "cell": "no priced line moved (description only, or a gate for other figures)",
    "source": "catalogue finding timber_decay.floor_type",
-   "isNew": false
+   "isNew": false,
+   "feeds": "no priced line moved (description only, or a gate for other figures)"
   },
   {
    "stage": "Room",
@@ -1442,7 +1552,8 @@
    "required": "no",
    "cell": "no priced line moved (description only, or a gate for other figures)",
    "source": "catalogue finding timber_decay.floor_condition",
-   "isNew": false
+   "isNew": false,
+   "feeds": "no priced line moved (description only, or a gate for other figures)"
   },
   {
    "stage": "Room",
@@ -1455,7 +1566,8 @@
    "required": "no",
    "cell": "no priced line moved (description only, or a gate for other figures)",
    "source": "catalogue finding timber_decay.floor_access",
-   "isNew": false
+   "isNew": false,
+   "feeds": "no priced line moved (description only, or a gate for other figures)"
   },
   {
    "stage": "Room",
@@ -1468,7 +1580,8 @@
    "required": "no",
    "cell": "no priced line moved (description only, or a gate for other figures)",
    "source": "catalogue finding timber_decay.sub_floor_inspected",
-   "isNew": false
+   "isNew": false,
+   "feeds": "no priced line moved (description only, or a gate for other figures)"
   },
   {
    "stage": "Room",
@@ -1481,7 +1594,8 @@
    "required": "no; shown when sub_floor_inspected is true",
    "cell": "no priced line moved (description only, or a gate for other figures)",
    "source": "catalogue finding timber_decay.sub_floor_ventilation",
-   "isNew": false
+   "isNew": false,
+   "feeds": "no priced line moved (description only, or a gate for other figures)"
   },
   {
    "stage": "Room",
@@ -1494,7 +1608,8 @@
    "required": "no",
    "cell": "no priced line moved (description only, or a gate for other figures)",
    "source": "catalogue finding timber_decay.joist_condition",
-   "isNew": false
+   "isNew": false,
+   "feeds": "no priced line moved (description only, or a gate for other figures)"
   },
   {
    "stage": "Room",
@@ -1507,7 +1622,8 @@
    "required": "no",
    "cell": "no priced line moved (description only, or a gate for other figures)",
    "source": "catalogue finding timber_decay.fungal_findings",
-   "isNew": false
+   "isNew": false,
+   "feeds": "no priced line moved (description only, or a gate for other figures)"
   },
   {
    "stage": "Room",
@@ -1520,7 +1636,8 @@
    "required": "no",
    "cell": "no priced line moved (description only, or a gate for other figures)",
    "source": "catalogue finding woodworm.urgency",
-   "isNew": false
+   "isNew": false,
+   "feeds": "no priced line moved (description only, or a gate for other figures)"
   },
   {
    "stage": "Room",
@@ -1533,7 +1650,8 @@
    "required": "no",
    "cell": "no priced line moved (description only, or a gate for other figures)",
    "source": "catalogue finding woodworm.species_identified",
-   "isNew": false
+   "isNew": false,
+   "feeds": "no priced line moved (description only, or a gate for other figures)"
   },
   {
    "stage": "Room",
@@ -1546,7 +1664,8 @@
    "required": "no",
    "cell": "no priced line moved (description only, or a gate for other figures)",
    "source": "catalogue finding woodworm.infestation_status",
-   "isNew": false
+   "isNew": false,
+   "feeds": "no priced line moved (description only, or a gate for other figures)"
   },
   {
    "stage": "Room",
@@ -1559,7 +1678,8 @@
    "required": "no",
    "cell": "no priced line moved (description only, or a gate for other figures)",
    "source": "catalogue finding woodworm.severity",
-   "isNew": false
+   "isNew": false,
+   "feeds": "no priced line moved (description only, or a gate for other figures)"
   },
   {
    "stage": "Room",
@@ -1572,7 +1692,8 @@
    "required": "no",
    "cell": "no priced line moved (description only, or a gate for other figures)",
    "source": "catalogue finding woodworm.structural_damage",
-   "isNew": false
+   "isNew": false,
+   "feeds": "no priced line moved (description only, or a gate for other figures)"
   },
   {
    "stage": "Room",
@@ -1585,7 +1706,8 @@
    "required": "no",
    "cell": "Damp F40, F42",
    "source": "catalogue damp.dpc",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Damp F40, F42"
   },
   {
    "stage": "Room",
@@ -1598,7 +1720,8 @@
    "required": "yes",
    "cell": "feeds the worked-out figures below",
    "source": "catalogue damp.dpc (scope walls)",
-   "isNew": false
+   "isNew": false,
+   "feeds": "feeds the worked-out figures below"
   },
   {
    "stage": "Room",
@@ -1611,7 +1734,8 @@
    "required": "yes",
    "cell": "Damp F40, F42",
    "source": "catalogue damp.dpc.dpc_type",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Damp F40, F42"
   },
   {
    "stage": "Room",
@@ -1624,7 +1748,8 @@
    "required": "yes; shown when dpc_type is not digital",
    "cell": "Damp F40",
    "source": "catalogue damp.dpc.dpc_wall_length",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Damp F40"
   },
   {
    "stage": "Room",
@@ -1637,7 +1762,8 @@
    "required": "yes; shown when dpc_type is not digital",
    "cell": "Damp F40",
    "source": "catalogue damp.dpc.dpc_wall_thickness_m",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Damp F40"
   },
   {
    "stage": "Room",
@@ -1650,7 +1776,8 @@
    "required": "no",
    "cell": "priced from the figures below",
    "source": "catalogue damp.membrane",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "Room",
@@ -1663,7 +1790,8 @@
    "required": "yes",
    "cell": "feeds the worked-out figures below",
    "source": "catalogue damp.membrane (scope walls)",
-   "isNew": false
+   "isNew": false,
+   "feeds": "feeds the worked-out figures below"
   },
   {
    "stage": "Room",
@@ -1676,7 +1804,8 @@
    "required": "yes",
    "cell": "Damp F44, F45, F49, F50, F51, F56",
    "source": "catalogue damp.membrane.membrane_height",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Damp F44, F45, F49, F50, F51, F56"
   },
   {
    "stage": "Room",
@@ -1689,7 +1818,8 @@
    "required": "yes",
    "cell": "Damp F44, F45, F49, F50, F51, F56",
    "source": "catalogue damp.membrane.membrane_wall_lengths",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Damp F44, F45, F49, F50, F51, F56"
   },
   {
    "stage": "Room",
@@ -1702,7 +1832,8 @@
    "required": "no",
    "cell": "Damp F52, F55",
    "source": "catalogue damp.membrane.overtape_length",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Damp F52, F55"
   },
   {
    "stage": "Room",
@@ -1715,7 +1846,8 @@
    "required": "no",
    "cell": "Damp F52, F55",
    "source": "catalogue damp.membrane.overtape_height",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Damp F52, F55"
   },
   {
    "stage": "Room",
@@ -1728,7 +1860,8 @@
    "required": "no",
    "cell": "Damp F57",
    "source": "catalogue damp.membrane.difficulty_hours",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Damp F57"
   },
   {
    "stage": "Room",
@@ -1741,7 +1874,8 @@
    "required": "no",
    "cell": "priced from the figures below",
    "source": "catalogue damp.tanking",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "Room",
@@ -1754,7 +1888,8 @@
    "required": "yes",
    "cell": "feeds the worked-out figures below",
    "source": "catalogue damp.tanking (scope walls)",
-   "isNew": false
+   "isNew": false,
+   "feeds": "feeds the worked-out figures below"
   },
   {
    "stage": "Room",
@@ -1767,7 +1902,8 @@
    "required": "yes",
    "cell": "Damp F62",
    "source": "catalogue damp.tanking.tanking_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Damp F62"
   },
   {
    "stage": "Room",
@@ -1780,7 +1916,8 @@
    "required": "no",
    "cell": "Damp F61",
    "source": "catalogue damp.tanking.dubbing_out_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Damp F61"
   },
   {
    "stage": "Room",
@@ -1793,7 +1930,8 @@
    "required": "no",
    "cell": "Damp F63",
    "source": "catalogue damp.tanking.renovating_plaster_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Damp F63"
   },
   {
    "stage": "Room",
@@ -1806,7 +1944,8 @@
    "required": "no",
    "cell": "Damp F65",
    "source": "catalogue damp.tanking.tanking_difficulty_hours",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Damp F65"
   },
   {
    "stage": "Room",
@@ -1819,7 +1958,8 @@
    "required": "no",
    "cell": "priced from the figures below",
    "source": "catalogue damp.wall_floor_joint",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "Room",
@@ -1832,7 +1972,8 @@
    "required": "no",
    "cell": "Damp F53, F64",
    "source": "catalogue damp.wall_floor_joint.fillet_joint_length",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Damp F53, F64"
   },
   {
    "stage": "Room",
@@ -1845,7 +1986,8 @@
    "required": "no",
    "cell": "priced from the figures below",
    "source": "catalogue damp.warmline",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "Room",
@@ -1858,7 +2000,8 @@
    "required": "yes",
    "cell": "feeds the worked-out figures below",
    "source": "catalogue damp.warmline (scope walls)",
-   "isNew": false
+   "isNew": false,
+   "feeds": "feeds the worked-out figures below"
   },
   {
    "stage": "Room",
@@ -1871,7 +2014,8 @@
    "required": "yes",
    "cell": "Damp F79",
    "source": "catalogue damp.warmline.warmline_insulation_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Damp F79"
   },
   {
    "stage": "Room",
@@ -1884,7 +2028,8 @@
    "required": "no",
    "cell": "priced from the figures below",
    "source": "catalogue damp.floor_resin",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "Room",
@@ -1897,7 +2042,8 @@
    "required": "no",
    "cell": "Damp F70",
    "source": "catalogue damp.floor_resin.floor_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Damp F70"
   },
   {
    "stage": "Room",
@@ -1910,7 +2056,8 @@
    "required": "one of this work's figures",
    "cell": "Damp F70",
    "source": "catalogue damp.floor_resin.resin_topcoat_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Damp F70"
   },
   {
    "stage": "Room",
@@ -1923,7 +2070,8 @@
    "required": "one of this work's figures",
    "cell": "Damp F69",
    "source": "catalogue damp.floor_resin.resin_primer_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Damp F69"
   },
   {
    "stage": "Room",
@@ -1936,7 +2084,8 @@
    "required": "one of this work's figures",
    "cell": "Damp F72",
    "source": "catalogue damp.floor_resin.resin_grip_grit_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Damp F72"
   },
   {
    "stage": "Room",
@@ -1949,7 +2098,8 @@
    "required": "no",
    "cell": "Damp F71",
    "source": "catalogue damp.floor_resin.floor_resin_fillet_length",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Damp F71"
   },
   {
    "stage": "Room",
@@ -1962,7 +2112,8 @@
    "required": "no",
    "cell": "Damp F73",
    "source": "catalogue damp.floor_resin.resin_difficulty_hours",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Damp F73"
   },
   {
    "stage": "Room",
@@ -1975,7 +2126,8 @@
    "required": "no",
    "cell": "priced from the figures below",
    "source": "catalogue damp.joists",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "Room",
@@ -1988,7 +2140,8 @@
    "required": "one of this work's figures",
    "cell": "Damp F89, F90, F91, F92, F93, F94",
    "source": "catalogue damp.joists.joist_entries",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Damp F89, F90, F91, F92, F93, F94"
   },
   {
    "stage": "Room",
@@ -2001,7 +2154,8 @@
    "required": "one of this work's figures",
    "cell": "Damp F95",
    "source": "catalogue damp.joists.endwrap_joists_lm",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Damp F95"
   },
   {
    "stage": "Room",
@@ -2014,7 +2168,8 @@
    "required": "one of this work's figures",
    "cell": "Damp F96",
    "source": "catalogue damp.joists.wall_plate_lm",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Damp F96"
   },
   {
    "stage": "Room",
@@ -2027,7 +2182,8 @@
    "required": "one of this work's figures",
    "cell": "Damp F97",
    "source": "catalogue damp.joists.bower_beams_count",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Damp F97"
   },
   {
    "stage": "Room",
@@ -2040,7 +2196,8 @@
    "required": "one of this work's figures",
    "cell": "Damp F98",
    "source": "catalogue damp.joists.flitch_plates_count",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Damp F98"
   },
   {
    "stage": "Room",
@@ -2053,7 +2210,8 @@
    "required": "no",
    "cell": "Damp F99",
    "source": "catalogue damp.joists.joists_difficulty_hours",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Damp F99"
   },
   {
    "stage": "Room",
@@ -2066,7 +2224,8 @@
    "required": "no",
    "cell": "priced from the figures below",
    "source": "catalogue damp.flooring",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "Room",
@@ -2079,7 +2238,8 @@
    "required": "yes",
    "cell": "Damp F101, F102, F103, F104, F105, F106",
    "source": "catalogue damp.flooring.flooring_type",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Damp F101, F102, F103, F104, F105, F106"
   },
   {
    "stage": "Room",
@@ -2092,7 +2252,8 @@
    "required": "yes",
    "cell": "Damp F101, F102, F103, F104, F105, F106",
    "source": "catalogue damp.flooring.flooring_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Damp F101, F102, F103, F104, F105, F106"
   },
   {
    "stage": "Room",
@@ -2105,7 +2266,8 @@
    "required": "no",
    "cell": "Damp F108",
    "source": "catalogue damp.flooring.decking_difficulty_hours",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Damp F108"
   },
   {
    "stage": "Room",
@@ -2118,7 +2280,8 @@
    "required": "no",
    "cell": "priced from the figures below",
    "source": "catalogue damp.floor_insulation",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "Room",
@@ -2131,7 +2294,8 @@
    "required": "yes",
    "cell": "Damp F107",
    "source": "catalogue damp.floor_insulation.suspended_floor_insulation_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Damp F107"
   },
   {
    "stage": "Room",
@@ -2144,7 +2308,8 @@
    "required": "no",
    "cell": "Damp F32, F34, F35",
    "source": "catalogue damp.strip_floor",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Damp F32, F34, F35"
   },
   {
    "stage": "Room",
@@ -2157,7 +2322,8 @@
    "required": "yes",
    "cell": "Damp F32, F34, F35",
    "source": "catalogue damp.strip_floor.strip_floor_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Damp F32, F34, F35"
   },
   {
    "stage": "Room",
@@ -2170,7 +2336,8 @@
    "required": "no",
    "cell": "priced from the figures below",
    "source": "catalogue damp.sub_floor",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "Room",
@@ -2183,7 +2350,8 @@
    "required": "yes",
    "cell": "Damp F33, F34, F35",
    "source": "catalogue damp.sub_floor.sub_floor_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Damp F33, F34, F35"
   },
   {
    "stage": "Room",
@@ -2196,7 +2364,8 @@
    "required": "no",
    "cell": "priced from the figures below",
    "source": "catalogue damp.strip_out",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "Room",
@@ -2209,7 +2378,8 @@
    "required": "one of this work's figures",
    "cell": "Damp F29, F34, F35",
    "source": "catalogue damp.strip_out.strip_out_plaster_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Damp F29, F34, F35"
   },
   {
    "stage": "Room",
@@ -2222,7 +2392,8 @@
    "required": "one of this work's figures",
    "cell": "Damp F30, F34, F35",
    "source": "catalogue damp.strip_out.strip_out_stud_walls_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Damp F30, F34, F35"
   },
   {
    "stage": "Room",
@@ -2235,7 +2406,8 @@
    "required": "one of this work's figures",
    "cell": "Damp F31, F34, F35",
    "source": "catalogue damp.strip_out.strip_out_ceilings_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Damp F31, F34, F35"
   },
   {
    "stage": "Room",
@@ -2248,7 +2420,8 @@
    "required": "no",
    "cell": "priced from the figures below",
    "source": "catalogue damp.stud_wall",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "Room",
@@ -2261,7 +2434,8 @@
    "required": "yes",
    "cell": "feeds the worked-out figures below",
    "source": "catalogue damp.stud_wall (scope walls)",
-   "isNew": false
+   "isNew": false,
+   "feeds": "feeds the worked-out figures below"
   },
   {
    "stage": "Room",
@@ -2274,7 +2448,8 @@
    "required": "yes",
    "cell": "Damp F77",
    "source": "catalogue damp.stud_wall.stud_wall_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Damp F77"
   },
   {
    "stage": "Room",
@@ -2287,7 +2462,8 @@
    "required": "no",
    "cell": "priced from the figures below",
    "source": "catalogue damp.plastering",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "Room",
@@ -2300,7 +2476,8 @@
    "required": "yes",
    "cell": "feeds the worked-out figures below",
    "source": "catalogue damp.plastering (scope walls)",
-   "isNew": false
+   "isNew": false,
+   "feeds": "feeds the worked-out figures below"
   },
   {
    "stage": "Room",
@@ -2313,7 +2490,8 @@
    "required": "one of this work's figures",
    "cell": "Damp F78",
    "source": "catalogue damp.plastering.plasterboard_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Damp F78"
   },
   {
    "stage": "Room",
@@ -2326,7 +2504,8 @@
    "required": "one of this work's figures",
    "cell": "Damp F80",
    "source": "catalogue damp.plastering.skim_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Damp F80"
   },
   {
    "stage": "Room",
@@ -2339,7 +2518,8 @@
    "required": "no",
    "cell": "priced from the figures below",
    "source": "catalogue condensation.mould_treatment",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "Room",
@@ -2352,7 +2532,8 @@
    "required": "yes",
    "cell": "Condensation F74",
    "source": "catalogue condensation.mould_treatment.mould_treatment_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Condensation F74"
   },
   {
    "stage": "Room",
@@ -2365,7 +2546,8 @@
    "required": "no",
    "cell": "priced from the figures below",
    "source": "catalogue condensation.extraction_fans",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "Room",
@@ -2378,7 +2560,8 @@
    "required": "yes",
    "cell": "Condensation F45",
    "source": "catalogue condensation.extraction_fans.trickle_boost_fan_count",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Condensation F45"
   },
   {
    "stage": "Room",
@@ -2391,7 +2574,8 @@
    "required": "no",
    "cell": "Condensation F46",
    "source": "catalogue condensation.extraction_fans.electrical_pack_count",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Condensation F46"
   },
   {
    "stage": "Room",
@@ -2404,7 +2588,8 @@
    "required": "no",
    "cell": "Condensation F48",
    "source": "catalogue condensation.extraction_fans.core_hole_count_active",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Condensation F48"
   },
   {
    "stage": "Room",
@@ -2417,7 +2602,8 @@
    "required": "no",
    "cell": "Condensation F47",
    "source": "catalogue condensation.extraction_fans.fan_grille_count",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Condensation F47"
   },
   {
    "stage": "Room",
@@ -2430,7 +2616,8 @@
    "required": "no",
    "cell": "priced from the figures below",
    "source": "catalogue condensation.passive_vents",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "Room",
@@ -2443,7 +2630,8 @@
    "required": "one of this work's figures",
    "cell": "Condensation F52",
    "source": "catalogue condensation.passive_vents.cpass_passive_vent_count",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Condensation F52"
   },
   {
    "stage": "Room",
@@ -2456,7 +2644,8 @@
    "required": "one of this work's figures",
    "cell": "Condensation F57",
    "source": "catalogue condensation.passive_vents.dryaire_cvent_count",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Condensation F57"
   },
   {
    "stage": "Room",
@@ -2469,7 +2658,8 @@
    "required": "no",
    "cell": "Condensation F58",
    "source": "catalogue condensation.passive_vents.cvent_core_hole_count",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Condensation F58"
   },
   {
    "stage": "Room",
@@ -2482,7 +2672,8 @@
    "required": "no",
    "cell": "Condensation F53",
    "source": "catalogue condensation.passive_vents.core_hole_required",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Condensation F53"
   },
   {
    "stage": "Room",
@@ -2495,7 +2686,8 @@
    "required": "yes; shown when core_hole_required is true",
    "cell": "Condensation F53",
    "source": "catalogue condensation.passive_vents.core_hole_count",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Condensation F53"
   },
   {
    "stage": "Room",
@@ -2508,7 +2700,8 @@
    "required": "no",
    "cell": "priced from the figures below",
    "source": "catalogue timber_decay.prep",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "Room",
@@ -2521,7 +2714,8 @@
    "required": "one of this work's figures",
    "cell": "Timber F21",
    "source": "catalogue timber_decay.prep.radiator_count",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Timber F21"
   },
   {
    "stage": "Room",
@@ -2534,7 +2728,8 @@
    "required": "one of this work's figures",
    "cell": "Timber F22",
    "source": "catalogue timber_decay.prep.socket_count",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Timber F22"
   },
   {
    "stage": "Room",
@@ -2547,7 +2742,8 @@
    "required": "one of this work's figures",
    "cell": "Timber F23",
    "source": "catalogue timber_decay.prep.skirting_length",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Timber F23"
   },
   {
    "stage": "Room",
@@ -2560,7 +2756,8 @@
    "required": "one of this work's figures",
    "cell": "Timber F24",
    "source": "catalogue timber_decay.prep.wallpaper_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Timber F24"
   },
   {
    "stage": "Room",
@@ -2573,7 +2770,8 @@
    "required": "no",
    "cell": "priced from the figures below",
    "source": "catalogue timber_decay.masonry_prep",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "Room",
@@ -2586,7 +2784,8 @@
    "required": "yes",
    "cell": "feeds the worked-out figures below",
    "source": "catalogue timber_decay.masonry_prep (scope walls)",
-   "isNew": false
+   "isNew": false,
+   "feeds": "feeds the worked-out figures below"
   },
   {
    "stage": "Room",
@@ -2599,7 +2798,8 @@
    "required": "one of this work's figures",
    "cell": "Timber F35",
    "source": "catalogue timber_decay.masonry_prep.grind_back_mortar_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Timber F35"
   },
   {
    "stage": "Room",
@@ -2612,7 +2812,8 @@
    "required": "one of this work's figures",
    "cell": "Timber F36",
    "source": "catalogue timber_decay.masonry_prep.wire_scrub_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Timber F36"
   },
   {
    "stage": "Room",
@@ -2625,7 +2826,8 @@
    "required": "one of this work's figures",
    "cell": "Timber F105",
    "source": "catalogue timber_decay.masonry_prep.masonry_sterilant_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Timber F105"
   },
   {
    "stage": "Room",
@@ -2638,7 +2840,8 @@
    "required": "no",
    "cell": "priced from the figures below",
    "source": "catalogue timber_decay.brunosol",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "Room",
@@ -2651,7 +2854,8 @@
    "required": "yes",
    "cell": "feeds the worked-out figures below",
    "source": "catalogue timber_decay.brunosol (scope walls)",
-   "isNew": false
+   "isNew": false,
+   "feeds": "feeds the worked-out figures below"
   },
   {
    "stage": "Room",
@@ -2664,7 +2868,8 @@
    "required": "yes",
    "cell": "Timber F42",
    "source": "catalogue timber_decay.brunosol.brunosol_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Timber F42"
   },
   {
    "stage": "Room",
@@ -2677,7 +2882,8 @@
    "required": "no",
    "cell": "priced from the figures below",
    "source": "catalogue timber_decay.membrane",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "Room",
@@ -2690,7 +2896,8 @@
    "required": "yes",
    "cell": "feeds the worked-out figures below",
    "source": "catalogue timber_decay.membrane (scope walls)",
-   "isNew": false
+   "isNew": false,
+   "feeds": "feeds the worked-out figures below"
   },
   {
    "stage": "Room",
@@ -2703,7 +2910,8 @@
    "required": "yes",
    "cell": "Timber F43, F44, F48, F49, F50, F54",
    "source": "catalogue timber_decay.membrane.membrane_height",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Timber F43, F44, F48, F49, F50, F54"
   },
   {
    "stage": "Room",
@@ -2716,7 +2924,8 @@
    "required": "yes",
    "cell": "Timber F43, F44, F48, F49, F50, F54",
    "source": "catalogue timber_decay.membrane.membrane_wall_lengths",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Timber F43, F44, F48, F49, F50, F54"
   },
   {
    "stage": "Room",
@@ -2729,7 +2938,8 @@
    "required": "no",
    "cell": "Timber F51, F53",
    "source": "catalogue timber_decay.membrane.overtape_length",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Timber F51, F53"
   },
   {
    "stage": "Room",
@@ -2742,7 +2952,8 @@
    "required": "no",
    "cell": "Timber F51, F53",
    "source": "catalogue timber_decay.membrane.overtape_height",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Timber F51, F53"
   },
   {
    "stage": "Room",
@@ -2755,7 +2966,8 @@
    "required": "no",
    "cell": "priced from the figures below",
    "source": "catalogue timber_decay.tanking",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "Room",
@@ -2768,7 +2980,8 @@
    "required": "yes",
    "cell": "feeds the worked-out figures below",
    "source": "catalogue timber_decay.tanking (scope walls)",
-   "isNew": false
+   "isNew": false,
+   "feeds": "feeds the worked-out figures below"
   },
   {
    "stage": "Room",
@@ -2781,7 +2994,8 @@
    "required": "yes",
    "cell": "Timber F59",
    "source": "catalogue timber_decay.tanking.tanking_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Timber F59"
   },
   {
    "stage": "Room",
@@ -2794,7 +3008,8 @@
    "required": "no",
    "cell": "Timber F58",
    "source": "catalogue timber_decay.tanking.dubbing_out_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Timber F58"
   },
   {
    "stage": "Room",
@@ -2807,7 +3022,8 @@
    "required": "no",
    "cell": "Timber F60",
    "source": "catalogue timber_decay.tanking.renovating_plaster_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Timber F60"
   },
   {
    "stage": "Room",
@@ -2820,7 +3036,8 @@
    "required": "no",
    "cell": "Timber F61",
    "source": "catalogue timber_decay.tanking.fillet_joint_length",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Timber F61"
   },
   {
    "stage": "Room",
@@ -2833,7 +3050,8 @@
    "required": "no",
    "cell": "priced from the figures below",
    "source": "catalogue timber_decay.floor_resin",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "Room",
@@ -2846,7 +3064,8 @@
    "required": "one of this work's figures",
    "cell": "Timber F66",
    "source": "catalogue timber_decay.floor_resin.resin_topcoat_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Timber F66"
   },
   {
    "stage": "Room",
@@ -2859,7 +3078,8 @@
    "required": "one of this work's figures",
    "cell": "Timber F65",
    "source": "catalogue timber_decay.floor_resin.resin_primer_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Timber F65"
   },
   {
    "stage": "Room",
@@ -2872,7 +3092,8 @@
    "required": "one of this work's figures",
    "cell": "Timber F67",
    "source": "catalogue timber_decay.floor_resin.resin_grip_grit_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Timber F67"
   },
   {
    "stage": "Room",
@@ -2885,7 +3106,8 @@
    "required": "no",
    "cell": "priced from the figures below",
    "source": "catalogue timber_decay.wall_plaster_removal",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "Room",
@@ -2898,7 +3120,8 @@
    "required": "yes",
    "cell": "feeds the worked-out figures below",
    "source": "catalogue timber_decay.wall_plaster_removal (scope walls)",
-   "isNew": false
+   "isNew": false,
+   "feeds": "feeds the worked-out figures below"
   },
   {
    "stage": "Room",
@@ -2911,7 +3134,8 @@
    "required": "yes",
    "cell": "Timber F30, F37, F38",
    "source": "catalogue timber_decay.wall_plaster_removal.wall_plaster_removal_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Timber F30, F37, F38"
   },
   {
    "stage": "Room",
@@ -2924,7 +3148,8 @@
    "required": "no",
    "cell": "priced from the figures below",
    "source": "catalogue timber_decay.strip_out",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "Room",
@@ -2937,7 +3162,8 @@
    "required": "one of this work's figures",
    "cell": "Timber F29, F37, F38",
    "source": "catalogue timber_decay.strip_out.carpet_tiles_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Timber F29, F37, F38"
   },
   {
    "stage": "Room",
@@ -2950,7 +3176,8 @@
    "required": "one of this work's figures",
    "cell": "Timber F31, F37, F38",
    "source": "catalogue timber_decay.strip_out.stud_walls_removal_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Timber F31, F37, F38"
   },
   {
    "stage": "Room",
@@ -2963,7 +3190,8 @@
    "required": "no",
    "cell": "Timber F32, F37, F38",
    "source": "catalogue timber_decay.ceiling",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Timber F32, F37, F38"
   },
   {
    "stage": "Room",
@@ -2976,7 +3204,8 @@
    "required": "yes",
    "cell": "Timber F32, F37, F38",
    "source": "catalogue timber_decay.ceiling.ceiling_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Timber F32, F37, F38"
   },
   {
    "stage": "Room",
@@ -2989,7 +3218,8 @@
    "required": "no",
    "cell": "priced from the figures below",
    "source": "catalogue timber_decay.strip_floor",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "Room",
@@ -3002,7 +3232,8 @@
    "required": "yes",
    "cell": "Timber F33, F37, F38",
    "source": "catalogue timber_decay.strip_floor.timber_floor_strip_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Timber F33, F37, F38"
   },
   {
    "stage": "Room",
@@ -3015,7 +3246,8 @@
    "required": "no",
    "cell": "priced from the figures below",
    "source": "catalogue timber_decay.scrape_subfloor",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "Room",
@@ -3028,7 +3260,8 @@
    "required": "yes",
    "cell": "Timber F34, F37, F38",
    "source": "catalogue timber_decay.scrape_subfloor.scrape_subfloor_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Timber F34, F37, F38"
   },
   {
    "stage": "Room",
@@ -3041,7 +3274,8 @@
    "required": "no",
    "cell": "priced from the figures below",
    "source": "catalogue timber_decay.clear_debris",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "Room",
@@ -3054,7 +3288,8 @@
    "required": "yes",
    "cell": "Timber F104",
    "source": "catalogue timber_decay.clear_debris.clear_sub_floor_debris_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Timber F104"
   },
   {
    "stage": "Room",
@@ -3067,7 +3302,8 @@
    "required": "no",
    "cell": "priced from the figures below",
    "source": "catalogue timber_decay.fungal_spray",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "Room",
@@ -3080,7 +3316,8 @@
    "required": "yes",
    "cell": "Timber F108",
    "source": "catalogue timber_decay.fungal_spray.fungal_treatment_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Timber F108"
   },
   {
    "stage": "Room",
@@ -3093,7 +3330,8 @@
    "required": "no",
    "cell": "priced from the figures below",
    "source": "catalogue timber_decay.gel_injection",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "Room",
@@ -3106,7 +3344,8 @@
    "required": "yes",
    "cell": "Timber F107",
    "source": "catalogue timber_decay.gel_injection.paste_treatment_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Timber F107"
   },
   {
    "stage": "Room",
@@ -3119,7 +3358,8 @@
    "required": "no",
    "cell": "priced from the figures below",
    "source": "catalogue timber_decay.protective_treatment",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "Room",
@@ -3132,7 +3372,8 @@
    "required": "yes",
    "cell": "Timber F106",
    "source": "catalogue timber_decay.protective_treatment.protective_treatment_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Timber F106"
   },
   {
    "stage": "Room",
@@ -3145,7 +3386,8 @@
    "required": "no",
    "cell": "priced from the figures below",
    "source": "catalogue timber_decay.staircase_fogging",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "Room",
@@ -3158,7 +3400,8 @@
    "required": "one of this work's figures",
    "cell": "Timber F109",
    "source": "catalogue timber_decay.staircase_fogging.staircase_open_rear_steps",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Timber F109"
   },
   {
    "stage": "Room",
@@ -3171,7 +3414,8 @@
    "required": "one of this work's figures",
    "cell": "Timber F110",
    "source": "catalogue timber_decay.staircase_fogging.staircase_closed_rear_steps",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Timber F110"
   },
   {
    "stage": "Room",
@@ -3184,7 +3428,8 @@
    "required": "no",
    "cell": "no priced line moved (description only, or a gate for other figures)",
    "source": "catalogue timber_decay.joists",
-   "isNew": false
+   "isNew": false,
+   "feeds": "no priced line moved (description only, or a gate for other figures)"
   },
   {
    "stage": "Room",
@@ -3197,7 +3442,8 @@
    "required": "one of this work's figures",
    "cell": "Timber F83, F84, F85, F86, F87, F88",
    "source": "catalogue timber_decay.joists.joist_entries",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Timber F83, F84, F85, F86, F87, F88"
   },
   {
    "stage": "Room",
@@ -3210,7 +3456,8 @@
    "required": "one of this work's figures",
    "cell": "Timber F89",
    "source": "catalogue timber_decay.joists.endwrap_joists_lm",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Timber F89"
   },
   {
    "stage": "Room",
@@ -3223,7 +3470,8 @@
    "required": "one of this work's figures",
    "cell": "Timber F90",
    "source": "catalogue timber_decay.joists.wall_plate_lm",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Timber F90"
   },
   {
    "stage": "Room",
@@ -3236,7 +3484,8 @@
    "required": "one of this work's figures",
    "cell": "Timber F91",
    "source": "catalogue timber_decay.joists.bower_beams_count",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Timber F91"
   },
   {
    "stage": "Room",
@@ -3249,7 +3498,8 @@
    "required": "one of this work's figures",
    "cell": "Timber F92",
    "source": "catalogue timber_decay.joists.flitch_plates_count",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Timber F92"
   },
   {
    "stage": "Room",
@@ -3262,7 +3512,8 @@
    "required": "no",
    "cell": "priced from the figures below",
    "source": "catalogue timber_decay.flooring",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "Room",
@@ -3275,7 +3526,8 @@
    "required": "yes",
    "cell": "Timber F94, F95, F96, F97, F98",
    "source": "catalogue timber_decay.flooring.flooring_type",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Timber F94, F95, F96, F97, F98"
   },
   {
    "stage": "Room",
@@ -3288,7 +3540,8 @@
    "required": "yes",
    "cell": "Timber F33, F37, F38, F94, F95, F96, F97, F98",
    "source": "catalogue timber_decay.flooring.flooring_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Timber F33, F37, F38, F94, F95, F96, F97, F98"
   },
   {
    "stage": "Room",
@@ -3301,7 +3554,8 @@
    "required": "no",
    "cell": "priced from the figures below",
    "source": "catalogue timber_decay.floor_insulation",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "Room",
@@ -3314,7 +3568,8 @@
    "required": "yes",
    "cell": "Timber F99",
    "source": "catalogue timber_decay.floor_insulation.warmline_insulation_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Timber F99"
   },
   {
    "stage": "Room",
@@ -3327,7 +3582,8 @@
    "required": "no",
    "cell": "priced from the figures below",
    "source": "catalogue timber_decay.stud_wall",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "Room",
@@ -3340,7 +3596,8 @@
    "required": "yes",
    "cell": "feeds the worked-out figures below",
    "source": "catalogue timber_decay.stud_wall (scope walls)",
-   "isNew": false
+   "isNew": false,
+   "feeds": "feeds the worked-out figures below"
   },
   {
    "stage": "Room",
@@ -3353,7 +3610,8 @@
    "required": "yes",
    "cell": "Timber F71",
    "source": "catalogue timber_decay.stud_wall.stud_wall_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Timber F71"
   },
   {
    "stage": "Room",
@@ -3366,7 +3624,8 @@
    "required": "no",
    "cell": "priced from the figures below",
    "source": "catalogue timber_decay.plastering",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "Room",
@@ -3379,7 +3638,8 @@
    "required": "yes",
    "cell": "feeds the worked-out figures below",
    "source": "catalogue timber_decay.plastering (scope walls)",
-   "isNew": false
+   "isNew": false,
+   "feeds": "feeds the worked-out figures below"
   },
   {
    "stage": "Room",
@@ -3392,7 +3652,8 @@
    "required": "one of this work's figures",
    "cell": "Timber F72",
    "source": "catalogue timber_decay.plastering.plasterboard_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Timber F72"
   },
   {
    "stage": "Room",
@@ -3405,7 +3666,8 @@
    "required": "one of this work's figures",
    "cell": "Timber F74",
    "source": "catalogue timber_decay.plastering.skim_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Timber F74"
   },
   {
    "stage": "Room",
@@ -3418,7 +3680,8 @@
    "required": "no",
    "cell": "priced from the figures below",
    "source": "catalogue timber_decay.warmline_wall",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "Room",
@@ -3431,7 +3694,8 @@
    "required": "yes",
    "cell": "feeds the worked-out figures below",
    "source": "catalogue timber_decay.warmline_wall (scope walls)",
-   "isNew": false
+   "isNew": false,
+   "feeds": "feeds the worked-out figures below"
   },
   {
    "stage": "Room",
@@ -3444,7 +3708,8 @@
    "required": "yes",
    "cell": "Timber F73",
    "source": "catalogue timber_decay.warmline_wall.warmline_wall_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Timber F73"
   },
   {
    "stage": "Room",
@@ -3457,7 +3722,8 @@
    "required": "no",
    "cell": "priced from the figures below",
    "source": "catalogue timber_decay.difficulty",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "Room",
@@ -3470,7 +3736,8 @@
    "required": "yes",
    "cell": "Timber F100",
    "source": "catalogue timber_decay.difficulty.difficulty_hours",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Timber F100"
   },
   {
    "stage": "Room",
@@ -3483,7 +3750,8 @@
    "required": "no",
    "cell": "priced from the figures below",
    "source": "catalogue woodworm.spray_floor",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "Room",
@@ -3496,7 +3764,8 @@
    "required": "yes",
    "cell": "Woodworm F75",
    "source": "catalogue woodworm.spray_floor.spray_floor_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Woodworm F75"
   },
   {
    "stage": "Room",
@@ -3509,7 +3778,8 @@
    "required": "no",
    "cell": "priced from the figures below",
    "source": "catalogue woodworm.spray_boarded",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "Room",
@@ -3522,7 +3792,8 @@
    "required": "yes",
    "cell": "Woodworm F76",
    "source": "catalogue woodworm.spray_boarded.spray_timber_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Woodworm F76"
   },
   {
    "stage": "Room",
@@ -3535,7 +3806,8 @@
    "required": "no",
    "cell": "priced from the figures below",
    "source": "catalogue woodworm.gel_injection",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "Room",
@@ -3548,7 +3820,8 @@
    "required": "yes",
    "cell": "Woodworm F74",
    "source": "catalogue woodworm.gel_injection.paste_treatment_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Woodworm F74"
   },
   {
    "stage": "Room",
@@ -3561,7 +3834,8 @@
    "required": "no",
    "cell": "priced from the figures below",
    "source": "catalogue woodworm.loft_fogging",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "Room",
@@ -3574,7 +3848,8 @@
    "required": "yes",
    "cell": "Woodworm F79, F80, F81",
    "source": "catalogue woodworm.loft_fogging.loft_insulation_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Woodworm F79, F80, F81"
   },
   {
    "stage": "Room",
@@ -3587,7 +3862,8 @@
    "required": "no",
    "cell": "Woodworm F79",
    "source": "catalogue woodworm.loft_fogging.include_lifting_loft_insulation",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Woodworm F79"
   },
   {
    "stage": "Room",
@@ -3600,7 +3876,8 @@
    "required": "no; shown when include_lifting_loft_insulation is true",
    "cell": "Woodworm F79",
    "source": "catalogue woodworm.loft_fogging.lifting_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Woodworm F79"
   },
   {
    "stage": "Room",
@@ -3613,7 +3890,8 @@
    "required": "no",
    "cell": "Woodworm F81",
    "source": "catalogue woodworm.loft_fogging.include_relaying_loft_insulation",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Woodworm F81"
   },
   {
    "stage": "Room",
@@ -3626,7 +3904,8 @@
    "required": "no; shown when include_relaying_loft_insulation is true",
    "cell": "Woodworm F81",
    "source": "catalogue woodworm.loft_fogging.relaying_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Woodworm F81"
   },
   {
    "stage": "Room",
@@ -3639,7 +3918,8 @@
    "required": "no",
    "cell": "priced from the figures below",
    "source": "catalogue woodworm.staircase_fogging",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "Room",
@@ -3652,7 +3932,8 @@
    "required": "one of this work's figures",
    "cell": "Woodworm F77",
    "source": "catalogue woodworm.staircase_fogging.staircase_open_rear_steps",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Woodworm F77"
   },
   {
    "stage": "Room",
@@ -3665,7 +3946,8 @@
    "required": "one of this work's figures",
    "cell": "Woodworm F78",
    "source": "catalogue woodworm.staircase_fogging.staircase_closed_rear_steps",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Woodworm F78"
   },
   {
    "stage": "Room",
@@ -3678,7 +3960,8 @@
    "required": "no",
    "cell": "priced from the figures below",
    "source": "catalogue woodworm.prep",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "Room",
@@ -3691,7 +3974,8 @@
    "required": "one of this work's figures",
    "cell": "Woodworm F21",
    "source": "catalogue woodworm.prep.radiator_count",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Woodworm F21"
   },
   {
    "stage": "Room",
@@ -3704,7 +3988,8 @@
    "required": "one of this work's figures",
    "cell": "Woodworm F22",
    "source": "catalogue woodworm.prep.socket_count",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Woodworm F22"
   },
   {
    "stage": "Room",
@@ -3717,7 +4002,8 @@
    "required": "one of this work's figures",
    "cell": "Woodworm F23",
    "source": "catalogue woodworm.prep.skirting_length",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Woodworm F23"
   },
   {
    "stage": "Room",
@@ -3730,7 +4016,8 @@
    "required": "one of this work's figures",
    "cell": "Woodworm F24",
    "source": "catalogue woodworm.prep.wallpaper_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Woodworm F24"
   },
   {
    "stage": "Room",
@@ -3743,7 +4030,8 @@
    "required": "no",
    "cell": "priced from the figures below",
    "source": "catalogue woodworm.wall_plaster_removal",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "Room",
@@ -3756,7 +4044,8 @@
    "required": "yes",
    "cell": "feeds the worked-out figures below",
    "source": "catalogue woodworm.wall_plaster_removal (scope walls)",
-   "isNew": false
+   "isNew": false,
+   "feeds": "feeds the worked-out figures below"
   },
   {
    "stage": "Room",
@@ -3769,7 +4058,8 @@
    "required": "yes",
    "cell": "Woodworm F29, F34, F35",
    "source": "catalogue woodworm.wall_plaster_removal.wall_plaster_removal_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Woodworm F29, F34, F35"
   },
   {
    "stage": "Room",
@@ -3782,7 +4072,8 @@
    "required": "no",
    "cell": "priced from the figures below",
    "source": "catalogue woodworm.strip_out",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "Room",
@@ -3795,7 +4086,8 @@
    "required": "one of this work's figures",
    "cell": "Woodworm F30, F34, F35",
    "source": "catalogue woodworm.strip_out.stud_walls_removal_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Woodworm F30, F34, F35"
   },
   {
    "stage": "Room",
@@ -3808,7 +4100,8 @@
    "required": "one of this work's figures",
    "cell": "Woodworm F31, F34, F35",
    "source": "catalogue woodworm.strip_out.lath_ceilings_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Woodworm F31, F34, F35"
   },
   {
    "stage": "Room",
@@ -3821,7 +4114,8 @@
    "required": "no",
    "cell": "priced from the figures below",
    "source": "catalogue woodworm.strip_floor",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "Room",
@@ -3834,7 +4128,8 @@
    "required": "yes",
    "cell": "Woodworm F32, F34, F35",
    "source": "catalogue woodworm.strip_floor.timber_floor_strip_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Woodworm F32, F34, F35"
   },
   {
    "stage": "Room",
@@ -3847,7 +4142,8 @@
    "required": "no",
    "cell": "priced from the figures below",
    "source": "catalogue woodworm.scrape_subfloor",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "Room",
@@ -3860,7 +4156,8 @@
    "required": "yes",
    "cell": "Woodworm F33, F34, F35",
    "source": "catalogue woodworm.scrape_subfloor.scrape_subfloor_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Woodworm F33, F34, F35"
   },
   {
    "stage": "Room",
@@ -3873,7 +4170,8 @@
    "required": "no",
    "cell": "priced from the figures below",
    "source": "catalogue woodworm.clear_debris",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "Room",
@@ -3886,7 +4184,8 @@
    "required": "yes",
    "cell": "Woodworm F72",
    "source": "catalogue woodworm.clear_debris.clear_sub_floor_debris_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Woodworm F72"
   },
   {
    "stage": "Room",
@@ -3899,7 +4198,8 @@
    "required": "no",
    "cell": "priced from the figures below",
    "source": "catalogue woodworm.joists",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "Room",
@@ -3912,7 +4212,8 @@
    "required": "one of this work's figures",
    "cell": "Woodworm F50, F51, F52, F53, F54, F55",
    "source": "catalogue woodworm.joists.joist_entries",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Woodworm F50, F51, F52, F53, F54, F55"
   },
   {
    "stage": "Room",
@@ -3925,7 +4226,8 @@
    "required": "one of this work's figures",
    "cell": "Woodworm F56",
    "source": "catalogue woodworm.joists.endwrap_joists_lm",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Woodworm F56"
   },
   {
    "stage": "Room",
@@ -3938,7 +4240,8 @@
    "required": "one of this work's figures",
    "cell": "Woodworm F57",
    "source": "catalogue woodworm.joists.wall_plate_lm",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Woodworm F57"
   },
   {
    "stage": "Room",
@@ -3951,7 +4254,8 @@
    "required": "one of this work's figures",
    "cell": "Woodworm F58",
    "source": "catalogue woodworm.joists.bower_beams_count",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Woodworm F58"
   },
   {
    "stage": "Room",
@@ -3964,7 +4268,8 @@
    "required": "one of this work's figures",
    "cell": "Woodworm F59",
    "source": "catalogue woodworm.joists.flitch_plates_count",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Woodworm F59"
   },
   {
    "stage": "Room",
@@ -3977,7 +4282,8 @@
    "required": "no",
    "cell": "priced from the figures below",
    "source": "catalogue woodworm.flooring",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "Room",
@@ -3990,7 +4296,8 @@
    "required": "yes",
    "cell": "Woodworm F61, F62, F63, F64, F65, F66",
    "source": "catalogue woodworm.flooring.flooring_type",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Woodworm F61, F62, F63, F64, F65, F66"
   },
   {
    "stage": "Room",
@@ -4003,7 +4310,8 @@
    "required": "yes",
    "cell": "Woodworm F61, F62, F63, F64, F65, F66",
    "source": "catalogue woodworm.flooring.flooring_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Woodworm F61, F62, F63, F64, F65, F66"
   },
   {
    "stage": "Room",
@@ -4016,7 +4324,8 @@
    "required": "no",
    "cell": "priced from the figures below",
    "source": "catalogue woodworm.floor_insulation",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "Room",
@@ -4029,7 +4338,8 @@
    "required": "yes",
    "cell": "Woodworm F67",
    "source": "catalogue woodworm.floor_insulation.suspended_floor_insulation_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Woodworm F67"
   },
   {
    "stage": "Room",
@@ -4042,7 +4352,8 @@
    "required": "no",
    "cell": "priced from the figures below",
    "source": "catalogue woodworm.protective_treatment",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "Room",
@@ -4055,7 +4366,8 @@
    "required": "yes",
    "cell": "Woodworm F73",
    "source": "catalogue woodworm.protective_treatment.protective_treatment_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Woodworm F73"
   },
   {
    "stage": "Room",
@@ -4068,7 +4380,8 @@
    "required": "no",
    "cell": "priced from the figures below",
    "source": "catalogue woodworm.stud_wall",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "Room",
@@ -4081,7 +4394,8 @@
    "required": "yes",
    "cell": "feeds the worked-out figures below",
    "source": "catalogue woodworm.stud_wall (scope walls)",
-   "isNew": false
+   "isNew": false,
+   "feeds": "feeds the worked-out figures below"
   },
   {
    "stage": "Room",
@@ -4094,7 +4408,8 @@
    "required": "yes",
    "cell": "Woodworm F39",
    "source": "catalogue woodworm.stud_wall.stud_wall_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Woodworm F39"
   },
   {
    "stage": "Room",
@@ -4107,7 +4422,8 @@
    "required": "no",
    "cell": "priced from the figures below",
    "source": "catalogue woodworm.plastering",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "Room",
@@ -4120,7 +4436,8 @@
    "required": "yes",
    "cell": "feeds the worked-out figures below",
    "source": "catalogue woodworm.plastering (scope walls)",
-   "isNew": false
+   "isNew": false,
+   "feeds": "feeds the worked-out figures below"
   },
   {
    "stage": "Room",
@@ -4133,7 +4450,8 @@
    "required": "one of this work's figures",
    "cell": "Woodworm F40",
    "source": "catalogue woodworm.plastering.plasterboard_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Woodworm F40"
   },
   {
    "stage": "Room",
@@ -4146,7 +4464,8 @@
    "required": "one of this work's figures",
    "cell": "Woodworm F41",
    "source": "catalogue woodworm.plastering.skim_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Woodworm F41"
   },
   {
    "stage": "Room",
@@ -4159,7 +4478,8 @@
    "required": "no",
    "cell": "priced from the figures below",
    "source": "catalogue woodworm.difficulty",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "Room",
@@ -4172,7 +4492,8 @@
    "required": "yes",
    "cell": "Woodworm F68",
    "source": "catalogue woodworm.difficulty.difficulty_hours",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Woodworm F68"
   },
   {
    "stage": "4 Whole property",
@@ -4185,7 +4506,8 @@
    "required": "no; offered on Condensation jobs",
    "cell": "Condensation F21, F22, F23, F24, F28, F29, F41, F62, F66, F70",
    "source": "catalogue property.piv",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Condensation F21, F22, F23, F24, F28, F29, F41, F62, F66, F70"
   },
   {
    "stage": "4 Whole property",
@@ -4198,7 +4520,8 @@
    "required": "yes",
    "cell": "Condensation F21, F22, F23, F28, F29, F41, F62",
    "source": "catalogue property.piv.piv_type",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Condensation F21, F22, F23, F28, F29, F41, F62"
   },
   {
    "stage": "4 Whole property",
@@ -4211,7 +4534,8 @@
    "required": "yes",
    "cell": "Condensation F21, F22, F28",
    "source": "catalogue property.piv.piv_unit_count",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Condensation F21, F22, F28"
   },
   {
    "stage": "4 Whole property",
@@ -4224,7 +4548,8 @@
    "required": "no",
    "cell": "Condensation F23, F29",
    "source": "catalogue property.piv.electrical_pack_count",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Condensation F23, F29"
   },
   {
    "stage": "4 Whole property",
@@ -4237,7 +4562,8 @@
    "required": "no; shown when piv_type is loft_heated or loft_unheated",
    "cell": "Condensation F24",
    "source": "catalogue property.piv.sarkvent_count",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Condensation F24"
   },
   {
    "stage": "4 Whole property",
@@ -4250,7 +4576,8 @@
    "required": "no; shown when piv_type is wall_mounted",
    "cell": "Condensation F41",
    "source": "catalogue property.piv.core_hole_count",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Condensation F41"
   },
   {
    "stage": "4 Whole property",
@@ -4263,7 +4590,8 @@
    "required": "no; shown when piv_type is wall_mounted",
    "cell": "no priced line moved (description only, or a gate for other figures)",
    "source": "catalogue property.piv.ducting_components_as_exists",
-   "isNew": false
+   "isNew": false,
+   "feeds": "no priced line moved (description only, or a gate for other figures)"
   },
   {
    "stage": "4 Whole property",
@@ -4276,7 +4604,8 @@
    "required": "no; shown when piv_type is wall_mounted",
    "cell": "Condensation F62",
    "source": "catalogue property.piv.joinery_ducting_boxwork_lm",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Condensation F62"
   },
   {
    "stage": "4 Whole property",
@@ -4289,7 +4618,8 @@
    "required": "no; offered on Condensation jobs",
    "cell": "Condensation F66",
    "source": "catalogue property.loft_hatch_new",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Condensation F66"
   },
   {
    "stage": "4 Whole property",
@@ -4302,7 +4632,8 @@
    "required": "no; offered on Condensation jobs",
    "cell": "Condensation F70",
    "source": "catalogue property.loft_hatch_enlarge",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Condensation F70"
   },
   {
    "stage": "4 Whole property",
@@ -4315,7 +4646,8 @@
    "required": "no; offered on Condensation jobs",
    "cell": "priced from the figures below",
    "source": "catalogue property.ducting",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "4 Whole property",
@@ -4328,7 +4660,8 @@
    "required": "yes",
    "cell": "Condensation F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40",
    "source": "catalogue property.ducting.ducting_components",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Condensation F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40"
   },
   {
    "stage": "4 Whole property",
@@ -4341,7 +4674,8 @@
    "required": "no; offered on Timber decay jobs",
    "cell": "priced from the figures below",
    "source": "catalogue property.joist_extras",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "4 Whole property",
@@ -4354,7 +4688,8 @@
    "required": "one of this work's figures",
    "cell": "NOT TESTED: not set in any test job",
    "source": "catalogue property.joist_extras.joist_endwrap_count",
-   "isNew": false
+   "isNew": false,
+   "feeds": "NOT TESTED: not set in any test job"
   },
   {
    "stage": "4 Whole property",
@@ -4367,7 +4702,8 @@
    "required": "one of this work's figures",
    "cell": "NOT TESTED: not set in any test job",
    "source": "catalogue property.joist_extras.wall_plate_count",
-   "isNew": false
+   "isNew": false,
+   "feeds": "NOT TESTED: not set in any test job"
   },
   {
    "stage": "4 Whole property",
@@ -4380,7 +4716,8 @@
    "required": "one of this work's figures",
    "cell": "NOT TESTED: not set in any test job",
    "source": "catalogue property.joist_extras.bower_beam_pairs",
-   "isNew": false
+   "isNew": false,
+   "feeds": "NOT TESTED: not set in any test job"
   },
   {
    "stage": "4 Whole property",
@@ -4393,7 +4730,8 @@
    "required": "one of this work's figures",
    "cell": "NOT TESTED: not set in any test job",
    "source": "catalogue property.joist_extras.flitch_plate_pairs",
-   "isNew": false
+   "isNew": false,
+   "feeds": "NOT TESTED: not set in any test job"
   },
   {
    "stage": "4 Whole property",
@@ -4406,7 +4744,8 @@
    "required": "no; offered on Timber decay jobs",
    "cell": "NOT TESTED: not set in any test job",
    "source": "catalogue property.floor_insulation",
-   "isNew": false
+   "isNew": false,
+   "feeds": "NOT TESTED: not set in any test job"
   },
   {
    "stage": "4 Whole property",
@@ -4419,7 +4758,8 @@
    "required": "yes",
    "cell": "NOT TESTED: not set in any test job",
    "source": "catalogue property.floor_insulation.warmline_insulation_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "NOT TESTED: not set in any test job"
   },
   {
    "stage": "4 Whole property",
@@ -4432,7 +4772,8 @@
    "required": "no; offered on Damp, Timber decay, Woodworm jobs",
    "cell": "priced from the figures below",
    "source": "catalogue property.plastering_extras",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "4 Whole property",
@@ -4445,7 +4786,8 @@
    "required": "one of this work's figures",
    "cell": "Damp F81; Timber F75; Woodworm F42",
    "source": "catalogue property.plastering_extras.stop_bead_count",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Damp F81; Timber F75; Woodworm F42"
   },
   {
    "stage": "4 Whole property",
@@ -4458,7 +4800,8 @@
    "required": "one of this work's figures",
    "cell": "Damp F82; Timber F76; Woodworm F43",
    "source": "catalogue property.plastering_extras.corner_bead_24_count",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Damp F82; Timber F76; Woodworm F43"
   },
   {
    "stage": "4 Whole property",
@@ -4471,7 +4814,8 @@
    "required": "one of this work's figures",
    "cell": "Damp F83; Timber F77; Woodworm F44",
    "source": "catalogue property.plastering_extras.corner_bead_30_count",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Damp F83; Timber F77; Woodworm F44"
   },
   {
    "stage": "4 Whole property",
@@ -4484,7 +4828,8 @@
    "required": "one of this work's figures",
    "cell": "Damp F84; Timber F78; Woodworm F45",
    "source": "catalogue property.plastering_extras.difficulty_hours_plastering",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Damp F84; Timber F78; Woodworm F45"
   },
   {
    "stage": "4 Whole property",
@@ -4497,7 +4842,8 @@
    "required": "no; offered on Damp, Timber decay, Woodworm jobs",
    "cell": "priced from the figures below",
    "source": "catalogue property.floor_protection",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "4 Whole property",
@@ -4510,7 +4856,8 @@
    "required": "yes",
    "cell": "Damp F25; Timber F25; Woodworm F25",
    "source": "catalogue property.floor_protection.antinox_board_count",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Damp F25; Timber F25; Woodworm F25"
   },
   {
    "stage": "4 Whole property",
@@ -4523,7 +4870,8 @@
    "required": "no",
    "cell": "priced from the figures below",
    "source": "catalogue property.airbricks",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "4 Whole property",
@@ -4536,7 +4884,8 @@
    "required": "one of this work's figures",
    "cell": "Condensation F82; Damp F112; Timber F114; Woodworm F85",
    "source": "catalogue property.airbricks.airbrick_clean_count",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Condensation F82; Damp F112; Timber F114; Woodworm F85"
   },
   {
    "stage": "4 Whole property",
@@ -4549,7 +4898,8 @@
    "required": "one of this work's figures",
    "cell": "Condensation F83; Damp F113; Timber F115; Woodworm F86",
    "source": "catalogue property.airbricks.airbrick_upgrade_count",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Condensation F83; Damp F113; Timber F115; Woodworm F86"
   },
   {
    "stage": "4 Whole property",
@@ -4562,7 +4912,8 @@
    "required": "one of this work's figures",
    "cell": "Condensation F84; Damp F114; Timber F116; Woodworm F87",
    "source": "catalogue property.airbricks.airbrick_new_count",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Condensation F84; Damp F114; Timber F116; Woodworm F87"
   },
   {
    "stage": "4 Whole property",
@@ -4575,7 +4926,8 @@
    "required": "no; offered on Damp, Timber decay, Woodworm jobs",
    "cell": "priced from the figures below",
    "source": "catalogue property.spray_treatment",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "4 Whole property",
@@ -4588,7 +4940,8 @@
    "required": "yes",
    "cell": "Damp F118",
    "source": "catalogue property.spray_treatment.spray_treatment_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Damp F118"
   },
   {
    "stage": "4 Whole property",
@@ -4601,7 +4954,8 @@
    "required": "no; offered on Damp jobs",
    "cell": "priced from the figures below",
    "source": "catalogue property.spray_difficulty",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "4 Whole property",
@@ -4614,7 +4968,8 @@
    "required": "yes",
    "cell": "Damp F119",
    "source": "catalogue property.spray_difficulty.spray_difficulty_hours",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Damp F119"
   },
   {
    "stage": "4 Whole property",
@@ -4627,7 +4982,8 @@
    "required": "no; offered on Damp jobs",
    "cell": "priced from the figures below",
    "source": "catalogue property.drains",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "4 Whole property",
@@ -4640,7 +4996,8 @@
    "required": "one of this work's figures",
    "cell": "Damp F123",
    "source": "catalogue property.drains.aco_drain_length",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Damp F123"
   },
   {
    "stage": "4 Whole property",
@@ -4653,7 +5010,8 @@
    "required": "one of this work's figures",
    "cell": "Damp F124",
    "source": "catalogue property.drains.french_drain_length",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Damp F124"
   },
   {
    "stage": "4 Whole property",
@@ -4666,7 +5024,8 @@
    "required": "no; offered on Damp jobs",
    "cell": "priced from the figures below",
    "source": "catalogue property.aquaban",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "4 Whole property",
@@ -4679,7 +5038,8 @@
    "required": "yes",
    "cell": "Damp F128",
    "source": "catalogue property.aquaban.aquaban_area",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Damp F128"
   },
   {
    "stage": "4 Whole property",
@@ -4692,7 +5052,8 @@
    "required": "no",
    "cell": "priced from the figures below",
    "source": "catalogue property.asbestos_tests",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "4 Whole property",
@@ -4705,7 +5066,8 @@
    "required": "yes",
    "cell": "Condensation F78; Damp F132",
    "source": "catalogue property.asbestos_tests.asbestos_test_count",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Condensation F78; Damp F132"
   },
   {
    "stage": "4 Whole property",
@@ -4718,7 +5080,8 @@
    "required": "no",
    "cell": "priced from the figures below",
    "source": "catalogue property.skips",
-   "isNew": false
+   "isNew": false,
+   "feeds": "priced from the figures below"
   },
   {
    "stage": "4 Whole property",
@@ -4731,7 +5094,8 @@
    "required": "yes",
    "cell": "Condensation F88; Damp F136; Timber F120; Woodworm F91",
    "source": "catalogue property.skips.skip_count",
-   "isNew": false
+   "isNew": false,
+   "feeds": "Condensation F88; Damp F136; Timber F120; Woodworm F91"
   },
   {
    "stage": "Room",
@@ -4744,7 +5108,8 @@
    "cell": "none: picture only (D39)",
    "source": "D38, D40",
    "order": 1,
-   "isNew": true
+   "isNew": true,
+   "feeds": "none: picture only (D39)"
   },
   {
    "stage": "Room",
@@ -4757,7 +5122,8 @@
    "cell": "none: picture only (D39)",
    "source": "D40",
    "order": 2,
-   "isNew": true
+   "isNew": true,
+   "feeds": "none: picture only (D39)"
   },
   {
    "stage": "Room",
@@ -4770,7 +5136,8 @@
    "cell": "none: reference only (D38)",
    "source": "D37, D38",
    "order": 3,
-   "isNew": true
+   "isNew": true,
+   "feeds": "none: reference only (D38)"
   },
   {
    "stage": "Room",
@@ -4783,7 +5150,8 @@
    "cell": "none: reference only (D38)",
    "source": "D37, D38",
    "order": 4,
-   "isNew": true
+   "isNew": true,
+   "feeds": "none: reference only (D38)"
   },
   {
    "stage": "Room",
@@ -4796,7 +5164,8 @@
    "cell": "none: reference only (D38)",
    "source": "D37, D38",
    "order": 5,
-   "isNew": true
+   "isNew": true,
+   "feeds": "none: reference only (D38)"
   },
   {
    "stage": "4 Whole property",
@@ -4809,7 +5178,8 @@
    "cell": "none: never priced (D45)",
    "source": "D45",
    "order": 6,
-   "isNew": true
+   "isNew": true,
+   "feeds": "none: never priced (D45)"
   },
   {
    "stage": "4 Whole property",
@@ -4822,7 +5192,8 @@
    "cell": "none in the Timber or Woodworm workbook: a recorded exception to the workbook match (D50). Damp F132, Condensation F78 today",
    "source": "D50",
    "order": 7,
-   "isNew": true
+   "isNew": true,
+   "feeds": "none in the Timber or Woodworm workbook: a recorded exception to the workbook match (D50). Damp F132, Condensation F78 today"
   },
   {
    "stage": "Office",
@@ -4835,7 +5206,8 @@
    "cell": "none: outside the workbooks (D45)",
    "source": "D45",
    "order": 8,
-   "isNew": true
+   "isNew": true,
+   "feeds": "none: outside the workbooks (D45)"
   }
  ]
 }

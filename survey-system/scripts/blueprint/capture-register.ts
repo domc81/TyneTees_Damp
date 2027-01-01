@@ -562,7 +562,8 @@ async function main() {
   }
   NEW_FROM_DECISIONS.forEach((r, i) => rows.push({ ...r, order: i + 1, isNew: true }))
 
-  fs.writeFileSync(OUT_JSON, JSON.stringify({ generated: new Date().toISOString().slice(0, 10), rows }, null, 1))
+  // `feeds` is the name BLUEPRINT_STANDARD v1.5 gives the workbook-cell column
+  fs.writeFileSync(OUT_JSON, JSON.stringify({ generated: new Date().toISOString().slice(0, 10), rows: rows.map((r) => ({ ...r, feeds: r.cell })) }, null, 1))
 
   const esc = (s: string) => String(s ?? '').replace(/\|/g, '\\|')
   const screens = [...new Set(rows.map((r) => r.screen))]
