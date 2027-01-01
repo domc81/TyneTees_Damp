@@ -92,12 +92,16 @@ In the target nothing the office can do today is removed; only the duplicate scr
 | Keep office notes on a job | stays (D57) |
 | Search and filter jobs, customers and surveys, on the pipeline and in job search | stays (D57) |
 | Tick "Added to Contractor Foreman" against each handover file | stays (D57) |
-| Terms and conditions, attached to quotes and reports | stays (D57); where they are changed is an open point |
+| Terms and conditions, attached to quotes and reports | stays (D57); set in Company settings, not on a single quote (D61) |
+| Change one quote's valid-for days, note to the customer or terms | goes (D61) |
+| Change a job's survey type, source and reported problem, until the survey has started | stays (D62) |
+| Type a payment reference when marking paid, and see it on the job | stays; showing it is new (D58) |
+| See the access, health and safety and additional information the surveyor recorded, before planning a job | stays, in Operations (D18, D59) |
 | Log a call on a job | goes (D57): "it can go for now" |
 | Record an estimated value on a job | goes (D57) |
 | Set a priority on a job | goes (D57) |
 | Set a follow-up date by hand | goes (D57): only of use if the platform sets it itself |
-| Assign a job to a member of staff | not settled (D57) |
+| Assign a job to a member of staff | goes (D60): the surveyor is picked when the survey is booked |
 | Read the training pages | goes (D5) |
 | Send the customer a link to pay the survey fee | goes (D9) |
 
@@ -141,7 +145,7 @@ In the target nothing the office can do today is removed; only the duplicate scr
 ### Printed work instruction
 | What a person can do here | Stays, moves, goes or new |
 | --- | --- |
-| Read the scope, site notes, materials and pay for a job | stays; the site notes are new here (D18) |
+| Read the scope, site notes, materials and pay for a job, with the access, health and safety and additional information the surveyor recorded | stays; the site notes and that information are new here (D18, D59) |
 
 ### Contractor Foreman hand-off
 | What a person can do here | Stays, moves, goes or new |

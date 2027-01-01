@@ -12,7 +12,7 @@ Standard: `/home/dominic/app-dc81/docs/BLUEPRINT_STANDARD.md`
 
 ## Where this stands
 
-Rewritten 1 January 2027 (night), after the capture register was extended to the web platform at the owner's instruction, before any more screens are drawn. Decisions stand at D57 (2 January 2027: sketch plan B; what stays and goes of the office's unlisted abilities). A fresh session can carry on from this section alone; the files it names hold the detail.
+Rewritten 1 January 2027 (night), after the capture register was extended to the web platform at the owner's instruction, before any more screens are drawn. Decisions stand at D63 (2 January 2027: sketch plan B; what stays and goes of the office's unlisted abilities; Mark paid reference; installer information all stays; Extend quote). A fresh session can carry on from this section alone; the files it names hold the detail.
 
 ### The job
 
@@ -52,10 +52,10 @@ The owner asked: "Map this project to the blueprint standard. As-is and findings
 ### Waiting on the owner (ask these first)
 
 1. Sketch plan: answered, B (D56).
-2. **Should a quote that has passed its date show "Extend quote"**, on the job page and on Today? (J6 page, step 5.) Today the platform offers it only in the five days before the date, and nothing after. Recommended: yes.
+2. Extend quote: answered, yes (D63).
 3. **"Approved" for J6** steps 1 to 4, and for the J1 pictures listed above.
 
-4. **Left open by D57** (he asked for more context on the first two, which was given in chat on 2 January): does Mark paid keep a reference box; do the Installer info questions move into Operations or only the notes box; does assigning a job to a person go; can a quote's valid-for days, notes to the customer and terms be changed on one quote; can survey type, source and reported problem be changed after a job is created. Facts for the first two: the payment reference is saved (`payments.reference_note`, on 6 of 8 paid payments) and shown on no screen; "Online" has never been used; the Installer info page has 5 records, none with an answer or a note, and its answers reach only the handover pack's job summary text (general access and health and safety).
+4. **Where the surveyor fills in the access, health and safety and additional information** (D59): in the app, as an optional part of the survey (recommended, since surveyors capture in the app only), or on a web page as today. Everything else D57 left open is answered (D58 to D62).
 
 ### The register now covers the web (1 January 2027, night)
 
@@ -99,7 +99,8 @@ The owner's instruction: the register had 371 app rows and 2 office rows while t
 
 - After question 4: add the owner's answers to `SURFACES.md` and `DECISIONS.md`, then draw corrected pictures, each as its own option beside the approved one: O18 with County, W18 from the register's Price book rows, and whichever of W04, W05, W03 and O06 his answers change. O02 needs its unticked moment.
 - D56 (plan B), owed now: draw M05b Place the rooms as two or three options; then redraw the approved J4 pictures that still mention the sketch upload (the report editor at the sketch plan, "No sketch plan uploaded" in the editor's check list, "Report: sketch plan" on Review and send).
-- After question 2, if yes: redraw J6 step 5 with "Extend quote" and amend journey J6 (its red box on the canvas).
+- D63: redraw J6 step 5 with "Extend quote" (its red box on the canvas), and Today's card for a lapsed quote.
+- D58: redraw Mark paid with the reference box, and the job page showing the reference. D62: Edit job details with survey type, source and reported problem, as its own option with County. D59: once question 4 is answered, draw the capture screen; Operations, the work instruction and the handover pack carry the information when J7 is drawn. D60, D57: the job page has no assigned-to, priority, estimated value, follow-up date or call log.
 - The approved customer quote page (W38) and the quote PDF (P02) use stand-in section names the agent wrote ("Damp proofing: walls", "Replastering"). Redraw both with the platform's real names when J5 is walked, as their own option.
 
 ### Next journeys, in order

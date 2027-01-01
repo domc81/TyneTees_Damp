@@ -96,7 +96,7 @@ Automatic reminders stay off until the owner switches them on.
 | 2 | Office web app | Presses "Mark first payment paid" on the job page | Records it; asks for the Contractor Foreman reference (can be skipped) | no |
 | 3 | Office web app | Opens the handover pack | Offers the customer file, the estimate file, the photos, the summary, the quote and the report | no |
 | 4 | Contractor Foreman hand-off | Downloads the files and uploads them to Contractor Foreman by hand | Nothing | Files leave by hand |
-| 5 | Office web app | Opens Operations, reads or adds the site notes for the installers, assigns sections to operatives, prints the work instruction | Works out pay, travel and the materials to buy, with quantities; puts the site notes on the work instruction and in the handover pack (D18) | Paper to the operative |
+| 5 | Office web app | Opens Operations, reads the access, health and safety and additional information the surveyor recorded, reads or adds the site notes for the installers, assigns sections to operatives, prints the work instruction | Works out pay, travel and the materials to buy, with quantities; puts the site notes, and the access, health and safety and additional information the surveyor recorded, on the work instruction and in the handover pack (D18, D59) | Paper to the operative |
 | 6 | Office web app | Presses "Mark as handed over" | Job moves to Handed over | no |
 
 ## J8 Change a price
