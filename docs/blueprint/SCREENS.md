@@ -134,7 +134,7 @@ The list of screens: 58 approved by the owner on 31 December 2026 (D20) and five
 | Installer info | Its notes move into Operations, visible to the admin team, and carry over to the installers on the work instruction and in the handover pack (D18). The separate page goes |
 | Survey reminder email, the day before | Stays: "Day before email for a survey is good" (D19). Row E05 |
 
-## Screens the code scan found that no row above names by file (2 January 2027)
+## Screens the code scan found that no row above names by file (1 January 2027)
 
 Blueprint standard v1.7 runs a script over the code (`inventory.json`) and fails if anything it finds is named nowhere in the blueprint. These thirty files are screens today; each is matched to its target row, or marked as going, with the decision. Nothing here is a new decision.
 

@@ -655,9 +655,9 @@ How to read "Workbook cell": the script changed that one input in the full-cover
 | Office | 9 | Office-added line | **NEW** A priced line the office adds before the quote is sent (what it is, price) | £ | typed by the office | no | none: outside the workbooks (D45) | D45 |
 <!-- capture-register:end -->
 
-## Tables the code scan found that nothing uses (2 January 2027)
+## Tables the code scan found that nothing uses (1 January 2027)
 
-Found by the scripted read (`inventory.json`, blueprint standard v1.7) and checked read-only on 2 January 2027: each of these twelve tables was created by the first migration (`survey-system/supabase/migrations/00000000000000_initial_schema.sql`), holds 0 rows, and is read or written by no file in the web platform or the app. Surveys keep this information in `surveys.survey_data` and `survey_rooms.room_data` instead. They are a finding for the backlog (unused tables to remove), not records of the product.
+Found by the scripted read (`inventory.json`, blueprint standard v1.7) and checked read-only on 1 January 2027: each of these twelve tables was created by the first migration (`survey-system/supabase/migrations/00000000000000_initial_schema.sql`), holds 0 rows, and is read or written by no file in the web platform or the app. Surveys keep this information in `surveys.survey_data` and `survey_rooms.room_data` instead. They are a finding for the backlog (unused tables to remove), not records of the product.
 
 | Table | Rows | Used by |
 | --- | --- | --- |

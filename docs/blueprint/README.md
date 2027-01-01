@@ -10,7 +10,7 @@ Standard: `/home/dominic/app-dc81/docs/BLUEPRINT_STANDARD.md`
 
 ## Where this stands
 
-Rewritten 2 January 2027, at commit-time of D54. A fresh session starts here.
+Rewritten 1 January 2027, at commit-time of D54. A fresh session starts here.
 
 - **Done and approved:** as-is and findings (commit `babef16`); target BRIEF, SURFACES (three parts, D53), JOURNEYS, the SCREENS list of 63 with doors, LOOK and tokens. Journeys walked on the canvas with every picture approved: J4 Review and send (D52, D54). Single pictures approved earlier: see each row's Status in `SCREENS.md`.
 - **In progress:** target screens, journey by journey (standard section 6.2 step 6). J1 is drawn and on the canvas; W01 Today and O03 Book survey are approved, the rest of J1 (New job, Mark paid, the job page at its three moments, the three emails) awaits the word "approved". The app journey J2 is drawn in use order (page "App: one survey in order") with six screens approved and the rest draft.
