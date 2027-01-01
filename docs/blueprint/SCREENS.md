@@ -79,9 +79,9 @@ The target list of screens, approved as a list by the owner on 31 December 2026 
 
 | ID | Screen | Surface | The one job it does | Main action | Journey steps served | Pattern | Mock-up | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| W38 | Quote | Customer quote page | Shows the price and the payment stages, and takes the answer | Accept quotation | J5: 3, 4 | Customer document | none yet | DRAFT |
+| W38 | Quote | Customer quote page | Shows the price and the payment stages, and takes the answer | Accept quotation | J5: 3, 4 | Customer document | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-QuoteA | APPROVED 2027-01-01 |
 | O14 | Accept or decline | Customer quote page | Signature and consents; or a decline reason | Confirm | J5: 4 | Dialog | none yet | DRAFT |
-| W40 | Report | Customer report page | What was found and what is proposed | View your quotation | J5: 2 | Customer document | none yet | DRAFT |
+| W40 | Report | Customer report page | What was found and what is proposed, under that survey's own front-of-property photo (D35) | View your quotation | J5: 2 | Customer document | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-ReportA | APPROVED 2027-01-01 |
 
 ## Emails and paper
 

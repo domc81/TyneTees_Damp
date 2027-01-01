@@ -97,7 +97,7 @@ More are added as each kind of screen is drawn.
 | Settings form | W17, W18, W22, W23, W27, W28 | One long page, a setting per line, the effect of changes in a side panel (D33). Only W18 drawn | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-PbA |
 | Small window | O02, O06, O07, O08, O05, O09, O10, O13 | not yet drawn | none |
 | Sign-in | W34, W35, W36, app sign-in | not yet drawn | none |
-| Customer document | W38, O14, W40, H03, emails, P01 | not yet drawn | none |
+| Customer document | W38, O14, W40, H03, emails, P01 | Plain navy bar, no atmosphere photograph; quote with total and Accept fixed on the right; report with contents down the side, that survey's front photo on top and survey photos in the sections (D33 to D35). O14, emails, P01 not yet drawn | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-ReportA |
 | App survey screens | M02 to M11 | not yet drawn | none |
 | Empty, loading and error states | Every screen | not yet drawn | none |
 
