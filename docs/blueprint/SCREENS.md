@@ -47,7 +47,7 @@ The target list of screens, approved as a list by the owner on 31 December 2026 
 | M05 | Room | Native surveyor app | One room: size, plan, affected walls, readings, findings, photos | Next: Works | J2: 5, 6 | Plan and form | none yet | DRAFT |
 | M06 | Works | Native surveyor app | The treatments for one room | Done with this room | J2: 7 | Switch cards | none yet | DRAFT |
 | M04d | Whole property | Native surveyor app | Property-wide works and travel | Next: Check and submit | J2: 8 | Switch cards | none yet | DRAFT |
-| M04e | Check and submit | Native surveyor app | The works that will be quoted and what is missing | Submit survey | J2: 9, 10 | Check list | none yet | DRAFT |
+| M04e | Check and submit | Native surveyor app | The works that will be quoted and what is missing | Submit survey | J2: 9, 10 | Check list | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-CheckA | APPROVED 2027-01-01 |
 | M07 | Photo | Native surveyor app | One photo: draw on it, caption it, choose who sees it | Draw on this photo | J2: 4, 6 | Photo viewer | none yet | DRAFT |
 | M08 | Sent | Native surveyor app | What was sent to the office | Back to today | J2: 10 | Confirmation | none yet | DRAFT |
 | M09 | Account | Native surveyor app | Profile, what is waiting to send, unlock setting, sign out | Sign out | J2: 10 | Settings sheet | none yet | DRAFT |
