@@ -98,7 +98,7 @@ More are added as each kind of screen is drawn.
 | Small window | O02, O06, O07, O08, O05, O09, O10, O13 | not yet drawn | none |
 | Sign-in | W34, W35, W36, app sign-in | not yet drawn | none |
 | Customer document | W38, O14, W40, H03, emails, P01 | Plain navy bar, no atmosphere photograph; quote with total and Accept fixed on the right; report with contents down the side, that survey's front photo on top and survey photos in the sections (D33 to D35). O14, emails, P01 not yet drawn | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-ReportA |
-| App survey screens | M02 to M11 | Plain header, no picture; survey home with the next stage as a card; room on one screen with a full-screen plan; check and submit as parts with Edit (D37, D38). M03, M05, M05a, M04e drawn | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-HomeC1 |
+| App survey screens | M02 to M11 | Plain header, no picture; survey home with the next stage as a card; room on one screen with a full-screen plan; check and submit as parts with Edit (D37, D38). M03, M04a to M04e, M05, M05a, M06, M08 drawn; floor area is worked out, never typed (D41); room shape is chosen before plan features are added (D42) | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-HomeC1 |
 | Empty, loading and error states | Every screen | not yet drawn | none |
 
 ## Voice
