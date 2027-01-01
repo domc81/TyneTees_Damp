@@ -8,6 +8,8 @@
 
 Standard: `/home/dominic/app-dc81/docs/BLUEPRINT_STANDARD.md`
 
+**As-is commit:** babef16
+
 ## Where this stands
 
 Rewritten 1 January 2027, at commit-time of D54. A fresh session starts here.
