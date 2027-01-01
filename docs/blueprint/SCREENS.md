@@ -40,11 +40,12 @@ The target list of screens, approved as a list by the owner on 31 December 2026 
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | M01 | Today | Native surveyor app | Today's surveys, next one first | Start survey | J2: 1, 2 | Today card | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-DirAppC | APPROVED 2027-01-01 |
 | M02 | All surveys | Native surveyor app | Every survey assigned to me | Open a survey | J2: 1 | List | none yet | DRAFT |
-| M03 | Survey home | Native surveyor app | The five stages and how far along each is | Start or continue the next stage | J2: 2 | Checklist | none yet | DRAFT |
+| M03 | Survey home | Native surveyor app | The five stages and how far along each is | Start or continue the next stage | J2: 2 | Checklist | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-HomeC1 | APPROVED 2027-01-01 |
 | M04a | Property | Native surveyor app | Property facts and the front photo (required, D24) | Next: Outside | J2: 3 | Stage form | none yet | DRAFT |
 | M04b | Outside | Native surveyor app | Outside defects, photos, urgency | Next: Rooms | J2: 4 | Stage form | none yet | DRAFT |
 | M04c | Rooms | Native surveyor app | The list of rooms | Add a room, or Next | J2: 5 | List | none yet | DRAFT |
-| M05 | Room | Native surveyor app | One room: size, plan, affected walls, readings, findings, photos | Next: Works | J2: 5, 6 | Plan and form | none yet | DRAFT |
+| M05 | Room | Native surveyor app | One room: size, plan, affected walls, readings, findings, photos | Next: Works | J2: 5, 6 | Plan and form | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-RoomC | APPROVED 2027-01-01 |
+| M05a | Room plan, full screen | Native surveyor app | The room's plan on its own screen: pick a room shape (rectangle, or one with an alcove or bay), add doors, windows, fireplaces and readings, mark affected walls. Reference only: nothing drawn here changes the price (D38) | Done | J2: 5, 6 | Plan and form | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-PlanFull | APPROVED 2027-01-01 |
 | M06 | Works | Native surveyor app | The treatments for one room | Done with this room | J2: 7 | Switch cards | none yet | DRAFT |
 | M04d | Whole property | Native surveyor app | Property-wide works and travel | Next: Check and submit | J2: 8 | Switch cards | none yet | DRAFT |
 | M04e | Check and submit | Native surveyor app | The works that will be quoted and what is missing | Submit survey | J2: 9, 10 | Check list | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-CheckA | APPROVED 2027-01-01 |
