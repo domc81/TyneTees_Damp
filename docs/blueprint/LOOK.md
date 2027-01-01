@@ -92,7 +92,7 @@ More are added as each kind of screen is drawn.
 | Record page | W04 Job page, H02, W12, W14 | Plain header, next action in a card on top, three columns with the photo in the details card (D30, D31) | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-JobC |
 | Calendar and booking | W15, O03, O04 | Week by surveyor; booking window shows every free slot at once (D32). O04 not yet drawn | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-CalB |
 | Document review | W05 Review and send, W09, W11 | Checks and Send across the top, quote and report side by side (D32). W09, W11 not yet drawn | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-RevB |
-| Settings form | W17, W18, W22, W23, W27, W28 | not yet drawn | none |
+| Settings form | W17, W18, W22, W23, W27, W28 | One long page, a setting per line, the effect of changes in a side panel (D33). Only W18 drawn | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-PbA |
 | Small window | O02, O06, O07, O08, O05, O09, O10, O13 | not yet drawn | none |
 | Sign-in | W34, W35, W36, app sign-in | not yet drawn | none |
 | Customer document | W38, O14, W40, H03, emails, P01 | not yet drawn | none |

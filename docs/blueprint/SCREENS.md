@@ -59,7 +59,7 @@ The target list of screens, approved as a list by the owner on 31 December 2026 
 | ID | Screen | Surface | The one job it does | Main action | Journey steps served | Pattern | Mock-up | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | W17 | Admin | Admin pages | Menu of the admin pages | Open Price book | J8: 1; J12: 1, 2 | Menu | none yet | DRAFT |
-| W18 | Price book | Admin pages | Every rate, material and priced line that can be changed, with the effect on five example jobs | Save changes | J8: 1, 2, 3 | Settings form | none yet | DRAFT |
+| W18 | Price book | Admin pages | Every rate, material and priced line that can be changed, with the effect on five example jobs | Save changes | J8: 1, 2, 3 | Settings form | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-PbA | APPROVED 2027-01-01 |
 | O13 | Confirm price changes | Admin pages | Lists what will change before saving | Confirm | J8: 3 | Dialog | none yet | DRAFT |
 | W22 | Team | Admin pages | Staff accounts and roles | Add a person | J9: 1 | List | none yet | DRAFT |
 | O10 | Add or edit a person | Admin pages | One staff account | Save | J9: 1 | Dialog | none yet | DRAFT |
