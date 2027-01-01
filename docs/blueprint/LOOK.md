@@ -53,6 +53,7 @@ Sources of the images used so far:
 | G1 terrace photograph | Generated with Higgsfield (model nano_banana_3), job `6629e214-e5d9-4938-b3b9-58f0a4c480a3`, 1 January 2027. Prompt: a quiet street of red-brick Victorian terraced houses in the north east of England on a clear early morning, no people, no cars, no text, cool navy shadows |
 | G2 line drawing | Generated with Higgsfield (model nano_banana_3), job `ccb97efd-a757-407a-875c-2d2273a2807e`, 1 January 2027. Prompt: technical architectural line illustration of a row of Victorian terraced houses in elevation, fine white and pale blue lines on deep navy, no text, no people |
 | Stand-in property photos in the mock-ups | Pexels library, free licence: photos 11935240 (Boys in Bristol Photography), 3639507 (Lina Kivaka), 39725712 (Ben Prater), 5389185 (John Nail). Mock-ups only; the product shows the surveyor's real photo |
+| Stand-in survey photos in the report mock-up (damp wall, meter reading, window mould, outside wall) | Generated with Higgsfield (model nano_banana_3), 1 January 2027, jobs `672d8449-cce1-45e2-83b0-411f957a773c`, `2aee4e4e-209d-4c85-91c5-5177a82e4c90`, `f71446ea-f1eb-42e8-904d-99e27171ea01`, `643e6f35-fcc6-48d5-8ce0-6cf8eaa54c8c`. Mock-ups only; the product shows the surveyor's real photos |
 | Company logo (bridge mark) | Uploaded by the company; unchanged |
 
 Not used: the G3 brick close-up and the Pexels band photograph shown in the comparison.
