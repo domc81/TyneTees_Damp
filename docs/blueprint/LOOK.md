@@ -89,7 +89,7 @@ More are added as each kind of screen is drawn.
 | Task list (home) | W01 Today, H01 My surveys | C, Brick and daylight, with surveys in a side column (D28) | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-DirWebC |
 | Today card (app) | M01 Today | C, Brick and daylight (D28) | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-DirAppC |
 | Board | W03 Pipeline | Columns of photo cards, one per stage (D30) | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-PipeA |
-| Record page | W04 Job page, H02, W12, W14 | not yet drawn | none |
+| Record page | W04 Job page, H02, W12, W14 | Plain header, next action in a card on top, three columns with the photo in the details card (D30, D31) | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-JobC |
 | Calendar and booking | W15, O03, O04 | not yet drawn | none |
 | Document review | W05 Review and send, W09, W11 | not yet drawn | none |
 | Settings form | W17, W18, W22, W23, W27, W28 | not yet drawn | none |

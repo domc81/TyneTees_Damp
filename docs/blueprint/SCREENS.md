@@ -10,7 +10,7 @@ The target list of screens, approved as a list by the owner on 31 December 2026 
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | W01 | Today | Office web app | Lists the jobs that need something; each button opens the job page at that action | Open the next job's action | J1: 1; J4: 1; J6: 1, 2; J7: 2 | Task list | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-DirWebC | APPROVED 2027-01-01 |
 | W03 | Pipeline | Office web app | Shows every job by stage | Open a job | J10: 1 | Board | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-PipeA | APPROVED 2027-01-01 |
-| W04 | Job page | Office web app | One job from first call to handover: its details, history, documents and its one next action | The next action for its stage | J1: 2, 3, 5; J7: 2, 6; J10: 1, 2 | Record page | none yet | DRAFT |
+| W04 | Job page | Office web app | One job from first call to handover: its details, history, documents and its one next action | The next action for its stage | J1: 2, 3, 5; J7: 2, 6; J10: 1, 2 | Record page | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-JobC | APPROVED 2027-01-01 |
 | O02 | New job | Office web app | Takes the customer, site and problem | Create job | J1: 1, 2 | Form | none yet | DRAFT |
 | O03 | Book survey | Office web app | Surveyor, time, fee or no fee | Confirm booking | J1: 3 | Stepped form | none yet | DRAFT |
 | O06 | Mark paid | Office web app | Records how a payment was made | Mark paid | J1: 5; J7: 2 | Dialog | none yet | DRAFT |
