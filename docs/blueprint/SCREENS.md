@@ -28,7 +28,7 @@ The list of screens: 58 approved by the owner on 31 December 2026 (D20) and five
 | O15 | Add a priced line | Office web app | Takes what the line is and its price (D45) | Add line | J4: 3 | Add line → W09; Cancel → back | Dialog | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-J4AddLine | APPROVED 2027-01-01 (D54) |
 | O16 | Send again | Office web app | Asks for RESEND to be typed before a second send | Send again | J4: 5 | Send again → E01; Cancel → back | Dialog | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-J4Resend | APPROVED 2027-01-01 (D54) |
 | O17 | Regenerate report | Office web app | Confirms rebuilding the report from the latest survey | Regenerate | J4: 4 | Regenerate → W11; Cancel → back | Dialog | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-J4Regen | APPROVED 2027-01-01 (D54) |
-| O18 | Edit job details | Office web app | Changes the customer's name, phone, email or the site address | Save | J1: 2 | Save → W04; Cancel → back | Dialog | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-J4EditDetails | APPROVED 2027-01-01 (D54) |
+| O18 | Edit job details | Office web app | Changes the customer's name, phone, email or the site address | Save | J1: 2 | Save → W04; Cancel → back | Dialog | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-J4EditDetails | APPROVED 2027-01-01 (D54); checked against the web register 2027-01-01: the platform also lets the office change County, which the picture leaves out. A corrected picture is owed as its own option |
 
 ## Surveyor web home
 
@@ -64,7 +64,7 @@ The list of screens: 58 approved by the owner on 31 December 2026 (D20) and five
 | ID | Screen | Surface | The one job it does | Main action | Journey steps served | Doors | Pattern | Mock-up | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | W17 | Admin | Admin pages | Menu of the admin pages | Open Price book | J8: 1; J12: 1, 2 | Price book → W18; Team → W22; Availability → W23; Company → W27; Email and notifications → W28; Today → W01 | Menu | none yet | DRAFT |
-| W18 | Price book | Admin pages | Every rate, material and priced line that can be changed, with the effect on five example jobs | Save changes | J8: 1, 2, 3 | Save changes → O13; Admin → W17 | Settings form | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-PbA | APPROVED 2027-01-01 |
+| W18 | Price book | Admin pages | Every rate, material and priced line that can be changed, with the effect on five example jobs | Save changes | J8: 1, 2, 3 | Save changes → O13; Admin → W17 | Settings form | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-PbA | APPROVED 2027-01-01; checked against the web register 2027-01-01: the picture's labels are not the Price book's own, and it leaves out figures the Price book and the three pages that go into it hold today (README, Where this stands). A corrected picture is owed as its own option |
 | O13 | Confirm price changes | Admin pages | Lists what will change before saving | Confirm | J8: 3 | Confirm → W18; Cancel → back | Dialog | none yet | DRAFT |
 | W22 | Team | Admin pages | Staff accounts and roles | Add a person | J9: 1 | Add a person → O10; A person → O10; Admin → W17 | List | none yet | DRAFT |
 | O10 | Add or edit a person | Admin pages | One staff account | Save | J9: 1 | Save → W22; Save on a new person sends → E10; Cancel → back | Dialog | none yet | DRAFT |

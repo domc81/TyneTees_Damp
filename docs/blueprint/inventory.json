@@ -1,6 +1,6 @@
 {
- "generated": "2027-01-01 22:36 UTC by blueprint-scan.py",
- "commit": "faf377f",
+ "generated": "2027-01-01 22:50 UTC by blueprint-scan.py",
+ "commit": "a5a6cbc",
  "packages": {
   "mobile": [
    "expo"
@@ -134,12 +134,12 @@
   }
  ],
  "files": {
-  "tracked": 963,
+  "tracked": 964,
   "read": 635,
   "unclassified_by_dir": {
    "survey-system/src/lib": 97,
    "survey-system/src/components": 91,
-   "survey-system/supabase/migrations": 46,
+   "survey-system/supabase/migrations": 45,
    "mobile/components/ui": 38,
    "mobile/__tests__": 26,
    "mobile/lib": 21,
@@ -165,6 +165,7 @@
    "survey-system/src/hooks": 3,
    "parity/audit": 2,
    "parity/oracle": 2,
+   "survey-system/supabase": 2,
    "mobile/app": 1,
    "parity": 1,
    "parity/scenarios": 1,
@@ -174,7 +175,6 @@
    "survey-system/scripts/smoke": 1,
    "survey-system/src": 1,
    "survey-system/supabase/functions": 1,
-   "survey-system/supabase": 1,
    "workbook_extraction": 1
   }
  },
@@ -2605,10 +2605,10 @@
   },
   {
    "kind": "record",
-   "id": "CREATE",
+   "id": "survey_installer_info",
    "where": "survey-system",
    "path": "survey-system/supabase/migrations/20260227000001_survey_installer_info.sql",
-   "line": 13,
+   "line": 14,
    "detail": "SQL table"
   },
   {
@@ -2633,6 +2633,14 @@
    "where": "survey-system",
    "path": "survey-system/supabase/migrations/20260301000004_quotation_schema.sql",
    "line": 128,
+   "detail": "SQL table"
+  },
+  {
+   "kind": "record",
+   "id": "company_profile",
+   "where": "survey-system",
+   "path": "survey-system/supabase/migrations/20260301000006_company_profile.sql",
+   "line": 13,
    "detail": "SQL table"
   },
   {
@@ -2712,7 +2720,7 @@
    "id": "enquiry_activity",
    "where": "survey-system",
    "path": "survey-system/supabase/migrations/20260303000001_enquiry_pipeline_schema.sql",
-   "line": 14,
+   "line": 132,
    "detail": "SQL table"
   },
   {
@@ -2720,7 +2728,7 @@
    "id": "on_hold_message_templates",
    "where": "survey-system",
    "path": "survey-system/supabase/migrations/20260303000001_enquiry_pipeline_schema.sql",
-   "line": 15,
+   "line": 171,
    "detail": "SQL table"
   },
   {
@@ -2785,14 +2793,6 @@
    "where": "survey-system",
    "path": "survey-system/supabase/migrations/20261230000002_quote_reminders.sql",
    "line": 3,
-   "detail": "SQL table"
-  },
-  {
-   "kind": "record",
-   "id": "invites",
-   "where": "survey-system",
-   "path": "survey-system/supabase/setup-authentication.sql",
-   "line": 206,
    "detail": "SQL table"
   },
   {

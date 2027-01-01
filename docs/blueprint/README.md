@@ -12,7 +12,7 @@ Standard: `/home/dominic/app-dc81/docs/BLUEPRINT_STANDARD.md`
 
 ## Where this stands
 
-Rewritten 1 January 2027 (late evening), after decision D55. The owner stopped the session here. A fresh session can carry on from this section alone; the files it names hold the detail.
+Rewritten 1 January 2027 (night), after the capture register was extended to the web platform at the owner's instruction, before any more screens are drawn. Decisions stand at D55. A fresh session can carry on from this section alone; the files it names hold the detail.
 
 ### The job
 
@@ -55,8 +55,49 @@ The owner asked: "Map this project to the blueprint standard. As-is and findings
 2. **Should a quote that has passed its date show "Extend quote"**, on the job page and on Today? (J6 page, step 5.) Today the platform offers it only in the five days before the date, and nothing after. Recommended: yes.
 3. **"Approved" for J6** steps 1 to 4, and for the J1 pictures listed above.
 
+4. **The web register's questions** (section below): what happens to each thing the office can do today that is on no approved list, and whether Mark paid keeps its reference box.
+
+### The register now covers the web (1 January 2027, night)
+
+The owner's instruction: the register had 371 app rows and 2 office rows while the scan showed 44 web files with inputs; extend it to the office web platform, the admin pages and the customer quote page with the same guard, and check the office screens already drawn against it. Done: 295 web rows from 33 files (Office 158, Admin 123, Sign-in 7, Customer 7). Sixteen files are not read, each with its reason in the script and in `DATA.md` (ten are the web wizard, which goes). What each web input feeds is NOT PROVED input by input: the row names the field it is bound to and how its file saves.
+
+**Not yet on the canvas:** the hub's capture register page (p22) still shows the app register only. Put the web rows on it before the owner is asked to approve any web journey.
+
+**What it showed up (findings; nothing is changed):**
+
+- The scan missed four web files that hold inputs, because they use the platform's own controls and no plain form tag: the Handover pack page, the time-slot picker, the side bar (search box) and the Price book view. The register reads them. A candidate edit to `blueprint-scan.py`, for the owner.
+- The scan counts `survey-system/scripts/office/vocabulary.ts` as an input site. It is a checking script, not a screen.
+- The app register skips the app's sign-in (email, password) and the survey-list search, so M10 Sign in has no rows. Not asked for in this step; flagged.
+- 39 web inputs have no label of their own (the words are only inside the empty box or the first choice), and 9 show no words at all. Only 19 of 295 are marked required on the control; the rest rely on checks at save that the script does not read.
+- Choices made by pressing one of several buttons are not form controls, so they are counted (30 places in 12 files) and are not yet rows: priority and stage on the job drawer, yes or no answers, and the like.
+- Mark paid exists in five places with three different lists: the Today window (Bank transfer, Card over the phone, Cash, Cheque; no reference), three places in the job drawer (those four plus Online, and a "Reference (optional)" box) and the calendar's booking window (four, no reference).
+- The Contractor Foreman reference can be typed in two places (the prompt and the survey page); the follow-up date in three; a new password on two pages.
+- The Installer info page (goes, D18) takes 72 inputs: its questions by category, photos with captions, and a notes box. D18 moves "its notes" into Operations; whether the questions move too is not decided.
+
+**Office screens already drawn, checked against the register:**
+
+| Screen | Picture | Result |
+| --- | --- | --- |
+| O02 New job (draft) | J1NewJob | Every input drawn is real. Not drawn: the five correspondence-address boxes that appear when "Customer address same as site address" is unticked (a second moment). The Survey Type list in the code still offers Structural and Comprehensive (D50 takes them off) |
+| O03 Book survey (approved) | BookB | Same three inputs as the code (surveyor, time, fee or no fee), laid out as approved. No gap |
+| O06 Mark paid (draft) | J1MarkPaid | Matches the Today window. Leaves out "Reference (optional)" and Online, which the job drawer's version has. Owner's call |
+| O18 Edit job details (approved, D54) | J4EditDetails | County is missing. The platform lets the office change it |
+| O15 Add a priced line (approved) | J4AddLine | NEW, as registered |
+| O16 Send again (approved) | J4Resend | Matches: "Type RESEND to confirm" |
+| W04 Job page (approved) | nine pictures | Notes is drawn. Not drawn, and on no approved list: Follow-up Date, Estimated Value, Proposed Survey Date, add a note, log a call (summary, details), priority, who the job is assigned to |
+| W05 Review and send (approved) | J4Rev0 to J4RevAsb | "Untick to leave a section out, or change its price" matches. The Quotation page that goes (D8) also edits "Valid for (days)", "Notes to customer" and "Terms & Conditions"; the picture shows "Valid for 30 days" as fixed words and no home for the three |
+| W09 Costing (approved) | J4CostA, J4CostEnd | "Adjust section" matches. The Include or Exclude switch on an optional section is not drawn (the example job has none) |
+| W11 Report editor (approved) | J4RepB, J4RepPlan, J4RepSketch | Editing a section matches. "Show all sections" is not drawn. The sketch upload goes (D55) |
+| W18 Price book (approved) | PbA | Labels are not the platform's ("Labour rate", "Hours in a working day", "Mileage rate", "Materials markup" against "Hourly labour rate", "Vehicle cost per mile", "Material markup"). Not drawn from today's Price book: Labour markup, Wastage allowance, Skip hire, Survey fee, the four deposits. Not drawn from the three pages that go into it (D8): six more rates, the ten fields of add or edit a material, and each priced line's own figures |
+| W03 Pipeline (approved) | PipeA | Not drawn: the search box, the two filters (who, survey type), the follow-up date on a card |
+| W15 Calendar (approved) | CalB | The calendar itself takes no input. Its booking window (O04, not drawn) has notes, payment method and a new time |
+| W38 Quote (approved) | QuoteA | Takes no input itself. O14 Accept or decline (not drawn) has seven: four tick boxes, the typed name, notes, a decline reason |
+
+**Things the office can do today that are on no approved list** (`SURFACES.md`, "What each surface holds"), found through their inputs. Each needs the owner's stays, moves or goes: set a follow-up date; record an estimated value; set a priority; assign a job to a person; add a note and log a call; change a job's survey type, source, proposed survey date or reported problem after it is created; change a quote's valid-for days, notes to the customer and terms; search and filter the pipeline; tick "Added to Contractor Foreman" against each handover file.
+
 ### Owed by the agent once he answers
 
+- After question 4: add the owner's answers to `SURFACES.md` and `DECISIONS.md`, then draw corrected pictures, each as its own option beside the approved one: O18 with County, W18 from the register's Price book rows, and whichever of W04, W05, W03 and O06 his answers change. O02 needs its unticked moment.
 - After question 1: redraw the approved J4 pictures that still mention the sketch upload (the report editor at the sketch plan, "No sketch plan uploaded" in the editor's check list, "Report: sketch plan" on Review and send). If B: draw the app's place-the-rooms screen and add it to the SCREENS list and the register as NEW.
 - After question 2, if yes: redraw J6 step 5 with "Extend quote" and amend journey J6 (its red box on the canvas).
 - The approved customer quote page (W38) and the quote PDF (P02) use stand-in section names the agent wrote ("Damp proofing: walls", "Replastering"). Redraw both with the platform's real names when J5 is walked, as their own option.
@@ -87,7 +128,7 @@ J7 Win the job and hand it over (Handover pack W12, Operations W14, Contractor F
 - **Hub canvas (what the owner opens):** https://claude.ai/artifact/7SSq3assU45FtjYcDRnUgs, a Claude Whiteboard, slug `342457ef-8a94-47d1-aef2-f038efdbe21c`. Pages are in its document `board/pages` (p1 to p26; J1 is p23, "Questions for others" p24, J4 p25, J6 p26, capture register p22, target Surfaces p11). Elements are documents `elements/e<n>`; the next free number is e958. Pictures are PNGs uploaded as assets and placed as image elements; existing documents need their current version to be changed.
 - **Mock-up canvas (editable sources):** https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf, a Claude Design canvas, slug `375fce29-ac87-42a9-8a53-3bebecb1404e`. Each board is a `project/<Name>.dc.html` file listed in `project/canvas.json`; the `SCREENS.md` Mock-up column links to them. The Python scripts that generated them lived in a session scratchpad and may be gone: read a board's file from the canvas to start from it.
 - **Making a picture:** write the board's HTML in the approved look (`LOOK.md`, `tokens.json`), render it to PNG with Playwright over the shared Steel browser (static HTML only, never the live app), look at the PNG, then add the board to the mock-up canvas and the PNG to the hub.
-- **Capture register:** `cd survey-system && npx tsx scripts/blueprint/capture-register.ts` rewrites the register in `DATA.md` and `capture-register.json` (373 rows, 9 NEW, 6 NOT TESTED). Inputs decided but not built go in `NEW_FROM_DECISIONS` in that script.
+- **Capture register:** `cd survey-system && npx tsx scripts/blueprint/capture-register.ts` rewrites the register in `DATA.md` and `capture-register.json` (668 rows: 364 from the app, 295 from the web, 9 NEW; 6 NOT TESTED). The web half is `scripts/blueprint/web-register.ts`, which can be run on its own to print what it reads. It stops if a web file holding an input is neither read nor listed with a reason, if the scan lists a web input site it does not know, or if a control's words cannot be read. Inputs decided but not built go in `NEW_FROM_DECISIONS` in that script.
 - **Inventory:** `python3 /home/dominic/app-dc81/scripts/blueprint-scan.py /home/dominic/TyneTees_Damp --write`.
 - **Parity, if a test job is touched:** the three commands in `AGENTS.md`; 15 of 15 must pass, and again with `--via-capture`.
 - Commit to `main` only, with conventional messages; record each owner answer in `DECISIONS.md` in his words, in the same turn as every file it changes.
