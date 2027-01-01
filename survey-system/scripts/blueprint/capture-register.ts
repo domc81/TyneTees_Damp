@@ -24,6 +24,7 @@ import { createClient } from '@supabase/supabase-js'
 import { setSupabaseOverride } from '../../src/lib/supabase-client'
 import { loadPricingConfig } from '../../src/lib/pricing-data'
 import { CATALOGUE, FINDINGS, type WorkField, type WorkItem } from '../../src/lib/survey-core/catalogue'
+import * as core from '../../src/lib/survey-core'
 import { buildRooms, buildWizardData, costSurvey, loadSectionMeta, type Scenario } from '../parity/run-engine'
 
 const REPO = path.resolve(__dirname, '../../..')
@@ -69,14 +70,42 @@ const NEW_FROM_DECISIONS: Omit<Row, 'order' | 'isNew'>[] = [
 const SCREEN_FILES: { file: string; stage: string; screen: string }[] = [
   { file: 'components/stages/Property.tsx', stage: '1 Property', screen: 'M04a Property' },
   { file: 'components/stages/Outside.tsx', stage: '2 Outside', screen: 'M04b Outside' },
+  { file: 'components/capture/CustomDefectSheet.tsx', stage: '2 Outside', screen: 'M04b Outside: something else' },
   { file: 'components/stages/Rooms.tsx', stage: '3 Rooms', screen: 'M04c Rooms' },
+  { file: 'app/survey/[id]/room/[roomId].tsx', stage: 'Room', screen: 'M05 Room: page' },
   { file: 'components/room/Dimensions.tsx', stage: 'Room', screen: 'M05 Room: sizes' },
   { file: 'components/room/Issues.tsx', stage: 'Room', screen: 'M05 Room: issues' },
   { file: 'components/room/RoomSheets.tsx', stage: 'Room', screen: 'M05 Room: sheets' },
   { file: 'components/room/WallSheet.tsx', stage: 'Room', screen: 'M05 Room: one wall' },
   { file: 'components/stages/Whole.tsx', stage: '4 Whole property', screen: 'M04d Whole property: travel' },
+  { file: 'components/check/Extras.tsx', stage: '5 Check', screen: 'M04e Check: what goes on the report' },
   { file: 'app/survey/[id]/photo/[photoId].tsx', stage: 'Photo', screen: 'M07 Photo' },
 ]
+
+// Files that hold a control but are not survey capture, each with its reason.
+// Any other file with a control that is not in SCREEN_FILES stops the script.
+const NOT_CAPTURE: Record<string, string> = {
+  'app/surveys.tsx': 'search box on the survey list',
+  'app/account.tsx': 'account setting',
+  'app/sign-in.tsx': 'sign in',
+  'components/capture/NumberField.tsx': 'the control itself',
+  'components/capture/Stepper.tsx': 'the control itself',
+  'components/ui/Chip.tsx': 'the control itself',
+  'components/works/FieldControl.tsx': 'draws the catalogue fields (section 1)',
+  'components/works/WorkBody.tsx': 'draws the catalogue fields (section 1)',
+  'components/works/WorkList.tsx': 'draws the catalogue works (section 1)',
+}
+
+function checkCoverage() {
+  const tags = new RegExp(`<(${Object.keys(CONTROLS).join('|')})\\b`)
+  const known = new Set([...SCREEN_FILES.map((f) => f.file), ...Object.keys(NOT_CAPTURE)])
+  const walk = (dir: string): string[] => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(dir, e.name)) : e.name.endsWith('.tsx') ? [path.join(dir, e.name)] : []))
+  const missed = [...walk(path.join(MOBILE, 'app')), ...walk(path.join(MOBILE, 'components'))]
+    .filter((f) => tags.test(fs.readFileSync(f, 'utf8')))
+    .map((f) => path.relative(MOBILE, f))
+    .filter((f) => !known.has(f))
+  if (missed.length) throw new Error(`App files with inputs the register does not read: ${missed.join(', ')}`)
+}
 
 const CONTROLS: Record<string, string> = {
   NumberField: 'typed, number',
@@ -88,6 +117,7 @@ const CONTROLS: Record<string, string> = {
   DefectTile: 'chosen',
   IssueTile: 'chosen',
   Chip: 'chosen',
+  ChoiceChip: 'chosen',
   SwitchCard: 'switch',
   Stepper: 'typed, count',
   StepCapsule: 'typed, count',
@@ -112,7 +142,131 @@ function attr(el: ts.JsxOpeningLikeElement, name: string): string | undefined {
   return undefined
 }
 
+
+// ---------------------------------------------------------------------------
+// Words for controls whose label is built in code. Every word is read from the
+// code: a list exported by survey-core, or a literal in the named app file.
+// Text in [square brackets] marks a control that shows no words of its own.
+// ---------------------------------------------------------------------------
+function parse(file: string) {
+  const full = path.join(MOBILE, file)
+  return ts.createSourceFile(full, fs.readFileSync(full, 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
+}
+/** The value of a top-level const written as a plain literal in an app file. */
+function literal(file: string, name: string): any {
+  const sf = parse(file)
+  let out: any
+  const visit = (n: ts.Node) => {
+    if (ts.isVariableDeclaration(n) && n.name.getText() === name && n.initializer) {
+      const text = n.initializer.getText().replace(/\b(icon|Icon):\s*[A-Za-z]+,?/g, '')
+      out = new Function(`return ${ts.transpile(`(${text})`).trim().replace(/;$/, '')}`)()
+    }
+    ts.forEachChild(n, visit)
+  }
+  visit(sf)
+  if (out === undefined) throw new Error(`${name} not found as a literal in mobile/${file}`)
+  return out
+}
+const labelsOf = (list: any): string[] => (Array.isArray(list) ? list.map((o) => o?.label ?? o?.name ?? String(o)) : [])
+/** Choices of a ChipGroup: a survey-core list, or a literal list in the same file. */
+function choices(file: string, ident: string): string[] {
+  const fromCore = (core as any)[ident]
+  if (fromCore) return labelsOf(fromCore)
+  if (ident === 'FLOORS') return labelsOf((core as any).FLOOR_LEVELS)
+  try {
+    return labelsOf(literal(file, ident))
+  } catch {
+    return []
+  }
+}
+
+type Made = { group?: string; label: string; how?: string; unit?: string }
+/** Rows for a control the generic reader cannot name. 'drop' = already listed elsewhere. */
+function resolve(file: string, tag: string, testID: string, here: string): Made[] | 'drop' | undefined {
+  const base = path.basename(file)
+  const issues = () => Object.values(literal('components/ui/IssueBadge.tsx', 'ISSUE_META')).map((m: any) => m.name as string)
+  if (base === 'Outside.tsx' && tag === 'DefectTile' && testID.includes('defect-${value}')) {
+    const groups: { title: string; values: string[] }[] = literal(file, 'GROUPS')
+    const defects: { value: string; label: string }[] = (core as any).BUILDING_DEFECTS
+    const grouped = new Set(groups.flatMap((g) => g.values))
+    const other = defects.filter((d) => !grouped.has(d.value)).map((d) => d.value)
+    return [...groups, ...(other.length ? [{ title: 'Other', values: other }] : [])].flatMap((g) =>
+      g.values.map((v) => ({ group: `What did you see? ${g.title}`, label: defects.find((d) => d.value === v)?.label ?? v }))
+    )
+  }
+  if (base === 'Outside.tsx' && tag === 'PhotoStrip' && testID.includes('photos-${value}')) return [{ group: 'What did you see?', label: '[photos, under each defect chosen]' }]
+  if (base === 'Outside.tsx' && tag === 'PhotoStrip' && testID.includes('custom-strip')) return [{ group: 'What did you see?', label: '[photos, under each "Something else" defect]' }]
+  if (base === 'Outside.tsx' && tag === 'TrafficLight') return undefined
+  if (base === 'Property.tsx' && tag === 'StepCapsule') return 'drop' // the two arrows of the day picker, listed with it
+  if (tag === 'DayPicker') {
+    const text = fs.readFileSync(path.join(MOBILE, file), 'utf8')
+    const prev = /prevLabel="([^"]+)"/.exec(text)?.[1]
+    const next = /nextLabel="([^"]+)"/.exec(text)?.[1]
+    return [{ group: here, label: `[survey date] ${prev} / ${next}` }]
+  }
+  if (base === 'Dimensions.tsx' && tag === 'NumberPad') return 'drop' // the keypad for Length, Width, Height above
+  if (base === 'Issues.tsx' && tag === 'IssueTile') return issues().map((label) => ({ group: "What's wrong here?", label }))
+  if (base === 'Issues.tsx' && testID === '{testID}') return 'drop' // draws the catalogue findings, listed per issue below
+  if (base === 'WallSheet.tsx' && tag === 'IssueTile') return issues().map((label) => ({ group: here, label }))
+  if (base === 'WallSheet.tsx' && tag === 'Chip' && testID.includes('preset-')) {
+    const presets: number[] = literal(file, 'PRESETS')
+    return [{ group: 'Meter readings', label: '[height of the reading up the wall]', how: `chosen: ${presets.map((h) => `${h} m`).join(' / ')}` }]
+  }
+  if (base === 'WallSheet.tsx' && tag === 'NumberPad') return [{ group: 'Meter readings', label: 'Reading at (the height chosen) m', unit: '% WME' }]
+  if (tag === 'MeterCamera') return [{ group: 'Meter readings', label: '[camera reads the meter; the surveyor confirms the figure]' }]
+  if (base === 'RoomSheets.tsx' && tag === 'Chip') return [{ group: '', label: here, how: `chosen: ${labelsOf((core as any).ROOM_NAMES).join(' / ')}` }]
+  if (base === 'Extras.tsx' && tag === 'ChoiceChip') {
+    const text = fs.readFileSync(path.join(MOBILE, file), 'utf8')
+    const out: Made[] = []
+    for (const m of text.matchAll(/<Picks[\s\S]*?title="([^"]+)"[\s\S]*?items=\{([A-Z_]+)\}/g)) {
+      for (const label of labelsOf((core as any)[m[2]])) out.push({ group: m[1], label })
+    }
+    return out
+  }
+  return undefined
+}
+
+// ---------------------------------------------------------------------------
+// Required, for the screens: what the app's own checks refuse to send without.
+// The words are the check's own message, got by running the checks.
+// ---------------------------------------------------------------------------
+function blockers(): Record<string, string> {
+  const run = (capture: any) => (core as any).runChecks(capture, { photos: [] }) as { id: string; severity: string; message: string; field?: string }[]
+  const empty = { version: 2, site: {}, external: {}, rooms: [], property_works: {}, proposal_items: [], limitations: [], travel: {} }
+  const wall = { id: 'w1', label: 'Wall 1', length_m: 3, affected: ['damp'], has_wallpaper: true, radiators: 0, sockets: 0, readings: [] }
+  const room = { id: 'r1', name: 'Room', floor_level: 'ground', room_type: 'other', issues: ['damp'], findings: {}, walls: [wall], shape: {}, work: {} }
+  const out: Record<string, string> = {}
+  for (const c of [...run(empty), ...run({ ...empty, rooms: [room] })]) {
+    if (c.severity !== 'block') continue
+    const code = c.id.split(':')[0] + (c.id.startsWith('travel') ? `:${c.field}` : '')
+    out[code] = c.message.replace(/^Room: /, '')
+  }
+  return out
+}
+const REQUIRED_ROW: Record<string, (r: Row) => boolean> = {
+  front_photo: (r) => r.source.includes('Property.tsx') && r.label === 'Front of the property',
+  no_rooms: (r) => r.source.includes('RoomSheets.tsx') && r.label === 'Which room?',
+  'travel:distance_from_office': (r) => r.source.includes('Whole.tsx') && /far/.test(r.label),
+  'travel:num_men_travelling': (r) => r.source.includes('Whole.tsx') && /people/.test(r.label),
+  no_finding: (r) => r.source.includes('Issues.tsx') && r.group === "What's wrong here?" && r.how === 'chosen',
+  wall_reading: (r) => r.source.includes('WallSheet.tsx') && r.label.startsWith('Reading at'),
+  wall_height: (r) => r.source.includes('WallSheet.tsx') && r.label === 'Height',
+}
+function fillRequired(rows: Row[]) {
+  const found = blockers()
+  for (const r of rows) r.required = 'no'
+  for (const [code, message] of Object.entries(found)) {
+    const match = REQUIRED_ROW[code]
+    if (!match) throw new Error(`The app blocks sending on "${code}" (${message}) and the register has no row for it`)
+    const hit = rows.filter(match)
+    if (!hit.length) throw new Error(`No register row matches the "${code}" check`)
+    const when = code === 'no_finding' ? 'once chosen, something must be recorded for it' : code === 'wall_reading' ? 'yes, on every wall marked damp' : code === 'wall_height' ? 'yes, on a damp wall with wallpaper when the room has no height' : 'yes'
+    for (const r of hit) r.required = `${when}. The app says: "${message}"`
+  }
+}
+
 function screenRows(): Row[] {
+  checkCoverage()
   const rows: Row[] = []
   for (const { file, stage, screen } of SCREEN_FILES) {
     const full = path.join(MOBILE, file)
@@ -129,9 +283,9 @@ function screenRows(): Row[] {
         const tag = open.tagName.getText()
         const label = attr(open, 'label') ?? attr(open, 'title')
         if (WRAPPERS.has(tag) && label) here = label
-        if (tag === 'Heading' && ts.isJsxElement(node)) {
-          const text = node.children.map((c) => c.getText()).join('').trim()
-          if (text) heading = text
+        if ((tag === 'Heading' || (tag === 'Text' && attr(open, 'variant') === 'heading')) && ts.isJsxElement(node)) {
+          const text = node.children.map((c) => c.getText()).join('').trim().replace(/&apos;/g, "'")
+          if (text && !text.startsWith('{')) heading = text
         }
         if (CONTROLS[tag]) {
           const spoken = attr(open, 'accessibilityLabel')
@@ -146,16 +300,31 @@ function screenRows(): Row[] {
               }
             }
           }
-          if (!name || name.startsWith('{')) name = name ? `(one per item in a list: ${name.slice(1, -1)})` : here || heading
           const line = sf.getLineAndCharacterOfPosition(open.getStart()).line + 1
+          const source = `mobile/${file}:${line}`
+          if (here.startsWith('{')) here = ''
+          const made = resolve(file, tag, attr(open, 'testID') ?? '', here || heading)
+          if (made === 'drop') return
+          if (made) {
+            for (const m of made) rows.push({ stage, screen, order: ++order, group: m.group ?? heading, label: m.label, unit: m.unit ?? attr(open, 'unit') ?? '', how: m.how ?? CONTROLS[tag], required: '', cell: 'none: not a priced figure', source, isNew: false })
+            return
+          }
+          if (!name || name.startsWith('{')) name = here || heading
+          let how = CONTROLS[tag]
+          const opts = attr(open, 'options')
+          if (opts?.startsWith('{')) {
+            const list = choices(file, opts.slice(1, -1))
+            if (list.length) how = `chosen: ${list.join(' / ')}`
+          }
+          if (tag === 'TrafficLight') how = `chosen: ${labelsOf(literal('components/ui/TrafficLight.tsx', 'URGENCY_OPTIONS')).join(' / ')}`
           rows.push({
             stage,
             screen,
             order: ++order,
             group: here && here !== name ? here : heading,
-            label: name || `(no label in the code: ${tag})`,
+            label: name || `[no words on screen: ${tag}]`,
             unit: attr(open, 'unit') ?? '',
-            how: CONTROLS[tag],
+            how,
             required: '',
             cell: 'none: not a priced figure',
             source: `mobile/${file}:${line}`,
@@ -179,6 +348,9 @@ function screenRows(): Row[] {
     let heading = ''
     visit(sf, '')
   }
+  const bad = rows.filter((r) => /^\(|\{|^\[no words on screen/.test(r.label))
+  if (bad.length) throw new Error(`Labels the script could not turn into words: ${bad.map((r) => `${r.source} ${r.label}`).join('; ')}`)
+  fillRequired(rows)
   return rows
 }
 

@@ -90,7 +90,7 @@ The target list of screens, approved as a list by the owner on 31 December 2026 
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | E01 | Report and quote email | Email to the customer | Carries the two links and the quote PDF | Read your report | J4: 5; J5: 1 | Email | none yet | DRAFT |
 | E03 | Quote reminder | Email to the customer | Nudges an unanswered quote | View your quotation | J6: 2 | Email | none yet | DRAFT |
-| E04 | Survey booked / booking confirmed | Email to the customer | Says when the survey is and who is coming | None | J1: 3, 5 | Email | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-J1EmailConfirmed | DRAFT |
+| E04 | Survey booked / booking confirmed | Email to the customer | Says when the survey is and who is coming | None | J1: 3, 5 | Email | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-J1EmailBooked | DRAFT |
 | E05 | Survey reminder | Email to the customer | The day before: the time and who is coming | None | J1: 6 | Email | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-J1EmailReminder | DRAFT |
 | E06 | Booking changed or cancelled | Email to the customer | Tells the customer the new time, or that it is cancelled | None | J11: 2 | Email | none yet | DRAFT |
 | E07 | On hold | Email to the customer | Says why the job is waiting | None | J10: 2 | Email | none yet | DRAFT |
