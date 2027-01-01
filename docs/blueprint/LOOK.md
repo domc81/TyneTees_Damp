@@ -33,6 +33,7 @@ The owner's decisions, in his words:
 - Atmosphere pictures on the web platform: "Yes" (D23).
 - Property photo on job rows and the job page: "Yes but it means we will have to make the outside photo of the property a mandatory on the survey." (D24)
 - The app: "We can use images to bring the app to life on certain areas that justify but not everywhere. It should not copy the web platform." (D25)
+- Customer quote and report: no atmosphere photograph. "B had images and I felt it detracted from the actual documents and I preferred the simplicity of that. It also allows the images of the report to do their job visually" (D34).
 - Kind of picture: "I like a mix of the G1 and G2 and think both styles could earn their place in the correct section or area" (D27).
 
 Where each kind goes:
@@ -40,7 +41,7 @@ Where each kind goes:
 | Kind | What it is | Where it appears |
 | --- | --- | --- |
 | Property photo | The surveyor's own front-of-property photograph, required on every survey (D24) | Job cards on Today and the pipeline, the job page, Review and send, the customer quote and report |
-| Terrace photograph (G1 style) | A generated photograph of a red-brick north-east terrace in morning light, under a navy wash | Behind the greeting on the web Today screen and the app Today screen, sign-in, the top of the customer quote and report |
+| Terrace photograph (G1 style) | A generated photograph of a red-brick north-east terrace in morning light, under a navy wash | Behind the greeting on the web Today screen and the app Today screen, and sign-in. Not on the customer's quote or report (D34): those stay plain so the document and the survey photos do the work |
 | Line drawing (G2 style) | A generated surveyor's line drawing, pale lines on navy | A job that has no front photo yet, empty screens, and the working pages that are about measuring and pricing (costing, price book, work instruction) |
 | Survey photos and drawn plans | Real photographs and plans from the survey | The report, the job page, the app |
 
