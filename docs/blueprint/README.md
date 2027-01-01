@@ -13,9 +13,9 @@ Standard: `/home/dominic/app-dc81/docs/BLUEPRINT_STANDARD.md`
 | File | Status |
 | --- | --- |
 | BRIEF.md | APPROVED 2026-12-31 |
-| SURFACES.md | APPROVED 2026-12-31 |
+| SURFACES.md | DRAFT (surfaces approved 2026-12-31; parts, connections and per-surface lists added for standard v1.6, not yet approved) |
 | JOURNEYS.md | APPROVED 2026-12-31 |
-| SCREENS.md | APPROVED 2026-12-31 (the list; every screen row is DRAFT until its picture is approved) |
+| SCREENS.md | DRAFT (list approved 2026-12-31; doors and five proposed rows added for standard v1.6, not yet approved) |
 | LOOK.md | APPROVED 2027-01-01 |
 | DATA.md | AS-IS 2026-12-31 |
 | INTERFACES.md | AS-IS 2026-12-31 |

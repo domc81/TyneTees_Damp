@@ -5198,6 +5198,20 @@
   {
    "stage": "Office",
    "screen": "W09 Costing",
+   "group": "Asbestos Testing",
+   "label": "Price for this job (the asbestos test, set by the office)",
+   "unit": "£",
+   "how": "typed by the office",
+   "required": "to be decided: starts at the price-book figure, or must be typed",
+   "cell": "none: a recorded exception to the workbook match on every survey type (D51). Damp F132 and Condensation F78 hold a fixed price today",
+   "source": "D51",
+   "order": 8,
+   "isNew": true,
+   "feeds": "none: a recorded exception to the workbook match on every survey type (D51). Damp F132 and Condensation F78 hold a fixed price today"
+  },
+  {
+   "stage": "Office",
+   "screen": "W09 Costing",
    "group": "Office-added line",
    "label": "A priced line the office adds before the quote is sent (what it is, price)",
    "unit": "£",
@@ -5205,7 +5219,7 @@
    "required": "no",
    "cell": "none: outside the workbooks (D45)",
    "source": "D45",
-   "order": 8,
+   "order": 9,
    "isNew": true,
    "feeds": "none: outside the workbooks (D45)"
   }

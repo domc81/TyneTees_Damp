@@ -56,9 +56,9 @@ New (D3, D10). Nothing can be changed here and no quote, price, cost or margin i
 
 | Step | Surface | What the user does | What the product does | Leaves the product? |
 | --- | --- | --- | --- | --- |
-| 1 | Office web app | Presses "Review and send" on Today or the job page | Shows the draft quote beside the draft report, and anything missing | no |
+| 1 | Office web app | Presses "Review and send" on Today or the job page. It is the only way in: the draft quotation and draft report listed on the job page do nothing when clicked (D51) | Shows the draft quote beside the draft report, and anything missing | no |
 | 2 | Office web app | Adjusts a section price or leaves a section out, if needed | Rewrites the draft quote | no |
-| 3 | Office web app | Opens the full costing, if more is needed, and returns | Shows every line, quantity, labour, materials and markup. It has no send button | no |
+| 3 | Office web app | Opens the full costing, if more is needed, and returns. Where the surveyor asked for an asbestos test, sets its price for this job (D51) | Shows every line, quantity, labour, materials and markup. It has no send button | no |
 | 4 | Office web app | Opens the report editor, if more is needed, and returns | Edits wording, photos and sections. It has no send button | no |
 | 5 | Office web app | Presses "Send to customer" | Publishes the report, marks both sent, moves the job to Sent; refuses a second send unless RESEND is typed | One email to the customer with both links and the quote PDF |
 

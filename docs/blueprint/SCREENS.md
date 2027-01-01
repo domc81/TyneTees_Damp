@@ -1,107 +1,114 @@
 # TyneTees_Damp — Screens
 
-**Status:** APPROVED 2026-12-31
+**Status:** DRAFT
+
+The list of 58 screens was approved on 31 December 2026 (D20). On 1 January 2027 the file was reshaped to blueprint standard v1.6: every row now lists its doors, and five rows were proposed (O15 to O18, P02) because a door on a drawn screen led to something that was not on the list. The doors and the five rows have not been approved, so the file is DRAFT until they are. Doors of screens not yet drawn come from the journeys and are checked again when each journey is walked.
 
 The target list of screens, approved as a list by the owner on 31 December 2026 (D20), taken from the target journeys in `JOURNEYS.md` (J1 to J13). Every screen here serves a journey step; a screen that exists today and serves none is not on the list. 58 rows, down from 85. No screen has been drawn: pictures come after the look step, and each row stays DRAFT until the owner approves its mock-up. IDs are kept where a screen survives; new screens have new IDs. The as-is list is in git at commit `babef16`.
 
 ## Office web app
 
-| ID | Screen | Surface | The one job it does | Main action | Journey steps served | Pattern | Mock-up | Status |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| W01 | Today | Office web app | Lists the jobs that need something, with New job, job search and the bell at the top (owner picked option B, D50); each button opens the job page at that action | Open the next job's action | J1: 1; J4: 1; J6: 1, 2; J7: 2 | Task list | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-TodayB | DRAFT |
-| W03 | Pipeline | Office web app | Shows every job by stage | Open a job | J10: 1 | Board | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-PipeA | APPROVED 2027-01-01 |
-| W04 | Job page | Office web app | One job from first call to handover: its details, history, documents and its one next action | The next action for its stage | J1: 2, 3, 5; J7: 2, 6; J10: 1, 2 | Record page | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-JobC | APPROVED 2027-01-01 |
-| O02 | New job | Office web app | Takes the customer, site and problem | Create job | J1: 1, 2 | Form | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-J1NewJob | DRAFT |
-| O03 | Book survey | Office web app | Surveyor, time, fee or no fee | Confirm booking | J1: 3 | Stepped form | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-BookB | APPROVED 2027-01-01 |
-| O06 | Mark paid | Office web app | Records how a payment was made | Mark paid | J1: 5; J7: 2 | Dialog | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-J1MarkPaid | DRAFT |
-| O07 | On hold or lost | Office web app | Asks for the reason | Confirm | J10: 1, 2 | Dialog | none yet | DRAFT |
-| O08 | Contractor Foreman reference | Office web app | Asks for the reference when the first payment is recorded | Save, or skip | J7: 2 | Dialog | none yet | DRAFT |
-| W05 | Review and send | Office web app | Shows the draft quote and report side by side and sends both | Send to customer | J4: 1, 2, 5 | Document review | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-RevB | APPROVED 2027-01-01 |
-| W09 | Costing | Office web app | The full costing for one survey: lines, quantities, labour, materials, markup, totals. The office can add its own priced line, for example scaffolding or a different skip, before the quote is sent (D45) | Back to review | J4: 3 | Document editor | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-J4CostA and #artboard-J4CostB (two options, not picked) | DRAFT |
-| W11 | Report editor | Office web app | Edits the report's wording, photos and sections | Back to review | J4: 4 | Document editor | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-J4RepA and #artboard-J4RepB (two options, not picked) | DRAFT |
-| W15 | Calendar | Office web app | Diary of bookings by surveyor | Open a booking | J11: 1 | Calendar | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-CalB | APPROVED 2027-01-01 |
-| O04 | Booking | Office web app | One booking: move it or cancel it | Save the new time | J11: 1, 2 | Dialog | none yet | DRAFT |
-| W12 | Handover pack | Office web app | Downloads the pack for Contractor Foreman | Download all | J7: 3, 4 | Record page | none yet | DRAFT |
-| W14 | Operations | Office web app | Site notes for the installers, operative assignments, pay, travel, materials to buy with quantities | Print work instruction | J7: 5 | Record page | none yet | DRAFT |
-| O05 | Job search | Office web app | Finds a job by name, postcode or number | Open the job | J4: 1; J10: 1 | Search | none yet | DRAFT |
-| O09 | Notification bell | Office web app | Lists what has happened; opens that job's page | Open the job | J2: 10; J5: 2, 3, 4 | List | none yet | DRAFT |
+| ID | Screen | Surface | The one job it does | Main action | Journey steps served | Doors | Pattern | Mock-up | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| W01 | Today | Office web app | Lists the jobs that need something, with New job, job search and the bell at the top (owner picked option B, D50); each button opens the job page at that action | Open the next job's action | J1: 1; J4: 1; J6: 1, 2; J7: 2 | New job → O02; Search → O05; Bell → O09; A job's card → W04; Book survey → O03; Mark fee paid → O06; Review and send → W05; Pipeline → W03; Calendar → W15; Settings → W17 | Task list | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-TodayB | APPROVED 2027-01-01 |
+| W03 | Pipeline | Office web app | Shows every job by stage | Open a job | J10: 1 | A job's card → W04; Today → W01 | Board | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-PipeA | APPROVED 2027-01-01 |
+| W04 | Job page | Office web app | One job from first call to handover: its details, history, documents and its one next action. Draft documents are listed but are not links: Review and send is the one way forward (D51) | The next action for its stage | J1: 2, 3, 5; J7: 2, 6; J10: 1, 2 | Book survey → O03; Mark fee paid → O06; Review and send → W05; Send reminder → E03; Mark first payment paid → O06; Handover pack → W12; Operations → W14; On hold or lost → O07; Edit details → O18; Quotation, once sent → W38; Survey report, once sent → W40; Pipeline → W03. The draft quotation and draft report are not doors (D51) | Record page | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-JobC | APPROVED 2027-01-01 |
+| O02 | New job | Office web app | Takes the customer, site and problem | Create job | J1: 1, 2 | Create job → W04; Cancel → back | Form | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-J1NewJob | DRAFT |
+| O03 | Book survey | Office web app | Surveyor, time, fee or no fee | Confirm booking | J1: 3 | Confirm booking → W04; Confirm booking sends → E04; Cancel → back | Stepped form | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-BookB | APPROVED 2027-01-01 |
+| O06 | Mark paid | Office web app | Records how a payment was made | Mark paid | J1: 5; J7: 2 | Mark paid → W04; Mark paid on a survey fee sends → E04; Mark paid on the first payment → O08; Cancel → back | Dialog | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-J1MarkPaid | DRAFT |
+| O07 | On hold or lost | Office web app | Asks for the reason | Confirm | J10: 1, 2 | Confirm → W04; Confirm on hold sends → E07; Cancel → back | Dialog | none yet | DRAFT |
+| O08 | Contractor Foreman reference | Office web app | Asks for the reference when the first payment is recorded | Save, or skip | J7: 2 | Save → W04; Skip → W04 | Dialog | none yet | DRAFT |
+| W05 | Review and send | Office web app | Shows the draft quote and report side by side and sends both | Send to customer | J4: 1, 2, 5 | Send to customer → E01; Open full costing → W09; Open report editor → W11; Back to the job → W04; View the job → W04; Back to Today → W01; Send again → O16 | Document review | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-J4Rev1 (part-way), #artboard-J4Rev0 (blocked), #artboard-J4Rev2 (sent) | DRAFT (redrawn with the platform's real names, D51; was approved 2027-01-01) |
+| W09 | Costing | Office web app | The full costing for one survey: lines, quantities, labour, materials, markup, totals. The office can add its own priced line, for example scaffolding or a different skip, before the quote is sent (D45). Where an asbestos test was asked for, the office sets its price for this job (D51) | Back to review | J4: 3 | Back to review → W05; Add a priced line → O15 | Document editor | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-J4CostA | DRAFT (owner picked option A, D51) |
+| W11 | Report editor | Office web app | Edits the report's wording, photos and sections in place, laid out as the customer reads it (D51) | Back to review | J4: 4 | Back to review → W05; Regenerate → O17; Customer Preview → W40 | Document editor | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-J4RepB | DRAFT (owner picked option B, D51) |
+| W15 | Calendar | Office web app | Diary of bookings by surveyor | Open a booking | J11: 1 | A booking → O04; Today → W01 | Calendar | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-CalB | APPROVED 2027-01-01 |
+| O04 | Booking | Office web app | One booking: move it or cancel it | Save the new time | J11: 1, 2 | Save the new time → W15; Save or cancel sends → E06; Close → back | Dialog | none yet | DRAFT |
+| W12 | Handover pack | Office web app | Downloads the pack for Contractor Foreman | Download all | J7: 3, 4 | Download all → outside: files for Contractor Foreman; Back to the job → W04 | Record page | none yet | DRAFT |
+| W14 | Operations | Office web app | Site notes for the installers, operative assignments, pay, travel, materials to buy with quantities | Print work instruction | J7: 5 | Print work instruction → P01; Back to the job → W04 | Record page | none yet | DRAFT |
+| O05 | Job search | Office web app | Finds a job by name, postcode or number | Open the job | J4: 1; J10: 1 | A result → W04; Close → back | Search | none yet | DRAFT |
+| O09 | Notification bell | Office web app | Lists what has happened; opens that job's page | Open the job | J2: 10; J5: 2, 3, 4 | A notification → W04; Close → back | List | none yet | DRAFT |
+| O15 | Add a priced line | Office web app | Takes what the line is and its price (D45) | Add line | J4: 3 | Add line → W09; Cancel → back | Dialog | none yet | DRAFT (row proposed 2027-01-01: a door on W09 had no screen) |
+| O16 | Send again | Office web app | Asks for RESEND to be typed before a second send | Send again | J4: 5 | Send again → E01; Cancel → back | Dialog | none yet | DRAFT (row proposed 2027-01-01: a door on W05 had no screen) |
+| O17 | Regenerate report | Office web app | Confirms rebuilding the report from the latest survey | Regenerate | J4: 4 | Regenerate → W11; Cancel → back | Dialog | none yet | DRAFT (row proposed 2027-01-01: a door on W11 had no screen) |
+| O18 | Edit job details | Office web app | Changes the customer's name, phone, email or the site address | Save | J1: 2 | Save → W04; Cancel → back | Dialog | none yet | DRAFT (row proposed 2027-01-01: a door on W04 had no screen) |
 
 ## Surveyor web home
 
-| ID | Screen | Surface | The one job it does | Main action | Journey steps served | Pattern | Mock-up | Status |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| H01 | My surveys | Surveyor web home | A surveyor's own surveys, newest first, each with its stage | Open a survey | J3: 1 | List | none yet | DRAFT |
-| H02 | Survey (read-only) | Surveyor web home | What the surveyor recorded: property, outside, rooms, plans, readings, photos, works. No prices | Open the report | J3: 2 | Record page | none yet | DRAFT |
-| H03 | Report (as sent) | Surveyor web home | The report as the customer sees it | None | J3: 3 | Customer document | none yet | DRAFT |
+| ID | Screen | Surface | The one job it does | Main action | Journey steps served | Doors | Pattern | Mock-up | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| H01 | My surveys | Surveyor web home | A surveyor's own surveys, newest first, each with its stage | Open a survey | J3: 1 | A survey → H02 | List | none yet | DRAFT |
+| H02 | Survey (read-only) | Surveyor web home | What the surveyor recorded: property, outside, rooms, plans, readings, photos, works. No prices | Open the report | J3: 2 | Open the report → H03; My surveys → H01 | Record page | none yet | DRAFT |
+| H03 | Report (as sent) | Surveyor web home | The report as the customer sees it | None | J3: 3 | Back → back | Customer document | none yet | DRAFT |
 
 ## Native surveyor app
 
-| ID | Screen | Surface | The one job it does | Main action | Journey steps served | Pattern | Mock-up | Status |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| M01 | Today | Native surveyor app | Today's surveys, next one first | Start survey | J2: 1, 2 | Today card | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-DirAppC | APPROVED 2027-01-01 |
-| M02 | All surveys | Native surveyor app | Every survey assigned to me | Open a survey | J2: 1 | List | none yet | DRAFT |
-| M03 | Survey home | Native surveyor app | The five stages and how far along each is | Start or continue the next stage | J2: 2 | Checklist | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-HomeC1 | APPROVED 2027-01-01 |
-| M04a | Property | Native surveyor app | Property facts and the front photo (required, D24) | Next: Outside | J2: 3 | Stage form | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-Prop | DRAFT |
-| M04b | Outside | Native surveyor app | Outside defects, photos, urgency | Next: Rooms | J2: 4 | Stage form | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-Outside | DRAFT |
-| M04c | Rooms | Native surveyor app | The list of rooms | Add a room, or Next | J2: 5 | List | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-Rooms | DRAFT |
-| M05 | Room | Native surveyor app | One room: size, plan, affected walls, readings, findings, photos | Next: Works | J2: 5, 6 | Plan and form | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-RoomC | APPROVED 2027-01-01 |
-| M05a | Room plan, full screen | Native surveyor app | The room's plan on its own screen: pick a room shape (rectangle, or one with an alcove or bay), add doors, windows, fireplaces and readings, mark affected walls. Reference only: nothing drawn here changes the price (D38) | Done | J2: 5, 6 | Plan and form | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-PlanFull | APPROVED 2027-01-01 |
-| M06 | Works | Native surveyor app | The treatments for one room | Done with this room | J2: 7 | Switch cards | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-Works | DRAFT |
-| M04d | Whole property | Native surveyor app | Property-wide works, each with its own figures, and travel. Floor protection carries a free-text note for the installers that is never priced (D45) | Next: Check and submit | J2: 8 | Switch cards | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-Whole | DRAFT |
-| M04e | Check and submit | Native surveyor app | The works that will be quoted and what is missing | Submit survey | J2: 9, 10 | Check list | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-CheckA | APPROVED 2027-01-01 |
-| M07 | Photo | Native surveyor app | One photo: draw on it, caption it, choose who sees it | Draw on this photo | J2: 4, 6 | Photo viewer | none yet | DRAFT |
-| M08 | Sent | Native surveyor app | What was sent to the office | Back to today | J2: 10 | Confirmation | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-Sent | DRAFT |
-| M09 | Account | Native surveyor app | Profile, what is waiting to send, unlock setting, sign out | Sign out | J2: 10 | Settings sheet | none yet | DRAFT |
-| M10 | Sign in | Native surveyor app | Email and password, with "Forgot password" | Sign in | J9: 3; J13: 1 | Sign-in | none yet | DRAFT |
-| M11 | Lock | Native surveyor app | Fingerprint or face unlock | Unlock | J2: 1 | Lock | none yet | DRAFT |
+| ID | Screen | Surface | The one job it does | Main action | Journey steps served | Doors | Pattern | Mock-up | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| M01 | Today | Native surveyor app | Today's surveys, next one first | Start survey | J2: 1, 2 | Start survey → M03; All surveys → M02; Account → M09 | Today card | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-DirAppC | APPROVED 2027-01-01 |
+| M02 | All surveys | Native surveyor app | Every survey assigned to me | Open a survey | J2: 1 | A survey → M03; Back → back | List | none yet | DRAFT |
+| M03 | Survey home | Native surveyor app | The five stages and how far along each is | Start or continue the next stage | J2: 2 | Property → M04a; Outside → M04b; Rooms → M04c; Whole property → M04d; Check and submit → M04e; Back → M01 | Checklist | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-HomeC1 | APPROVED 2027-01-01 |
+| M04a | Property | Native surveyor app | Property facts and the front photo (required, D24) | Next: Outside | J2: 3 | Next: Outside → M04b; A photo → M07; Back → M03 | Stage form | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-Prop | DRAFT |
+| M04b | Outside | Native surveyor app | Outside defects, photos, urgency | Next: Rooms | J2: 4 | Next: Rooms → M04c; A photo → M07; Back → M03 | Stage form | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-Outside | DRAFT |
+| M04c | Rooms | Native surveyor app | The list of rooms | Add a room, or Next | J2: 5 | Add a room → M05; A room → M05; Next → M04d; Back → M03 | List | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-Rooms | DRAFT |
+| M05 | Room | Native surveyor app | One room: size, plan, affected walls, readings, findings, photos | Next: Works | J2: 5, 6 | Plan, full screen → M05a; Next: Works → M06; A photo → M07; Back → M04c | Plan and form | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-RoomC | APPROVED 2027-01-01 |
+| M05a | Room plan, full screen | Native surveyor app | The room's plan on its own screen: pick a room shape (rectangle, or one with an alcove or bay), add doors, windows, fireplaces and readings, mark affected walls. Reference only: nothing drawn here changes the price (D38) | Done | J2: 5, 6 | Done → M05 | Plan and form | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-PlanFull | APPROVED 2027-01-01 |
+| M06 | Works | Native surveyor app | The treatments for one room | Done with this room | J2: 7 | Done with this room → M04c | Switch cards | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-Works | DRAFT |
+| M04d | Whole property | Native surveyor app | Property-wide works, each with its own figures, and travel. Floor protection carries a free-text note for the installers that is never priced (D45) | Next: Check and submit | J2: 8 | Next: Check and submit → M04e; Back → M03 | Switch cards | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-Whole | DRAFT |
+| M04e | Check and submit | Native surveyor app | The works that will be quoted and what is missing | Submit survey | J2: 9, 10 | Submit survey → M08; Something missing → M03 | Check list | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-CheckA | APPROVED 2027-01-01 |
+| M07 | Photo | Native surveyor app | One photo: draw on it, caption it, choose who sees it | Draw on this photo | J2: 4, 6 | Done → back | Photo viewer | none yet | DRAFT |
+| M08 | Sent | Native surveyor app | What was sent to the office | Back to today | J2: 10 | Back to today → M01 | Confirmation | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-Sent | DRAFT |
+| M09 | Account | Native surveyor app | Profile, what is waiting to send, unlock setting, sign out | Sign out | J2: 10 | Sign out → M10; Close → back | Settings sheet | none yet | DRAFT |
+| M10 | Sign in | Native surveyor app | Email and password, with "Forgot password" | Sign in | J9: 3; J13: 1 (entry: opening the app when signed out) | Sign in → M01; Forgot password → W35 | Sign-in | none yet | DRAFT |
+| M11 | Lock | Native surveyor app | Fingerprint or face unlock | Unlock | J2: 1 (entry: opening the app when signed in) | Unlock → M01 | Lock | none yet | DRAFT |
 
 ## Admin pages
 
-| ID | Screen | Surface | The one job it does | Main action | Journey steps served | Pattern | Mock-up | Status |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| W17 | Admin | Admin pages | Menu of the admin pages | Open Price book | J8: 1; J12: 1, 2 | Menu | none yet | DRAFT |
-| W18 | Price book | Admin pages | Every rate, material and priced line that can be changed, with the effect on five example jobs | Save changes | J8: 1, 2, 3 | Settings form | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-PbA | APPROVED 2027-01-01 |
-| O13 | Confirm price changes | Admin pages | Lists what will change before saving | Confirm | J8: 3 | Dialog | none yet | DRAFT |
-| W22 | Team | Admin pages | Staff accounts and roles | Add a person | J9: 1 | List | none yet | DRAFT |
-| O10 | Add or edit a person | Admin pages | One staff account | Save | J9: 1 | Dialog | none yet | DRAFT |
-| W23 | Availability | Admin pages | A surveyor's weekly hours and absences | Save hours | J9: 2 | Settings form | none yet | DRAFT |
-| W27 | Company | Admin pages | Logo, contact details, addresses, document wording | Save | J12: 1, 3 | Settings form | none yet | DRAFT |
-| W28 | Email and notifications | Admin pages | How email is sent and which events notify staff | Save | J12: 2, 3 | Settings form | none yet | DRAFT |
+| ID | Screen | Surface | The one job it does | Main action | Journey steps served | Doors | Pattern | Mock-up | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| W17 | Admin | Admin pages | Menu of the admin pages | Open Price book | J8: 1; J12: 1, 2 | Price book → W18; Team → W22; Availability → W23; Company → W27; Email and notifications → W28; Today → W01 | Menu | none yet | DRAFT |
+| W18 | Price book | Admin pages | Every rate, material and priced line that can be changed, with the effect on five example jobs | Save changes | J8: 1, 2, 3 | Save changes → O13; Admin → W17 | Settings form | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-PbA | APPROVED 2027-01-01 |
+| O13 | Confirm price changes | Admin pages | Lists what will change before saving | Confirm | J8: 3 | Confirm → W18; Cancel → back | Dialog | none yet | DRAFT |
+| W22 | Team | Admin pages | Staff accounts and roles | Add a person | J9: 1 | Add a person → O10; A person → O10; Admin → W17 | List | none yet | DRAFT |
+| O10 | Add or edit a person | Admin pages | One staff account | Save | J9: 1 | Save → W22; Save on a new person sends → E10; Cancel → back | Dialog | none yet | DRAFT |
+| W23 | Availability | Admin pages | A surveyor's weekly hours and absences | Save hours | J9: 2 | Admin → W17 | Settings form | none yet | DRAFT |
+| W27 | Company | Admin pages | Logo, contact details, addresses, document wording | Save | J12: 1, 3 | Admin → W17 | Settings form | none yet | DRAFT |
+| W28 | Email and notifications | Admin pages | How email is sent and which events notify staff | Save | J12: 2, 3 | Admin → W17 | Settings form | none yet | DRAFT |
 
 ## Sign-in (every web surface)
 
-| ID | Screen | Surface | The one job it does | Main action | Journey steps served | Pattern | Mock-up | Status |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| W34 | Sign in | Office web app | Email and password | Sign in | J3: 1; J9: 3 | Sign-in | none yet | DRAFT |
-| W35 | Forgot password | Office web app | Asks for the email to send a reset link to | Send link | J13: 1 | Sign-in | none yet | DRAFT |
-| W36 | Set password | Office web app | Sets a password from an emailed link (new person or reset) | Save password | J9: 3; J13: 2 | Sign-in | none yet | DRAFT |
+| ID | Screen | Surface | The one job it does | Main action | Journey steps served | Doors | Pattern | Mock-up | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| W34 | Sign in | Office web app | Email and password | Sign in | J3: 1; J9: 3 (entry: opening the platform when signed out) | Sign in, office or admin → W01; Sign in, surveyor → H01; Forgot password → W35 | Sign-in | none yet | DRAFT |
+| W35 | Forgot password | Office web app | Asks for the email to send a reset link to | Send link | J13: 1 | Send link → E10; Back to sign in → W34 | Sign-in | none yet | DRAFT |
+| W36 | Set password | Office web app | Sets a password from an emailed link (new person or reset) | Save password | J9: 3; J13: 2 | Save password → W34 | Sign-in | none yet | DRAFT |
 
 ## Customer pages
 
-| ID | Screen | Surface | The one job it does | Main action | Journey steps served | Pattern | Mock-up | Status |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| W38 | Quote | Customer quote page | Shows the price and the payment stages, and takes the answer | Accept quotation | J5: 3, 4 | Customer document | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-QuoteA | APPROVED 2027-01-01 |
-| O14 | Accept or decline | Customer quote page | Signature and consents; or a decline reason | Confirm | J5: 4 | Dialog | none yet | DRAFT |
-| W40 | Report | Customer report page | What was found and what is proposed, under that survey's own front-of-property photo (D35) | View your quotation | J5: 2 | Customer document | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-ReportA | APPROVED 2027-01-01 |
+| ID | Screen | Surface | The one job it does | Main action | Journey steps served | Doors | Pattern | Mock-up | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| W38 | Quote | Customer quote page | Shows the price and the payment stages, and takes the answer | Accept quotation | J5: 3, 4 | Accept quotation → O14; Decline → O14; View your report → W40 | Customer document | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-QuoteA | APPROVED 2027-01-01 |
+| O14 | Accept or decline | Customer quote page | Signature and consents; or a decline reason | Confirm | J5: 4 | Confirm → W38; Confirm sends → E08 | Dialog | none yet | DRAFT |
+| W40 | Report | Customer report page | What was found and what is proposed, under that survey's own front-of-property photo (D35) | View your quotation | J5: 2 | View your quotation → W38 | Customer document | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-ReportA | APPROVED 2027-01-01 |
 
 ## Emails and paper
 
-| ID | Screen | Surface | The one job it does | Main action | Journey steps served | Pattern | Mock-up | Status |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| E01 | Report and quote email | Email to the customer | Carries the two links and the quote PDF | Read your report | J4: 5; J5: 1 | Email | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-J4Email | DRAFT |
-| E03 | Quote reminder | Email to the customer | Nudges an unanswered quote | View your quotation | J6: 2 | Email | none yet | DRAFT |
-| E04 | Survey booked / booking confirmed | Email to the customer | Two emails (D49): at booking, when the survey is and who is coming, never the fee (D50); at payment, that the payment is received and the survey confirmed | None | J1: 3, 5 | Email | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-J1EmailBooked and #artboard-J1EmailPaid | DRAFT |
-| E05 | Survey reminder | Email to the customer | The day before: the time and who is coming | None | J1: 6 | Email | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-J1EmailReminder | DRAFT |
-| E06 | Booking changed or cancelled | Email to the customer | Tells the customer the new time, or that it is cancelled | None | J11: 2 | Email | none yet | DRAFT |
-| E07 | On hold | Email to the customer | Says why the job is waiting | None | J10: 2 | Email | none yet | DRAFT |
-| E08 | Quote accepted or declined | Email to the customer | Confirms the answer | None | J5: 4 | Email | none yet | DRAFT |
-| E10 | Set your password | Office web app | A link for a new person, or a reset | Set password | J9: 1; J13: 1 | Email | none yet | DRAFT |
+| ID | Screen | Surface | The one job it does | Main action | Journey steps served | Doors | Pattern | Mock-up | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| E01 | Report and quote email | Email to the customer | Carries the two links and the quote PDF | Read your report | J4: 5; J5: 1 | View Your Survey Report → W40; View Your Quotation → W38; The attached PDF → P02 | Email | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-J4Email | DRAFT |
+| E03 | Quote reminder | Email to the customer | Nudges an unanswered quote | View your quotation | J6: 2 | View your quotation → W38 | Email | none yet | DRAFT |
+| E04 | Survey booked / booking confirmed | Email to the customer | Two emails (D49): at booking, when the survey is and who is coming, never the fee (D50); at payment, that the payment is received and the survey confirmed | None | J1: 3, 5 | none | Email | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-J1EmailBooked and #artboard-J1EmailPaid | DRAFT |
+| E05 | Survey reminder | Email to the customer | The day before: the time and who is coming | None | J1: 6 (entry: sent by the timed job the day before the survey) | none | Email | https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf#artboard-J1EmailReminder | DRAFT |
+| E06 | Booking changed or cancelled | Email to the customer | Tells the customer the new time, or that it is cancelled | None | J11: 2 | none | Email | none yet | DRAFT |
+| E07 | On hold | Email to the customer | Says why the job is waiting | None | J10: 2 | none | Email | none yet | DRAFT |
+| E08 | Quote accepted or declined | Email to the customer | Confirms the answer | None | J5: 4 | none | Email | none yet | DRAFT |
+| E10 | Set your password | Office web app | A link for a new person, or a reset | Set password | J9: 1; J13: 1 | Set password → W36 | Email | none yet | DRAFT |
 
 ## Printed
 
-| ID | Screen | Surface | The one job it does | Main action | Journey steps served | Pattern | Mock-up | Status |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| P01 | Work instruction | Printed work instruction | Scope, site notes, materials and pay for the operative. No customer price, no margin | None | J7: 5 | Printed sheet | none yet | DRAFT |
+| ID | Screen | Surface | The one job it does | Main action | Journey steps served | Doors | Pattern | Mock-up | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| P01 | Work instruction | Printed work instruction | Scope, site notes, materials and pay for the operative. No customer price, no margin | None | J7: 5 | none | Printed sheet | none yet | DRAFT |
+| P02 | Quote PDF | Email to the customer | The quotation as a file attached to the email | None | J4: 5; J5: 1 | none | Customer document | none yet | DRAFT (row proposed 2027-01-01: a door on E01 had no screen) |
 
 ## Screens today that are not in the target
 
