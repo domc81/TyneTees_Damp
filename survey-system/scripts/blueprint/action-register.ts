@@ -576,11 +576,61 @@ export function actionRows(appFiles: Record<string, Mapped>, appNotRead: Record<
   const specs = specRows()
   for (const r of specs.rows) rows.push({ ...r, order: (order[r.screen] = (order[r.screen] ?? 0) + 1) })
   doors.push(...specs.doors)
+  // What each press changes, in plain words (standard v1.8.1). The words are
+  // kept in action-means.json, one entry per press, each written after the
+  // press was followed through the code to the record it saves, the message it
+  // sends or the choice it sets. `check` is a piece of the source file that
+  // must still be there: when the code moves, the script stops instead of
+  // repeating words that may no longer be true. A press with no entry says
+  // NOT PROVED and what would prove it.
+  const means: Record<string, Meaning> = JSON.parse(fs.readFileSync(path.join(__dirname, 'action-means.json'), 'utf8'))
+  const usedMeans = new Set<string>()
+  const kept: ActionRow[] = []
+  const unworded: string[] = []
+  let gives = 0
+  for (const row of rows) {
+    const key = `${row.screen}|${row.label}|${row.how}|${row.source.split(',')[0].replace(/:\d+$/, '')}`
+    const m = means[key]
+    if (!m) {
+      unworded.push(key)
+      row.cell = `NOT PROVED: what this press changes has not been followed through the code. Reading ${row.source.split(',')[0]} from the press to what it saves or sends would prove it`
+      kept.push(row)
+      continue
+    }
+    usedMeans.add(key)
+    const first = row.source.split(',')[0].replace(/:\d+$/, '')
+    const text = fs.readFileSync(path.join(REPO, first), 'utf8')
+    if (!text.includes(m.check)) throw new Error(`action-means.json: "${m.check}" is no longer in ${first}; read the press "${row.label}" again and rewrite its entry`)
+    if (m.is === 'door') {
+      counts.door++
+      counts.changes--
+      doors.push(`${row.screen} | ${row.label} | ${row.source}`)
+      continue
+    }
+    if (m.is === 'view') {
+      counts.view++
+      counts.changes--
+      views++
+      continue
+    }
+    if (m.is === 'gives') gives++
+    const lead = { change: 'changes', send: 'sends', choice: 'sets a choice', gives: 'changes nothing, gives the person something' }[m.is]
+    row.cell = m.proved ? `${lead}: ${m.means}` : `NOT PROVED: ${m.means}. What would prove it: ${m.wouldProve}`
+    kept.push(row)
+  }
+  rows.length = 0
+  rows.push(...kept)
+  const order2: Record<string, number> = {}
+  for (const r of rows) r.order = order2[r.screen] = (order2[r.screen] ?? 0) + 1
+  const idleMeans = Object.keys(means).filter((k) => !usedMeans.has(k))
+  if (idleMeans.length && opts.strict) throw new Error(`action-means.json has entries for presses that are no longer read (the label or screen has changed): ${idleMeans.join('; ')}`)
   const idleWords = Object.keys(ACTION_WORDS).filter((k) => !usedWords.has(k))
   if (idleWords.length && opts.strict) throw new Error(`Rules that matched no press (the code has moved): ${idleWords.join('; ')}`)
   if (unresolved.length && opts.strict) throw new Error(`Presses that could be sorted into no class:\n  ${unresolved.join('\n  ')}`)
-  return { rows, counts, doors, views, named, unresolved, skippedFiles, filesRead }
+  return { rows, counts, doors, views, named, unresolved, skippedFiles, filesRead, unworded, gives }
 }
+
+type Meaning = { means: string; is: 'change' | 'send' | 'choice' | 'gives' | 'view' | 'door'; proved: boolean; wouldProve?: string; check: string; evidence: string }
 
 const VIEW_WORDS = /^(Cancel|Close\b.*|Back|Back to .*|Edit|Expand All|Collapse All|More|More for .*|More about.*|Show fewer.*|Retry|Try again|Refresh|Re-check|Done|Done with .*|Next room|Next: .*|Keep them|Stay signed in|Something else|Previous week|Next week|Try next week|No customer email.*|Wall details|Rename, change floor.*|Measure the room|Continue|Reset|Discard|Search jobs|Grand Total.*)$/
 const isRealLabel = (l: string) => !!l && !l.startsWith('[') && !/^\(its name\)/.test(l)

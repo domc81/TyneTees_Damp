@@ -1,0 +1,1220 @@
+{
+ "M09 Account|Sync now|pressed|mobile/app/account.tsx": {
+  "means": "sends everything waiting on this phone to the office, retries anything that got stuck, and fetches the latest list of jobs and bookings",
+  "is": "send",
+  "proved": true,
+  "check": "onPress={() => void syncNow()}",
+  "evidence": "mobile/app/account.tsx:88-94, mobile/lib/app.tsx:385, mobile/lib/sync.ts:368-464"
+ },
+ "M09 Account|Sign out|pressed|mobile/app/account.tsx": {
+  "means": "tries to send any unsent work to the office, then signs out and wipes every survey and photo from this phone, warning first if anything remains unsent",
+  "is": "change",
+  "proved": true,
+  "check": "onPress={() => void leave()}",
+  "evidence": "mobile/app/account.tsx:32-41,107, mobile/lib/app.tsx:242-246, mobile/lib/session.ts:55-66,191-194,281-291"
+ },
+ "M09 Account|Sign out and delete|pressed|mobile/app/account.tsx": {
+  "means": "signs the surveyor out and deletes everything from this phone, including survey changes, photos and recordings that never reached the office",
+  "is": "change",
+  "proved": true,
+  "check": "void signOut()",
+  "evidence": "mobile/app/account.tsx:116-123, mobile/lib/app.tsx:242-246, mobile/lib/session.ts:55-66,281-291"
+ },
+ "M11 Lock|Unlock|pressed|mobile/app/lock.tsx": {
+  "means": "asks for the phone's fingerprint, face or passcode and opens the app if it passes, changing no survey, job or other record",
+  "is": "gives",
+  "proved": true,
+  "check": "onPress={ask}",
+  "evidence": "mobile/app/lock.tsx:17-23,44, mobile/lib/lock.ts:55-65"
+ },
+ "M10 Sign in|Sign in|pressed|mobile/app/sign-in.tsx": {
+  "means": "checks the email and password with the office system and keeps the surveyor signed in on this phone, stopping to ask if another person's unsent work is there",
+  "is": "change",
+  "proved": true,
+  "check": "onPress={() => void submit()}",
+  "evidence": "mobile/app/sign-in.tsx:69-83,200, mobile/lib/session.ts:231-279"
+ },
+ "M10 Sign in|Delete them and sign in|pressed|mobile/app/sign-in.tsx": {
+  "means": "deletes the other person's unsent survey changes, photos and recordings from this phone for good, then signs the new surveyor in",
+  "is": "change",
+  "proved": true,
+  "check": "onPress={() => void submit(true)}",
+  "evidence": "mobile/app/sign-in.tsx:69-83,214, mobile/lib/session.ts:260-269"
+ },
+ "M07 Photo|[one button each: Arrow / Circle / Pen]|pressed, a choice|mobile/app/survey/[id]/photo/[photoId].tsx": {
+  "means": "picks arrow, circle or pen for the next mark drawn on the photo, and the choice itself is forgotten when the screen closes",
+  "is": "choice",
+  "proved": true,
+  "check": "onPress={() => setTool(t.value)}",
+  "evidence": "mobile/app/survey/[id]/photo/[photoId].tsx:49,155,181-188"
+ },
+ "M07 Photo|[pen colour, one button for each colour]|pressed, a choice|mobile/app/survey/[id]/photo/[photoId].tsx": {
+  "means": "picks the ink colour for the next mark drawn on the photo, and the choice itself is forgotten when the screen closes",
+  "is": "choice",
+  "proved": true,
+  "check": "onPress={() => setColour(ink.value)}",
+  "evidence": "mobile/app/survey/[id]/photo/[photoId].tsx:50,155,193-200"
+ },
+ "M07 Photo|Undo|pressed, a choice|mobile/app/survey/[id]/photo/[photoId].tsx": {
+  "means": "takes the last mark off the drawing on screen, and the photo itself only changes when Done is pressed or the screen is left",
+  "is": "change",
+  "proved": true,
+  "check": "setStrokes(strokes.slice(0, -1))",
+  "evidence": "mobile/app/survey/[id]/photo/[photoId].tsx:60-92,203-210"
+ },
+ "M07 Photo|Clear|pressed, a choice|mobile/app/survey/[id]/photo/[photoId].tsx": {
+  "means": "wipes every mark off the drawing on screen, and the photo itself only changes when Done is pressed or the screen is left",
+  "is": "change",
+  "proved": true,
+  "check": "onPress={() => setStrokes([])}",
+  "evidence": "mobile/app/survey/[id]/photo/[photoId].tsx:60-92,211-218"
+ },
+ "M07 Photo|Done|pressed|mobile/app/survey/[id]/photo/[photoId].tsx": {
+  "means": "saves the drawing onto the photo on the phone, keeps the clean original as well, and lines both up to go to the office",
+  "is": "change",
+  "proved": true,
+  "check": "onPress={() => void done()}",
+  "evidence": "mobile/app/survey/[id]/photo/[photoId].tsx:79-92,227, mobile/lib/media.ts:215-273"
+ },
+ "M07 Photo|Draw on this photo|pressed, a choice|mobile/app/survey/[id]/photo/[photoId].tsx": {
+  "means": "opens the drawing tools on this photo with any marks already made, and changes nothing until a mark is drawn",
+  "is": "view",
+  "proved": true,
+  "check": "setStrokes(photo.strokes)",
+  "evidence": "mobile/app/survey/[id]/photo/[photoId].tsx:261-268"
+ },
+ "M07 Photo|Delete photo|pressed|mobile/app/survey/[id]/photo/[photoId].tsx": {
+  "means": "deletes this photo from the survey on the phone with ten seconds to undo, then removes it from the office's records as well",
+  "is": "change",
+  "proved": true,
+  "check": "onPress={() => void erase()}",
+  "evidence": "mobile/app/survey/[id]/photo/[photoId].tsx:110-119,280-285, mobile/lib/app.tsx:432-444, mobile/lib/media.ts:27,275-285, mobile/lib/media-sync.ts:290-311"
+ },
+ "M05 Room|Dictate a note|pressed|mobile/components/capture/NotesField.tsx": {
+  "means": "starts recording the surveyor's voice for this note, kept when Finish is pressed or the screen is left and thrown away if cancelled",
+  "is": "change",
+  "proved": true,
+  "check": "onPress={talk}",
+  "evidence": "mobile/components/capture/NotesField.tsx:91-95,110,185, mobile/lib/voice.ts:121-142, mobile/lib/app.tsx:482-489"
+ },
+ "M05 Room|Remove|pressed|mobile/components/capture/NotesField.tsx": {
+  "means": "deletes from the phone a recording that could not be typed up or had nothing in it, asking first when it may hold words",
+  "is": "change",
+  "proved": true,
+  "check": "onPress={() => remove(note.id)}",
+  "evidence": "mobile/components/capture/NotesField.tsx:85-89,115,118, mobile/lib/voice.ts:164-173"
+ },
+ "M05 Room|Finish|pressed|mobile/components/capture/NotesField.tsx": {
+  "means": "stops recording and keeps it on the phone, then sends it to the office system to be typed up and added to this note in the survey",
+  "is": "send",
+  "proved": true,
+  "check": "onPress={() => guard(stop())}",
+  "evidence": "mobile/components/capture/NotesField.tsx:166-171, mobile/lib/voice.ts:75-113, mobile/lib/media-sync.ts:174-178,314-347"
+ },
+ "M05 Room|Cancel recording|pressed|mobile/components/capture/NotesField.tsx": {
+  "means": "stops recording and throws away what was just said, so nothing is added to the note or the survey",
+  "is": "change",
+  "proved": true,
+  "check": "onPress={() => guard(cancel())}",
+  "evidence": "mobile/components/capture/NotesField.tsx:175-178, mobile/lib/voice.ts:75-83,119"
+ },
+ "M07 Photo|Take a photo|pressed|mobile/components/capture/usePhotoAdd.tsx": {
+  "means": "opens the camera and adds the photo taken to this part of the survey on the phone, then sends it to the office",
+  "is": "change",
+  "proved": true,
+  "check": "onPress={() => void add('camera')}",
+  "evidence": "mobile/components/capture/usePhotoAdd.tsx:20-38,67, mobile/lib/app.tsx:428, mobile/lib/media.ts:63-135"
+ },
+ "M07 Photo|Choose from this phone|pressed|mobile/components/capture/usePhotoAdd.tsx": {
+  "means": "lets the surveyor pick photos already on the phone and adds them to this part of the survey, then sends them to the office",
+  "is": "change",
+  "proved": true,
+  "check": "onPress={() => void add('library')}",
+  "evidence": "mobile/components/capture/usePhotoAdd.tsx:20-38,68-73, mobile/lib/app.tsx:429, mobile/lib/media.ts:63-135"
+ },
+ "M08 Sent|Keep editing|pressed|mobile/components/check/Review.tsx": {
+  "means": "takes back a submitted survey that has not yet reached the office so it can be edited again, and is refused if it has already gone",
+  "is": "change",
+  "proved": true,
+  "check": "onPress={onEdit}",
+  "evidence": "mobile/components/check/Review.tsx:70-72, mobile/app/survey/[id]/sent.tsx:56-62,80, mobile/lib/repo.ts:368-380"
+ },
+ "M04e Check and submit|Look again / Have a look|pressed|mobile/components/check/SecondLook.tsx": {
+  "means": "sends the survey answers so far to the office system's assistant and shows its suggestions about gaps, with nothing in the survey saved or changed",
+  "is": "send",
+  "proved": true,
+  "check": "onPress={look}",
+  "evidence": "mobile/components/check/SecondLook.tsx:1,28-41,95-100, mobile/lib/talk-service.ts:198-213"
+ },
+ "M05 Room|Take the photograph|pressed|mobile/components/meter/MeterCamera.tsx": {
+  "means": "takes a picture of the meter display, sends it to the office system to read the number, and shows that number to confirm, keeping no photo",
+  "is": "send",
+  "proved": true,
+  "check": "onPress={take}",
+  "evidence": "mobile/components/meter/MeterCamera.tsx:106-126,241-247, mobile/lib/talk-service.ts:179-196"
+ },
+ "M05 Room|Yes, use (its name)(its name)|pressed|mobile/components/meter/MeterCamera.tsx": {
+  "means": "records the number read from the meter photo as this wall's reading in the survey on the phone, noted as read by the camera",
+  "is": "change",
+  "proved": true,
+  "check": "onPress={() => onUse(outcome.value)}",
+  "evidence": "mobile/components/meter/MeterCamera.tsx:422-426, mobile/components/ui/NumberPad.tsx:131-140, mobile/components/room/WallSheet.tsx:106-115,313-314"
+ },
+ "M05 Room|Add a wall|pressed, a choice|mobile/components/room/Dimensions.tsx": {
+  "means": "opens a keypad asking for the extra wall's length, and the wall is only added to the room once a length is entered",
+  "is": "view",
+  "proved": true,
+  "check": "onPress={() => setExtra(true)}",
+  "evidence": "mobile/components/room/Dimensions.tsx:26,126,142-151"
+ },
+ "M05 Room|Not a problem here|pressed|mobile/components/room/Issues.tsx": {
+  "means": "takes this problem off the room in the survey on the phone and closes the sheet, and the change goes to the office with the survey",
+  "is": "change",
+  "proved": true,
+  "check": "r.issues.filter((i) => i !== issue)",
+  "evidence": "mobile/components/room/Issues.tsx:246-255, mobile/components/room/useRoom.ts:13-20, mobile/lib/app.tsx:347-355"
+ },
+ "M05a Room plan, full screen|Put back the (its name) wall|pressed|mobile/components/room/RoomPlan.tsx": {
+  "means": "puts a removed wall back on that side of the room plan in the survey on the phone",
+  "is": "change",
+  "proved": true,
+  "check": "onPress={() => onRestore?.(side)}",
+  "evidence": "mobile/components/room/RoomPlan.tsx:549-557, mobile/components/room/Dimensions.tsx:41, survey-system/src/lib/survey-core/rooms.ts:196"
+ },
+ "M05 Room|[one button for each suggested room name: adds that room]|pressed|mobile/components/room/RoomSheets.tsx": {
+  "means": "adds a room with that name on the chosen floor to the survey on the phone and opens it",
+  "is": "change",
+  "proved": true,
+  "check": "onPress={() => void add(name)}",
+  "evidence": "mobile/components/room/RoomSheets.tsx:40-52,62"
+ },
+ "M05 Room|Add this room|pressed|mobile/components/room/RoomSheets.tsx": {
+  "means": "adds a room with the typed name on the chosen floor to the survey on the phone and opens it",
+  "is": "change",
+  "proved": true,
+  "check": "onPress={() => void add(typed)}",
+  "evidence": "mobile/components/room/RoomSheets.tsx:40-52,74-79"
+ },
+ "M05 Room|Delete this room|pressed|mobile/components/room/RoomSheets.tsx": {
+  "means": "deletes this room with its walls, readings and answers from the survey on the phone, with an Undo offered straight after",
+  "is": "change",
+  "proved": true,
+  "check": "onPress={onDelete}",
+  "evidence": "mobile/components/room/RoomSheets.tsx:107, mobile/app/survey/[id]/room/[roomId].tsx:75-96,176"
+ },
+ "M05 Room|Remove reading (its name)|pressed, a choice|mobile/components/room/WallSheet.tsx": {
+  "means": "removes that meter reading from the wall in the survey on the phone, with an Undo shown underneath",
+  "is": "change",
+  "proved": true,
+  "check": "remove(i)",
+  "evidence": "mobile/components/room/WallSheet.tsx:116-119,204-211, mobile/components/room/useRoom.ts:13-20"
+ },
+ "M05 Room|Undo|pressed, a choice|mobile/components/room/WallSheet.tsx": {
+  "means": "puts the reading just removed back on the wall in the survey on the phone",
+  "is": "change",
+  "proved": true,
+  "check": "onPress={undo}",
+  "evidence": "mobile/components/room/WallSheet.tsx:121-126,223"
+ },
+ "M05 Room|Mark this wall as damp?|pressed, a choice|mobile/components/room/WallSheet.tsx": {
+  "means": "marks this wall as affected by damp in the survey on the phone, which goes to the office with the survey",
+  "is": "change",
+  "proved": true,
+  "check": "[...marked, 'damp']",
+  "evidence": "mobile/components/room/WallSheet.tsx:241-248, mobile/components/room/useRoom.ts:13-20"
+ },
+ "M05 Room|Remove wall|pressed|mobile/components/room/WallSheet.tsx": {
+  "means": "removes this wall and its readings from the room in the survey on the phone, with an Undo offered straight after",
+  "is": "change",
+  "proved": true,
+  "check": "onPress={removeThisWall}",
+  "evidence": "mobile/components/room/WallSheet.tsx:128-137,300, mobile/components/room/edits.ts:31-50"
+ },
+ "M04e Check and submit|Submit survey|pressed|mobile/components/stages/Check.tsx": {
+  "means": "sends the finished survey to the office once its answers, photos and recordings have gone, which marks the job surveyed and drafts the quote and report",
+  "is": "send",
+  "proved": true,
+  "check": "onPress={send}",
+  "evidence": "mobile/components/stages/Check.tsx:93-105,133, mobile/lib/app.tsx:331-337, mobile/lib/repo.ts:344-365, mobile/lib/sync.ts:264-312, survey-system/src/lib/mobile-surveys.ts:567-613"
+ },
+ "M04b Outside|Nothing to report|pressed, a choice|mobile/components/stages/Outside.tsx": {
+  "means": "records in the survey on the phone that no defects were found outside the building, which goes to the office with the survey",
+  "is": "change",
+  "proved": true,
+  "check": "set({ building_defects_found: false })",
+  "evidence": "mobile/components/stages/Outside.tsx:83-84,147-154"
+ },
+ "M04a Property|Take a photo of the front of the property|pressed|mobile/components/stages/Property.tsx": {
+  "means": "opens the choice between taking a photo and picking one from the phone, and nothing is added until one is chosen",
+  "is": "view",
+  "proved": true,
+  "check": "onPress={onAdd}",
+  "evidence": "mobile/components/stages/Property.tsx:53,103,214-220, mobile/components/capture/usePhotoAdd.tsx:78"
+ },
+ "M01 Today|[the waiting-to-send pill: press to send now]|pressed|mobile/components/survey/SyncStatus.tsx": {
+  "means": "sends waiting work to the office now, or opens the list of stuck items, or opens sign in if the surveyor has been signed out",
+  "is": "send",
+  "proved": true,
+  "check": "onPress={press}",
+  "evidence": "mobile/components/survey/SyncStatus.tsx:19-28, mobile/lib/app.tsx:385, mobile/lib/sync.ts:450-458"
+ },
+ "M04b Outside|Not this|pressed|mobile/components/talk/ProposalCard.tsx": {
+  "means": "throws away this suggestion made from what the surveyor said, so nothing is added to the survey",
+  "is": "change",
+  "proved": true,
+  "check": "onPress={onDismiss}",
+  "evidence": "mobile/components/talk/ProposalCard.tsx:96-104, mobile/components/talk/ProposalSheet.tsx:76-83,134, mobile/lib/talk-service.ts:162-167"
+ },
+ "M04b Outside|Add|pressed|mobile/components/talk/ProposalCard.tsx": {
+  "means": "adds this suggested reading, finding, note or work into the survey on the phone and takes it off the list to check",
+  "is": "change",
+  "proved": true,
+  "check": "onPress={onAdd}",
+  "evidence": "mobile/components/talk/ProposalCard.tsx:112-119, mobile/components/talk/ProposalSheet.tsx:56-74,133, mobile/lib/talk-service.ts:134-160"
+ },
+ "M04b Outside|Add all|pressed|mobile/components/talk/ProposalSheet.tsx": {
+  "means": "adds every suggestion on the list into the survey on the phone in one go and clears the list",
+  "is": "change",
+  "proved": true,
+  "check": "add(proposals.map((p) => p.id))",
+  "evidence": "mobile/components/talk/ProposalSheet.tsx:56-74,100, mobile/lib/talk-service.ts:134-160"
+ },
+ "M04b Outside|Finish talking / Talk it through|pressed|mobile/components/talk/TalkButton.tsx": {
+  "means": "starts recording the surveyor talking it through, or stops and keeps the recording so the office system can turn it into suggestions to check",
+  "is": "send",
+  "proved": true,
+  "check": "onPress={activate}",
+  "evidence": "mobile/components/talk/TalkButton.tsx:17-27, mobile/components/talk/Talk.tsx:64-128, mobile/lib/voice.ts:75-142, mobile/lib/media-sync.ts:229-258"
+ },
+ "M04b Outside|Remove|pressed|mobile/components/talk/TalkTray.tsx": {
+  "means": "after asking to confirm, deletes the recording that could not be sent from this phone, and what was said in it is lost",
+  "is": "change",
+  "proved": true,
+  "check": "onPress={remove}",
+  "evidence": "mobile/components/talk/TalkTray.tsx:69-73,85, mobile/lib/talk-service.ts:173-177, mobile/lib/voice.ts:164-173"
+ },
+ "M04b Outside|Finish|pressed|mobile/components/talk/TalkTray.tsx": {
+  "means": "stops recording and keeps it on the phone, then sends it to the office system to be typed up and turned into suggestions to check",
+  "is": "send",
+  "proved": true,
+  "check": "onPress={finish}",
+  "evidence": "mobile/components/talk/TalkTray.tsx:111, mobile/components/talk/Talk.tsx:64-67, mobile/lib/voice.ts:75-113, mobile/lib/media-sync.ts:229-258,314-333"
+ },
+ "M06 Works|Remove length (its name)|pressed|mobile/components/works/FieldControl.tsx": {
+  "means": "removes that length from this piece of work in the survey on the phone, which goes to the office with the survey",
+  "is": "change",
+  "proved": true,
+  "check": "onPress={() => change(without(list, i))}",
+  "evidence": "mobile/components/works/FieldControl.tsx:121-122,198, mobile/components/works/useWorkActions.ts:63-64"
+ },
+ "M06 Works|Remove joist (its name)|pressed|mobile/components/works/FieldControl.tsx": {
+  "means": "removes that joist entry from this piece of work in the survey on the phone, which goes to the office with the survey",
+  "is": "change",
+  "proved": true,
+  "check": "onPress={() => change(without(list, i))}",
+  "evidence": "mobile/components/works/FieldControl.tsx:121-122,247, mobile/components/works/useWorkActions.ts:63-64"
+ },
+ "M06 Works|Remove (its name)|pressed|mobile/components/works/FieldControl.tsx": {
+  "means": "removes that ducting part from this piece of work in the survey on the phone, which goes to the office with the survey",
+  "is": "change",
+  "proved": true,
+  "check": "onPress={() => change(without(list, i))}",
+  "evidence": "mobile/components/works/FieldControl.tsx:121-122,256-281, mobile/components/works/useWorkActions.ts:63-64"
+ },
+ "M06 Works|Accept|pressed|mobile/components/works/FieldControl.tsx": {
+  "means": "confirms the suggested figure for this piece of work as the surveyor's own answer in the survey on the phone",
+  "is": "change",
+  "proved": true,
+  "check": "actions.accept(itemId, [field.field])",
+  "evidence": "mobile/components/works/FieldControl.tsx:330-338, mobile/components/works/useWorkActions.ts:65-66, survey-system/src/lib/survey-core/derive.ts:173-182"
+ },
+ "M06 Works|Use (its name)|pressed|mobile/components/works/FieldControl.tsx": {
+  "means": "swaps the surveyor's changed figure back to the one worked out from the room measurements and records it as accepted in the survey on the phone",
+  "is": "change",
+  "proved": true,
+  "check": "actions.useMeasured(itemId, field.field)",
+  "evidence": "mobile/components/works/FieldControl.tsx:350-357, mobile/components/works/useWorkActions.ts:68-69"
+ },
+ "M06 Works|Use the damp wall: (its name) / Use the (its name) damp walls|pressed|mobile/components/works/WorkBody.tsx": {
+  "means": "sets the walls for this piece of work to the walls already marked as damp, in the survey on the phone",
+  "is": "change",
+  "proved": true,
+  "check": "actions.walls(item.id, suggestedWallIds)",
+  "evidence": "mobile/components/works/WorkBody.tsx:71-82, mobile/components/works/useWorkActions.ts:62"
+ },
+ "M06 Works|Accept all|pressed|mobile/components/works/WorkBody.tsx": {
+  "means": "confirms every suggested figure for this piece of work as the surveyor's own answers in the survey on the phone",
+  "is": "change",
+  "proved": true,
+  "check": "actions.accept(item.id, suggestions)",
+  "evidence": "mobile/components/works/WorkBody.tsx:34,103-110, mobile/components/works/useWorkActions.ts:65-66"
+ },
+ "W15 Calendar|[one button for each surveyor: show or hide their bookings]|pressed|survey-system/src/app/calendar/page.tsx": {
+  "means": "shows or hides that surveyor's bookings and blocked time on the calendar for this visit only, with nothing saved and no booking changed",
+  "is": "view",
+  "proved": true,
+  "check": "handleSurveyorToggle(s.id)",
+  "evidence": "survey-system/src/app/calendar/page.tsx:239-251, 265-266"
+ },
+ "W15 Calendar|Mark completed|pressed|survey-system/src/app/calendar/page.tsx": {
+  "means": "after confirming, records that booking as completed, which cannot be reversed, and does not mark the survey itself complete, move the job's stage or email anyone",
+  "is": "change",
+  "proved": true,
+  "check": "onQuickComplete(booking.id)",
+  "evidence": "survey-system/src/app/calendar/page.tsx:814-824, 563, 374-394; survey-system/src/lib/calendar-data.ts:547-604 (booking only; surveyor-only view, and the bell notification can only be added by office or admin, survey-system/supabase/migrations/20260302000004_calendar_booking_availability_notifications.sql:331)"
+ },
+ "O04 Booking|Completed|pressed|survey-system/src/app/calendar/page.tsx": {
+  "means": "after confirming, records the booking as completed, which cannot be reversed, and does not mark the survey itself complete, move the job's stage or email anyone",
+  "is": "change",
+  "proved": true,
+  "check": "font-medium\">Completed</span>",
+  "evidence": "survey-system/src/app/calendar/page.tsx:1065-1075, 374-394; survey-system/src/lib/calendar-data.ts:547-604 (surveyor view of the booking window; notification insert limited to office or admin, survey-system/supabase/migrations/20260302000004_calendar_booking_availability_notifications.sql:331)"
+ },
+ "O04 Booking|No Show|pressed|survey-system/src/app/calendar/page.tsx": {
+  "means": "after confirming, records the booking as a no-show, which cannot be reversed, and when the office does it the surveyor gets a notification, while the job's stage stays as it was",
+  "is": "change",
+  "proved": true,
+  "check": "title: 'Mark as no show?'",
+  "evidence": "survey-system/src/app/calendar/page.tsx:1081-1091, 1398-1408, 374-394; survey-system/src/lib/calendar-data.ts:547-604, 966-997"
+ },
+ "O04 Booking|Saving... / Save|pressed|survey-system/src/app/calendar/page.tsx": {
+  "means": "saves the typed notes on the booking and puts a notification in the surveyor's bell saying the notes were updated, with nothing sent to the customer",
+  "is": "change",
+  "proved": true,
+  "check": "onNotesUpdate(booking.id, notesValue)",
+  "evidence": "survey-system/src/app/calendar/page.tsx:1234, 446-464; survey-system/src/lib/calendar-data.ts:586-601, 981-996"
+ },
+ "O04 Booking|Confirm Booking|pressed|survey-system/src/app/calendar/page.tsx": {
+  "means": "after confirming, turns the provisional booking into a confirmed one and notifies the surveyor, but leaves the survey fee unpaid and the job's stage where it was, with no customer email",
+  "is": "change",
+  "proved": true,
+  "check": "title: 'Confirm booking?'",
+  "evidence": "survey-system/src/app/calendar/page.tsx:1294-1302, 374-394; survey-system/src/lib/calendar-data.ts:568-601, 978-996"
+ },
+ "O04 Booking|Processing... / Confirm Payment|pressed|survey-system/src/app/calendar/page.tsx": {
+  "means": "after confirming, marks the survey fee as paid by the chosen method, confirms the provisional booking and moves the job to Booked. The payment-received email to the customer is not sent today, a fault: the step asks the booking for a surveyor name it does not hold, and none has ever gone out",
+  "is": "change",
+  "proved": true,
+  "check": "await onMarkPaid(linkedPayment.id",
+  "evidence": "survey-system/src/app/calendar/page.tsx:1336-1349, 467-477; survey-system/src/app/api/payments/[paymentId]/mark-paid/route.ts:68-122; survey-system/src/lib/booking-confirmation-email.ts:16-68; live check 2 January 2027: bookings hold no surveyor name field, no payment-received email in the email log against 8 paid survey fees; sign-in service mail host blank"
+ },
+ "O04 Booking|Mark Completed|pressed|survey-system/src/app/calendar/page.tsx": {
+  "means": "after confirming, records the booking as completed, which cannot be reversed, and notifies the surveyor, without marking the survey complete or moving the job's stage",
+  "is": "change",
+  "proved": true,
+  "check": "title: 'Mark booking completed?'",
+  "evidence": "survey-system/src/app/calendar/page.tsx:1380-1390, 374-394; survey-system/src/lib/calendar-data.ts:547-604, 966-997"
+ },
+ "O04 Booking|Cancel Booking|pressed|survey-system/src/app/calendar/page.tsx": {
+  "means": "after confirming, cancels the booking for good, notifies the surveyor and emails the customer a cancellation when an email address is held, leaving the job's stage and any unpaid survey fee untouched",
+  "is": "change",
+  "proved": true,
+  "check": "title: 'Cancel this booking?'",
+  "evidence": "survey-system/src/app/calendar/page.tsx:1416-1428, 378-392; survey-system/src/lib/calendar-data.ts:609-649, 952-960; survey-system/src/app/api/bookings/notify/route.ts:146-236"
+ },
+ "O04 Booking|Confirm Reschedule|pressed|survey-system/src/app/calendar/page.tsx": {
+  "means": "after confirming, moves the booking to the chosen date, time and surveyor and notifies that surveyor, but sends the customer nothing and leaves the survey's own date unchanged",
+  "is": "change",
+  "proved": true,
+  "check": "onReschedule(booking.id, rescheduleSlot)",
+  "evidence": "survey-system/src/app/calendar/page.tsx:1457-1469, 414-441; survey-system/src/lib/calendar-data.ts:586-601, 966-997"
+ },
+ "W03 Pipeline|Clear follow-up|pressed|survey-system/src/app/enquiries/page.tsx": {
+  "means": "removes the follow-up date from the job and adds a follow-up cleared line to its timeline, with nothing sent to anyone",
+  "is": "change",
+  "proved": true,
+  "check": "onFollowUp?.(enquiry, null)",
+  "evidence": "survey-system/src/app/enquiries/page.tsx:563-573, 863, 1459-1481; survey-system/src/lib/supabase-data.ts:760-790, 608-637"
+ },
+ "O07 On hold or lost|Confirm & Notify / Confirm|pressed|survey-system/src/app/enquiries/page.tsx": {
+  "means": "moves the job to On hold with the chosen reason and any note, records it on the timeline, and emails the customer that reason's standard message when the job has an email address",
+  "is": "change",
+  "proved": true,
+  "check": "onConfirm(selectedReason as OnHoldReason",
+  "evidence": "survey-system/src/app/enquiries/page.tsx:1088-1096, 1593-1633, 1547-1574; survey-system/src/lib/supabase-data.ts:800-877; survey-system/src/app/api/enquiries/[id]/notify-on-hold/route.ts:74-150"
+ },
+ "O07 On hold or lost|Confirm|pressed|survey-system/src/app/enquiries/page.tsx": {
+  "means": "moves the job to Lost, saves the reason if one was typed and records the move on the timeline, with nothing sent to the customer",
+  "is": "change",
+  "proved": true,
+  "check": "onConfirm(reason)",
+  "evidence": "survey-system/src/app/enquiries/page.tsx:1160, 1635-1652, 1547-1574; survey-system/src/lib/supabase-data.ts:800-877"
+ },
+ "W03 Pipeline|Move to (its name)|pressed|survey-system/src/app/enquiries/page.tsx": {
+  "means": "moves the job to the named stage and records it on the timeline, and for Won also stamps the won date and offers the Contractor Foreman reference box, with nothing emailed",
+  "is": "change",
+  "proved": true,
+  "check": "Move to {toLabel}",
+  "evidence": "survey-system/src/app/enquiries/page.tsx:1228, 1578-1587, 1547-1574; survey-system/src/lib/supabase-data.ts:800-877"
+ },
+ "W04 Job page|Booking... / Confirm Booking|pressed|survey-system/src/app/surveys/[surveyId]/page.tsx": {
+  "means": "books the survey into the chosen slot as a confirmed booking, notifies the surveyor, and sets that surveyor and date on the survey, without emailing the customer or moving the job's stage",
+  "is": "change",
+  "proved": true,
+  "check": "onClick={handleConfirmBooking}",
+  "evidence": "survey-system/src/app/surveys/[surveyId]/page.tsx:488-490, 257-299; survey-system/src/lib/calendar-data.ts:500-542, 938-946; survey-system/src/lib/supabase-data.ts:1473-1497"
+ },
+ "W04 Job page|Copied! / Copy Customer Link|pressed|survey-system/src/app/surveys/[surveyId]/page.tsx": {
+  "means": "copies the web link to the customer's quote so it can be pasted into a message, changing nothing and sending nothing",
+  "is": "gives",
+  "proved": true,
+  "check": "onClick={handleCopyLink}",
+  "evidence": "survey-system/src/app/surveys/[surveyId]/page.tsx:718-719, 318-323"
+ },
+ "O08 Contractor Foreman reference|Saving(its name) / Save|pressed|survey-system/src/components/CfReferencePrompt.tsx": {
+  "means": "saves the typed Contractor Foreman project reference on the job's survey, where it can still be edited later, and sends nothing",
+  "is": "change",
+  "proved": true,
+  "check": "onClick={handleSave}",
+  "evidence": "survey-system/src/components/CfReferencePrompt.tsx:132, 73-85, 36-60; survey-system/src/lib/supabase-data.ts:1473-1497"
+ },
+ "O02 New job|Unlink customer|pressed, a choice|survey-system/src/components/EnquiryDrawer.tsx": {
+  "means": "drops the existing customer picked for this new job, so it will no longer be attached to them, while the typed details stay and nothing is saved until Create job",
+  "is": "choice",
+  "proved": true,
+  "check": "onClick={unlinkExistingCustomer}",
+  "evidence": "survey-system/src/components/EnquiryDrawer.tsx:1709-1710, 847-849, 888"
+ },
+ "O02 New job|[an existing customer the search found: press to use them]|pressed|survey-system/src/components/EnquiryDrawer.tsx": {
+  "means": "picks that existing customer for the new job and fills in their name, email and phone, with nothing saved until Create job is pressed",
+  "is": "choice",
+  "proved": true,
+  "check": "linkExistingCustomer(c)",
+  "evidence": "survey-system/src/components/EnquiryDrawer.tsx:1729-1730, 828-845, 888"
+ },
+ "O02 New job|Creating... / Create job|pressed|survey-system/src/components/EnquiryDrawer.tsx": {
+  "means": "creates a new job at stage New with its own job number and a timeline entry, attached to the picked or email-matched customer, adding a customer record only when a separate correspondence address was typed",
+  "is": "change",
+  "proved": true,
+  "check": "onClick={handleCreateSubmit}",
+  "evidence": "survey-system/src/components/EnquiryDrawer.tsx:1997, 868-910; survey-system/src/lib/supabase-data.ts:647-753, 108-143"
+ },
+ "W04 Job page|Status [one button each: New / Awaiting payment / Booked / Surveyed / Sent / Won / Handed over / On hold / Lost]|pressed|survey-system/src/components/EnquiryDrawer.tsx": {
+  "means": "after confirming, moves the job to the chosen stage and records it on the timeline, stamping the won date for Won, while On hold and Lost first open their reason windows",
+  "is": "change",
+  "proved": true,
+  "check": "handleStatusChange(status)",
+  "evidence": "survey-system/src/components/EnquiryDrawer.tsx:2069, 1161-1198; survey-system/src/lib/supabase-data.ts:800-877; survey-system/src/app/enquiries/page.tsx:1508-1510"
+ },
+ "W04 Job page|Priority [one button each: Low / Medium / High / Urgent]|pressed|survey-system/src/components/EnquiryDrawer.tsx": {
+  "means": "changes the job's priority to the one chosen and records the change on the job's timeline, with nothing sent to anyone",
+  "is": "change",
+  "proved": true,
+  "check": "handlePriorityChange(priority)",
+  "evidence": "survey-system/src/components/EnquiryDrawer.tsx:2111, 1200-1226; survey-system/src/lib/supabase-data.ts:760-790"
+ },
+ "W04 Job page|Assigned to [one button for each member of staff]|pressed|survey-system/src/components/EnquiryDrawer.tsx": {
+  "means": "sets that member of staff as the person the job is assigned to and records it on the timeline, without sending them a notification",
+  "is": "change",
+  "proved": true,
+  "check": "handleAssignment(member.id)",
+  "evidence": "survey-system/src/components/EnquiryDrawer.tsx:2155, 1228-1254; survey-system/src/lib/supabase-data.ts:1030-1084"
+ },
+ "W04 Job page|Book Survey|pressed|survey-system/src/components/EnquiryDrawer.tsx": {
+  "means": "opens the booking steps inside the job window, starting at the review step, and changes nothing until Confirm and Book is pressed at the end",
+  "is": "door",
+  "proved": true,
+  "check": "onClick={() => startConvertFlow()}",
+  "evidence": "survey-system/src/components/EnquiryDrawer.tsx:2224, 1426-1439, 2586-2587"
+ },
+ "W04 Job page|Put on hold|pressed|survey-system/src/components/EnquiryDrawer.tsx": {
+  "means": "opens the on-hold window, and once a reason is confirmed there the job moves to On hold, the timeline records it and the customer is emailed if an address is held",
+  "is": "door",
+  "proved": true,
+  "check": "RequestStatusChange(enquiry, 'on_hold')",
+  "evidence": "survey-system/src/components/EnquiryDrawer.tsx:2232; survey-system/src/app/enquiries/page.tsx:1508-1510, 1944-1949, 1593-1633"
+ },
+ "W04 Job page|Mark Lost|pressed|survey-system/src/components/EnquiryDrawer.tsx": {
+  "means": "opens the lost window, and once confirmed there the job moves to Lost with any typed reason and a timeline entry, with nothing sent to the customer",
+  "is": "door",
+  "proved": true,
+  "check": "onRequestStatusChange(enquiry, 'lost')",
+  "evidence": "survey-system/src/components/EnquiryDrawer.tsx:2238; survey-system/src/app/enquiries/page.tsx:1508-1510, 1954-1958, 1635-1652"
+ },
+ "O06 Mark paid|Saving... / Confirm Paid|pressed|survey-system/src/components/EnquiryDrawer.tsx": {
+  "means": "marks the survey fee as paid with the chosen method and reference, confirms the provisional booking and moves a job at Awaiting payment to Booked. The payment-received email to the customer is not sent today, a fault: the step asks the booking for a surveyor name it does not hold, and none has ever gone out",
+  "is": "change",
+  "proved": true,
+  "check": "MarkPaymentPaid(surveyFeePayment.id)",
+  "evidence": "survey-system/src/components/EnquiryDrawer.tsx:2285, 3371, 1542-1598; survey-system/src/lib/payment-data.ts:211-250, 289-302; survey-system/src/app/api/payments/[paymentId]/send-confirmation/route.ts:40-52; survey-system/src/lib/booking-confirmation-email.ts:16-68; live check 2 January 2027: bookings hold no surveyor name field, no payment-received email in the email log against 8 paid survey fees; sign-in service mail host blank"
+ },
+ "W04 Job page|Sending... / Approve & Send|pressed|survey-system/src/components/EnquiryDrawer.tsx": {
+  "means": "emails the customer one message linking to the report and quote, with the quote attached, marks both as sent and moves the job to Sent, asking for a typed confirmation before any repeat send",
+  "is": "send",
+  "proved": true,
+  "check": "handleApproveAndSend()",
+  "evidence": "survey-system/src/components/EnquiryDrawer.tsx:2383, 1602-1635, 2394-2403; survey-system/src/app/api/surveys/[id]/approve-and-send/route.ts:96-320"
+ },
+ "O03 Book survey|Creating(its name) / Confirm & Book|pressed|survey-system/src/components/EnquiryDrawer.tsx": {
+  "means": "creates the job's survey if none exists, sets its surveyor and date, and adds a provisional booking with an unpaid survey fee, moving a New job to Awaiting payment, or Booked if fee waived",
+  "is": "change",
+  "proved": true,
+  "check": "onClick={handleFlowConfirm}",
+  "evidence": "survey-system/src/components/EnquiryDrawer.tsx:2781, 1445-1540; survey-system/src/lib/supabase-data.ts:1392-1471; survey-system/src/lib/calendar-data.ts:500-542; survey-system/src/lib/payment-data.ts:150-178"
+ },
+ "W04 Job page|Save Notes|pressed|survey-system/src/components/EnquiryDrawer.tsx": {
+  "means": "saves the internal notes typed on the job, which stay on the job for the office, with nothing sent to the customer",
+  "is": "change",
+  "proved": true,
+  "check": "onClick={handleSaveNotes}",
+  "evidence": "survey-system/src/components/EnquiryDrawer.tsx:2996, 1256-1268; survey-system/src/lib/supabase-data.ts:760-790"
+ },
+ "W04 Job page|Save|pressed|survey-system/src/components/EnquiryDrawer.tsx": {
+  "means": "saves the estimated value typed for the job, with nothing sent and no stage change",
+  "is": "change",
+  "proved": true,
+  "check": "onClick={handleSaveValue}",
+  "evidence": "survey-system/src/components/EnquiryDrawer.tsx:3026, 1270-1283; survey-system/src/lib/supabase-data.ts:760-790"
+ },
+ "W04 Job page|Save Note|pressed|survey-system/src/components/EnquiryDrawer.tsx": {
+  "means": "adds the typed note to the job's timeline under the name of the person who wrote it, with nothing sent to the customer",
+  "is": "change",
+  "proved": true,
+  "check": "onClick={handleAddNote}",
+  "evidence": "survey-system/src/components/EnquiryDrawer.tsx:3145, 1367-1393; survey-system/src/lib/supabase-data.ts:608-637"
+ },
+ "W04 Job page|Save Call|pressed|survey-system/src/components/EnquiryDrawer.tsx": {
+  "means": "adds a logged phone call to the job's timeline with the typed summary and any details, with nothing sent to the customer",
+  "is": "change",
+  "proved": true,
+  "check": "onClick={handleLogCall}",
+  "evidence": "survey-system/src/components/EnquiryDrawer.tsx:3182, 1395-1422; survey-system/src/lib/supabase-data.ts:608-637"
+ },
+ "O06 Mark paid|Schedule Booking|pressed|survey-system/src/components/EnquiryDrawer.tsx": {
+  "means": "opens the booking steps for the survey that already exists, at the choose-a-surveyor step, and changes nothing until Confirm and Book is pressed",
+  "is": "door",
+  "proved": true,
+  "check": "startConvertFlow(survey.id)",
+  "evidence": "survey-system/src/components/EnquiryDrawer.tsx:3406, 1426-1439, 2661-2662"
+ },
+ "O06 Mark paid|Convert & Book Survey|pressed|survey-system/src/components/EnquiryDrawer.tsx": {
+  "means": "opens the booking steps inside the job window, starting at the review step, and changes nothing until Confirm and Book is pressed at the end",
+  "is": "door",
+  "proved": true,
+  "check": "Convert &amp; Book Survey",
+  "evidence": "survey-system/src/components/EnquiryDrawer.tsx:3419, 1426-1439, 2586-2587"
+ },
+ "O06 Mark paid|Saving... / Confirm Deposit Paid|pressed|survey-system/src/components/EnquiryDrawer.tsx": {
+  "means": "marks the deposit as paid with the chosen method and reference, and for a job at Won re-stamps the won date, notes it on the timeline and offers the Contractor Foreman reference box, emailing nobody",
+  "is": "change",
+  "proved": true,
+  "check": "handleMarkPaymentPaid(depositPayment.id)",
+  "evidence": "survey-system/src/components/EnquiryDrawer.tsx:3508, 1542-1565, 1586-1592; survey-system/src/lib/payment-data.ts:211-250; survey-system/src/lib/supabase-data.ts:966-984"
+ },
+ "W04 Job page|Mark as handed over|pressed|survey-system/src/components/EnquiryDrawer.tsx": {
+  "means": "after confirming, moves a job that is at Won to Handed over, the last stage, and records it on the timeline, with nothing sent to the customer",
+  "is": "change",
+  "proved": true,
+  "check": "markEnquiryClosed(enquiry.id",
+  "evidence": "survey-system/src/components/EnquiryDrawer.tsx:3568-3584; survey-system/src/lib/supabase-data.ts:1005-1024, 800-877 (does nothing, yet still says handed over, if the job is not at Won)"
+ },
+ "O09 Notification bell|Marking(its name) / Mark all as read|pressed|survey-system/src/components/NotificationBell.tsx": {
+  "means": "marks every unread notification for the signed-in person as read, which is kept, and clears the count on the bell",
+  "is": "change",
+  "proved": true,
+  "check": "onClick={handleMarkAllAsRead}",
+  "evidence": "survey-system/src/components/NotificationBell.tsx:307-308, 253-262; survey-system/src/lib/calendar-data.ts:729-745"
+ },
+ "O03 Book survey|[button with no words: clock icon]|pressed|survey-system/src/components/calendar/SlotPicker.tsx": {
+  "means": "picks that time slot, with its surveyor and date, for the booking being made or moved, and saves nothing until the confirm button is pressed",
+  "is": "choice",
+  "proved": true,
+  "check": "onSlotClick(slot)",
+  "evidence": "survey-system/src/components/calendar/SlotPicker.tsx:522-525, 327-336, 438; survey-system/src/components/EnquiryDrawer.tsx:1445-1446; survey-system/src/app/calendar/page.tsx:1449-1450; survey-system/src/app/surveys/[surveyId]/page.tsx:257-258"
+ },
+ "O05 Job search|Light theme / Dark theme|pressed, a choice|survey-system/src/components/layout.tsx": {
+  "means": "switches the office screens between the light and dark look, and the choice is remembered in this browser on this computer only",
+  "is": "choice",
+  "proved": true,
+  "check": "onClick={toggleTheme}",
+  "evidence": "survey-system/src/components/layout.tsx:159-160; survey-system/src/context/ThemeContext.tsx:39-54"
+ },
+ "O05 Job search|Sign out|pressed|survey-system/src/components/layout.tsx": {
+  "means": "signs the person out and returns to the login screen, wiping surveys stored on this device for offline use and the recent search list, after a warning if unsent survey work remains",
+  "is": "change",
+  "proved": true,
+  "check": "onClick={handleSignOut}",
+  "evidence": "survey-system/src/components/layout.tsx:182-183, 71-87, 229"
+ },
+ "O06 Mark paid|Saving... / Mark paid|pressed|survey-system/src/components/today/MarkPaidDialog.tsx": {
+  "means": "marks the payment as paid by the chosen method. A survey fee also confirms the booking and moves the job to Booked, and a deposit only stamps the won date. The payment-received email to the customer is not sent today, a fault: the step asks the booking for a surveyor name it does not hold, and none has ever gone out",
+  "is": "change",
+  "proved": true,
+  "check": "if (method) onConfirm(method)",
+  "evidence": "survey-system/src/components/today/MarkPaidDialog.tsx:43-47, 86; survey-system/src/components/today/TodayHome.tsx:132-141; survey-system/src/components/today/useToday.ts:196-205; survey-system/src/components/job/JobScreen.tsx:113-125; survey-system/src/app/api/payments/[paymentId]/mark-paid/route.ts:68-146; survey-system/src/lib/booking-confirmation-email.ts:16-68; live check 2 January 2027: bookings hold no surveyor name field, no payment-received email in the email log against 8 paid survey fees; sign-in service mail host blank"
+ },
+ "W01 Today|Working... / Mark it as sent / Mark all (its name) as sent|pressed|survey-system/src/components/today/OlderSection.tsx": {
+  "means": "after confirming, moves each listed job whose quote has already gone out from Surveyed to Sent and records it on the timeline, emailing nobody and reporting any job it had to skip",
+  "is": "change",
+  "proved": true,
+  "check": "onMarkSent(asked)",
+  "evidence": "survey-system/src/components/today/OlderSection.tsx:69, 86-102; survey-system/src/components/today/useToday.ts:207-238; survey-system/src/app/api/today/mark-sent/route.ts:33-62"
+ },
+ "W01 Today|[one button each: Snooze until tomorrow / Snooze for 3 days / Snooze until next week]|pressed|survey-system/src/components/today/TaskMenu.tsx": {
+  "means": "hides that task from Today for everyone in the office until tomorrow, three days on or next Monday morning, with an undo offered, and changes nothing on the job itself",
+  "is": "choice",
+  "proved": true,
+  "check": "onSnooze(until)",
+  "evidence": "survey-system/src/components/today/TaskMenu.tsx:111-115; survey-system/src/components/today/TodayHome.tsx:35; survey-system/src/components/today/useToday.ts:111-147; survey-system/src/app/api/today/state/route.ts:22-37; survey-system/src/lib/today-rules.ts:134-146; survey-system/src/lib/today.ts:154-156"
+ },
+ "W01 Today|Not needed|pressed|survey-system/src/components/today/TaskMenu.tsx": {
+  "means": "removes that task from Today for everyone in the office until the job next changes stage, with an undo offered, and changes nothing on the job itself",
+  "is": "choice",
+  "proved": true,
+  "check": "choose(onDismiss)",
+  "evidence": "survey-system/src/components/today/TaskMenu.tsx:116-118; survey-system/src/components/today/TodayHome.tsx:36; survey-system/src/components/today/useToday.ts:111-147; survey-system/src/app/api/today/state/route.ts:22-37; survey-system/src/lib/today-rules.ts:134-138"
+ },
+ "W01 Today|Send reminder|pressed|survey-system/src/components/today/actions.ts": {
+  "means": "after confirming, emails the customer a short reminder with a link to their quote and records it on the job's timeline, at most once a day, leaving the job's stage unchanged",
+  "is": "send",
+  "proved": true,
+  "check": "kind: 'remind', label: 'Send reminder'",
+  "evidence": "survey-system/src/components/today/actions.ts:17; survey-system/src/components/today/TodayHome.tsx:31-34, 143-155; survey-system/src/components/today/useToday.ts:184-194; survey-system/src/app/api/jobs/[id]/remind/route.ts:16-33; survey-system/src/lib/quote-chaser.ts:135-213; survey-system/src/lib/quote-reminder-rules.ts:35-52"
+ },
+ "W01 Today|Mark paid|pressed|survey-system/src/components/today/actions.ts": {
+  "means": "opens the mark paid window, where the change is made",
+  "is": "door",
+  "proved": true,
+  "check": "kind: 'paid', label: 'Mark paid'",
+  "evidence": "survey-system/src/components/today/actions.ts:30; survey-system/src/components/today/TodayHome.tsx:31-34, 132-141; survey-system/src/components/today/useToday.ts:196-205; survey-system/src/app/api/payments/[paymentId]/mark-paid/route.ts:68-122; survey-system/src/lib/booking-confirmation-email.ts:16-68; live check 2 January 2027: bookings hold no surveyor name field, no payment-received email in the email log against 8 paid survey fees; sign-in service mail host blank"
+ },
+ "W01 Today|Extend quote|pressed|survey-system/src/components/today/actions.ts": {
+  "means": "straight away, with no confirmation step, gives the unanswered quote a fresh validity period starting today, without changing its price or sending the customer anything",
+  "is": "change",
+  "proved": true,
+  "check": "kind: 'extend', label: 'Extend quote'",
+  "evidence": "survey-system/src/components/today/actions.ts:37; survey-system/src/components/today/TodayHome.tsx:31-33; survey-system/src/components/today/useToday.ts:173-182; survey-system/src/app/api/quotations/[id]/extend/route.ts:16-51"
+ },
+ "W04 Job page|Mark deposit paid|pressed|survey-system/src/lib/job-page-rules.ts": {
+  "means": "opens the mark paid window, and once a payment method is confirmed the deposit is marked paid and the job's won date is stamped, with no email to the customer and no stage move",
+  "is": "door",
+  "proved": true,
+  "check": "label: 'Mark deposit paid'",
+  "evidence": "survey-system/src/lib/job-page-rules.ts:133-134; survey-system/src/components/job/JobScreen.tsx:75-78, 113-125; survey-system/src/components/today/MarkPaidDialog.tsx:58-60; survey-system/src/app/api/payments/[paymentId]/mark-paid/route.ts:68-83, 124-146"
+ },
+ "W04 Job page|Mark fee paid|pressed|survey-system/src/lib/job-page-rules.ts": {
+  "means": "opens the mark paid window, where the change is made",
+  "is": "door",
+  "proved": true,
+  "check": "label: 'Mark fee paid'",
+  "evidence": "survey-system/src/lib/job-page-rules.ts:141-144; survey-system/src/components/job/JobScreen.tsx:75-78, 113-125; survey-system/src/app/api/payments/[paymentId]/mark-paid/route.ts:68-122; survey-system/src/lib/booking-confirmation-email.ts:16-68; live check 2 January 2027: bookings hold no surveyor name field, no payment-received email in the email log against 8 paid survey fees; sign-in service mail host blank"
+ },
+ "W04 Job page|Send reminder|pressed|survey-system/src/lib/job-page-rules.ts": {
+  "means": "after confirming, emails the customer a short reminder with a link to their quote and records it on the job's timeline, at most once a day, leaving the job's stage unchanged",
+  "is": "send",
+  "proved": true,
+  "check": "kind: 'remind', label: 'Send reminder'",
+  "evidence": "survey-system/src/lib/job-page-rules.ts:156-158; survey-system/src/components/job/JobScreen.tsx:75-78, 127-135; survey-system/src/app/api/jobs/[id]/remind/route.ts:16-33; survey-system/src/lib/quote-chaser.ts:135-213; survey-system/src/lib/quote-reminder-rules.ts:35-52"
+ },
+ "W09 Costing|Download CSV for Contractor Foreman|pressed|survey-system/src/app/survey/[projectId]/costing/page.tsx": {
+  "means": "downloads the Contractor Foreman estimate file built from the costing on screen, and records on the job the time the Contractor Foreman file was exported",
+  "is": "change",
+  "proved": true,
+  "check": "handleDownloadCFCSV",
+  "evidence": "survey-system/src/app/survey/[projectId]/costing/page.tsx:470-513, survey-system/src/lib/supabase-data.ts:987-1001"
+ },
+ "W09 Costing|Generating... / Regenerate Quotation / Generate Quotation|pressed|survey-system/src/app/survey/[projectId]/costing/page.tsx": {
+  "means": "creates a new draft quote from the costing on screen, as the next version if one already exists, notes it on the job history, tells the office, and opens the quote page without sending anything",
+  "is": "change",
+  "proved": true,
+  "check": "handleGenerateQuotation",
+  "evidence": "survey-system/src/app/survey/[projectId]/costing/page.tsx:442-462, survey-system/src/app/api/surveys/[id]/quotation/route.ts:57-104, survey-system/src/lib/quotation-create.ts:45-205"
+ },
+ "W12 Handover pack|Download CSV|pressed|survey-system/src/app/survey/[projectId]/handover/page.tsx": {
+  "means": "downloads a one-line file of the customer's name, contact details and address for importing into Contractor Foreman, and records on the handover pack when it was downloaded",
+  "is": "change",
+  "proved": true,
+  "check": "handleCustomerCSV",
+  "evidence": "survey-system/src/app/survey/[projectId]/handover/page.tsx:55-68,144-149,206-219, survey-system/src/lib/handover-pack.ts:168-194"
+ },
+ "W12 Handover pack|Download CF Estimate|pressed|survey-system/src/app/survey/[projectId]/handover/page.tsx": {
+  "means": "works the costing out afresh from the survey, downloads it as the Contractor Foreman estimate file, and records the download time on the handover pack and the export time on the job",
+  "is": "change",
+  "proved": true,
+  "check": "handleCFCSV",
+  "evidence": "survey-system/src/app/survey/[projectId]/handover/page.tsx:222-272, survey-system/src/lib/supabase-data.ts:987-1001"
+ },
+ "W12 Handover pack|Preparing ZIP... / Download Photos ZIP|pressed|survey-system/src/app/survey/[projectId]/handover/page.tsx": {
+  "means": "downloads all the survey's photos in one zipped file and records on the handover pack when they were downloaded",
+  "is": "change",
+  "proved": true,
+  "check": "handlePhotosZip",
+  "evidence": "survey-system/src/app/survey/[projectId]/handover/page.tsx:275-301, survey-system/src/app/api/surveys/[id]/photos-zip/route.ts"
+ },
+ "W12 Handover pack|Download|pressed|survey-system/src/app/survey/[projectId]/handover/page.tsx": {
+  "means": "downloads the job summary as a plain text file for pasting into Contractor Foreman notes, and records on the handover pack when it was downloaded",
+  "is": "change",
+  "proved": true,
+  "check": "handleJobSummary",
+  "evidence": "survey-system/src/app/survey/[projectId]/handover/page.tsx:304-317, survey-system/src/lib/handover-pack.ts:203"
+ },
+ "W12 Handover pack|Copied / Copy|pressed|survey-system/src/app/survey/[projectId]/handover/page.tsx": {
+  "means": "copies the job summary text so it can be pasted into Contractor Foreman, and changes nothing that is kept",
+  "is": "gives",
+  "proved": true,
+  "check": "handleCopySummary",
+  "evidence": "survey-system/src/app/survey/[projectId]/handover/page.tsx:320-331"
+ },
+ "W12 Handover pack|Copy Link|pressed|survey-system/src/app/survey/[projectId]/handover/page.tsx": {
+  "means": "copies the customer's web link to the quote, or on the report card the customer's link to the published report, ready to paste, and changes nothing that is kept",
+  "is": "gives",
+  "proved": true,
+  "check": "Quotation link copied",
+  "evidence": "survey-system/src/app/survey/[projectId]/handover/page.tsx:606-613,652-659"
+ },
+ "W12 Handover pack|Mark as handed over|pressed|survey-system/src/app/survey/[projectId]/handover/page.tsx": {
+  "means": "moves the job from Won to Handed over and notes the change on the job history, and refuses if the job is not at Won",
+  "is": "change",
+  "proved": true,
+  "check": "handleMarkHandedOver",
+  "evidence": "survey-system/src/app/survey/[projectId]/handover/page.tsx:334-352, survey-system/src/lib/supabase-data.ts:800-878,1005-1023"
+ },
+ "W14 Operations|Marked Complete / Mark as Complete|pressed|survey-system/src/app/survey/[projectId]/installer-info/page.tsx": {
+  "means": "saves the installer information and notes as they stand and switches its complete tick on, or off again if pressed a second time, and the tick is kept",
+  "is": "choice",
+  "proved": true,
+  "check": "handleToggleComplete",
+  "evidence": "survey-system/src/app/survey/[projectId]/installer-info/page.tsx:481-501, survey-system/src/lib/installer-info-data.ts:52-70"
+ },
+ "W14 Operations|Recalculate|pressed|survey-system/src/app/survey/[projectId]/operations/page.tsx": {
+  "means": "works out operative pay, materials and hours again from the latest survey and saves them for each section, keeping each section's assignment and notes, and drops sections no longer in the costing",
+  "is": "change",
+  "proved": true,
+  "check": "setIsRefreshing(true); load()",
+  "evidence": "survey-system/src/app/survey/[projectId]/operations/page.tsx:96-175,237, survey-system/src/lib/subcontractor-data.ts:44-88"
+ },
+ "W14 Operations|Print work instruction|pressed|survey-system/src/app/survey/[projectId]/operations/page.tsx": {
+  "means": "opens the print window showing only the work instruction for the operative, and changes nothing that is kept",
+  "is": "gives",
+  "proved": true,
+  "check": "window.print()",
+  "evidence": "survey-system/src/app/survey/[projectId]/operations/page.tsx:217-222,241"
+ },
+ "W05 Review and send|Copied! / Copy Link|pressed|survey-system/src/app/survey/[projectId]/quotation/[quotationId]/page.tsx": {
+  "means": "copies the customer's web link to this quote, ready to paste, and changes nothing that is kept",
+  "is": "gives",
+  "proved": true,
+  "check": "handleCopyLink",
+  "evidence": "survey-system/src/app/survey/[projectId]/quotation/[quotationId]/page.tsx:229-235"
+ },
+ "W05 Review and send|Sending(its name) / Confirm|pressed|survey-system/src/app/survey/[projectId]/quotation/[quotationId]/page.tsx": {
+  "means": "emails the customer a link to the quote, marks a draft quote as sent, and tells the office. The job stage does not move. A repeat send needs RESEND typed first",
+  "is": "send",
+  "proved": true,
+  "check": "handleSendToCustomer()",
+  "evidence": "survey-system/src/app/survey/[projectId]/quotation/[quotationId]/page.tsx:237-283, survey-system/src/app/api/quotations/[id]/send/route.ts:58-259"
+ },
+ "W05 Review and send|Generating(its name) / Download PDF|pressed|survey-system/src/app/survey/[projectId]/quotation/[quotationId]/page.tsx": {
+  "means": "downloads the quote as a PDF file and changes nothing that is kept",
+  "is": "gives",
+  "proved": true,
+  "check": "handleDownloadPdf",
+  "evidence": "survey-system/src/app/survey/[projectId]/quotation/[quotationId]/page.tsx:325-345, survey-system/src/app/api/quotation-pdf/[id]/route.tsx:63-85"
+ },
+ "W05 Review and send|Saving(its name) / Saved! / Save Changes|pressed|survey-system/src/app/survey/[projectId]/quotation/[quotationId]/page.tsx": {
+  "means": "saves the quote's notes, its terms and conditions and the number of days it is valid, and resets the valid-until date to that many days after the quote was created",
+  "is": "change",
+  "proved": true,
+  "check": "handleSaveChanges",
+  "evidence": "survey-system/src/app/survey/[projectId]/quotation/[quotationId]/page.tsx:285-323"
+ },
+ "W11 Report editor|Rebuild all sections from the latest survey data|pressed|survey-system/src/app/survey/[projectId]/report/page.tsx": {
+  "means": "after confirming, writes every section of the report again from the latest survey, losing any hand edits, sets the report back to draft for review, and keeps the same customer link",
+  "is": "change",
+  "proved": true,
+  "check": "setConfirmAction('regenerate')",
+  "evidence": "survey-system/src/app/survey/[projectId]/report/page.tsx:271-288,600,1133-1143, survey-system/src/lib/report-generator.ts:2150-2168,2214-2235"
+ },
+ "W11 Report editor|Mark as Reviewed|pressed|survey-system/src/app/survey/[projectId]/report/page.tsx": {
+  "means": "changes the report's status from draft to reviewed, and does nothing else",
+  "is": "change",
+  "proved": true,
+  "check": "handleUpdateStatus('reviewed')",
+  "evidence": "survey-system/src/app/survey/[projectId]/report/page.tsx:352-374,611, survey-system/src/lib/report-data.ts:257-285"
+ },
+ "W11 Report editor|Finalise Report|pressed|survey-system/src/app/survey/[projectId]/report/page.tsx": {
+  "means": "after confirming, changes the report's status to finalised with the time, which locks its sections against further edits and allows it to be published",
+  "is": "change",
+  "proved": true,
+  "check": "handleUpdateStatus('finalised')",
+  "evidence": "survey-system/src/app/survey/[projectId]/report/page.tsx:352-374,545,621,1110-1120, survey-system/src/lib/report-data.ts:257-285"
+ },
+ "W11 Report editor|Publish Report|pressed|survey-system/src/app/survey/[projectId]/report/page.tsx": {
+  "means": "marks the finalised report as published, creates a fresh customer link that starts working straight away, and puts a notice in the office's notifications. It does not email the customer",
+  "is": "change",
+  "proved": true,
+  "check": "onClick={() => handlePublish()}",
+  "evidence": "survey-system/src/app/survey/[projectId]/report/page.tsx:376-405,631, survey-system/src/lib/report-publish.ts:48-88, survey-system/src/lib/notifications-server.ts:223-244"
+ },
+ "W11 Report editor|Unpublish|pressed|survey-system/src/app/survey/[projectId]/report/page.tsx": {
+  "means": "after confirming, takes the report back to finalised and cancels its customer link, so anyone who has the link can no longer open the report",
+  "is": "change",
+  "proved": true,
+  "check": "handleUnpublish",
+  "evidence": "survey-system/src/app/survey/[projectId]/report/page.tsx:408-427,824,1121-1132, survey-system/src/lib/report-publish.ts:97-116"
+ },
+ "W11 Report editor|Copied! / Copy Link|pressed|survey-system/src/app/survey/[projectId]/report/page.tsx": {
+  "means": "copies the customer's web link to the published report, ready to paste, and changes nothing that is kept",
+  "is": "gives",
+  "proved": true,
+  "check": "handleCopyLink",
+  "evidence": "survey-system/src/app/survey/[projectId]/report/page.tsx:430-437,843"
+ },
+ "W11 Report editor|Sending(its name) / Confirm|pressed|survey-system/src/app/survey/[projectId]/report/page.tsx": {
+  "means": "emails the customer a link to the published report, records when and where it was sent, and tells the office. The job stage does not move. A repeat send needs RESEND typed first",
+  "is": "send",
+  "proved": true,
+  "check": "handleSendToCustomer()",
+  "evidence": "survey-system/src/app/survey/[projectId]/report/page.tsx:440-485,891, survey-system/src/app/api/reports/[id]/send/route.ts"
+ },
+ "W11 Report editor|Publishing... / Publish Report|pressed|survey-system/src/app/survey/[projectId]/report/page.tsx": {
+  "means": "marks the finalised report as published, creates a fresh customer link that starts working straight away, and puts a notice in the office's notifications. It does not email the customer",
+  "is": "change",
+  "proved": true,
+  "check": "onClick={handlePublish}",
+  "evidence": "survey-system/src/app/survey/[projectId]/report/page.tsx:376-405,986, survey-system/src/lib/report-publish.ts:48-88"
+ },
+ "W11 Report editor|[the rewrite button on a section: writes that section again]|pressed|survey-system/src/app/survey/[projectId]/report/page.tsx": {
+  "means": "has the computer write the executive summary again from the latest survey and saves it over the old wording, losing hand edits to that section. Other sections are left as they are",
+  "is": "change",
+  "proved": true,
+  "check": "onClick={onRegenerate}",
+  "evidence": "survey-system/src/app/survey/[projectId]/report/page.tsx:330-349,1201,1253-1266, survey-system/src/lib/report-generator.ts:2241-2440"
+ },
+ "W11 Report editor|Saving... / Save|pressed|survey-system/src/app/survey/[projectId]/report/page.tsx": {
+  "means": "saves the edited wording of that one report section, marks the section as edited, and keeps the original wording so it can still be shown",
+  "is": "change",
+  "proved": true,
+  "check": "onClick={onSave}",
+  "evidence": "survey-system/src/app/survey/[projectId]/report/page.tsx:297-327,1296, survey-system/src/lib/report-data.ts:165-205"
+ },
+ "W11 Report editor|Remove sketch|pressed|survey-system/src/app/survey/[projectId]/report/page.tsx": {
+  "means": "deletes that uploaded sketch file for good and takes it off both the survey's photos and the report's sketch plan section",
+  "is": "change",
+  "proved": true,
+  "check": "handleDelete(photo.id)",
+  "evidence": "survey-system/src/app/survey/[projectId]/report/page.tsx:1941-1987,2022, survey-system/src/lib/report-data.ts:215-247"
+ },
+ "W11 Report editor|Uploading... / Upload another sketch / Upload sketch (JPEG, PNG, or PDF)|pressed|survey-system/src/app/survey/[projectId]/report/page.tsx": {
+  "means": "opens the file picker, and once a picture or PDF under 10MB is chosen, stores it with the survey's photos and adds it to the report's sketch plan section",
+  "is": "change",
+  "proved": true,
+  "check": "fileInputRef.current?.click()",
+  "evidence": "survey-system/src/app/survey/[projectId]/report/page.tsx:1837-1939,2055-2063"
+ },
+ "W14 Operations|Delete photo|pressed|survey-system/src/components/installer-info/InstallerPhotoUpload.tsx": {
+  "means": "deletes that photo file and takes it off the installer information for that category, which is saved automatically about two seconds later",
+  "is": "change",
+  "proved": true,
+  "check": "handleDelete(photo)",
+  "evidence": "survey-system/src/components/installer-info/InstallerPhotoUpload.tsx:77-87,113, survey-system/src/app/survey/[projectId]/installer-info/page.tsx:417-472"
+ },
+ "W14 Operations|Uploading... / Add Photo|pressed|survey-system/src/components/installer-info/InstallerPhotoUpload.tsx": {
+  "means": "opens the camera or file picker, and once a photo is chosen, shrinks and stores it and adds it to the installer information for that category, saved automatically about two seconds later",
+  "is": "change",
+  "proved": true,
+  "check": "fileInputRef.current?.click()",
+  "evidence": "survey-system/src/components/installer-info/InstallerPhotoUpload.tsx:32-75,145, survey-system/src/app/survey/[projectId]/installer-info/page.tsx:417-472"
+ },
+ "W05 Review and send|Sending(its name) / Send to customer|pressed|survey-system/src/components/review/DecisionBar.tsx": {
+  "means": "approves and publishes the report so its customer link works, emails the customer one message with the report link, quote link and quote PDF, marks the quote sent, and moves the job to Sent",
+  "is": "send",
+  "proved": true,
+  "check": "onClick={onSend}",
+  "evidence": "survey-system/src/components/review/DecisionBar.tsx:59-66, survey-system/src/components/review/useReview.ts:134-163, survey-system/src/app/api/jobs/[id]/approve-report/route.ts:10-65, survey-system/src/app/api/surveys/[id]/approve-and-send/route.ts:58-330"
+ },
+ "W05 Review and send|Saving(its name) / Save|pressed|survey-system/src/components/review/PriceDrivers.tsx": {
+  "means": "saves the percentage adjustment for that part of the price, and whether optional work is included, then reprices the draft quote to match. Refused once the quote has been sent",
+  "is": "change",
+  "proved": true,
+  "check": "await onSave(change)",
+  "evidence": "survey-system/src/components/review/PriceDrivers.tsx:33-45,137-139, survey-system/src/components/review/useReview.ts:111-131, survey-system/src/app/api/jobs/[id]/price/route.ts:17-59, survey-system/src/lib/job-review-route.ts:33-53"
+ },
+ "W05 Review and send|Rebuild report|pressed|survey-system/src/components/review/ReviewMenu.tsx": {
+  "means": "after confirming, writes the report's sections again from the latest survey, replacing any hand edits, keeps the same customer link, and sets the report back to draft. Refused once the report has been sent",
+  "is": "change",
+  "proved": true,
+  "check": "choose(onRebuild)",
+  "evidence": "survey-system/src/components/review/ReviewMenu.tsx:71-75, survey-system/src/components/review/ReviewScreen.tsx:100,191-201, survey-system/src/components/review/useReview.ts:91-108, survey-system/src/lib/auto-documents.ts:176-197"
+ },
+ "W05 Review and send|Update quote|pressed|survey-system/src/components/review/ReviewMenu.tsx": {
+  "means": "works the price out again from the latest survey and costing and writes the new totals and sections into the existing draft quote. Refused once the quote has been sent",
+  "is": "change",
+  "proved": true,
+  "check": "choose(onUpdateQuote)",
+  "evidence": "survey-system/src/components/review/ReviewMenu.tsx:76-80, survey-system/src/components/review/useReview.ts:111-131, survey-system/src/app/api/jobs/[id]/update-quote/route.ts, survey-system/src/lib/job-review-route.ts:33-53"
+ },
+ "W05 Review and send|Prepare quote and report|pressed|survey-system/src/components/review/ReviewScreen.tsx": {
+  "means": "for a submitted survey, makes a draft quote if there is none and writes the report if there is none. An existing report is left alone, and nothing is sent to the customer",
+  "is": "change",
+  "proved": true,
+  "check": "review.prepare()",
+  "evidence": "survey-system/src/components/review/ReviewScreen.tsx:151, survey-system/src/components/review/useReview.ts:91-108, survey-system/src/app/api/surveys/[id]/documents/route.ts:24-31, survey-system/src/lib/auto-documents.ts:122-174"
+ },
+ "W05 Review and send|Prepare quote and report|pressed|survey-system/src/lib/job-review-rules.ts": {
+  "means": "for a submitted survey, makes a draft quote if there is none and writes the report if there is none. An existing report is left alone, and nothing is sent to the customer",
+  "is": "change",
+  "proved": true,
+  "check": "kind: 'prepare'",
+  "evidence": "survey-system/src/lib/job-review-rules.ts:100-106, survey-system/src/components/review/Issues.tsx:30-32, survey-system/src/components/review/ReviewScreen.tsx:84-88, survey-system/src/lib/auto-documents.ts:122-174"
+ },
+ "W05 Review and send|Update quote|pressed|survey-system/src/lib/job-review-rules.ts": {
+  "means": "works the price out again from the latest survey and costing and writes the new totals and sections into the existing draft quote. Refused once the quote has been sent",
+  "is": "change",
+  "proved": true,
+  "check": "kind: 'update_quote'",
+  "evidence": "survey-system/src/lib/job-review-rules.ts:118-125, survey-system/src/components/review/ReviewScreen.tsx:84-88, survey-system/src/app/api/jobs/[id]/update-quote/route.ts, survey-system/src/lib/job-review-route.ts:33-53"
+ },
+ "W05 Review and send|Rebuild report|pressed|survey-system/src/lib/job-review-rules.ts": {
+  "means": "after confirming, writes the report's sections again from the latest survey, replacing any hand edits, keeps the same customer link, and sets the report back to draft. Refused once the report has been sent",
+  "is": "change",
+  "proved": true,
+  "check": "kind: 'rebuild_report'",
+  "evidence": "survey-system/src/lib/job-review-rules.ts:139-146, survey-system/src/components/review/ReviewScreen.tsx:84-88,191-201, survey-system/src/lib/auto-documents.ts:176-197"
+ },
+ "W23 Availability|Saving... / Save Hours|pressed|survey-system/src/app/admin/availability/page.tsx": {
+  "means": "replaces the chosen surveyor's standard weekly working hours with the days and times on screen, and keeps them",
+  "is": "change",
+  "proved": true,
+  "check": "onClick={handleSave}",
+  "evidence": "app/admin/availability/page.tsx:360-376,430; lib/calendar-data.ts:161-201"
+ },
+ "W23 Availability|Copy|pressed|survey-system/src/app/admin/availability/page.tsx": {
+  "means": "fills the working hours form with another surveyor's weekly hours for you to adjust, and nothing is kept until Save Hours is pressed",
+  "is": "choice",
+  "proved": true,
+  "check": "onClick={handleCopyFrom}",
+  "evidence": "app/admin/availability/page.tsx:385-395,487"
+ },
+ "W23 Availability|Delete|pressed|survey-system/src/app/admin/availability/page.tsx": {
+  "means": "after asking you to confirm, permanently deletes that absence from the surveyor's record, so those dates are no longer blocked off",
+  "is": "change",
+  "proved": true,
+  "check": "onDelete={() => handleDelete(block)}",
+  "evidence": "app/admin/availability/page.tsx:649-664,745,764,846; lib/calendar-data.ts:345-360"
+ },
+ "W23 Availability|Saving... / Adding... / Save Changes / Add Absence|pressed|survey-system/src/app/admin/availability/page.tsx": {
+  "means": "adds a new absence for the surveyor, or saves the changed dates, type and reason of an existing absence, once the end date is not before the start date",
+  "is": "change",
+  "proved": true,
+  "check": "await createAvailabilityBlock({",
+  "evidence": "app/admin/availability/page.tsx:887-922,938; lib/calendar-data.ts:283-340"
+ },
+ "W18 Price book|Active (the switch at the end of each priced line)|pressed|survey-system/src/app/admin/costing/page.tsx": {
+  "means": "marks that priced line as in use or not in use on screen only, and the choice is not kept until the changes are saved and confirmed",
+  "is": "choice",
+  "proved": true,
+  "check": "updateField(t.id, 'is_active'",
+  "evidence": "app/admin/costing/page.tsx:330-350,1074,467-482"
+ },
+ "W18 Price book|Deactivate / Delete|pressed|survey-system/src/app/admin/materials/page.tsx": {
+  "means": "removes the material from the price book, deleting it outright if no priced line uses it or otherwise switching it off, writes the change to the price change log and re-runs the price check",
+  "is": "change",
+  "proved": true,
+  "check": "onClick={confirmDelete}",
+  "evidence": "app/admin/materials/page.tsx:200-216,352; lib/supabase-data.ts:1684-1721; supabase/migrations/20260711000007_pricing_rls_audit_baselines.sql:193-195"
+ },
+ "W18 Price book|Update Material / Add Material|pressed|survey-system/src/app/admin/materials/page.tsx": {
+  "means": "adds a new material to the price book or saves changes to an existing one, asking you to confirm a changed price first, writes it to the price change log and re-runs the price check",
+  "is": "change",
+  "proved": true,
+  "check": "onSubmit={handleSubmit}",
+  "evidence": "app/admin/materials/page.tsx:139-183,540-612,624,805-811; lib/supabase-data.ts:1645-1669; supabase/migrations/20260711000007_pricing_rls_audit_baselines.sql:193-195"
+ },
+ "W22 Team|Deactivate / Reactivate|pressed|survey-system/src/app/admin/team/page.tsx": {
+  "means": "after asking you to confirm, switches that member of staff off so they can no longer sign in, or back on again, and it will not let you switch yourself off",
+  "is": "change",
+  "proved": true,
+  "check": "onClick={() => toggleActive(member)}",
+  "evidence": "app/admin/team/page.tsx:95-126,303; app/api/admin/team/route.ts:165-231; app/login/page.tsx:58-63"
+ },
+ "W22 Team|Copied to clipboard / Copy Credentials|pressed|survey-system/src/app/admin/team/page.tsx": {
+  "means": "copies the new member of staff's email address and temporary password to your clipboard so you can pass them on, and changes nothing kept",
+  "is": "gives",
+  "proved": true,
+  "check": "onClick={copyCredentials}",
+  "evidence": "app/admin/team/page.tsx:417-422,463"
+ },
+ "W22 Team|Creating... / Create Team Member|pressed|survey-system/src/app/admin/team/page.tsx": {
+  "means": "creates a sign-in and a staff record for the new member of staff with a temporary password shown on screen, and sends them no email",
+  "is": "change",
+  "proved": true,
+  "check": "method: 'POST'",
+  "evidence": "app/admin/team/page.tsx:394-415,501; app/api/admin/team/route.ts:66-153"
+ },
+ "W22 Team|Saving... / Save Changes|pressed|survey-system/src/app/admin/team/page.tsx": {
+  "means": "saves the member of staff's changed name, phone number, role, surveyor setting and qualifications to their staff record",
+  "is": "change",
+  "proved": true,
+  "check": "role: formData.role,",
+  "evidence": "app/admin/team/page.tsx:658-683,696; app/api/admin/team/route.ts:165-231"
+ },
+ "W36 Set password|Set Password & Continue|pressed|survey-system/src/app/change-password/page.tsx": {
+  "means": "changes your password to the new one, clears the flag on your staff record that forces a password change, and takes you to the home screen",
+  "is": "change",
+  "proved": true,
+  "check": "onSubmit={handleChangePassword}",
+  "evidence": "app/change-password/page.tsx:34-85,126"
+ },
+ "W35 Forgot password|Send Reset Link|pressed|survey-system/src/app/forgot-password/page.tsx": {
+  "means": "asks the sign-in service to email a password reset link to the address typed in. The email never arrives today, a fault: the sign-in service on the live system has no outgoing mail set up",
+  "is": "send",
+  "proved": true,
+  "check": "onSubmit={handleResetPassword}",
+  "evidence": "app/forgot-password/page.tsx:18-38,65; live check 2 January 2027: bookings hold no surveyor name field, no payment-received email in the email log against 8 paid survey fees; sign-in service mail host blank"
+ },
+ "W34 Sign in|Sign In|pressed|survey-system/src/app/login/page.tsx": {
+  "means": "checks the email address and password, refuses entry if the member of staff is switched off or has no staff record, then opens the home screen or the forced set password screen",
+  "is": "change",
+  "proved": true,
+  "check": "onSubmit={handleLogin}",
+  "evidence": "app/login/page.tsx:27-78,98"
+ },
+ "O14 Accept or decline|Print|pressed|survey-system/src/app/q/[token]/client.tsx": {
+  "means": "opens the device's print window so the customer can print the quote page, and changes nothing",
+  "is": "gives",
+  "proved": true,
+  "check": "onClick={() => window.print()}",
+  "evidence": "app/q/[token]/client.tsx:70-71"
+ },
+ "O14 Accept or decline|Recording your acceptance(its name) / Accept as (its name) / Accept Quotation & Sign|pressed|survey-system/src/app/q/[token]/client.tsx": {
+  "means": "records the customer's signed acceptance, marks the quote accepted, moves the job to Won, creates the deposit to be paid, notifies admin and office staff inside the platform and emails the customer a confirmation",
+  "is": "change",
+  "proved": true,
+  "check": "onClick={handleSubmit}",
+  "evidence": "app/q/[token]/client.tsx:364-396,635; app/api/q/[token]/respond/route.ts:236-322,408-456,458-520; lib/notifications-server.ts:316-338; lib/supabase-data.ts:891-923"
+ },
+ "O14 Accept or decline|Submitting(its name) / Confirm Decline|pressed|survey-system/src/app/q/[token]/client.tsx": {
+  "means": "records the customer's decline and any reason, marks the quote declined, notifies admin and office staff inside the platform and emails the customer an acknowledgement. A job at Sent stays at Sent and does not move to Lost, a fault in the stage rule",
+  "is": "change",
+  "proved": true,
+  "check": "onClick={handleDecline}",
+  "evidence": "app/q/[token]/client.tsx:697-725,780; app/api/q/[token]/respond/route.ts:325-399,408-456,563-610; lib/supabase-data.ts:891-923 (lost and sent share the same rank, so the forward-only rule refuses Sent to Lost)"
+ },
+ "W27 Company|Uploading... / Upload Logo|pressed|survey-system/src/app/settings/company/page.tsx": {
+  "means": "opens the file chooser, and once a picture is chosen stores it as the company logo in the company details and deletes the old logo file",
+  "is": "change",
+  "proved": true,
+  "check": "fileInputRef.current?.click()",
+  "evidence": "app/settings/company/page.tsx:220-248,387,417; app/api/settings/company/logo/route.ts; lib/company-profile.ts:105-170"
+ },
+ "W27 Company|Remove|pressed|survey-system/src/app/settings/company/page.tsx": {
+  "means": "removes the logo from the company details straight away, without asking you to confirm, so documents no longer show it",
+  "is": "change",
+  "proved": true,
+  "check": "onClick={handleLogoRemove}",
+  "evidence": "app/settings/company/page.tsx:251-268,401; app/api/settings/company/route.ts:103-139"
+ },
+ "W27 Company|Saving... / Save Changes|pressed|survey-system/src/app/settings/company/page.tsx": {
+  "means": "saves the company details on screen, including name, addresses, phone numbers, emails, terms and conditions, deposit note and guarantee wording, for use on future customer documents",
+  "is": "change",
+  "proved": true,
+  "check": "onClick={handleSave}",
+  "evidence": "app/settings/company/page.tsx:187-217,675; app/api/settings/company/route.ts:14-36,103-139"
+ },
+ "W28 Email and notifications|[a switch for each kind of event, one for in-app and one for email]|pressed|survey-system/src/app/settings/notifications/page.tsx": {
+  "means": "turns the in-platform notice or the email for that kind of event on or off on screen only, and the choice is not kept until Save Settings is pressed",
+  "is": "choice",
+  "proved": true,
+  "check": "togglePref(pref.id, 'in_app_enabled'",
+  "evidence": "app/settings/notifications/page.tsx:95,195-197,658,665"
+ },
+ "W28 Email and notifications|Sending... / Send test email|pressed|survey-system/src/app/settings/notifications/page.tsx": {
+  "means": "sends a test email to your own sign-in email address using the saved email settings, and records it in the log of messages sent",
+  "is": "send",
+  "proved": true,
+  "check": "onClick={handleTestEmail}",
+  "evidence": "app/settings/notifications/page.tsx:260-274,505,593; app/api/settings/notifications/test-email/route.ts; lib/email-service.ts:77"
+ },
+ "W28 Email and notifications|Saving... / Save Settings|pressed|survey-system/src/app/settings/notifications/page.tsx": {
+  "means": "saves which email service is used, the sender addresses and sender name, any newly typed email service key, and every in-platform and email switch for each kind of event",
+  "is": "change",
+  "proved": true,
+  "check": "onClick={handleSave}",
+  "evidence": "app/settings/notifications/page.tsx:203-245,697; app/api/settings/notifications/route.ts:119-200"
+ },
+ "W36 Set password|Update Password|pressed|survey-system/src/app/update-password/page.tsx": {
+  "means": "changes your password to the new one if both entries match, then takes you to the sign-in screen after two seconds",
+  "is": "change",
+  "proved": true,
+  "check": "onSubmit={handleUpdatePassword}",
+  "evidence": "app/update-password/page.tsx:29-59,85"
+ },
+ "O13 Confirm price changes|[the confirm button: \"Save N changes\"]|pressed|survey-system/src/components/admin/PricingSaveConfirm.tsx": {
+  "means": "saves the listed changes to the price book, whether rates, material prices or priced lines, writes each change to the price change log and re-runs the price check on the five example jobs",
+  "is": "change",
+  "proved": true,
+  "check": "onClick={onConfirm}",
+  "evidence": "components/admin/PricingSaveConfirm.tsx:160-171; app/admin/costing/page.tsx:467-482,603; app/admin/rates/page.tsx:136-166,259; app/admin/materials/page.tsx:541-546,810; components/prices/PriceBook.tsx:57-82,105; lib/pricing-data.ts:187,701-719; supabase/migrations/20260711000007_pricing_rls_audit_baselines.sql:189-203"
+ },
+ "W18 Price book|Checking... / Re-run check / Run check|pressed|survey-system/src/components/admin/PricingSmokeCheck.tsx": {
+  "means": "works out the five example jobs again at today's prices and shows how each compares with the last accepted figures, and changes nothing kept",
+  "is": "gives",
+  "proved": true,
+  "check": "onClick={doRun}",
+  "evidence": "components/admin/PricingSmokeCheck.tsx:49-60,128; lib/pricing-smoke.ts:233-295 (only write in that file is line 315, the accept)"
+ },
+ "W18 Price book|Accept as new baselines|pressed|survey-system/src/components/admin/PricingSmokeCheck.tsx": {
+  "means": "keeps today's totals for the five example jobs as the new accepted figures, with your name and the time, then re-runs the price check against them",
+  "is": "change",
+  "proved": true,
+  "check": "onClick={handleAccept}",
+  "evidence": "components/admin/PricingSmokeCheck.tsx:67-78,260; lib/pricing-smoke.ts:297-322"
+ },
+ "H01 My surveys|Install TTDP Surveys to your home screen for offline use|pressed|survey-system/src/components/offline/InstallHint.tsx": {
+  "means": "brings up the phone or browser's own offer to install the surveys page as a home screen app, and changes nothing in the office records",
+  "is": "view",
+  "proved": true,
+  "check": "await deferred.prompt()",
+  "evidence": "components/offline/InstallHint.tsx:19-52"
+ },
+ "H01 My surveys|Download this survey to work on it without signal|pressed|survey-system/src/components/offline/OfflineReadyBadge.tsx": {
+  "means": "copies that survey, its photos and its pages onto this device so the surveyor can work on it without signal, and changes nothing in the office records",
+  "is": "change",
+  "proved": true,
+  "check": "onClick={handleDownload}",
+  "evidence": "components/offline/OfflineReadyBadge.tsx:52-68,87; lib/offline/prefetch.ts:118-131"
+ },
+ "H01 My surveys|Some changes could not be sent. Tap to retry.|pressed|survey-system/src/components/offline/SyncStatusPill.tsx": {
+  "means": "puts the survey changes, photos and recordings that failed to send back in the queue and sends everything waiting on this device to the office system now",
+  "is": "send",
+  "proved": true,
+  "check": "await retryFailed(surveyId)",
+  "evidence": "components/offline/SyncStatusPill.tsx:36-44; lib/offline/outbox.ts:161-169; lib/offline/sync-engine.ts:110-112"
+ },
+ "H01 My surveys|Tap to sync now|pressed|survey-system/src/components/offline/SyncStatusPill.tsx": {
+  "means": "sends the survey changes, photos and recordings waiting on this device to the office system now instead of waiting for the automatic send",
+  "is": "send",
+  "proved": true,
+  "check": "void syncNow()",
+  "evidence": "components/offline/SyncStatusPill.tsx:76-84; lib/offline/sync-engine.ts:110-112"
+ },
+ "W27 Company|Add|pressed|survey-system/src/components/settings/CompanyLocationsSection.tsx": {
+  "means": "adds a new blank entry of the chosen kind, such as office, service area town or contact number, to the company details, named New location and shown last",
+  "is": "change",
+  "proved": true,
+  "check": "onClick={addLocation}",
+  "evidence": "components/settings/CompanyLocationsSection.tsx:14-19,77-100,142; app/api/settings/company/locations/route.ts:70-100"
+ },
+ "W27 Company|Move up|pressed|survey-system/src/components/settings/CompanyLocationsSection.tsx": {
+  "means": "swaps that address or number with the one above it of the same kind and saves the new order used on customer documents",
+  "is": "change",
+  "proved": true,
+  "check": "onClick={() => move(loc, -1)}",
+  "evidence": "components/settings/CompanyLocationsSection.tsx:102-114,196; app/api/settings/company/locations/route.ts:102-120"
+ },
+ "W27 Company|Move down|pressed|survey-system/src/components/settings/CompanyLocationsSection.tsx": {
+  "means": "swaps that address or number with the one below it of the same kind and saves the new order used on customer documents",
+  "is": "change",
+  "proved": true,
+  "check": "onClick={() => move(loc, 1)}",
+  "evidence": "components/settings/CompanyLocationsSection.tsx:102-114,203; app/api/settings/company/locations/route.ts:102-120"
+ },
+ "W27 Company|Deactivate (hide from customer documents) / Reactivate|pressed|survey-system/src/components/settings/CompanyLocationsSection.tsx": {
+  "means": "hides that address or number from customer documents, or shows it again, and saves the choice straight away in the company details",
+  "is": "change",
+  "proved": true,
+  "check": "is_active: !loc.is_active",
+  "evidence": "components/settings/CompanyLocationsSection.tsx:57-75,210-213; app/api/settings/company/locations/route.ts:102-120"
+ }
+}

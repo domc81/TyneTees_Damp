@@ -46,7 +46,7 @@ The twelve surfaces and their belongs-here tests were approved by the owner on 3
 
 In the target nothing the office can do today is removed; only the duplicate screens for the same task go (D8). The owner asked for this to be stated outright (31 December 2026).
 
-Built by `survey-system/scripts/blueprint/surface-holds.py` from the capture register (847 rows: inputs, worked-out figures and presses) and the inventory (51 screens, 3 timed jobs, 6 sends). Do not edit by hand: change the script and run it. Every register row, screen, timed job and send sits under exactly one line, and the script stops if one sits under none. The last column counts the register rows a line stands for and names their screens; a line with none is a thing a person sees or receives, or is new.
+Built by `survey-system/scripts/blueprint/surface-holds.py` from the capture register (834 rows: inputs, worked-out figures and presses) and the inventory (51 screens, 3 timed jobs, 6 sends). Do not edit by hand: change the script and run it. Every register row, screen, timed job and send sits under exactly one line, and the script stops if one sits under none. The last column counts the register rows a line stands for and names their screens; a line with none is a thing a person sees or receives, or is new.
 
 26 lines are marked **NOT DECIDED**: each is something a person can do today that was on no list until the register was read on 2 January 2027. They wait for the owner's stays, moves or goes; the suggestion beside each is the agent's and decides nothing.
 
@@ -56,12 +56,12 @@ Built by `survey-system/scripts/blueprint/surface-holds.py` from the capture reg
 | See today's surveys and every survey assigned to me | stays | screen |
 | Search my surveys by name, address or number | **NOT DECIDED. Suggested: stays** | 1 rows: M02 |
 | See my surveys for up to 7 days ahead, to plan the week | new (D53) | none |
-| Record the property, the outside, each room, the works for each room and for the whole property | stays | 355 rows: M04a, M04b, M04d, M05, M06 |
+| Record the property, the outside, each room, the works for each room and for the whole property | stays | 353 rows: M04a, M04b, M04d, M05, M06 |
 | Draw a room's plan, with its shape, doors, windows, fireplaces and readings | stays; room shapes and plan features are new (D37 to D40) | 6 rows: M05a |
 | Place the rooms beside each other on each floor, for the sketch plan in the report | new (D56) | 1 rows: M05b |
 | Read the damp meter with the camera instead of typing the number, and confirm what it read | **NOT DECIDED. Suggested: stays** | 2 rows: M05 |
 | Talk a stage through out loud, or dictate a note, and accept or refuse what the app heard | **NOT DECIDED. Suggested: stays** | 10 rows: M04b, M05 |
-| Take photos, draw on them and caption them | stays | 12 rows: M07 |
+| Take photos, draw on them and caption them | stays | 11 rows: M07 |
 | Choose what goes on the report: proposal items, limitations and my own comments | **NOT DECIDED. Suggested: stays** | 26 rows: M04e |
 | Ask for a second look at the survey before sending it | **NOT DECIDED. Suggested: stays** | 1 rows: M04e |
 | See the works that will be quoted and what is missing, then submit | stays | 1 rows: M04e |
@@ -74,7 +74,7 @@ Built by `survey-system/scripts/blueprint/surface-holds.py` from the capture reg
 | --- | --- | --- |
 | Look back at a survey I did, finding it by search, status or type | new (D3); the search and filters exist today on the surveys list | 3 rows: H01 |
 | Read the report that went to the customer | new (D3) | none |
-| Fill in a survey in the web wizard, install it to a home screen, download a survey for no signal, send waiting work | goes (D2, D13) | 4 rows: H01 |
+| Fill in a survey in the web wizard, install it to a home screen, download a survey for no signal, send waiting work | goes (D2, D13) | 3 rows: H01 |
 
 ### Office web app
 | What a person can do here | Stays, moves, goes or new | In the register |
@@ -82,18 +82,18 @@ Built by `survey-system/scripts/blueprint/surface-holds.py` from the capture reg
 | Sign in, reset a forgotten password, set a new password, sign out | **stays. The forced change-password page goes (replaced by Set password from an emailed link)** | 12 rows: O05, W34, W35, W36 |
 | Switch the screen between light and dark | **NOT DECIDED. Suggested: stays** | 1 rows: O05 |
 | Take a call and create the job, using an existing customer where there is one | stays | 21 rows: O02 |
-| Book the survey (surveyor, time, fee or no fee) | stays | 9 rows: O03, W04 |
-| See the calendar, one surveyor or all, and move or cancel a booking | stays | 4 rows: O04, W15 |
+| Book the survey (surveyor, time, fee or no fee) | stays | 8 rows: O03, W04 |
+| See the calendar, one surveyor or all, and move or cancel a booking | stays | 3 rows: O04 |
 | Keep a note on a booking | **NOT DECIDED. Suggested: stays** | 2 rows: O04 |
 | Mark a booked survey as completed, or as a no-show, by hand | **NOT DECIDED. Suggested: no-show stays, "completed" goes** | 4 rows: O04, W15 |
 | Confirm a provisional booking without a payment | **NOT DECIDED. Suggested: goes** | 1 rows: O04 |
-| Mark the survey fee paid | stays | 13 rows: O04, O06, W01, W04 |
+| Mark the survey fee paid | stays | 9 rows: O04, O06 |
 | Type a payment reference when marking paid, and see it on the job | stays; showing it is new (D58) | 1 rows: O06 |
 | See what needs doing next on Today and the pipeline | stays | screen |
 | Put a card on Today off until tomorrow, 3 days or next week, or say it is not needed | **NOT DECIDED. Suggested: stays** | 2 rows: W01 |
 | Mark older jobs as sent where their quote has already gone out | **NOT DECIDED. Suggested: stays until the older jobs are cleared, then goes** | 1 rows: W01 |
 | Move a job to any stage by hand (menu on the card, dragging the card, or the status buttons in the job) | **NOT DECIDED. Suggested: goes, except on hold and lost** | 3 rows: W03, W04 |
-| Put a job on hold or mark it lost, with a reason; the customer can be told it is on hold | stays | 7 rows: O07, W04 |
+| Put a job on hold or mark it lost, with a reason; the customer can be told it is on hold | stays | 5 rows: O07 |
 | Search and filter jobs, customers and surveys, on the pipeline and in job search | stays (D57) | 5 rows: O05, W03 |
 | Keep office notes on a job | stays (D57) | 4 rows: W04 |
 | Change a job's customer and address details | stays | 8 rows: O18 |
@@ -113,7 +113,7 @@ Built by `survey-system/scripts/blueprint/surface-holds.py` from the capture reg
 | Send once and resend on purpose | stays | 7 rows: O16, W04, W05, W11 |
 | See that the customer opened and answered | stays | none |
 | Chase or extend an unanswered quote | stays; Extend quote (D63) | 3 rows: W01, W04 |
-| Mark the deposit paid | stays | 3 rows: O06, W04 |
+| Mark the deposit paid | stays | 2 rows: O06 |
 | Type the Contractor Foreman project reference on a won job | **NOT DECIDED. Suggested: stays, until the delivery module** | 3 rows: O08, W04 |
 | Download the handover pack for Contractor Foreman | stays | 6 rows: W09, W12 |
 | Tick "Added to Contractor Foreman" against each handover file | stays (D57) | 4 rows: W12 |

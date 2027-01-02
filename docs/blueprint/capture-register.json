@@ -9292,10 +9292,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: handleSave",
+   "cell": "changes: replaces the chosen surveyor's standard weekly working hours with the days and times on screen, and keeps them",
    "source": "survey-system/src/app/admin/availability/page.tsx:429",
    "isNew": false,
-   "feeds": "changes or sends: handleSave"
+   "feeds": "changes: replaces the chosen surveyor's standard weekly working hours with the days and times on screen, and keeps them"
   },
   {
    "stage": "Admin",
@@ -9306,10 +9306,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: handleCopyFrom",
+   "cell": "sets a choice: fills the working hours form with another surveyor's weekly hours for you to adjust, and nothing is kept until Save Hours is pressed",
    "source": "survey-system/src/app/admin/availability/page.tsx:486",
    "isNew": false,
-   "feeds": "changes or sends: handleCopyFrom"
+   "feeds": "sets a choice: fills the working hours form with another surveyor's weekly hours for you to adjust, and nothing is kept until Save Hours is pressed"
   },
   {
    "stage": "Admin",
@@ -9320,10 +9320,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: deleteAvailabilityBlock",
+   "cell": "changes: after asking you to confirm, permanently deletes that absence from the surveyor's record, so those dates are no longer blocked off",
    "source": "survey-system/src/app/admin/availability/page.tsx:846",
    "isNew": false,
-   "feeds": "changes or sends: deleteAvailabilityBlock"
+   "feeds": "changes: after asking you to confirm, permanently deletes that absence from the surveyor's record, so those dates are no longer blocked off"
   },
   {
    "stage": "Admin",
@@ -9334,10 +9334,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: updateAvailabilityBlock, createAvailabilityBlock",
+   "cell": "changes: adds a new absence for the surveyor, or saves the changed dates, type and reason of an existing absence, once the end date is not before the start date",
    "source": "survey-system/src/app/admin/availability/page.tsx:938",
    "isNew": false,
-   "feeds": "changes or sends: updateAvailabilityBlock, createAvailabilityBlock"
+   "feeds": "changes: adds a new absence for the surveyor, or saves the changed dates, type and reason of an existing absence, once the end date is not before the start date"
   },
   {
    "stage": "Admin",
@@ -9348,10 +9348,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: updateField",
+   "cell": "sets a choice: marks that priced line as in use or not in use on screen only, and the choice is not kept until the changes are saved and confirmed",
    "source": "survey-system/src/app/admin/costing/page.tsx:1073",
    "isNew": false,
-   "feeds": "changes or sends: updateField"
+   "feeds": "sets a choice: marks that priced line as in use or not in use on screen only, and the choice is not kept until the changes are saved and confirmed"
   },
   {
    "stage": "Admin",
@@ -9362,10 +9362,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: deleteMaterial",
+   "cell": "changes: removes the material from the price book, deleting it outright if no priced line uses it or otherwise switching it off, writes the change to the price change log and re-runs the price check",
    "source": "survey-system/src/app/admin/materials/page.tsx:352",
    "isNew": false,
-   "feeds": "changes or sends: deleteMaterial"
+   "feeds": "changes: removes the material from the price book, deleting it outright if no priced line uses it or otherwise switching it off, writes the change to the price change log and re-runs the price check"
   },
   {
    "stage": "Admin",
@@ -9376,10 +9376,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: handleSubmit",
+   "cell": "changes: adds a new material to the price book or saves changes to an existing one, asking you to confirm a changed price first, writes it to the price change log and re-runs the price check",
    "source": "survey-system/src/app/admin/materials/page.tsx:624",
    "isNew": false,
-   "feeds": "changes or sends: handleSubmit"
+   "feeds": "changes: adds a new material to the price book or saves changes to an existing one, asking you to confirm a changed price first, writes it to the price change log and re-runs the price check"
   },
   {
    "stage": "Admin",
@@ -9390,10 +9390,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: route /api/admin/team",
+   "cell": "changes: after asking you to confirm, switches that member of staff off so they can no longer sign in, or back on again, and it will not let you switch yourself off",
    "source": "survey-system/src/app/admin/team/page.tsx:303",
    "isNew": false,
-   "feeds": "changes or sends: route /api/admin/team"
+   "feeds": "changes: after asking you to confirm, switches that member of staff off so they can no longer sign in, or back on again, and it will not let you switch yourself off"
   },
   {
    "stage": "Admin",
@@ -9404,10 +9404,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: copyCredentials",
+   "cell": "changes nothing, gives the person something: copies the new member of staff's email address and temporary password to your clipboard so you can pass them on, and changes nothing kept",
    "source": "survey-system/src/app/admin/team/page.tsx:462",
    "isNew": false,
-   "feeds": "changes or sends: copyCredentials"
+   "feeds": "changes nothing, gives the person something: copies the new member of staff's email address and temporary password to your clipboard so you can pass them on, and changes nothing kept"
   },
   {
    "stage": "Admin",
@@ -9418,10 +9418,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: route /api/admin/team",
+   "cell": "changes: creates a sign-in and a staff record for the new member of staff with a temporary password shown on screen, and sends them no email",
    "source": "survey-system/src/app/admin/team/page.tsx:501",
    "isNew": false,
-   "feeds": "changes or sends: route /api/admin/team"
+   "feeds": "changes: creates a sign-in and a staff record for the new member of staff with a temporary password shown on screen, and sends them no email"
   },
   {
    "stage": "Admin",
@@ -9432,38 +9432,24 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: route /api/admin/team",
+   "cell": "changes: saves the member of staff's changed name, phone number, role, surveyor setting and qualifications to their staff record",
    "source": "survey-system/src/app/admin/team/page.tsx:696",
    "isNew": false,
-   "feeds": "changes or sends: route /api/admin/team"
+   "feeds": "changes: saves the member of staff's changed name, phone number, role, surveyor setting and qualifications to their staff record"
   },
   {
    "stage": "Office",
    "screen": "W15 Calendar",
    "order": 1,
    "group": "Calendar",
-   "label": "[one button for each surveyor: show or hide their bookings]",
-   "unit": "",
-   "how": "pressed",
-   "required": "no",
-   "cell": "changes or sends: () => handleSurveyorToggle(s.id)",
-   "source": "survey-system/src/app/calendar/page.tsx:589",
-   "isNew": false,
-   "feeds": "changes or sends: () => handleSurveyorToggle(s.id)"
-  },
-  {
-   "stage": "Office",
-   "screen": "W15 Calendar",
-   "order": 2,
-   "group": "Calendar",
    "label": "Mark completed",
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: async (e) => { e.stopPropagation() if (await ask({ title: 'Mark survey completed",
+   "cell": "changes: after confirming, records that booking as completed, which cannot be reversed, and does not mark the survey itself complete, move the job's stage or email anyone",
    "source": "survey-system/src/app/calendar/page.tsx:814",
    "isNew": false,
-   "feeds": "changes or sends: async (e) => { e.stopPropagation() if (await ask({ title: 'Mark survey completed"
+   "feeds": "changes: after confirming, records that booking as completed, which cannot be reversed, and does not mark the survey itself complete, move the job's stage or email anyone"
   },
   {
    "stage": "Office",
@@ -9474,10 +9460,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: async () => { if (await ask({ title: 'Mark survey completed?', message: 'This ca",
+   "cell": "changes: after confirming, records the booking as completed, which cannot be reversed, and does not mark the survey itself complete, move the job's stage or email anyone",
    "source": "survey-system/src/app/calendar/page.tsx:1067",
    "isNew": false,
-   "feeds": "changes or sends: async () => { if (await ask({ title: 'Mark survey completed?', message: 'This ca"
+   "feeds": "changes: after confirming, records the booking as completed, which cannot be reversed, and does not mark the survey itself complete, move the job's stage or email anyone"
   },
   {
    "stage": "Office",
@@ -9488,10 +9474,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: async () => { if (await ask({ title: 'Mark as no show?', message: 'This cannot b",
+   "cell": "changes: after confirming, records the booking as a no-show, which cannot be reversed, and when the office does it the surveyor gets a notification, while the job's stage stays as it was",
    "source": "survey-system/src/app/calendar/page.tsx:1083, app/calendar/page.tsx:1400",
    "isNew": false,
-   "feeds": "changes or sends: async () => { if (await ask({ title: 'Mark as no show?', message: 'This cannot b"
+   "feeds": "changes: after confirming, records the booking as a no-show, which cannot be reversed, and when the office does it the surveyor gets a notification, while the job's stage stays as it was"
   },
   {
    "stage": "Office",
@@ -9502,10 +9488,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: updateBooking",
+   "cell": "changes: saves the typed notes on the booking and puts a notification in the surveyor's bell saying the notes were updated, with nothing sent to the customer",
    "source": "survey-system/src/app/calendar/page.tsx:1234",
    "isNew": false,
-   "feeds": "changes or sends: updateBooking"
+   "feeds": "changes: saves the typed notes on the booking and puts a notification in the surveyor's bell saying the notes were updated, with nothing sent to the customer"
   },
   {
    "stage": "Office",
@@ -9516,10 +9502,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: async () => { if (await ask({ title: 'Confirm booking?', message: 'The booking w",
+   "cell": "changes: after confirming, turns the provisional booking into a confirmed one and notifies the surveyor, but leaves the survey fee unpaid and the job's stage where it was, with no customer email",
    "source": "survey-system/src/app/calendar/page.tsx:1296",
    "isNew": false,
-   "feeds": "changes or sends: async () => { if (await ask({ title: 'Confirm booking?', message: 'The booking w"
+   "feeds": "changes: after confirming, turns the provisional booking into a confirmed one and notifies the surveyor, but leaves the survey fee unpaid and the job's stage where it was, with no customer email"
   },
   {
    "stage": "Office",
@@ -9530,10 +9516,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: async () => { if (!(await ask({ title: 'Mark fee as paid?', message: `Mark £${li",
+   "cell": "changes: after confirming, marks the survey fee as paid by the chosen method, confirms the provisional booking and moves the job to Booked. The payment-received email to the customer is not sent today, a fault: the step asks the booking for a surveyor name it does not hold, and none has ever gone out",
    "source": "survey-system/src/app/calendar/page.tsx:1336",
    "isNew": false,
-   "feeds": "changes or sends: async () => { if (!(await ask({ title: 'Mark fee as paid?', message: `Mark £${li"
+   "feeds": "changes: after confirming, marks the survey fee as paid by the chosen method, confirms the provisional booking and moves the job to Booked. The payment-received email to the customer is not sent today, a fault: the step asks the booking for a surveyor name it does not hold, and none has ever gone out"
   },
   {
    "stage": "Office",
@@ -9544,10 +9530,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: async () => { if (await ask({ title: 'Mark booking completed?', message: 'This c",
+   "cell": "changes: after confirming, records the booking as completed, which cannot be reversed, and notifies the surveyor, without marking the survey complete or moving the job's stage",
    "source": "survey-system/src/app/calendar/page.tsx:1382",
    "isNew": false,
-   "feeds": "changes or sends: async () => { if (await ask({ title: 'Mark booking completed?', message: 'This c"
+   "feeds": "changes: after confirming, records the booking as completed, which cannot be reversed, and notifies the surveyor, without marking the survey complete or moving the job's stage"
   },
   {
    "stage": "Office",
@@ -9558,10 +9544,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: async () => { if (await ask({ title: 'Cancel this booking?', message: 'This cann",
+   "cell": "changes: after confirming, cancels the booking for good, notifies the surveyor and emails the customer a cancellation when an email address is held, leaving the job's stage and any unpaid survey fee untouched",
    "source": "survey-system/src/app/calendar/page.tsx:1418",
    "isNew": false,
-   "feeds": "changes or sends: async () => { if (await ask({ title: 'Cancel this booking?', message: 'This cann"
+   "feeds": "changes: after confirming, cancels the booking for good, notifies the surveyor and emails the customer a cancellation when an email address is held, leaving the job's stage and any unpaid survey fee untouched"
   },
   {
    "stage": "Office",
@@ -9572,10 +9558,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: async () => { const newDate = new Date(rescheduleSlot.date + 'T12:00:00').toLoca",
+   "cell": "changes: after confirming, moves the booking to the chosen date, time and surveyor and notifies that surveyor, but sends the customer nothing and leaves the survey's own date unchanged",
    "source": "survey-system/src/app/calendar/page.tsx:1459",
    "isNew": false,
-   "feeds": "changes or sends: async () => { const newDate = new Date(rescheduleSlot.date + 'T12:00:00').toLoca"
+   "feeds": "changes: after confirming, moves the booking to the chosen date, time and surveyor and notifies that surveyor, but sends the customer nothing and leaves the survey's own date unchanged"
   },
   {
    "stage": "Sign-in",
@@ -9586,10 +9572,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: table user_profiles (update), updateUser",
+   "cell": "changes: changes your password to the new one, clears the flag on your staff record that forces a password change, and takes you to the home screen",
    "source": "survey-system/src/app/change-password/page.tsx:126",
    "isNew": false,
-   "feeds": "changes or sends: table user_profiles (update), updateUser"
+   "feeds": "changes: changes your password to the new one, clears the flag on your staff record that forces a password change, and takes you to the home screen"
   },
   {
    "stage": "Office",
@@ -9600,10 +9586,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: updateEnquiry, logEnquiryActivity",
+   "cell": "changes: removes the follow-up date from the job and adds a follow-up cleared line to its timeline, with nothing sent to anyone",
    "source": "survey-system/src/app/enquiries/page.tsx:563, app/enquiries/page.tsx:863",
    "isNew": false,
-   "feeds": "changes or sends: updateEnquiry, logEnquiryActivity"
+   "feeds": "changes: removes the follow-up date from the job and adds a follow-up cleared line to its timeline, with nothing sent to anyone"
   },
   {
    "stage": "Office",
@@ -9614,10 +9600,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: route /api/enquiries/…/notify-on-hold, moveCard, updateEnquiryStatus",
+   "cell": "changes: moves the job to On hold with the chosen reason and any note, records it on the timeline, and emails the customer that reason's standard message when the job has an email address",
    "source": "survey-system/src/app/enquiries/page.tsx:1088",
    "isNew": false,
-   "feeds": "changes or sends: route /api/enquiries/…/notify-on-hold, moveCard, updateEnquiryStatus"
+   "feeds": "changes: moves the job to On hold with the chosen reason and any note, records it on the timeline, and emails the customer that reason's standard message when the job has an email address"
   },
   {
    "stage": "Office",
@@ -9628,10 +9614,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: moveCard, updateEnquiryStatus",
+   "cell": "changes: moves the job to Lost, saves the reason if one was typed and records the move on the timeline, with nothing sent to the customer",
    "source": "survey-system/src/app/enquiries/page.tsx:1160",
    "isNew": false,
-   "feeds": "changes or sends: moveCard, updateEnquiryStatus"
+   "feeds": "changes: moves the job to Lost, saves the reason if one was typed and records the move on the timeline, with nothing sent to the customer"
   },
   {
    "stage": "Office",
@@ -9642,10 +9628,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: moveCard, updateEnquiryStatus",
+   "cell": "changes: moves the job to the named stage and records it on the timeline, and for Won also stamps the won date and offers the Contractor Foreman reference box, with nothing emailed",
    "source": "survey-system/src/app/enquiries/page.tsx:1228",
    "isNew": false,
-   "feeds": "changes or sends: moveCard, updateEnquiryStatus"
+   "feeds": "changes: moves the job to the named stage and records it on the timeline, and for Won also stamps the won date and offers the Contractor Foreman reference box, with nothing emailed"
   },
   {
    "stage": "Sign-in",
@@ -9656,10 +9642,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: handleResetPassword",
+   "cell": "sends: asks the sign-in service to email a password reset link to the address typed in. The email never arrives today, a fault: the sign-in service on the live system has no outgoing mail set up",
    "source": "survey-system/src/app/forgot-password/page.tsx:65",
    "isNew": false,
-   "feeds": "changes or sends: handleResetPassword"
+   "feeds": "sends: asks the sign-in service to email a password reset link to the address typed in. The email never arrives today, a fault: the sign-in service on the live system has no outgoing mail set up"
   },
   {
    "stage": "Sign-in",
@@ -9670,10 +9656,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: signInWithPassword, signOut",
+   "cell": "changes: checks the email address and password, refuses entry if the member of staff is switched off or has no staff record, then opens the home screen or the forced set password screen",
    "source": "survey-system/src/app/login/page.tsx:98",
    "isNew": false,
-   "feeds": "changes or sends: signInWithPassword, signOut"
+   "feeds": "changes: checks the email address and password, refuses entry if the member of staff is switched off or has no staff record, then opens the home screen or the forced set password screen"
   },
   {
    "stage": "Customer",
@@ -9684,10 +9670,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: () => window.print()",
+   "cell": "changes nothing, gives the person something: opens the device's print window so the customer can print the quote page, and changes nothing",
    "source": "survey-system/src/app/q/[token]/client.tsx:70",
    "isNew": false,
-   "feeds": "changes or sends: () => window.print()"
+   "feeds": "changes nothing, gives the person something: opens the device's print window so the customer can print the quote page, and changes nothing"
   },
   {
    "stage": "Customer",
@@ -9698,10 +9684,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: route /api/q/…/respond",
+   "cell": "changes: records the customer's signed acceptance, marks the quote accepted, moves the job to Won, creates the deposit to be paid, notifies admin and office staff inside the platform and emails the customer a confirmation",
    "source": "survey-system/src/app/q/[token]/client.tsx:634",
    "isNew": false,
-   "feeds": "changes or sends: route /api/q/…/respond"
+   "feeds": "changes: records the customer's signed acceptance, marks the quote accepted, moves the job to Won, creates the deposit to be paid, notifies admin and office staff inside the platform and emails the customer a confirmation"
   },
   {
    "stage": "Customer",
@@ -9712,10 +9698,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: route /api/q/…/respond",
+   "cell": "changes: records the customer's decline and any reason, marks the quote declined, notifies admin and office staff inside the platform and emails the customer an acknowledgement. A job at Sent stays at Sent and does not move to Lost, a fault in the stage rule",
    "source": "survey-system/src/app/q/[token]/client.tsx:779",
    "isNew": false,
-   "feeds": "changes or sends: route /api/q/…/respond"
+   "feeds": "changes: records the customer's decline and any reason, marks the quote declined, notifies admin and office staff inside the platform and emails the customer an acknowledgement. A job at Sent stays at Sent and does not move to Lost, a fault in the stage rule"
   },
   {
    "stage": "Admin",
@@ -9726,10 +9712,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: () => fileInputRef.current?.click()",
+   "cell": "changes: opens the file chooser, and once a picture is chosen stores it as the company logo in the company details and deletes the old logo file",
    "source": "survey-system/src/app/settings/company/page.tsx:387",
    "isNew": false,
-   "feeds": "changes or sends: () => fileInputRef.current?.click()"
+   "feeds": "changes: opens the file chooser, and once a picture is chosen stores it as the company logo in the company details and deletes the old logo file"
   },
   {
    "stage": "Admin",
@@ -9740,10 +9726,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: route /api/settings/company",
+   "cell": "changes: removes the logo from the company details straight away, without asking you to confirm, so documents no longer show it",
    "source": "survey-system/src/app/settings/company/page.tsx:400",
    "isNew": false,
-   "feeds": "changes or sends: route /api/settings/company"
+   "feeds": "changes: removes the logo from the company details straight away, without asking you to confirm, so documents no longer show it"
   },
   {
    "stage": "Admin",
@@ -9754,10 +9740,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: route /api/settings/company",
+   "cell": "changes: saves the company details on screen, including name, addresses, phone numbers, emails, terms and conditions, deposit note and guarantee wording, for use on future customer documents",
    "source": "survey-system/src/app/settings/company/page.tsx:674",
    "isNew": false,
-   "feeds": "changes or sends: route /api/settings/company"
+   "feeds": "changes: saves the company details on screen, including name, addresses, phone numbers, emails, terms and conditions, deposit note and guarantee wording, for use on future customer documents"
   },
   {
    "stage": "Admin",
@@ -9768,10 +9754,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: val => togglePref(pref.id, 'in_app_enabled', val)",
+   "cell": "sets a choice: turns the in-platform notice or the email for that kind of event on or off on screen only, and the choice is not kept until Save Settings is pressed",
    "source": "survey-system/src/app/settings/notifications/page.tsx:95",
    "isNew": false,
-   "feeds": "changes or sends: val => togglePref(pref.id, 'in_app_enabled', val)"
+   "feeds": "sets a choice: turns the in-platform notice or the email for that kind of event on or off on screen only, and the choice is not kept until Save Settings is pressed"
   },
   {
    "stage": "Admin",
@@ -9782,10 +9768,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: route /api/settings/notifications/test-email",
+   "cell": "sends: sends a test email to your own sign-in email address using the saved email settings, and records it in the log of messages sent",
    "source": "survey-system/src/app/settings/notifications/page.tsx:503, app/settings/notifications/page.tsx:591",
    "isNew": false,
-   "feeds": "changes or sends: route /api/settings/notifications/test-email"
+   "feeds": "sends: sends a test email to your own sign-in email address using the saved email settings, and records it in the log of messages sent"
   },
   {
    "stage": "Admin",
@@ -9796,10 +9782,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: route /api/settings/notifications",
+   "cell": "changes: saves which email service is used, the sender addresses and sender name, any newly typed email service key, and every in-platform and email switch for each kind of event",
    "source": "survey-system/src/app/settings/notifications/page.tsx:696",
    "isNew": false,
-   "feeds": "changes or sends: route /api/settings/notifications"
+   "feeds": "changes: saves which email service is used, the sender addresses and sender name, any newly typed email service key, and every in-platform and email switch for each kind of event"
   },
   {
    "stage": "Office",
@@ -9810,10 +9796,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: generateCFCSV, createObjectURL, createElement, removeChild",
+   "cell": "changes: downloads the Contractor Foreman estimate file built from the costing on screen, and records on the job the time the Contractor Foreman file was exported",
    "source": "survey-system/src/app/survey/[projectId]/costing/page.tsx:984",
    "isNew": false,
-   "feeds": "changes or sends: generateCFCSV, createObjectURL, createElement, removeChild"
+   "feeds": "changes: downloads the Contractor Foreman estimate file built from the costing on screen, and records on the job the time the Contractor Foreman file was exported"
   },
   {
    "stage": "Office",
@@ -9824,10 +9810,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: route /api/surveys/…/quotation",
+   "cell": "changes: creates a new draft quote from the costing on screen, as the next version if one already exists, notes it on the job history, tells the office, and opens the quote page without sending anything",
    "source": "survey-system/src/app/survey/[projectId]/costing/page.tsx:993",
    "isNew": false,
-   "feeds": "changes or sends: route /api/surveys/…/quotation"
+   "feeds": "changes: creates a new draft quote from the costing on screen, as the next version if one already exists, notes it on the job history, tells the office, and opens the quote page without sending anything"
   },
   {
    "stage": "Office",
@@ -9838,10 +9824,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: table surveys (update), generateCustomerCSV, downloadBlob, updateTracking, createObjectURL, createElement",
+   "cell": "changes: downloads a one-line file of the customer's name, contact details and address for importing into Contractor Foreman, and records on the handover pack when it was downloaded",
    "source": "survey-system/src/app/survey/[projectId]/handover/page.tsx:450",
    "isNew": false,
-   "feeds": "changes or sends: table surveys (update), generateCustomerCSV, downloadBlob, updateTracking, createObjectURL, createElement"
+   "feeds": "changes: downloads a one-line file of the customer's name, contact details and address for importing into Contractor Foreman, and records on the handover pack when it was downloaded"
   },
   {
    "stage": "Office",
@@ -9852,10 +9838,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: table surveys (update), generateCostingFromSurvey, generateCFCSV, downloadBlob, updateTracking, createObjectURL",
+   "cell": "changes: works the costing out afresh from the survey, downloads it as the Contractor Foreman estimate file, and records the download time on the handover pack and the export time on the job",
    "source": "survey-system/src/app/survey/[projectId]/handover/page.tsx:484",
    "isNew": false,
-   "feeds": "changes or sends: table surveys (update), generateCostingFromSurvey, generateCFCSV, downloadBlob, updateTracking, createObjectURL"
+   "feeds": "changes: works the costing out afresh from the survey, downloads it as the Contractor Foreman estimate file, and records the download time on the handover pack and the export time on the job"
   },
   {
    "stage": "Office",
@@ -9866,10 +9852,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: route /api/surveys/…/photos-zip, table surveys (update), createObjectURL, createElement, removeChild, updateTracking",
+   "cell": "changes: downloads all the survey's photos in one zipped file and records on the handover pack when they were downloaded",
    "source": "survey-system/src/app/survey/[projectId]/handover/page.tsx:520",
    "isNew": false,
-   "feeds": "changes or sends: route /api/surveys/…/photos-zip, table surveys (update), createObjectURL, createElement, removeChild, updateTracking"
+   "feeds": "changes: downloads all the survey's photos in one zipped file and records on the handover pack when they were downloaded"
   },
   {
    "stage": "Office",
@@ -9880,10 +9866,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: table surveys (update), generateJobSummaryText, downloadBlob, updateTracking, createObjectURL, createElement",
+   "cell": "changes: downloads the job summary as a plain text file for pasting into Contractor Foreman notes, and records on the handover pack when it was downloaded",
    "source": "survey-system/src/app/survey/[projectId]/handover/page.tsx:555",
    "isNew": false,
-   "feeds": "changes or sends: table surveys (update), generateJobSummaryText, downloadBlob, updateTracking, createObjectURL, createElement"
+   "feeds": "changes: downloads the job summary as a plain text file for pasting into Contractor Foreman notes, and records on the handover pack when it was downloaded"
   },
   {
    "stage": "Office",
@@ -9894,10 +9880,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: generateJobSummaryText",
+   "cell": "changes nothing, gives the person something: copies the job summary text so it can be pasted into Contractor Foreman, and changes nothing that is kept",
    "source": "survey-system/src/app/survey/[projectId]/handover/page.tsx:568",
    "isNew": false,
-   "feeds": "changes or sends: generateJobSummaryText"
+   "feeds": "changes nothing, gives the person something: copies the job summary text so it can be pasted into Contractor Foreman, and changes nothing that is kept"
   },
   {
    "stage": "Office",
@@ -9908,10 +9894,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: async () => { await navigator.clipboard.writeText(quotationUrl) toast.success('Q",
+   "cell": "changes nothing, gives the person something: copies the customer's web link to the quote, or on the report card the customer's link to the published report, ready to paste, and changes nothing that is kept",
    "source": "survey-system/src/app/survey/[projectId]/handover/page.tsx:606, app/survey/[projectId]/handover/page.tsx:652",
    "isNew": false,
-   "feeds": "changes or sends: async () => { await navigator.clipboard.writeText(quotationUrl) toast.success('Q"
+   "feeds": "changes nothing, gives the person something: copies the customer's web link to the quote, or on the report card the customer's link to the published report, ready to paste, and changes nothing that is kept"
   },
   {
    "stage": "Office",
@@ -9922,10 +9908,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: markEnquiryClosed",
+   "cell": "changes: moves the job from Won to Handed over and notes the change on the job history, and refuses if the job is not at Won",
    "source": "survey-system/src/app/survey/[projectId]/handover/page.tsx:695",
    "isNew": false,
-   "feeds": "changes or sends: markEnquiryClosed"
+   "feeds": "changes: moves the job from Won to Handed over and notes the change on the job history, and refuses if the job is not at Won"
   },
   {
    "stage": "Office",
@@ -9936,10 +9922,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: updateInstallerInfo",
+   "cell": "sets a choice: saves the installer information and notes as they stand and switches its complete tick on, or off again if pressed a second time, and the tick is kept",
    "source": "survey-system/src/app/survey/[projectId]/installer-info/page.tsx:660",
    "isNew": false,
-   "feeds": "changes or sends: updateInstallerInfo"
+   "feeds": "sets a choice: saves the installer information and notes as they stand and switches its complete tick on, or off again if pressed a second time, and the tick is kept"
   },
   {
    "stage": "Office",
@@ -9950,10 +9936,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: generateCostingFromSurvey, syncSubcontractorRows",
+   "cell": "changes: works out operative pay, materials and hours again from the latest survey and saves them for each section, keeping each section's assignment and notes, and drops sections no longer in the costing",
    "source": "survey-system/src/app/survey/[projectId]/operations/page.tsx:237",
    "isNew": false,
-   "feeds": "changes or sends: generateCostingFromSurvey, syncSubcontractorRows"
+   "feeds": "changes: works out operative pay, materials and hours again from the latest survey and saves them for each section, keeping each section's assignment and notes, and drops sections no longer in the costing"
   },
   {
    "stage": "Office",
@@ -9964,10 +9950,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: () => window.print()",
+   "cell": "changes nothing, gives the person something: opens the print window showing only the work instruction for the operative, and changes nothing that is kept",
    "source": "survey-system/src/app/survey/[projectId]/operations/page.tsx:241",
    "isNew": false,
-   "feeds": "changes or sends: () => window.print()"
+   "feeds": "changes nothing, gives the person something: opens the print window showing only the work instruction for the operative, and changes nothing that is kept"
   },
   {
    "stage": "Office",
@@ -9978,10 +9964,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: handleCopyLink",
+   "cell": "changes nothing, gives the person something: copies the customer's web link to this quote, ready to paste, and changes nothing that is kept",
    "source": "survey-system/src/app/survey/[projectId]/quotation/[quotationId]/page.tsx:433",
    "isNew": false,
-   "feeds": "changes or sends: handleCopyLink"
+   "feeds": "changes nothing, gives the person something: copies the customer's web link to this quote, ready to paste, and changes nothing that is kept"
   },
   {
    "stage": "Office",
@@ -9992,10 +9978,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: route /api/quotations/…/send",
+   "cell": "sends: emails the customer a link to the quote, marks a draft quote as sent, and tells the office. The job stage does not move. A repeat send needs RESEND typed first",
    "source": "survey-system/src/app/survey/[projectId]/quotation/[quotationId]/page.tsx:448",
    "isNew": false,
-   "feeds": "changes or sends: route /api/quotations/…/send"
+   "feeds": "sends: emails the customer a link to the quote, marks a draft quote as sent, and tells the office. The job stage does not move. A repeat send needs RESEND typed first"
   },
   {
    "stage": "Office",
@@ -10006,10 +9992,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: route /api/quotation-pdf/…, createObjectURL, createElement, removeChild",
+   "cell": "changes nothing, gives the person something: downloads the quote as a PDF file and changes nothing that is kept",
    "source": "survey-system/src/app/survey/[projectId]/quotation/[quotationId]/page.tsx:483",
    "isNew": false,
-   "feeds": "changes or sends: route /api/quotation-pdf/…, createObjectURL, createElement, removeChild"
+   "feeds": "changes nothing, gives the person something: downloads the quote as a PDF file and changes nothing that is kept"
   },
   {
    "stage": "Office",
@@ -10020,10 +10006,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: table quotations (update)",
+   "cell": "changes: saves the quote's notes, its terms and conditions and the number of days it is valid, and resets the valid-until date to that many days after the quote was created",
    "source": "survey-system/src/app/survey/[projectId]/quotation/[quotationId]/page.tsx:837",
    "isNew": false,
-   "feeds": "changes or sends: table quotations (update)"
+   "feeds": "changes: saves the quote's notes, its terms and conditions and the number of days it is valid, and resets the valid-until date to that many days after the quote was created"
   },
   {
    "stage": "Office",
@@ -10034,10 +10020,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: asks the person to confirm, then acts",
+   "cell": "changes: after confirming, writes every section of the report again from the latest survey, losing any hand edits, sets the report back to draft for review, and keeps the same customer link",
    "source": "survey-system/src/app/survey/[projectId]/report/page.tsx:600",
    "isNew": false,
-   "feeds": "changes or sends: asks the person to confirm, then acts"
+   "feeds": "changes: after confirming, writes every section of the report again from the latest survey, losing any hand edits, sets the report back to draft for review, and keeps the same customer link"
   },
   {
    "stage": "Office",
@@ -10048,10 +10034,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: applyStatus, updateReportStatus",
+   "cell": "changes: changes the report's status from draft to reviewed, and does nothing else",
    "source": "survey-system/src/app/survey/[projectId]/report/page.tsx:611",
    "isNew": false,
-   "feeds": "changes or sends: applyStatus, updateReportStatus"
+   "feeds": "changes: changes the report's status from draft to reviewed, and does nothing else"
   },
   {
    "stage": "Office",
@@ -10062,10 +10048,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: applyStatus, updateReportStatus",
+   "cell": "changes: after confirming, changes the report's status to finalised with the time, which locks its sections against further edits and allows it to be published",
    "source": "survey-system/src/app/survey/[projectId]/report/page.tsx:621",
    "isNew": false,
-   "feeds": "changes or sends: applyStatus, updateReportStatus"
+   "feeds": "changes: after confirming, changes the report's status to finalised with the time, which locks its sections against further edits and allows it to be published"
   },
   {
    "stage": "Office",
@@ -10076,10 +10062,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: route /api/notifications/trigger, publishReport",
+   "cell": "changes: marks the finalised report as published, creates a fresh customer link that starts working straight away, and puts a notice in the office's notifications. It does not email the customer",
    "source": "survey-system/src/app/survey/[projectId]/report/page.tsx:631",
    "isNew": false,
-   "feeds": "changes or sends: route /api/notifications/trigger, publishReport"
+   "feeds": "changes: marks the finalised report as published, creates a fresh customer link that starts working straight away, and puts a notice in the office's notifications. It does not email the customer"
   },
   {
    "stage": "Office",
@@ -10090,10 +10076,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: asks the person to confirm, then acts",
+   "cell": "changes: after confirming, takes the report back to finalised and cancels its customer link, so anyone who has the link can no longer open the report",
    "source": "survey-system/src/app/survey/[projectId]/report/page.tsx:824",
    "isNew": false,
-   "feeds": "changes or sends: asks the person to confirm, then acts"
+   "feeds": "changes: after confirming, takes the report back to finalised and cancels its customer link, so anyone who has the link can no longer open the report"
   },
   {
    "stage": "Office",
@@ -10104,10 +10090,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: handleCopyLink",
+   "cell": "changes nothing, gives the person something: copies the customer's web link to the published report, ready to paste, and changes nothing that is kept",
    "source": "survey-system/src/app/survey/[projectId]/report/page.tsx:843",
    "isNew": false,
-   "feeds": "changes or sends: handleCopyLink"
+   "feeds": "changes nothing, gives the person something: copies the customer's web link to the published report, ready to paste, and changes nothing that is kept"
   },
   {
    "stage": "Office",
@@ -10118,10 +10104,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: route /api/reports/…/send",
+   "cell": "sends: emails the customer a link to the published report, records when and where it was sent, and tells the office. The job stage does not move. A repeat send needs RESEND typed first",
    "source": "survey-system/src/app/survey/[projectId]/report/page.tsx:891",
    "isNew": false,
-   "feeds": "changes or sends: route /api/reports/…/send"
+   "feeds": "sends: emails the customer a link to the published report, records when and where it was sent, and tells the office. The job stage does not move. A repeat send needs RESEND typed first"
   },
   {
    "stage": "Office",
@@ -10132,10 +10118,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: route /api/notifications/trigger, publishReport",
+   "cell": "changes: marks the finalised report as published, creates a fresh customer link that starts working straight away, and puts a notice in the office's notifications. It does not email the customer",
    "source": "survey-system/src/app/survey/[projectId]/report/page.tsx:986",
    "isNew": false,
-   "feeds": "changes or sends: route /api/notifications/trigger, publishReport"
+   "feeds": "changes: marks the finalised report as published, creates a fresh customer link that starts working straight away, and puts a notice in the office's notifications. It does not email the customer"
   },
   {
    "stage": "Office",
@@ -10146,10 +10132,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: regenerateSection",
+   "cell": "changes: has the computer write the executive summary again from the latest survey and saves it over the old wording, losing hand edits to that section. Other sections are left as they are",
    "source": "survey-system/src/app/survey/[projectId]/report/page.tsx:1254",
    "isNew": false,
-   "feeds": "changes or sends: regenerateSection"
+   "feeds": "changes: has the computer write the executive summary again from the latest survey and saves it over the old wording, losing hand edits to that section. Other sections are left as they are"
   },
   {
    "stage": "Office",
@@ -10160,10 +10146,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: updateReportSection",
+   "cell": "changes: saves the edited wording of that one report section, marks the section as edited, and keeps the original wording so it can still be shown",
    "source": "survey-system/src/app/survey/[projectId]/report/page.tsx:1296",
    "isNew": false,
-   "feeds": "changes or sends: updateReportSection"
+   "feeds": "changes: saves the edited wording of that one report section, marks the section as edited, and keeps the original wording so it can still be shown"
   },
   {
    "stage": "Office",
@@ -10174,10 +10160,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: table surveys (update), files in survey-photos (remove), updateReportSectionPhotos",
+   "cell": "changes: deletes that uploaded sketch file for good and takes it off both the survey's photos and the report's sketch plan section",
    "source": "survey-system/src/app/survey/[projectId]/report/page.tsx:2022",
    "isNew": false,
-   "feeds": "changes or sends: table surveys (update), files in survey-photos (remove), updateReportSectionPhotos"
+   "feeds": "changes: deletes that uploaded sketch file for good and takes it off both the survey's photos and the report's sketch plan section"
   },
   {
    "stage": "Office",
@@ -10188,10 +10174,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: () => fileInputRef.current?.click()",
+   "cell": "changes: opens the file picker, and once a picture or PDF under 10MB is chosen, stores it with the survey's photos and adds it to the report's sketch plan section",
    "source": "survey-system/src/app/survey/[projectId]/report/page.tsx:2063",
    "isNew": false,
-   "feeds": "changes or sends: () => fileInputRef.current?.click()"
+   "feeds": "changes: opens the file picker, and once a picture or PDF under 10MB is chosen, stores it with the survey's photos and adds it to the report's sketch plan section"
   },
   {
    "stage": "Office",
@@ -10202,10 +10188,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: createBooking, updateSurvey",
+   "cell": "changes: books the survey into the chosen slot as a confirmed booking, notifies the surveyor, and sets that surveyor and date on the survey, without emailing the customer or moving the job's stage",
    "source": "survey-system/src/app/surveys/[surveyId]/page.tsx:488",
    "isNew": false,
-   "feeds": "changes or sends: createBooking, updateSurvey"
+   "feeds": "changes: books the survey into the chosen slot as a confirmed booking, notifies the surveyor, and sets that surveyor and date on the survey, without emailing the customer or moving the job's stage"
   },
   {
    "stage": "Office",
@@ -10216,10 +10202,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: handleCopyLink",
+   "cell": "changes nothing, gives the person something: copies the web link to the customer's quote so it can be pasted into a message, changing nothing and sending nothing",
    "source": "survey-system/src/app/surveys/[surveyId]/page.tsx:718",
    "isNew": false,
-   "feeds": "changes or sends: handleCopyLink"
+   "feeds": "changes nothing, gives the person something: copies the web link to the customer's quote so it can be pasted into a message, changing nothing and sending nothing"
   },
   {
    "stage": "Sign-in",
@@ -10230,10 +10216,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: updateUser",
+   "cell": "changes: changes your password to the new one if both entries match, then takes you to the sign-in screen after two seconds",
    "source": "survey-system/src/app/update-password/page.tsx:85",
    "isNew": false,
-   "feeds": "changes or sends: updateUser"
+   "feeds": "changes: changes your password to the new one if both entries match, then takes you to the sign-in screen after two seconds"
   },
   {
    "stage": "Office",
@@ -10244,10 +10230,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: updateSurvey",
+   "cell": "changes: saves the typed Contractor Foreman project reference on the job's survey, where it can still be edited later, and sends nothing",
    "source": "survey-system/src/components/CfReferencePrompt.tsx:132",
    "isNew": false,
-   "feeds": "changes or sends: updateSurvey"
+   "feeds": "changes: saves the typed Contractor Foreman project reference on the job's survey, where it can still be edited later, and sends nothing"
   },
   {
    "stage": "Office",
@@ -10258,10 +10244,10 @@
    "unit": "",
    "how": "pressed, a choice",
    "required": "no",
-   "cell": "sets setLinkedCreateCustomer on the screen; kept when the screen is saved (NOT PROVED)",
+   "cell": "sets a choice: drops the existing customer picked for this new job, so it will no longer be attached to them, while the typed details stay and nothing is saved until Create job",
    "source": "survey-system/src/components/EnquiryDrawer.tsx:1709",
    "isNew": false,
-   "feeds": "sets setLinkedCreateCustomer on the screen; kept when the screen is saved (NOT PROVED)"
+   "feeds": "sets a choice: drops the existing customer picked for this new job, so it will no longer be attached to them, while the typed details stay and nothing is saved until Create job"
   },
   {
    "stage": "Office",
@@ -10272,10 +10258,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: linkExistingCustomer",
+   "cell": "sets a choice: picks that existing customer for the new job and fills in their name, email and phone, with nothing saved until Create job is pressed",
    "source": "survey-system/src/components/EnquiryDrawer.tsx:1729",
    "isNew": false,
-   "feeds": "changes or sends: linkExistingCustomer"
+   "feeds": "sets a choice: picks that existing customer for the new job and fills in their name, email and phone, with nothing saved until Create job is pressed"
   },
   {
    "stage": "Office",
@@ -10286,10 +10272,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: createCustomer, createEnquiry",
+   "cell": "changes: creates a new job at stage New with its own job number and a timeline entry, attached to the picked or email-matched customer, adding a customer record only when a separate correspondence address was typed",
    "source": "survey-system/src/components/EnquiryDrawer.tsx:1997",
    "isNew": false,
-   "feeds": "changes or sends: createCustomer, createEnquiry"
+   "feeds": "changes: creates a new job at stage New with its own job number and a timeline entry, attached to the picked or email-matched customer, adding a customer record only when a separate correspondence address was typed"
   },
   {
    "stage": "Office",
@@ -10300,10 +10286,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: updateEnquiryStatus",
+   "cell": "changes: after confirming, moves the job to the chosen stage and records it on the timeline, stamping the won date for Won, while On hold and Lost first open their reason windows",
    "source": "survey-system/src/components/EnquiryDrawer.tsx:2069",
    "isNew": false,
-   "feeds": "changes or sends: updateEnquiryStatus"
+   "feeds": "changes: after confirming, moves the job to the chosen stage and records it on the timeline, stamping the won date for Won, while On hold and Lost first open their reason windows"
   },
   {
    "stage": "Office",
@@ -10314,10 +10300,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: updateEnquiry, logEnquiryActivity",
+   "cell": "changes: changes the job's priority to the one chosen and records the change on the job's timeline, with nothing sent to anyone",
    "source": "survey-system/src/components/EnquiryDrawer.tsx:2111",
    "isNew": false,
-   "feeds": "changes or sends: updateEnquiry, logEnquiryActivity"
+   "feeds": "changes: changes the job's priority to the one chosen and records the change on the job's timeline, with nothing sent to anyone"
   },
   {
    "stage": "Office",
@@ -10328,52 +10314,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: assignEnquiry",
+   "cell": "changes: sets that member of staff as the person the job is assigned to and records it on the timeline, without sending them a notification",
    "source": "survey-system/src/components/EnquiryDrawer.tsx:2155",
    "isNew": false,
-   "feeds": "changes or sends: assignEnquiry"
-  },
-  {
-   "stage": "Office",
-   "screen": "W04 Job page",
-   "order": 6,
-   "group": "Job drawer",
-   "label": "Book Survey",
-   "unit": "",
-   "how": "pressed",
-   "required": "no",
-   "cell": "changes or sends: () => startConvertFlow()",
-   "source": "survey-system/src/components/EnquiryDrawer.tsx:2224",
-   "isNew": false,
-   "feeds": "changes or sends: () => startConvertFlow()"
-  },
-  {
-   "stage": "Office",
-   "screen": "W04 Job page",
-   "order": 7,
-   "group": "Job drawer",
-   "label": "Put on hold",
-   "unit": "",
-   "how": "pressed",
-   "required": "no",
-   "cell": "changes or sends: asks the person to confirm, then acts",
-   "source": "survey-system/src/components/EnquiryDrawer.tsx:2232",
-   "isNew": false,
-   "feeds": "changes or sends: asks the person to confirm, then acts"
-  },
-  {
-   "stage": "Office",
-   "screen": "W04 Job page",
-   "order": 8,
-   "group": "Job drawer",
-   "label": "Mark Lost",
-   "unit": "",
-   "how": "pressed",
-   "required": "no",
-   "cell": "changes or sends: asks the person to confirm, then acts",
-   "source": "survey-system/src/components/EnquiryDrawer.tsx:2238",
-   "isNew": false,
-   "feeds": "changes or sends: asks the person to confirm, then acts"
+   "feeds": "changes: sets that member of staff as the person the job is assigned to and records it on the timeline, without sending them a notification"
   },
   {
    "stage": "Office",
@@ -10384,24 +10328,24 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: route /api/payments/…/send-confirmation, markPaymentPaid, markEnquiryWon, updateEnquiryStatus",
+   "cell": "changes: marks the survey fee as paid with the chosen method and reference, confirms the provisional booking and moves a job at Awaiting payment to Booked. The payment-received email to the customer is not sent today, a fault: the step asks the booking for a surveyor name it does not hold, and none has ever gone out",
    "source": "survey-system/src/components/EnquiryDrawer.tsx:2285, components/EnquiryDrawer.tsx:3371",
    "isNew": false,
-   "feeds": "changes or sends: route /api/payments/…/send-confirmation, markPaymentPaid, markEnquiryWon, updateEnquiryStatus"
+   "feeds": "changes: marks the survey fee as paid with the chosen method and reference, confirms the provisional booking and moves a job at Awaiting payment to Booked. The payment-received email to the customer is not sent today, a fault: the step asks the booking for a surveyor name it does not hold, and none has ever gone out"
   },
   {
    "stage": "Office",
    "screen": "W04 Job page",
-   "order": 9,
+   "order": 6,
    "group": "Job drawer",
    "label": "Sending... / Approve & Send",
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: route /api/surveys/…/approve-and-send, createClient",
+   "cell": "sends: emails the customer one message linking to the report and quote, with the quote attached, marks both as sent and moves the job to Sent, asking for a typed confirmation before any repeat send",
    "source": "survey-system/src/components/EnquiryDrawer.tsx:2383",
    "isNew": false,
-   "feeds": "changes or sends: route /api/surveys/…/approve-and-send, createClient"
+   "feeds": "sends: emails the customer one message linking to the report and quote, with the quote attached, marks both as sent and moves the job to Sent, asking for a typed confirmation before any repeat send"
   },
   {
    "stage": "Office",
@@ -10412,122 +10356,94 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: createClient, createSurveyFromEnquiry, updateSurvey, createBooking, createSurveyFeePayment, updateEnquiryStatus",
+   "cell": "changes: creates the job's survey if none exists, sets its surveyor and date, and adds a provisional booking with an unpaid survey fee, moving a New job to Awaiting payment, or Booked if fee waived",
    "source": "survey-system/src/components/EnquiryDrawer.tsx:2781",
    "isNew": false,
-   "feeds": "changes or sends: createClient, createSurveyFromEnquiry, updateSurvey, createBooking, createSurveyFeePayment, updateEnquiryStatus"
+   "feeds": "changes: creates the job's survey if none exists, sets its surveyor and date, and adds a provisional booking with an unpaid survey fee, moving a New job to Awaiting payment, or Booked if fee waived"
   },
   {
    "stage": "Office",
    "screen": "W04 Job page",
-   "order": 10,
+   "order": 7,
    "group": "Job drawer, Info tab",
    "label": "Save Notes",
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: updateEnquiry",
+   "cell": "changes: saves the internal notes typed on the job, which stay on the job for the office, with nothing sent to the customer",
    "source": "survey-system/src/components/EnquiryDrawer.tsx:2996",
    "isNew": false,
-   "feeds": "changes or sends: updateEnquiry"
+   "feeds": "changes: saves the internal notes typed on the job, which stay on the job for the office, with nothing sent to the customer"
   },
   {
    "stage": "Office",
    "screen": "W04 Job page",
-   "order": 11,
+   "order": 8,
    "group": "Job drawer, Info tab",
    "label": "Save",
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: updateEnquiry",
+   "cell": "changes: saves the estimated value typed for the job, with nothing sent and no stage change",
    "source": "survey-system/src/components/EnquiryDrawer.tsx:3026",
    "isNew": false,
-   "feeds": "changes or sends: updateEnquiry"
+   "feeds": "changes: saves the estimated value typed for the job, with nothing sent and no stage change"
   },
   {
    "stage": "Office",
    "screen": "W04 Job page",
-   "order": 12,
+   "order": 9,
    "group": "Job drawer, Timeline tab",
    "label": "Save Note",
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: logEnquiryActivity",
+   "cell": "changes: adds the typed note to the job's timeline under the name of the person who wrote it, with nothing sent to the customer",
    "source": "survey-system/src/components/EnquiryDrawer.tsx:3145",
    "isNew": false,
-   "feeds": "changes or sends: logEnquiryActivity"
+   "feeds": "changes: adds the typed note to the job's timeline under the name of the person who wrote it, with nothing sent to the customer"
   },
   {
    "stage": "Office",
    "screen": "W04 Job page",
-   "order": 13,
+   "order": 10,
    "group": "Job drawer, Timeline tab",
    "label": "Save Call",
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: logEnquiryActivity",
+   "cell": "changes: adds a logged phone call to the job's timeline with the typed summary and any details, with nothing sent to the customer",
    "source": "survey-system/src/components/EnquiryDrawer.tsx:3182",
    "isNew": false,
-   "feeds": "changes or sends: logEnquiryActivity"
+   "feeds": "changes: adds a logged phone call to the job's timeline with the typed summary and any details, with nothing sent to the customer"
   },
   {
    "stage": "Office",
    "screen": "O06 Mark paid",
    "order": 2,
-   "group": "Job drawer, Records tab: survey fee",
-   "label": "Schedule Booking",
-   "unit": "",
-   "how": "pressed",
-   "required": "no",
-   "cell": "changes or sends: () => startConvertFlow(survey.id)",
-   "source": "survey-system/src/components/EnquiryDrawer.tsx:3406",
-   "isNew": false,
-   "feeds": "changes or sends: () => startConvertFlow(survey.id)"
-  },
-  {
-   "stage": "Office",
-   "screen": "O06 Mark paid",
-   "order": 3,
-   "group": "Job drawer, Records tab: survey fee",
-   "label": "Convert & Book Survey",
-   "unit": "",
-   "how": "pressed",
-   "required": "no",
-   "cell": "changes or sends: () => startConvertFlow()",
-   "source": "survey-system/src/components/EnquiryDrawer.tsx:3419",
-   "isNew": false,
-   "feeds": "changes or sends: () => startConvertFlow()"
-  },
-  {
-   "stage": "Office",
-   "screen": "O06 Mark paid",
-   "order": 4,
    "group": "Job drawer, Records tab: first payment",
    "label": "Saving... / Confirm Deposit Paid",
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: route /api/payments/…/send-confirmation, markPaymentPaid, markEnquiryWon, updateEnquiryStatus",
+   "cell": "changes: marks the deposit as paid with the chosen method and reference, and for a job at Won re-stamps the won date, notes it on the timeline and offers the Contractor Foreman reference box, emailing nobody",
    "source": "survey-system/src/components/EnquiryDrawer.tsx:3508",
    "isNew": false,
-   "feeds": "changes or sends: route /api/payments/…/send-confirmation, markPaymentPaid, markEnquiryWon, updateEnquiryStatus"
+   "feeds": "changes: marks the deposit as paid with the chosen method and reference, and for a job at Won re-stamps the won date, notes it on the timeline and offers the Contractor Foreman reference box, emailing nobody"
   },
   {
    "stage": "Office",
    "screen": "W04 Job page",
-   "order": 14,
+   "order": 11,
    "group": "Job drawer, Records tab",
    "label": "Mark as handed over",
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: markEnquiryClosed",
+   "cell": "changes: after confirming, moves a job that is at Won to Handed over, the last stage, and records it on the timeline, with nothing sent to the customer",
    "source": "survey-system/src/components/EnquiryDrawer.tsx:3568",
    "isNew": false,
-   "feeds": "changes or sends: markEnquiryClosed"
+   "feeds": "changes: after confirming, moves a job that is at Won to Handed over, the last stage, and records it on the timeline, with nothing sent to the customer"
   },
   {
    "stage": "Office",
@@ -10538,10 +10454,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: markAllAsRead",
+   "cell": "changes: marks every unread notification for the signed-in person as read, which is kept, and clears the count on the bell",
    "source": "survey-system/src/components/NotificationBell.tsx:307",
    "isNew": false,
-   "feeds": "changes or sends: markAllAsRead"
+   "feeds": "changes: marks every unread notification for the signed-in person as read, which is kept, and clears the count on the bell"
   },
   {
    "stage": "Admin",
@@ -10552,10 +10468,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: updateCostingLineTemplateBatch",
+   "cell": "changes: saves the listed changes to the price book, whether rates, material prices or priced lines, writes each change to the price change log and re-runs the price check on the five example jobs",
    "source": "survey-system/src/components/admin/PricingSaveConfirm.tsx:160",
    "isNew": false,
-   "feeds": "changes or sends: updateCostingLineTemplateBatch"
+   "feeds": "changes: saves the listed changes to the price book, whether rates, material prices or priced lines, writes each change to the price change log and re-runs the price check on the five example jobs"
   },
   {
    "stage": "Admin",
@@ -10566,10 +10482,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: doRun",
+   "cell": "changes nothing, gives the person something: works out the five example jobs again at today's prices and shows how each compares with the last accepted figures, and changes nothing kept",
    "source": "survey-system/src/components/admin/PricingSmokeCheck.tsx:128",
    "isNew": false,
-   "feeds": "changes or sends: doRun"
+   "feeds": "changes nothing, gives the person something: works out the five example jobs again at today's prices and shows how each compares with the last accepted figures, and changes nothing kept"
   },
   {
    "stage": "Admin",
@@ -10580,10 +10496,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: acceptSmokeBaselines",
+   "cell": "changes: keeps today's totals for the five example jobs as the new accepted figures, with your name and the time, then re-runs the price check against them",
    "source": "survey-system/src/components/admin/PricingSmokeCheck.tsx:260",
    "isNew": false,
-   "feeds": "changes or sends: acceptSmokeBaselines"
+   "feeds": "changes: keeps today's totals for the five example jobs as the new accepted figures, with your name and the time, then re-runs the price check against them"
   },
   {
    "stage": "Office",
@@ -10594,10 +10510,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: onSlotClick (handed to the screen that uses it; NOT PROVED)",
+   "cell": "sets a choice: picks that time slot, with its surveyor and date, for the booking being made or moved, and saves nothing until the confirm button is pressed",
    "source": "survey-system/src/components/calendar/SlotPicker.tsx:522",
    "isNew": false,
-   "feeds": "changes or sends: onSlotClick (handed to the screen that uses it; NOT PROVED)"
+   "feeds": "sets a choice: picks that time slot, with its surveyor and date, for the booking being made or moved, and saves nothing until the confirm button is pressed"
   },
   {
    "stage": "Office",
@@ -10608,10 +10524,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: files in survey-photos (remove)",
+   "cell": "changes: deletes that photo file and takes it off the installer information for that category, which is saved automatically about two seconds later",
    "source": "survey-system/src/components/installer-info/InstallerPhotoUpload.tsx:113",
    "isNew": false,
-   "feeds": "changes or sends: files in survey-photos (remove)"
+   "feeds": "changes: deletes that photo file and takes it off the installer information for that category, which is saved automatically about two seconds later"
   },
   {
    "stage": "Office",
@@ -10622,10 +10538,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: () => fileInputRef.current?.click()",
+   "cell": "changes: opens the camera or file picker, and once a photo is chosen, shrinks and stores it and adds it to the installer information for that category, saved automatically about two seconds later",
    "source": "survey-system/src/components/installer-info/InstallerPhotoUpload.tsx:145",
    "isNew": false,
-   "feeds": "changes or sends: () => fileInputRef.current?.click()"
+   "feeds": "changes: opens the camera or file picker, and once a photo is chosen, shrinks and stores it and adds it to the installer information for that category, saved automatically about two seconds later"
   },
   {
    "stage": "Office",
@@ -10636,10 +10552,10 @@
    "unit": "",
    "how": "pressed, a choice",
    "required": "no",
-   "cell": "sets light or dark theme, kept on this computer on the screen; kept when the screen is saved (NOT PROVED)",
+   "cell": "sets a choice: switches the office screens between the light and dark look, and the choice is remembered in this browser on this computer only",
    "source": "survey-system/src/components/layout.tsx:159",
    "isNew": false,
-   "feeds": "sets light or dark theme, kept on this computer on the screen; kept when the screen is saved (NOT PROVED)"
+   "feeds": "sets a choice: switches the office screens between the light and dark look, and the choice is remembered in this browser on this computer only"
   },
   {
    "stage": "Office",
@@ -10650,66 +10566,52 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: signOut",
+   "cell": "changes: signs the person out and returns to the login screen, wiping surveys stored on this device for offline use and the recent search list, after a warning if unsent survey work remains",
    "source": "survey-system/src/components/layout.tsx:182",
    "isNew": false,
-   "feeds": "changes or sends: signOut"
+   "feeds": "changes: signs the person out and returns to the login screen, wiping surveys stored on this device for offline use and the recent search list, after a warning if unsent survey work remains"
   },
   {
    "stage": "Office",
    "screen": "H01 My surveys",
    "order": 1,
-   "group": "Surveys list: install hint (goes with the web wizard)",
-   "label": "Install TTDP Surveys to your home screen for offline use",
-   "unit": "",
-   "how": "pressed",
-   "required": "no",
-   "cell": "changes or sends: async () => { try { await deferred.prompt() } finally { setDeferred(null) } }",
-   "source": "survey-system/src/components/offline/InstallHint.tsx:43",
-   "isNew": false,
-   "feeds": "changes or sends: async () => { try { await deferred.prompt() } finally { setDeferred(null) } }"
-  },
-  {
-   "stage": "Office",
-   "screen": "H01 My surveys",
-   "order": 2,
    "group": "Surveys list: offline badge (goes with the web wizard)",
    "label": "Download this survey to work on it without signal",
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: downloadSurveyOffline",
+   "cell": "changes: copies that survey, its photos and its pages onto this device so the surveyor can work on it without signal, and changes nothing in the office records",
    "source": "survey-system/src/components/offline/OfflineReadyBadge.tsx:87",
    "isNew": false,
-   "feeds": "changes or sends: downloadSurveyOffline"
+   "feeds": "changes: copies that survey, its photos and its pages onto this device so the surveyor can work on it without signal, and changes nothing in the office records"
+  },
+  {
+   "stage": "Office",
+   "screen": "H01 My surveys",
+   "order": 2,
+   "group": "Surveys list: waiting to send (goes with the web wizard)",
+   "label": "Some changes could not be sent. Tap to retry.",
+   "unit": "",
+   "how": "pressed",
+   "required": "no",
+   "cell": "sends: puts the survey changes, photos and recordings that failed to send back in the queue and sends everything waiting on this device to the office system now",
+   "source": "survey-system/src/components/offline/SyncStatusPill.tsx:38",
+   "isNew": false,
+   "feeds": "sends: puts the survey changes, photos and recordings that failed to send back in the queue and sends everything waiting on this device to the office system now"
   },
   {
    "stage": "Office",
    "screen": "H01 My surveys",
    "order": 3,
    "group": "Surveys list: waiting to send (goes with the web wizard)",
-   "label": "Some changes could not be sent. Tap to retry.",
-   "unit": "",
-   "how": "pressed",
-   "required": "no",
-   "cell": "changes or sends: syncNow",
-   "source": "survey-system/src/components/offline/SyncStatusPill.tsx:38",
-   "isNew": false,
-   "feeds": "changes or sends: syncNow"
-  },
-  {
-   "stage": "Office",
-   "screen": "H01 My surveys",
-   "order": 4,
-   "group": "Surveys list: waiting to send (goes with the web wizard)",
    "label": "Tap to sync now",
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: syncNow",
+   "cell": "sends: sends the survey changes, photos and recordings waiting on this device to the office system now instead of waiting for the automatic send",
    "source": "survey-system/src/components/offline/SyncStatusPill.tsx:81",
    "isNew": false,
-   "feeds": "changes or sends: syncNow"
+   "feeds": "sends: sends the survey changes, photos and recordings waiting on this device to the office system now instead of waiting for the automatic send"
   },
   {
    "stage": "Office",
@@ -10720,10 +10622,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: review.send",
+   "cell": "sends: approves and publishes the report so its customer link works, emails the customer one message with the report link, quote link and quote PDF, marks the quote sent, and moves the job to Sent",
    "source": "survey-system/src/components/review/DecisionBar.tsx:59",
    "isNew": false,
-   "feeds": "changes or sends: review.send"
+   "feeds": "sends: approves and publishes the report so its customer link works, emails the customer one message with the report link, quote link and quote PDF, marks the quote sent, and moves the job to Sent"
   },
   {
    "stage": "Office",
@@ -10734,10 +10636,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: async (change) => { if (await onSave(change)) setOpen(null) }",
+   "cell": "changes: saves the percentage adjustment for that part of the price, and whether optional work is included, then reprices the draft quote to match. Refused once the quote has been sent",
    "source": "survey-system/src/components/review/PriceDrivers.tsx:33",
    "isNew": false,
-   "feeds": "changes or sends: async (change) => { if (await onSave(change)) setOpen(null) }"
+   "feeds": "changes: saves the percentage adjustment for that part of the price, and whether optional work is included, then reprices the draft quote to match. Refused once the quote has been sent"
   },
   {
    "stage": "Office",
@@ -10748,10 +10650,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: asks the person to confirm, then acts",
+   "cell": "changes: after confirming, writes the report's sections again from the latest survey, replacing any hand edits, keeps the same customer link, and sets the report back to draft. Refused once the report has been sent",
    "source": "survey-system/src/components/review/ReviewMenu.tsx:73",
    "isNew": false,
-   "feeds": "changes or sends: asks the person to confirm, then acts"
+   "feeds": "changes: after confirming, writes the report's sections again from the latest survey, replacing any hand edits, keeps the same customer link, and sets the report back to draft. Refused once the report has been sent"
   },
   {
    "stage": "Office",
@@ -10762,10 +10664,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: updateQuote",
+   "cell": "changes: works the price out again from the latest survey and costing and writes the new totals and sections into the existing draft quote. Refused once the quote has been sent",
    "source": "survey-system/src/components/review/ReviewMenu.tsx:78",
    "isNew": false,
-   "feeds": "changes or sends: updateQuote"
+   "feeds": "changes: works the price out again from the latest survey and costing and writes the new totals and sections into the existing draft quote. Refused once the quote has been sent"
   },
   {
    "stage": "Office",
@@ -10776,10 +10678,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: review.prepare",
+   "cell": "changes: for a submitted survey, makes a draft quote if there is none and writes the report if there is none. An existing report is left alone, and nothing is sent to the customer",
    "source": "survey-system/src/components/review/ReviewScreen.tsx:151",
    "isNew": false,
-   "feeds": "changes or sends: review.prepare"
+   "feeds": "changes: for a submitted survey, makes a draft quote if there is none and writes the report if there is none. An existing report is left alone, and nothing is sent to the customer"
   },
   {
    "stage": "Admin",
@@ -10790,10 +10692,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: route /api/settings/company/locations",
+   "cell": "changes: adds a new blank entry of the chosen kind, such as office, service area town or contact number, to the company details, named New location and shown last",
    "source": "survey-system/src/components/settings/CompanyLocationsSection.tsx:142",
    "isNew": false,
-   "feeds": "changes or sends: route /api/settings/company/locations"
+   "feeds": "changes: adds a new blank entry of the chosen kind, such as office, service area town or contact number, to the company details, named New location and shown last"
   },
   {
    "stage": "Admin",
@@ -10804,10 +10706,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: route /api/settings/company/locations",
+   "cell": "changes: swaps that address or number with the one above it of the same kind and saves the new order used on customer documents",
    "source": "survey-system/src/components/settings/CompanyLocationsSection.tsx:196",
    "isNew": false,
-   "feeds": "changes or sends: route /api/settings/company/locations"
+   "feeds": "changes: swaps that address or number with the one above it of the same kind and saves the new order used on customer documents"
   },
   {
    "stage": "Admin",
@@ -10818,10 +10720,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: route /api/settings/company/locations",
+   "cell": "changes: swaps that address or number with the one below it of the same kind and saves the new order used on customer documents",
    "source": "survey-system/src/components/settings/CompanyLocationsSection.tsx:203",
    "isNew": false,
-   "feeds": "changes or sends: route /api/settings/company/locations"
+   "feeds": "changes: swaps that address or number with the one below it of the same kind and saves the new order used on customer documents"
   },
   {
    "stage": "Admin",
@@ -10832,24 +10734,24 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: route /api/settings/company/locations",
+   "cell": "changes: hides that address or number from customer documents, or shows it again, and saves the choice straight away in the company details",
    "source": "survey-system/src/components/settings/CompanyLocationsSection.tsx:210",
    "isNew": false,
-   "feeds": "changes or sends: route /api/settings/company/locations"
+   "feeds": "changes: hides that address or number from customer documents, or shows it again, and saves the choice straight away in the company details"
   },
   {
    "stage": "Office",
    "screen": "O06 Mark paid",
-   "order": 5,
+   "order": 3,
    "group": "Mark paid",
    "label": "Saving... / Mark paid",
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: route /api/jobs/…",
+   "cell": "changes: marks the payment as paid by the chosen method. A survey fee also confirms the booking and moves the job to Booked, and a deposit only stamps the won date. The payment-received email to the customer is not sent today, a fault: the step asks the booking for a surveyor name it does not hold, and none has ever gone out",
    "source": "survey-system/src/components/today/MarkPaidDialog.tsx:43",
    "isNew": false,
-   "feeds": "changes or sends: route /api/jobs/…"
+   "feeds": "changes: marks the payment as paid by the chosen method. A survey fee also confirms the booking and moves the job to Booked, and a deposit only stamps the won date. The payment-received email to the customer is not sent today, a fault: the step asks the booking for a surveyor name it does not hold, and none has ever gone out"
   },
   {
    "stage": "Office",
@@ -10860,10 +10762,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: asks the person to confirm, then acts",
+   "cell": "changes: after confirming, moves each listed job whose quote has already gone out from Surveyed to Sent and records it on the timeline, emailing nobody and reporting any job it had to skip",
    "source": "survey-system/src/components/today/OlderSection.tsx:69",
    "isNew": false,
-   "feeds": "changes or sends: asks the person to confirm, then acts"
+   "feeds": "changes: after confirming, moves each listed job whose quote has already gone out from Surveyed to Sent and records it on the timeline, emailing nobody and reporting any job it had to skip"
   },
   {
    "stage": "Office",
@@ -10874,10 +10776,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: onSnooze (handed to the screen that uses it; NOT PROVED)",
+   "cell": "sets a choice: hides that task from Today for everyone in the office until tomorrow, three days on or next Monday morning, with an undo offered, and changes nothing on the job itself",
    "source": "survey-system/src/components/today/TaskMenu.tsx:112",
    "isNew": false,
-   "feeds": "changes or sends: onSnooze (handed to the screen that uses it; NOT PROVED)"
+   "feeds": "sets a choice: hides that task from Today for everyone in the office until tomorrow, three days on or next Monday morning, with an undo offered, and changes nothing on the job itself"
   },
   {
    "stage": "Office",
@@ -10888,10 +10790,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: onDismiss (handed to the screen that uses it; NOT PROVED)",
+   "cell": "sets a choice: removes that task from Today for everyone in the office until the job next changes stage, with an undo offered, and changes nothing on the job itself",
    "source": "survey-system/src/components/today/TaskMenu.tsx:116",
    "isNew": false,
-   "feeds": "changes or sends: onDismiss (handed to the screen that uses it; NOT PROVED)"
+   "feeds": "sets a choice: removes that task from Today for everyone in the office until the job next changes stage, with an undo offered, and changes nothing on the job itself"
   },
   {
    "stage": "App",
@@ -10902,10 +10804,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: syncNow",
+   "cell": "sends: sends everything waiting on this phone to the office, retries anything that got stuck, and fetches the latest list of jobs and bookings",
    "source": "mobile/app/account.tsx:88",
    "isNew": false,
-   "feeds": "changes or sends: syncNow"
+   "feeds": "sends: sends everything waiting on this phone to the office, retries anything that got stuck, and fetches the latest list of jobs and bookings"
   },
   {
    "stage": "App",
@@ -10916,10 +10818,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: signOut, syncNow",
+   "cell": "changes: tries to send any unsent work to the office, then signs out and wipes every survey and photo from this phone, warning first if anything remains unsent",
    "source": "mobile/app/account.tsx:107",
    "isNew": false,
-   "feeds": "changes or sends: signOut, syncNow"
+   "feeds": "changes: tries to send any unsent work to the office, then signs out and wipes every survey and photo from this phone, warning first if anything remains unsent"
   },
   {
    "stage": "App",
@@ -10930,10 +10832,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: signOut",
+   "cell": "changes: signs the surveyor out and deletes everything from this phone, including survey changes, photos and recordings that never reached the office",
    "source": "mobile/app/account.tsx:116",
    "isNew": false,
-   "feeds": "changes or sends: signOut"
+   "feeds": "changes: signs the surveyor out and deletes everything from this phone, including survey changes, photos and recordings that never reached the office"
   },
   {
    "stage": "App",
@@ -10944,10 +10846,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: scale.set, withSequence, motion.timing, unlock",
+   "cell": "changes nothing, gives the person something: asks for the phone's fingerprint, face or passcode and opens the app if it passes, changing no survey, job or other record",
    "source": "mobile/app/lock.tsx:44",
    "isNew": false,
-   "feeds": "changes or sends: scale.set, withSequence, motion.timing, unlock"
+   "feeds": "changes nothing, gives the person something: asks for the phone's fingerprint, face or passcode and opens the app if it passes, changing no survey, job or other record"
   },
   {
    "stage": "App",
@@ -10958,10 +10860,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: signIn",
+   "cell": "changes: checks the email and password with the office system and keeps the surveyor signed in on this phone, stopping to ask if another person's unsent work is there",
    "source": "mobile/app/sign-in.tsx:200",
    "isNew": false,
-   "feeds": "changes or sends: signIn"
+   "feeds": "changes: checks the email and password with the office system and keeps the surveyor signed in on this phone, stopping to ask if another person's unsent work is there"
   },
   {
    "stage": "App",
@@ -10972,10 +10874,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: signIn",
+   "cell": "changes: deletes the other person's unsent survey changes, photos and recordings from this phone for good, then signs the new surveyor in",
    "source": "mobile/app/sign-in.tsx:214",
    "isNew": false,
-   "feeds": "changes or sends: signIn"
+   "feeds": "changes: deletes the other person's unsent survey changes, photos and recordings from this phone for good, then signs the new surveyor in"
   },
   {
    "stage": "App",
@@ -10986,10 +10888,10 @@
    "unit": "",
    "how": "pressed, a choice",
    "required": "no",
-   "cell": "sets setTool on the screen; kept when the screen is saved (NOT PROVED)",
+   "cell": "sets a choice: picks arrow, circle or pen for the next mark drawn on the photo, and the choice itself is forgotten when the screen closes",
    "source": "mobile/app/survey/[id]/photo/[photoId].tsx:181",
    "isNew": false,
-   "feeds": "sets setTool on the screen; kept when the screen is saved (NOT PROVED)"
+   "feeds": "sets a choice: picks arrow, circle or pen for the next mark drawn on the photo, and the choice itself is forgotten when the screen closes"
   },
   {
    "stage": "App",
@@ -11000,10 +10902,10 @@
    "unit": "",
    "how": "pressed, a choice",
    "required": "no",
-   "cell": "sets setColour on the screen; kept when the screen is saved (NOT PROVED)",
+   "cell": "sets a choice: picks the ink colour for the next mark drawn on the photo, and the choice itself is forgotten when the screen closes",
    "source": "mobile/app/survey/[id]/photo/[photoId].tsx:193, app/survey/[id]/photo/[photoId].tsx:370",
    "isNew": false,
-   "feeds": "sets setColour on the screen; kept when the screen is saved (NOT PROVED)"
+   "feeds": "sets a choice: picks the ink colour for the next mark drawn on the photo, and the choice itself is forgotten when the screen closes"
   },
   {
    "stage": "App",
@@ -11014,10 +10916,10 @@
    "unit": "",
    "how": "pressed, a choice",
    "required": "no",
-   "cell": "sets setStrokes on the screen; kept when the screen is saved (NOT PROVED)",
+   "cell": "changes: takes the last mark off the drawing on screen, and the photo itself only changes when Done is pressed or the screen is left",
    "source": "mobile/app/survey/[id]/photo/[photoId].tsx:203",
    "isNew": false,
-   "feeds": "sets setStrokes on the screen; kept when the screen is saved (NOT PROVED)"
+   "feeds": "changes: takes the last mark off the drawing on screen, and the photo itself only changes when Done is pressed or the screen is left"
   },
   {
    "stage": "App",
@@ -11028,10 +10930,10 @@
    "unit": "",
    "how": "pressed, a choice",
    "required": "no",
-   "cell": "sets setStrokes on the screen; kept when the screen is saved (NOT PROVED)",
+   "cell": "changes: wipes every mark off the drawing on screen, and the photo itself only changes when Done is pressed or the screen is left",
    "source": "mobile/app/survey/[id]/photo/[photoId].tsx:211",
    "isNew": false,
-   "feeds": "sets setStrokes on the screen; kept when the screen is saved (NOT PROVED)"
+   "feeds": "changes: wipes every mark off the drawing on screen, and the photo itself only changes when Done is pressed or the screen is left"
   },
   {
    "stage": "App",
@@ -11042,38 +10944,24 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: () => void done()",
+   "cell": "changes: saves the drawing onto the photo on the phone, keeps the clean original as well, and lines both up to go to the office",
    "source": "mobile/app/survey/[id]/photo/[photoId].tsx:227",
    "isNew": false,
-   "feeds": "changes or sends: () => void done()"
+   "feeds": "changes: saves the drawing onto the photo on the phone, keeps the clean original as well, and lines both up to go to the office"
   },
   {
    "stage": "App",
    "screen": "M07 Photo",
    "order": 6,
    "group": "",
-   "label": "Draw on this photo",
-   "unit": "",
-   "how": "pressed, a choice",
-   "required": "no",
-   "cell": "sets setStrokes on the screen; kept when the screen is saved (NOT PROVED)",
-   "source": "mobile/app/survey/[id]/photo/[photoId].tsx:261",
-   "isNew": false,
-   "feeds": "sets setStrokes on the screen; kept when the screen is saved (NOT PROVED)"
-  },
-  {
-   "stage": "App",
-   "screen": "M07 Photo",
-   "order": 7,
-   "group": "",
    "label": "Delete photo",
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: () => void erase()",
+   "cell": "changes: deletes this photo from the survey on the phone with ten seconds to undo, then removes it from the office's records as well",
    "source": "mobile/app/survey/[id]/photo/[photoId].tsx:280",
    "isNew": false,
-   "feeds": "changes or sends: () => void erase()"
+   "feeds": "changes: deletes this photo from the survey on the phone with ten seconds to undo, then removes it from the office's records as well"
   },
   {
    "stage": "App",
@@ -11084,10 +10972,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: talk",
+   "cell": "changes: starts recording the surveyor's voice for this note, kept when Finish is pressed or the screen is left and thrown away if cancelled",
    "source": "mobile/components/capture/NotesField.tsx:110, components/capture/NotesField.tsx:185",
    "isNew": false,
-   "feeds": "changes or sends: talk"
+   "feeds": "changes: starts recording the surveyor's voice for this note, kept when Finish is pressed or the screen is left and thrown away if cancelled"
   },
   {
    "stage": "App",
@@ -11098,10 +10986,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: Alert.alert, discard",
+   "cell": "changes: deletes from the phone a recording that could not be typed up or had nothing in it, asking first when it may hold words",
    "source": "mobile/components/capture/NotesField.tsx:115, components/capture/NotesField.tsx:118",
    "isNew": false,
-   "feeds": "changes or sends: Alert.alert, discard"
+   "feeds": "changes: deletes from the phone a recording that could not be typed up or had nothing in it, asking first when it may hold words"
   },
   {
    "stage": "App",
@@ -11112,10 +11000,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: stop",
+   "cell": "sends: stops recording and keeps it on the phone, then sends it to the office system to be typed up and added to this note in the survey",
    "source": "mobile/components/capture/NotesField.tsx:166",
    "isNew": false,
-   "feeds": "changes or sends: stop"
+   "feeds": "sends: stops recording and keeps it on the phone, then sends it to the office system to be typed up and added to this note in the survey"
   },
   {
    "stage": "App",
@@ -11126,38 +11014,38 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: cancel",
+   "cell": "changes: stops recording and throws away what was just said, so nothing is added to the note or the survey",
    "source": "mobile/components/capture/NotesField.tsx:175",
    "isNew": false,
-   "feeds": "changes or sends: cancel"
+   "feeds": "changes: stops recording and throws away what was just said, so nothing is added to the note or the survey"
+  },
+  {
+   "stage": "App",
+   "screen": "M07 Photo",
+   "order": 7,
+   "group": "Adding a photo",
+   "label": "Take a photo",
+   "unit": "",
+   "how": "pressed",
+   "required": "no",
+   "cell": "changes: opens the camera and adds the photo taken to this part of the survey on the phone, then sends it to the office",
+   "source": "mobile/components/capture/usePhotoAdd.tsx:67",
+   "isNew": false,
+   "feeds": "changes: opens the camera and adds the photo taken to this part of the survey on the phone, then sends it to the office"
   },
   {
    "stage": "App",
    "screen": "M07 Photo",
    "order": 8,
    "group": "Adding a photo",
-   "label": "Take a photo",
-   "unit": "",
-   "how": "pressed",
-   "required": "no",
-   "cell": "changes or sends: addFromCamera, addFromLibrary",
-   "source": "mobile/components/capture/usePhotoAdd.tsx:67",
-   "isNew": false,
-   "feeds": "changes or sends: addFromCamera, addFromLibrary"
-  },
-  {
-   "stage": "App",
-   "screen": "M07 Photo",
-   "order": 9,
-   "group": "Adding a photo",
    "label": "Choose from this phone",
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: addFromCamera, addFromLibrary",
+   "cell": "changes: lets the surveyor pick photos already on the phone and adds them to this part of the survey, then sends them to the office",
    "source": "mobile/components/capture/usePhotoAdd.tsx:68",
    "isNew": false,
-   "feeds": "changes or sends: addFromCamera, addFromLibrary"
+   "feeds": "changes: lets the surveyor pick photos already on the phone and adds them to this part of the survey, then sends them to the office"
   },
   {
    "stage": "App",
@@ -11168,10 +11056,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: edit",
+   "cell": "changes: takes back a submitted survey that has not yet reached the office so it can be edited again, and is refused if it has already gone",
    "source": "mobile/components/check/Review.tsx:71",
    "isNew": false,
-   "feeds": "changes or sends: edit"
+   "feeds": "changes: takes back a submitted survey that has not yet reached the office so it can be edited again, and is refused if it has already gone"
   },
   {
    "stage": "App",
@@ -11182,10 +11070,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: look",
+   "cell": "sends: sends the survey answers so far to the office system's assistant and shows its suggestions about gaps, with nothing in the survey saved or changed",
    "source": "mobile/components/check/SecondLook.tsx:95",
    "isNew": false,
-   "feeds": "changes or sends: look"
+   "feeds": "sends: sends the survey answers so far to the office system's assistant and shows its suggestions about gaps, with nothing in the survey saved or changed"
   },
   {
    "stage": "App",
@@ -11196,10 +11084,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: take",
+   "cell": "sends: takes a picture of the meter display, sends it to the office system to read the number, and shows that number to confirm, keeping no photo",
    "source": "mobile/components/meter/MeterCamera.tsx:241",
    "isNew": false,
-   "feeds": "changes or sends: take"
+   "feeds": "sends: takes a picture of the meter display, sends it to the office system to read the number, and shows that number to confirm, keeping no photo"
   },
   {
    "stage": "App",
@@ -11210,38 +11098,24 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: onUse (handed to the screen that uses it; NOT PROVED)",
+   "cell": "changes: records the number read from the meter photo as this wall's reading in the survey on the phone, noted as read by the camera",
    "source": "mobile/components/meter/MeterCamera.tsx:422",
    "isNew": false,
-   "feeds": "changes or sends: onUse (handed to the screen that uses it; NOT PROVED)"
+   "feeds": "changes: records the number read from the meter photo as this wall's reading in the survey on the phone, noted as read by the camera"
   },
   {
    "stage": "App",
    "screen": "M05 Room",
    "order": 7,
-   "group": "Sizes",
-   "label": "Add a wall",
-   "unit": "",
-   "how": "pressed, a choice",
-   "required": "no",
-   "cell": "sets setExtra on the screen; kept when the screen is saved (NOT PROVED)",
-   "source": "mobile/components/room/Dimensions.tsx:126",
-   "isNew": false,
-   "feeds": "sets setExtra on the screen; kept when the screen is saved (NOT PROVED)"
-  },
-  {
-   "stage": "App",
-   "screen": "M05 Room",
-   "order": 8,
    "group": "Issues",
    "label": "Not a problem here",
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: edit",
+   "cell": "changes: takes this problem off the room in the survey on the phone and closes the sheet, and the change goes to the office with the survey",
    "source": "mobile/components/room/Issues.tsx:246",
    "isNew": false,
-   "feeds": "changes or sends: edit"
+   "feeds": "changes: takes this problem off the room in the survey on the phone and closes the sheet, and the change goes to the office with the survey"
   },
   {
    "stage": "App",
@@ -11252,108 +11126,108 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: onRestore (handed to the screen that uses it; NOT PROVED)",
+   "cell": "changes: puts a removed wall back on that side of the room plan in the survey on the phone",
    "source": "mobile/components/room/RoomPlan.tsx:553",
    "isNew": false,
-   "feeds": "changes or sends: onRestore (handed to the screen that uses it; NOT PROVED)"
+   "feeds": "changes: puts a removed wall back on that side of the room plan in the survey on the phone"
+  },
+  {
+   "stage": "App",
+   "screen": "M05 Room",
+   "order": 8,
+   "group": "Room sheets",
+   "label": "[one button for each suggested room name: adds that room]",
+   "unit": "",
+   "how": "pressed",
+   "required": "no",
+   "cell": "changes: adds a room with that name on the chosen floor to the survey on the phone and opens it",
+   "source": "mobile/components/room/RoomSheets.tsx:62",
+   "isNew": false,
+   "feeds": "changes: adds a room with that name on the chosen floor to the survey on the phone and opens it"
   },
   {
    "stage": "App",
    "screen": "M05 Room",
    "order": 9,
    "group": "Room sheets",
-   "label": "[one button for each suggested room name: adds that room]",
+   "label": "Add this room",
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: () => void add(name)",
-   "source": "mobile/components/room/RoomSheets.tsx:62",
+   "cell": "changes: adds a room with the typed name on the chosen floor to the survey on the phone and opens it",
+   "source": "mobile/components/room/RoomSheets.tsx:74",
    "isNew": false,
-   "feeds": "changes or sends: () => void add(name)"
+   "feeds": "changes: adds a room with the typed name on the chosen floor to the survey on the phone and opens it"
   },
   {
    "stage": "App",
    "screen": "M05 Room",
    "order": 10,
    "group": "Room sheets",
-   "label": "Add this room",
+   "label": "Delete this room",
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: () => void add(typed)",
-   "source": "mobile/components/room/RoomSheets.tsx:74",
+   "cell": "changes: deletes this room with its walls, readings and answers from the survey on the phone, with an Undo offered straight after",
+   "source": "mobile/components/room/RoomSheets.tsx:107",
    "isNew": false,
-   "feeds": "changes or sends: () => void add(typed)"
+   "feeds": "changes: deletes this room with its walls, readings and answers from the survey on the phone, with an Undo offered straight after"
   },
   {
    "stage": "App",
    "screen": "M05 Room",
    "order": 11,
-   "group": "Room sheets",
-   "label": "Delete this room",
+   "group": "One wall",
+   "label": "Remove reading (its name)",
    "unit": "",
-   "how": "pressed",
+   "how": "pressed, a choice",
    "required": "no",
-   "cell": "changes or sends: save",
-   "source": "mobile/components/room/RoomSheets.tsx:107",
+   "cell": "changes: removes that meter reading from the wall in the survey on the phone, with an Undo shown underneath",
+   "source": "mobile/components/room/WallSheet.tsx:204",
    "isNew": false,
-   "feeds": "changes or sends: save"
+   "feeds": "changes: removes that meter reading from the wall in the survey on the phone, with an Undo shown underneath"
   },
   {
    "stage": "App",
    "screen": "M05 Room",
    "order": 12,
    "group": "One wall",
-   "label": "Remove reading (its name)",
+   "label": "Undo",
    "unit": "",
    "how": "pressed, a choice",
    "required": "no",
-   "cell": "sets setRemoved on the screen; kept when the screen is saved (NOT PROVED)",
-   "source": "mobile/components/room/WallSheet.tsx:204",
+   "cell": "changes: puts the reading just removed back on the wall in the survey on the phone",
+   "source": "mobile/components/room/WallSheet.tsx:223",
    "isNew": false,
-   "feeds": "sets setRemoved on the screen; kept when the screen is saved (NOT PROVED)"
+   "feeds": "changes: puts the reading just removed back on the wall in the survey on the phone"
   },
   {
    "stage": "App",
    "screen": "M05 Room",
    "order": 13,
    "group": "One wall",
-   "label": "Undo",
+   "label": "Mark this wall as damp?",
    "unit": "",
    "how": "pressed, a choice",
    "required": "no",
-   "cell": "sets setRemoved on the screen; kept when the screen is saved (NOT PROVED)",
-   "source": "mobile/components/room/WallSheet.tsx:223",
+   "cell": "changes: marks this wall as affected by damp in the survey on the phone, which goes to the office with the survey",
+   "source": "mobile/components/room/WallSheet.tsx:242",
    "isNew": false,
-   "feeds": "sets setRemoved on the screen; kept when the screen is saved (NOT PROVED)"
+   "feeds": "changes: marks this wall as affected by damp in the survey on the phone, which goes to the office with the survey"
   },
   {
    "stage": "App",
    "screen": "M05 Room",
    "order": 14,
    "group": "One wall",
-   "label": "Mark this wall as damp?",
-   "unit": "",
-   "how": "pressed, a choice",
-   "required": "no",
-   "cell": "sets setWallIssues on the screen; kept when the screen is saved (NOT PROVED)",
-   "source": "mobile/components/room/WallSheet.tsx:242",
-   "isNew": false,
-   "feeds": "sets setWallIssues on the screen; kept when the screen is saved (NOT PROVED)"
-  },
-  {
-   "stage": "App",
-   "screen": "M05 Room",
-   "order": 15,
-   "group": "One wall",
    "label": "Remove wall",
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: removeThisWall",
+   "cell": "changes: removes this wall and its readings from the room in the survey on the phone, with an Undo offered straight after",
    "source": "mobile/components/room/WallSheet.tsx:300",
    "isNew": false,
-   "feeds": "changes or sends: removeThisWall"
+   "feeds": "changes: removes this wall and its readings from the room in the survey on the phone, with an Undo offered straight after"
   },
   {
    "stage": "App",
@@ -11364,10 +11238,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: send",
+   "cell": "sends: sends the finished survey to the office once its answers, photos and recordings have gone, which marks the job surveyed and drafts the quote and report",
    "source": "mobile/components/stages/Check.tsx:133",
    "isNew": false,
-   "feeds": "changes or sends: send"
+   "feeds": "sends: sends the finished survey to the office once its answers, photos and recordings have gone, which marks the job surveyed and drafts the quote and report"
   },
   {
    "stage": "App",
@@ -11378,24 +11252,10 @@
    "unit": "",
    "how": "pressed, a choice",
    "required": "no",
-   "cell": "sets setNothing on the screen; kept when the screen is saved (NOT PROVED)",
+   "cell": "changes: records in the survey on the phone that no defects were found outside the building, which goes to the office with the survey",
    "source": "mobile/components/stages/Outside.tsx:147",
    "isNew": false,
-   "feeds": "sets setNothing on the screen; kept when the screen is saved (NOT PROVED)"
-  },
-  {
-   "stage": "App",
-   "screen": "M04a Property",
-   "order": 1,
-   "group": "",
-   "label": "Take a photo of the front of the property",
-   "unit": "",
-   "how": "pressed",
-   "required": "no",
-   "cell": "changes or sends: onAdd (handed to the screen that uses it; NOT PROVED)",
-   "source": "mobile/components/stages/Property.tsx:214",
-   "isNew": false,
-   "feeds": "changes or sends: onAdd (handed to the screen that uses it; NOT PROVED)"
+   "feeds": "changes: records in the survey on the phone that no defects were found outside the building, which goes to the office with the survey"
   },
   {
    "stage": "App",
@@ -11406,10 +11266,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: syncNow",
+   "cell": "sends: sends waiting work to the office now, or opens the list of stuck items, or opens sign in if the surveyor has been signed out",
    "source": "mobile/components/survey/SyncStatus.tsx:28",
    "isNew": false,
-   "feeds": "changes or sends: syncNow"
+   "feeds": "sends: sends waiting work to the office now, or opens the list of stuck items, or opens sign in if the surveyor has been signed out"
   },
   {
    "stage": "App",
@@ -11420,10 +11280,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: () => notThis(item.id)",
+   "cell": "changes: throws away this suggestion made from what the surveyor said, so nothing is added to the survey",
    "source": "mobile/components/talk/ProposalCard.tsx:96",
    "isNew": false,
-   "feeds": "changes or sends: () => notThis(item.id)"
+   "feeds": "changes: throws away this suggestion made from what the surveyor said, so nothing is added to the survey"
   },
   {
    "stage": "App",
@@ -11434,10 +11294,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: () => add([item.id])",
+   "cell": "changes: adds this suggested reading, finding, note or work into the survey on the phone and takes it off the list to check",
    "source": "mobile/components/talk/ProposalCard.tsx:112",
    "isNew": false,
-   "feeds": "changes or sends: () => add([item.id])"
+   "feeds": "changes: adds this suggested reading, finding, note or work into the survey on the phone and takes it off the list to check"
   },
   {
    "stage": "App",
@@ -11448,10 +11308,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: () => add(proposals.map((p) => p.id))",
+   "cell": "changes: adds every suggestion on the list into the survey on the phone in one go and clears the list",
    "source": "mobile/components/talk/ProposalSheet.tsx:100",
    "isNew": false,
-   "feeds": "changes or sends: () => add(proposals.map((p) => p.id))"
+   "feeds": "changes: adds every suggestion on the list into the survey on the phone in one go and clears the list"
   },
   {
    "stage": "App",
@@ -11462,10 +11322,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: activate (handed to the screen that uses it; NOT PROVED)",
+   "cell": "sends: starts recording the surveyor talking it through, or stops and keeps the recording so the office system can turn it into suggestions to check",
    "source": "mobile/components/talk/TalkButton.tsx:17",
    "isNew": false,
-   "feeds": "changes or sends: activate (handed to the screen that uses it; NOT PROVED)"
+   "feeds": "sends: starts recording the surveyor talking it through, or stops and keeps the recording so the office system can turn it into suggestions to check"
   },
   {
    "stage": "App",
@@ -11476,10 +11336,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: Alert.alert, talk.discard",
+   "cell": "changes: after asking to confirm, deletes the recording that could not be sent from this phone, and what was said in it is lost",
    "source": "mobile/components/talk/TalkTray.tsx:85",
    "isNew": false,
-   "feeds": "changes or sends: Alert.alert, talk.discard"
+   "feeds": "changes: after asking to confirm, deletes the recording that could not be sent from this phone, and what was said in it is lost"
   },
   {
    "stage": "App",
@@ -11490,10 +11350,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: finish (handed to the screen that uses it; NOT PROVED)",
+   "cell": "sends: stops recording and keeps it on the phone, then sends it to the office system to be typed up and turned into suggestions to check",
    "source": "mobile/components/talk/TalkTray.tsx:111",
    "isNew": false,
-   "feeds": "changes or sends: finish (handed to the screen that uses it; NOT PROVED)"
+   "feeds": "sends: stops recording and keeps it on the phone, then sends it to the office system to be typed up and turned into suggestions to check"
   },
   {
    "stage": "App",
@@ -11504,10 +11364,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: actions.set",
+   "cell": "changes: removes that length from this piece of work in the survey on the phone, which goes to the office with the survey",
    "source": "mobile/components/works/FieldControl.tsx:198",
    "isNew": false,
-   "feeds": "changes or sends: actions.set"
+   "feeds": "changes: removes that length from this piece of work in the survey on the phone, which goes to the office with the survey"
   },
   {
    "stage": "App",
@@ -11518,10 +11378,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: actions.set",
+   "cell": "changes: removes that joist entry from this piece of work in the survey on the phone, which goes to the office with the survey",
    "source": "mobile/components/works/FieldControl.tsx:247",
    "isNew": false,
-   "feeds": "changes or sends: actions.set"
+   "feeds": "changes: removes that joist entry from this piece of work in the survey on the phone, which goes to the office with the survey"
   },
   {
    "stage": "App",
@@ -11532,10 +11392,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: actions.set",
+   "cell": "changes: removes that ducting part from this piece of work in the survey on the phone, which goes to the office with the survey",
    "source": "mobile/components/works/FieldControl.tsx:281",
    "isNew": false,
-   "feeds": "changes or sends: actions.set"
+   "feeds": "changes: removes that ducting part from this piece of work in the survey on the phone, which goes to the office with the survey"
   },
   {
    "stage": "App",
@@ -11546,10 +11406,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: actions.accept",
+   "cell": "changes: confirms the suggested figure for this piece of work as the surveyor's own answer in the survey on the phone",
    "source": "mobile/components/works/FieldControl.tsx:331",
    "isNew": false,
-   "feeds": "changes or sends: actions.accept"
+   "feeds": "changes: confirms the suggested figure for this piece of work as the surveyor's own answer in the survey on the phone"
   },
   {
    "stage": "App",
@@ -11560,10 +11420,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: actions.useMeasured",
+   "cell": "changes: swaps the surveyor's changed figure back to the one worked out from the room measurements and records it as accepted in the survey on the phone",
    "source": "mobile/components/works/FieldControl.tsx:351",
    "isNew": false,
-   "feeds": "changes or sends: actions.useMeasured"
+   "feeds": "changes: swaps the surveyor's changed figure back to the one worked out from the room measurements and records it as accepted in the survey on the phone"
   },
   {
    "stage": "App",
@@ -11574,10 +11434,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: actions.walls",
+   "cell": "changes: sets the walls for this piece of work to the walls already marked as damp, in the survey on the phone",
    "source": "mobile/components/works/WorkBody.tsx:72",
    "isNew": false,
-   "feeds": "changes or sends: actions.walls"
+   "feeds": "changes: sets the walls for this piece of work to the walls already marked as damp, in the survey on the phone"
   },
   {
    "stage": "App",
@@ -11588,10 +11448,10 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: actions.accept",
+   "cell": "changes: confirms every suggested figure for this piece of work as the surveyor's own answers in the survey on the phone",
    "source": "mobile/components/works/WorkBody.tsx:104",
    "isNew": false,
-   "feeds": "changes or sends: actions.accept"
+   "feeds": "changes: confirms every suggested figure for this piece of work as the surveyor's own answers in the survey on the phone"
   },
   {
    "stage": "Office",
@@ -11601,25 +11461,11 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: the \"remind\" action (its code is in the screen that draws the button)",
+   "cell": "sends: after confirming, emails the customer a short reminder with a link to their quote and records it on the job's timeline, at most once a day, leaving the job's stage unchanged",
    "source": "survey-system/src/components/today/actions.ts:17",
    "isNew": false,
    "order": 4,
-   "feeds": "changes or sends: the \"remind\" action (its code is in the screen that draws the button)"
-  },
-  {
-   "stage": "Office",
-   "screen": "W01 Today",
-   "group": "A job card and its menu",
-   "label": "Mark paid",
-   "unit": "",
-   "how": "pressed",
-   "required": "no",
-   "cell": "changes or sends: the \"paid\" action (its code is in the screen that draws the button)",
-   "source": "survey-system/src/components/today/actions.ts:30",
-   "isNew": false,
-   "order": 5,
-   "feeds": "changes or sends: the \"paid\" action (its code is in the screen that draws the button)"
+   "feeds": "sends: after confirming, emails the customer a short reminder with a link to their quote and records it on the job's timeline, at most once a day, leaving the job's stage unchanged"
   },
   {
    "stage": "Office",
@@ -11629,39 +11475,11 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: the \"extend\" action (its code is in the screen that draws the button)",
+   "cell": "changes: straight away, with no confirmation step, gives the unanswered quote a fresh validity period starting today, without changing its price or sending the customer anything",
    "source": "survey-system/src/components/today/actions.ts:37",
    "isNew": false,
-   "order": 6,
-   "feeds": "changes or sends: the \"extend\" action (its code is in the screen that draws the button)"
-  },
-  {
-   "stage": "Office",
-   "screen": "W04 Job page",
-   "group": "The job page's one next action",
-   "label": "Mark deposit paid",
-   "unit": "",
-   "how": "pressed",
-   "required": "no",
-   "cell": "changes or sends: the \"paid\" action (its code is in the screen that draws the button)",
-   "source": "survey-system/src/lib/job-page-rules.ts:134",
-   "isNew": false,
-   "order": 15,
-   "feeds": "changes or sends: the \"paid\" action (its code is in the screen that draws the button)"
-  },
-  {
-   "stage": "Office",
-   "screen": "W04 Job page",
-   "group": "The job page's one next action",
-   "label": "Mark fee paid",
-   "unit": "",
-   "how": "pressed",
-   "required": "no",
-   "cell": "changes or sends: the \"paid\" action (its code is in the screen that draws the button)",
-   "source": "survey-system/src/lib/job-page-rules.ts:143",
-   "isNew": false,
-   "order": 16,
-   "feeds": "changes or sends: the \"paid\" action (its code is in the screen that draws the button)"
+   "order": 5,
+   "feeds": "changes: straight away, with no confirmation step, gives the unanswered quote a fresh validity period starting today, without changing its price or sending the customer anything"
   },
   {
    "stage": "Office",
@@ -11671,11 +11489,11 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: the \"remind\" action (its code is in the screen that draws the button)",
+   "cell": "sends: after confirming, emails the customer a short reminder with a link to their quote and records it on the job's timeline, at most once a day, leaving the job's stage unchanged",
    "source": "survey-system/src/lib/job-page-rules.ts:157",
    "isNew": false,
-   "order": 17,
-   "feeds": "changes or sends: the \"remind\" action (its code is in the screen that draws the button)"
+   "order": 12,
+   "feeds": "sends: after confirming, emails the customer a short reminder with a link to their quote and records it on the job's timeline, at most once a day, leaving the job's stage unchanged"
   },
   {
    "stage": "Office",
@@ -11685,11 +11503,11 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: the \"prepare\" action (its code is in the screen that draws the button)",
+   "cell": "changes: for a submitted survey, makes a draft quote if there is none and writes the report if there is none. An existing report is left alone, and nothing is sent to the customer",
    "source": "survey-system/src/lib/job-review-rules.ts:105",
    "isNew": false,
    "order": 10,
-   "feeds": "changes or sends: the \"prepare\" action (its code is in the screen that draws the button)"
+   "feeds": "changes: for a submitted survey, makes a draft quote if there is none and writes the report if there is none. An existing report is left alone, and nothing is sent to the customer"
   },
   {
    "stage": "Office",
@@ -11699,11 +11517,11 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: the \"update_quote\" action (its code is in the screen that draws the button)",
+   "cell": "changes: works the price out again from the latest survey and costing and writes the new totals and sections into the existing draft quote. Refused once the quote has been sent",
    "source": "survey-system/src/lib/job-review-rules.ts:123",
    "isNew": false,
    "order": 11,
-   "feeds": "changes or sends: the \"update_quote\" action (its code is in the screen that draws the button)"
+   "feeds": "changes: works the price out again from the latest survey and costing and writes the new totals and sections into the existing draft quote. Refused once the quote has been sent"
   },
   {
    "stage": "Office",
@@ -11713,11 +11531,11 @@
    "unit": "",
    "how": "pressed",
    "required": "no",
-   "cell": "changes or sends: the \"rebuild_report\" action (its code is in the screen that draws the button)",
+   "cell": "changes: after confirming, writes the report's sections again from the latest survey, replacing any hand edits, keeps the same customer link, and sets the report back to draft. Refused once the report has been sent",
    "source": "survey-system/src/lib/job-review-rules.ts:144",
    "isNew": false,
    "order": 12,
-   "feeds": "changes or sends: the \"rebuild_report\" action (its code is in the screen that draws the button)"
+   "feeds": "changes: after confirming, writes the report's sections again from the latest survey, replacing any hand edits, keeps the same customer link, and sets the report back to draft. Refused once the report has been sent"
   },
   {
    "stage": "Room",
