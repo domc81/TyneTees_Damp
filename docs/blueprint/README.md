@@ -72,7 +72,16 @@ The owner's instruction, in seven steps, all done except the owner's answers:
 - **Register:** the web inputs and every press are now read by the shared engine (`app-dc81/scripts/blueprint-register/register.mjs`) from `register-map.json` and `action-means.json` (both in this folder). The project keeps one script, `survey-system/scripts/blueprint/app-rows.ts`, which writes the app's priced rows to `register-merge.json`. 837 rows (663 inputs and figures, 162 presses, 12 NEW); all 836 earlier rows reproduced, plus one press the old script missed (marking a wall as affected by a problem). `web-register.ts`, `action-register.ts`, `app-files.ts` and `surface-holds.py` are deleted.
 - **validate** passes.
 
-**Security faults (reported to the owner 2 January 2027; nothing fixed; each needs his written go).** Read from the live settings and rules, not tested:
+**Standard v1.11 (2 January 2027):** `FAULTS.md` added (F1 to F10); scan, live read and the API, message and agent lists re-run under it; validate passes. The live read's new security lines are each in a `FAULTS.md` row.
+
+**Security faults: fixed 2 January 2027 on the owner's written go (D64), with one step still open.**
+
+- Done and live: migration `survey-system/supabase/migrations/20270102000001_lock_staff_access.sql` (only an active member of staff gets anything from any table or file store; a person cannot change their own role; the role helpers need an active profile); the three switched-off accounts' sign-ins blocked.
+- Done and live (commit `df2eac1`, deployed 2 January 2027; built by the coding agent, migration and routes each reviewed by a separate agent, see `FAULTS.md`): 23 server routes test for an active staff profile (`isActiveStaff()` in `lib/office-db.ts` for the eight that used to need only a sign-in); switching a person off in Team blocks their sign-in.
+- **Still open: sign-up is closed in Coolify's settings but not in the running sign-in service.** `DISABLE_SIGNUP=true`, `ENABLE_PHONE_SIGNUP=false`, `ENABLE_PHONE_AUTOCONFIRM=false` are saved on the TTDP Supabase service. Coolify's restart of that service failed while pulling the `minio/mc` image and left every container untouched (still up since 23 December 2026). A restart pulls images for all 14 containers of the production database stack, so it was not forced. Until it restarts, a stranger can still create an account; that account now reads nothing and is refused by every route. Check with: `curl -s -H "apikey: <anon key>" https://api.ttdp.dc81.io/auth/v1/settings` (`disable_signup` must read true).
+- One account has no staff profile (an `example.com` address created 25 December 2026, never signed in). Left in place; it can do nothing.
+
+The faults as reported:
 
 1. The sign-in service accepts new sign-ups from anyone (sign-up open, phone sign-up on, phone numbers confirmed automatically), and most tables allow any signed-in account to read, change and delete. No account holds a phone number today; 1 of 11 accounts has no staff profile.
 2. Any member of staff can change their own role to admin (the rule on staff profiles lets a person change every column of their own row).

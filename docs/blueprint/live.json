@@ -3,9 +3,9 @@
  "root": "TyneTees_Damp",
  "summary": {
   "live-table": 50,
-  "live-rule": 175,
-  "live-trigger": 21,
-  "live-function": 11,
+  "live-rule": 228,
+  "live-trigger": 22,
+  "live-function": 13,
   "live-values": 11,
   "live-check": 26,
   "live-link": 67,
@@ -14,6 +14,7 @@
   "live-message": 18,
   "live-running": 2,
   "live-setting": 170,
+  "live-job": 3,
   "live-site": 2
  },
  "differences": [
@@ -55,13 +56,70 @@
     "NEXT_PUBLIC_SITE_URL (container:web)",
     "RESEND_API_KEY (container:web)"
    ]
+  }
+ ],
+ "security": [
+  {
+   "code": "SEC-OPEN-WRITE",
+   "what": "Tables anyone can change WITHOUT signing in (a rule allows it with no condition)",
+   "items": [
+    "quotation_views",
+    "report_views"
+   ]
   },
   {
-   "what": "Timed jobs in the repository that no schedule read here calls (the schedule may be one this script could not read)",
+   "code": "SEC-ANY-ACCOUNT-WRITE",
+   "what": "Tables any signed-in account can add to, change or delete, whatever its role (a rule allows it with no condition)",
    "items": [
-    "/api/cron/booking-reminders",
-    "/api/cron/quote-chasers",
-    "/api/cron/release-unpaid-bookings"
+    "company_profile",
+    "costing_section_adjustments",
+    "customers",
+    "enquiries",
+    "enquiry_activity",
+    "payments",
+    "photos",
+    "quotation_sections",
+    "quotations",
+    "report_templates",
+    "survey_caf1",
+    "survey_condensation_report",
+    "survey_condensation_rooms",
+    "survey_costing_lines",
+    "survey_customer_summary",
+    "survey_damp_report",
+    "survey_damp_wall_readings",
+    "survey_images",
+    "survey_overheads",
+    "survey_reports",
+    "survey_rooms",
+    "survey_subcontractor_costs",
+    "survey_timber_report",
+    "survey_timber_rooms",
+    "survey_woodworm_report",
+    "surveys"
+   ]
+  },
+  {
+   "code": "SEC-OWN-ROW",
+   "what": "Rows a person may change for themselves that hold a role, a status or another value that decides what they may do",
+   "items": [
+    "user_profiles: a person may change their own row, including role, is_active; the rule's check on the new row is: (user_id = uid()) (triggers that may limit this, read them: user_profiles: protect_user_profile_columns)"
+   ]
+  },
+  {
+   "code": "SEC-SIGN-UP",
+   "what": "How accounts are created, as set on the sign-in service",
+   "items": [
+    "sign-up is open: anyone who reaches the sign-in service can create an account (GOTRUE_DISABLE_SIGNUP is not true)",
+    "a phone number signs up with no text message to prove it (phone sign-up on, auto-confirm on)"
+   ]
+  },
+  {
+   "code": "SEC-OPEN-STORE",
+   "what": "File stores whose files open for anyone holding the link",
+   "items": [
+    "company-assets (file store, open to anyone with the link, 7 files)",
+    "survey-photos (file store, open to anyone with the link, 152 files)"
    ]
   }
  ],
@@ -70,14 +128,15 @@
   "Outside services' own settings: webhooks registered with them, message templates held there, sender domains, phone numbers, payment and store accounts.",
   "How often each screen is opened: no page-view log is read.",
   "What is stored on people's own devices.",
-  "The contents of any row, and the value of any setting: by design."
+  "The contents of any row, and the value of any setting other than an on/off switch: by design.",
+  "Whether any access rule holds when tried: the security list is read from settings and rules, not tested."
  ],
  "items": [
   {
    "kind": "live-table",
    "id": "availability_blocks",
    "where": "database:main",
-   "detail": "holds rows; last written 2026-03-02; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "detail": "holds rows; last written 2026-03-02; since 2026-12-23: 0 added, 0 changed, 1 removed; access rules on",
    "schema": "public",
    "empty": false,
    "rows_est": 0,
@@ -173,7 +232,7 @@
    "kind": "live-table",
    "id": "communication_log",
    "where": "database:main",
-   "detail": "holds rows; last written 2026-07-20; since 2026-12-23: 4 added, 3 changed, 4 removed; access rules on",
+   "detail": "holds rows; last written 2026-07-20; since 2026-12-23: 4 added, 10 changed, 4 removed; access rules on",
    "schema": "public",
    "empty": false,
    "rows_est": 0,
@@ -764,7 +823,7 @@
    "kind": "live-table",
    "id": "enquiries",
    "where": "database:main",
-   "detail": "about 39 rows; last written 2026-12-30; since 2026-12-23: 7 added, 219 changed, 7 removed; access rules on",
+   "detail": "about 39 rows; last written 2026-12-30; since 2026-12-23: 7 added, 226 changed, 7 removed; access rules on",
    "schema": "public",
    "empty": false,
    "rows_est": 39,
@@ -937,7 +996,7 @@
    "kind": "live-table",
    "id": "enquiry_activity",
    "where": "database:main",
-   "detail": "about 119 rows; last written 2026-12-29; since 2026-12-23: 92 added, 3 changed, 92 removed; access rules on",
+   "detail": "about 119 rows; last written 2026-12-29; since 2026-12-23: 92 added, 6 changed, 92 removed; access rules on",
    "schema": "public",
    "empty": false,
    "rows_est": 119,
@@ -1169,7 +1228,7 @@
    "kind": "live-table",
    "id": "notifications",
    "where": "database:main",
-   "detail": "about 1230 rows; last written 2026-12-30; since 2026-12-23: 267 added, 45 changed, 265 removed; access rules on",
+   "detail": "about 1230 rows; last written 2026-12-30; since 2026-12-23: 267 added, 45 changed, 555 removed; access rules on",
    "schema": "public",
    "empty": false,
    "rows_est": 1230,
@@ -1879,7 +1938,7 @@
    "kind": "live-table",
    "id": "quotation_views",
    "where": "database:main",
-   "detail": "holds rows; no date column to tell when it was last written; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "detail": "holds rows; no date column to tell when it was last written; since 2026-12-23: 1 added, 0 changed, 0 removed; access rules on",
    "schema": "public",
    "empty": false,
    "rows_est": 0,
@@ -2279,7 +2338,7 @@
    "kind": "live-table",
    "id": "survey_bookings",
    "where": "database:main",
-   "detail": "about 40 rows; last written 2026-12-30; since 2026-12-23: 7 added, 46 changed, 7 removed; access rules on",
+   "detail": "about 40 rows; last written 2026-12-30; since 2026-12-23: 7 added, 46 changed, 18 removed; access rules on",
    "schema": "public",
    "empty": false,
    "rows_est": 40,
@@ -3643,7 +3702,7 @@
    "kind": "live-table",
    "id": "surveyor_availability",
    "where": "database:main",
-   "detail": "holds rows; last written 2026-07-09; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "detail": "holds rows; last written 2026-07-09; since 2026-12-23: 0 added, 0 changed, 7 removed; access rules on",
    "schema": "public",
    "empty": false,
    "rows_est": 0,
@@ -3696,7 +3755,7 @@
    "kind": "live-table",
    "id": "surveys",
    "where": "database:main",
-   "detail": "about 37 rows; last written 2026-12-30; since 2026-12-23: 7 added, 553 changed, 7 removed; access rules on",
+   "detail": "about 37 rows; last written 2026-12-30; since 2026-12-23: 7 added, 561 changed, 7 removed; access rules on",
    "schema": "public",
    "empty": false,
    "rows_est": 37,
@@ -3874,7 +3933,7 @@
    "kind": "live-table",
    "id": "user_profiles",
    "where": "database:main",
-   "detail": "holds rows; last written 2026-12-30; since 2026-12-23: 0 added, 22 changed, 0 removed; access rules on",
+   "detail": "holds rows; last written 2026-12-30; since 2026-12-23: 1 added, 45 changed, 1 removed; access rules on",
    "schema": "public",
    "empty": false,
    "rows_est": 0,
@@ -3945,1053 +4004,2511 @@
   },
   {
    "kind": "live-rule",
+   "id": "availability_blocks: Active staff only",
+   "where": "database:main",
+   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "tablename": "availability_blocks",
+   "cmd": "ALL",
+   "roles": "authenticated",
+   "qual": "( SELECT is_active_staff() AS is_active_staff)",
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
+  },
+  {
+   "kind": "live-rule",
    "id": "availability_blocks: Authenticated users can view availability blocks",
    "where": "database:main",
-   "detail": "SELECT for authenticated; allowed when: true"
+   "detail": "SELECT for authenticated; allowed when: true",
+   "tablename": "availability_blocks",
+   "cmd": "SELECT",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": null
   },
   {
    "kind": "live-rule",
    "id": "availability_blocks: Office and admins can delete availability blocks",
    "where": "database:main",
-   "detail": "DELETE for authenticated; allowed when: is_office_or_admin()"
+   "detail": "DELETE for authenticated; allowed when: is_office_or_admin()",
+   "tablename": "availability_blocks",
+   "cmd": "DELETE",
+   "roles": "authenticated",
+   "qual": "is_office_or_admin()",
+   "with_check": null
   },
   {
    "kind": "live-rule",
    "id": "availability_blocks: Office and admins can insert availability blocks",
    "where": "database:main",
-   "detail": "INSERT for authenticated; allowed when: is_office_or_admin()"
+   "detail": "INSERT for authenticated; allowed when: is_office_or_admin()",
+   "tablename": "availability_blocks",
+   "cmd": "INSERT",
+   "roles": "authenticated",
+   "qual": null,
+   "with_check": "is_office_or_admin()"
   },
   {
    "kind": "live-rule",
    "id": "availability_blocks: Office and admins can update availability blocks",
    "where": "database:main",
-   "detail": "UPDATE for authenticated; allowed when: is_office_or_admin()"
+   "detail": "UPDATE for authenticated; allowed when: is_office_or_admin()",
+   "tablename": "availability_blocks",
+   "cmd": "UPDATE",
+   "roles": "authenticated",
+   "qual": "is_office_or_admin()",
+   "with_check": "is_office_or_admin()"
+  },
+  {
+   "kind": "live-rule",
+   "id": "client_errors: Active staff only",
+   "where": "database:main",
+   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "tablename": "client_errors",
+   "cmd": "ALL",
+   "roles": "authenticated",
+   "qual": "( SELECT is_active_staff() AS is_active_staff)",
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
+  },
+  {
+   "kind": "live-rule",
+   "id": "communication_log: Active staff only",
+   "where": "database:main",
+   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "tablename": "communication_log",
+   "cmd": "ALL",
+   "roles": "authenticated",
+   "qual": "( SELECT is_active_staff() AS is_active_staff)",
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
   },
   {
    "kind": "live-rule",
    "id": "communication_log: Office and admins can insert communication log",
    "where": "database:main",
-   "detail": "INSERT for authenticated; allowed when: is_office_or_admin()"
+   "detail": "INSERT for authenticated; allowed when: is_office_or_admin()",
+   "tablename": "communication_log",
+   "cmd": "INSERT",
+   "roles": "authenticated",
+   "qual": null,
+   "with_check": "is_office_or_admin()"
   },
   {
    "kind": "live-rule",
    "id": "communication_log: Office and admins can view communication log",
    "where": "database:main",
-   "detail": "SELECT for authenticated; allowed when: is_office_or_admin()"
+   "detail": "SELECT for authenticated; allowed when: is_office_or_admin()",
+   "tablename": "communication_log",
+   "cmd": "SELECT",
+   "roles": "authenticated",
+   "qual": "is_office_or_admin()",
+   "with_check": null
+  },
+  {
+   "kind": "live-rule",
+   "id": "company_locations: Active staff only",
+   "where": "database:main",
+   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "tablename": "company_locations",
+   "cmd": "ALL",
+   "roles": "authenticated",
+   "qual": "( SELECT is_active_staff() AS is_active_staff)",
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
+  },
+  {
+   "kind": "live-rule",
+   "id": "company_profile: Active staff only",
+   "where": "database:main",
+   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "tablename": "company_profile",
+   "cmd": "ALL",
+   "roles": "authenticated",
+   "qual": "( SELECT is_active_staff() AS is_active_staff)",
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
   },
   {
    "kind": "live-rule",
    "id": "company_profile: Authenticated users can update company profile",
    "where": "database:main",
-   "detail": "UPDATE for authenticated; allowed when: true"
+   "detail": "UPDATE for authenticated; allowed when: true",
+   "tablename": "company_profile",
+   "cmd": "UPDATE",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": "true"
   },
   {
    "kind": "live-rule",
    "id": "company_profile: Authenticated users can view company profile",
    "where": "database:main",
-   "detail": "SELECT for authenticated; allowed when: true"
+   "detail": "SELECT for authenticated; allowed when: true",
+   "tablename": "company_profile",
+   "cmd": "SELECT",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": null
+  },
+  {
+   "kind": "live-rule",
+   "id": "costing_line_templates: Active staff only",
+   "where": "database:main",
+   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "tablename": "costing_line_templates",
+   "cmd": "ALL",
+   "roles": "authenticated",
+   "qual": "( SELECT is_active_staff() AS is_active_staff)",
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
   },
   {
    "kind": "live-rule",
    "id": "costing_line_templates: Authenticated read costing_line_templates",
    "where": "database:main",
-   "detail": "SELECT for authenticated; allowed when: true"
+   "detail": "SELECT for authenticated; allowed when: true",
+   "tablename": "costing_line_templates",
+   "cmd": "SELECT",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": null
   },
   {
    "kind": "live-rule",
    "id": "costing_line_templates: Pricing admins delete costing_line_templates",
    "where": "database:main",
-   "detail": "DELETE for authenticated; allowed when: is_pricing_admin()"
+   "detail": "DELETE for authenticated; allowed when: is_pricing_admin()",
+   "tablename": "costing_line_templates",
+   "cmd": "DELETE",
+   "roles": "authenticated",
+   "qual": "is_pricing_admin()",
+   "with_check": null
   },
   {
    "kind": "live-rule",
    "id": "costing_line_templates: Pricing admins insert costing_line_templates",
    "where": "database:main",
-   "detail": "INSERT for authenticated; allowed when: is_pricing_admin()"
+   "detail": "INSERT for authenticated; allowed when: is_pricing_admin()",
+   "tablename": "costing_line_templates",
+   "cmd": "INSERT",
+   "roles": "authenticated",
+   "qual": null,
+   "with_check": "is_pricing_admin()"
   },
   {
    "kind": "live-rule",
    "id": "costing_line_templates: Pricing admins update costing_line_templates",
    "where": "database:main",
-   "detail": "UPDATE for authenticated; allowed when: is_pricing_admin()"
+   "detail": "UPDATE for authenticated; allowed when: is_pricing_admin()",
+   "tablename": "costing_line_templates",
+   "cmd": "UPDATE",
+   "roles": "authenticated",
+   "qual": "is_pricing_admin()",
+   "with_check": "is_pricing_admin()"
   },
   {
    "kind": "live-rule",
    "id": "costing_line_templates: Service role costing_line_templates",
    "where": "database:main",
-   "detail": "ALL for service_role; allowed when: true"
+   "detail": "ALL for service_role; allowed when: true",
+   "tablename": "costing_line_templates",
+   "cmd": "ALL",
+   "roles": "service_role",
+   "qual": "true",
+   "with_check": "true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "costing_section_adjustments: Active staff only",
+   "where": "database:main",
+   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "tablename": "costing_section_adjustments",
+   "cmd": "ALL",
+   "roles": "authenticated",
+   "qual": "( SELECT is_active_staff() AS is_active_staff)",
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
   },
   {
    "kind": "live-rule",
    "id": "costing_section_adjustments: Authenticated delete costing_section_adjustments",
    "where": "database:main",
-   "detail": "DELETE for authenticated; allowed when: true"
+   "detail": "DELETE for authenticated; allowed when: true",
+   "tablename": "costing_section_adjustments",
+   "cmd": "DELETE",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": null
   },
   {
    "kind": "live-rule",
    "id": "costing_section_adjustments: Authenticated insert costing_section_adjustments",
    "where": "database:main",
-   "detail": "INSERT for authenticated; allowed when: true"
+   "detail": "INSERT for authenticated; allowed when: true",
+   "tablename": "costing_section_adjustments",
+   "cmd": "INSERT",
+   "roles": "authenticated",
+   "qual": null,
+   "with_check": "true"
   },
   {
    "kind": "live-rule",
    "id": "costing_section_adjustments: Authenticated read costing_section_adjustments",
    "where": "database:main",
-   "detail": "SELECT for authenticated; allowed when: true"
+   "detail": "SELECT for authenticated; allowed when: true",
+   "tablename": "costing_section_adjustments",
+   "cmd": "SELECT",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": null
   },
   {
    "kind": "live-rule",
    "id": "costing_section_adjustments: Authenticated update costing_section_adjustments",
    "where": "database:main",
-   "detail": "UPDATE for authenticated; allowed when: true"
+   "detail": "UPDATE for authenticated; allowed when: true",
+   "tablename": "costing_section_adjustments",
+   "cmd": "UPDATE",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": "true"
   },
   {
    "kind": "live-rule",
    "id": "costing_section_adjustments: Service role costing_section_adjustments",
    "where": "database:main",
-   "detail": "ALL for service_role; allowed when: true"
+   "detail": "ALL for service_role; allowed when: true",
+   "tablename": "costing_section_adjustments",
+   "cmd": "ALL",
+   "roles": "service_role",
+   "qual": "true",
+   "with_check": "true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "costing_sections: Active staff only",
+   "where": "database:main",
+   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "tablename": "costing_sections",
+   "cmd": "ALL",
+   "roles": "authenticated",
+   "qual": "( SELECT is_active_staff() AS is_active_staff)",
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
   },
   {
    "kind": "live-rule",
    "id": "costing_sections: Authenticated read costing_sections",
    "where": "database:main",
-   "detail": "SELECT for authenticated; allowed when: true"
+   "detail": "SELECT for authenticated; allowed when: true",
+   "tablename": "costing_sections",
+   "cmd": "SELECT",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": null
   },
   {
    "kind": "live-rule",
    "id": "costing_sections: Pricing admins delete costing_sections",
    "where": "database:main",
-   "detail": "DELETE for authenticated; allowed when: is_pricing_admin()"
+   "detail": "DELETE for authenticated; allowed when: is_pricing_admin()",
+   "tablename": "costing_sections",
+   "cmd": "DELETE",
+   "roles": "authenticated",
+   "qual": "is_pricing_admin()",
+   "with_check": null
   },
   {
    "kind": "live-rule",
    "id": "costing_sections: Pricing admins insert costing_sections",
    "where": "database:main",
-   "detail": "INSERT for authenticated; allowed when: is_pricing_admin()"
+   "detail": "INSERT for authenticated; allowed when: is_pricing_admin()",
+   "tablename": "costing_sections",
+   "cmd": "INSERT",
+   "roles": "authenticated",
+   "qual": null,
+   "with_check": "is_pricing_admin()"
   },
   {
    "kind": "live-rule",
    "id": "costing_sections: Pricing admins update costing_sections",
    "where": "database:main",
-   "detail": "UPDATE for authenticated; allowed when: is_pricing_admin()"
+   "detail": "UPDATE for authenticated; allowed when: is_pricing_admin()",
+   "tablename": "costing_sections",
+   "cmd": "UPDATE",
+   "roles": "authenticated",
+   "qual": "is_pricing_admin()",
+   "with_check": "is_pricing_admin()"
   },
   {
    "kind": "live-rule",
    "id": "costing_sections: Service role costing_sections",
    "where": "database:main",
-   "detail": "ALL for service_role; allowed when: true"
+   "detail": "ALL for service_role; allowed when: true",
+   "tablename": "costing_sections",
+   "cmd": "ALL",
+   "roles": "service_role",
+   "qual": "true",
+   "with_check": "true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "customers: Active staff only",
+   "where": "database:main",
+   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "tablename": "customers",
+   "cmd": "ALL",
+   "roles": "authenticated",
+   "qual": "( SELECT is_active_staff() AS is_active_staff)",
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
   },
   {
    "kind": "live-rule",
    "id": "customers: Authenticated users full access",
    "where": "database:main",
-   "detail": "ALL for authenticated; allowed when: true"
+   "detail": "ALL for authenticated; allowed when: true",
+   "tablename": "customers",
+   "cmd": "ALL",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": "true"
   },
   {
    "kind": "live-rule",
    "id": "customers: Service role full access",
    "where": "database:main",
-   "detail": "ALL for service_role; allowed when: true"
+   "detail": "ALL for service_role; allowed when: true",
+   "tablename": "customers",
+   "cmd": "ALL",
+   "roles": "service_role",
+   "qual": "true",
+   "with_check": "true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "enquiries: Active staff only",
+   "where": "database:main",
+   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "tablename": "enquiries",
+   "cmd": "ALL",
+   "roles": "authenticated",
+   "qual": "( SELECT is_active_staff() AS is_active_staff)",
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
   },
   {
    "kind": "live-rule",
    "id": "enquiries: Authenticated users full access",
    "where": "database:main",
-   "detail": "ALL for authenticated; allowed when: true"
+   "detail": "ALL for authenticated; allowed when: true",
+   "tablename": "enquiries",
+   "cmd": "ALL",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": "true"
   },
   {
    "kind": "live-rule",
    "id": "enquiries: Service role full access",
    "where": "database:main",
-   "detail": "ALL for service_role; allowed when: true"
+   "detail": "ALL for service_role; allowed when: true",
+   "tablename": "enquiries",
+   "cmd": "ALL",
+   "roles": "service_role",
+   "qual": "true",
+   "with_check": "true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "enquiry_activity: Active staff only",
+   "where": "database:main",
+   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "tablename": "enquiry_activity",
+   "cmd": "ALL",
+   "roles": "authenticated",
+   "qual": "( SELECT is_active_staff() AS is_active_staff)",
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
   },
   {
    "kind": "live-rule",
    "id": "enquiry_activity: Authenticated users can insert enquiry activity",
    "where": "database:main",
-   "detail": "INSERT for authenticated; allowed when: true"
+   "detail": "INSERT for authenticated; allowed when: true",
+   "tablename": "enquiry_activity",
+   "cmd": "INSERT",
+   "roles": "authenticated",
+   "qual": null,
+   "with_check": "true"
   },
   {
    "kind": "live-rule",
    "id": "enquiry_activity: Authenticated users can view enquiry activity",
    "where": "database:main",
-   "detail": "SELECT for authenticated; allowed when: true"
+   "detail": "SELECT for authenticated; allowed when: true",
+   "tablename": "enquiry_activity",
+   "cmd": "SELECT",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": null
   },
   {
    "kind": "live-rule",
    "id": "enquiry_activity: Service role full access to enquiry activity",
    "where": "database:main",
-   "detail": "ALL for service_role; allowed when: true"
+   "detail": "ALL for service_role; allowed when: true",
+   "tablename": "enquiry_activity",
+   "cmd": "ALL",
+   "roles": "service_role",
+   "qual": "true",
+   "with_check": "true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "job_task_state: Active staff only",
+   "where": "database:main",
+   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "tablename": "job_task_state",
+   "cmd": "ALL",
+   "roles": "authenticated",
+   "qual": "( SELECT is_active_staff() AS is_active_staff)",
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
+  },
+  {
+   "kind": "live-rule",
+   "id": "materials_catalog: Active staff only",
+   "where": "database:main",
+   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "tablename": "materials_catalog",
+   "cmd": "ALL",
+   "roles": "authenticated",
+   "qual": "( SELECT is_active_staff() AS is_active_staff)",
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
   },
   {
    "kind": "live-rule",
    "id": "materials_catalog: Authenticated read materials_catalog",
    "where": "database:main",
-   "detail": "SELECT for authenticated; allowed when: true"
+   "detail": "SELECT for authenticated; allowed when: true",
+   "tablename": "materials_catalog",
+   "cmd": "SELECT",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": null
   },
   {
    "kind": "live-rule",
    "id": "materials_catalog: Pricing admins delete materials_catalog",
    "where": "database:main",
-   "detail": "DELETE for authenticated; allowed when: is_pricing_admin()"
+   "detail": "DELETE for authenticated; allowed when: is_pricing_admin()",
+   "tablename": "materials_catalog",
+   "cmd": "DELETE",
+   "roles": "authenticated",
+   "qual": "is_pricing_admin()",
+   "with_check": null
   },
   {
    "kind": "live-rule",
    "id": "materials_catalog: Pricing admins insert materials_catalog",
    "where": "database:main",
-   "detail": "INSERT for authenticated; allowed when: is_pricing_admin()"
+   "detail": "INSERT for authenticated; allowed when: is_pricing_admin()",
+   "tablename": "materials_catalog",
+   "cmd": "INSERT",
+   "roles": "authenticated",
+   "qual": null,
+   "with_check": "is_pricing_admin()"
   },
   {
    "kind": "live-rule",
    "id": "materials_catalog: Pricing admins update materials_catalog",
    "where": "database:main",
-   "detail": "UPDATE for authenticated; allowed when: is_pricing_admin()"
+   "detail": "UPDATE for authenticated; allowed when: is_pricing_admin()",
+   "tablename": "materials_catalog",
+   "cmd": "UPDATE",
+   "roles": "authenticated",
+   "qual": "is_pricing_admin()",
+   "with_check": "is_pricing_admin()"
   },
   {
    "kind": "live-rule",
    "id": "materials_catalog: Service role full access",
    "where": "database:main",
-   "detail": "ALL for service_role; allowed when: true"
+   "detail": "ALL for service_role; allowed when: true",
+   "tablename": "materials_catalog",
+   "cmd": "ALL",
+   "roles": "service_role",
+   "qual": "true",
+   "with_check": "true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "notification_preferences: Active staff only",
+   "where": "database:main",
+   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "tablename": "notification_preferences",
+   "cmd": "ALL",
+   "roles": "authenticated",
+   "qual": "( SELECT is_active_staff() AS is_active_staff)",
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
   },
   {
    "kind": "live-rule",
    "id": "notification_preferences: Admins can delete notification preferences",
    "where": "database:main",
-   "detail": "DELETE for authenticated; allowed when: is_admin()"
+   "detail": "DELETE for authenticated; allowed when: is_admin()",
+   "tablename": "notification_preferences",
+   "cmd": "DELETE",
+   "roles": "authenticated",
+   "qual": "is_admin()",
+   "with_check": null
   },
   {
    "kind": "live-rule",
    "id": "notification_preferences: Admins can insert notification preferences",
    "where": "database:main",
-   "detail": "INSERT for authenticated; allowed when: is_admin()"
+   "detail": "INSERT for authenticated; allowed when: is_admin()",
+   "tablename": "notification_preferences",
+   "cmd": "INSERT",
+   "roles": "authenticated",
+   "qual": null,
+   "with_check": "is_admin()"
   },
   {
    "kind": "live-rule",
    "id": "notification_preferences: Admins can update notification preferences",
    "where": "database:main",
-   "detail": "UPDATE for authenticated; allowed when: is_admin()"
+   "detail": "UPDATE for authenticated; allowed when: is_admin()",
+   "tablename": "notification_preferences",
+   "cmd": "UPDATE",
+   "roles": "authenticated",
+   "qual": "is_admin()",
+   "with_check": "is_admin()"
   },
   {
    "kind": "live-rule",
    "id": "notification_preferences: Authenticated users can read notification preferences",
    "where": "database:main",
-   "detail": "SELECT for authenticated; allowed when: true"
+   "detail": "SELECT for authenticated; allowed when: true",
+   "tablename": "notification_preferences",
+   "cmd": "SELECT",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": null
+  },
+  {
+   "kind": "live-rule",
+   "id": "notifications: Active staff only",
+   "where": "database:main",
+   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "tablename": "notifications",
+   "cmd": "ALL",
+   "roles": "authenticated",
+   "qual": "( SELECT is_active_staff() AS is_active_staff)",
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
   },
   {
    "kind": "live-rule",
    "id": "notifications: Office and admins can insert notifications",
    "where": "database:main",
-   "detail": "INSERT for authenticated; allowed when: is_office_or_admin()"
+   "detail": "INSERT for authenticated; allowed when: is_office_or_admin()",
+   "tablename": "notifications",
+   "cmd": "INSERT",
+   "roles": "authenticated",
+   "qual": null,
+   "with_check": "is_office_or_admin()"
   },
   {
    "kind": "live-rule",
    "id": "notifications: Service role full access to notifications",
    "where": "database:main",
-   "detail": "ALL for service_role; allowed when: true"
+   "detail": "ALL for service_role; allowed when: true",
+   "tablename": "notifications",
+   "cmd": "ALL",
+   "roles": "service_role",
+   "qual": "true",
+   "with_check": "true"
   },
   {
    "kind": "live-rule",
    "id": "notifications: Users can update own notifications",
    "where": "database:main",
-   "detail": "UPDATE for authenticated; allowed when: (EXISTS ( SELECT 1\n   FROM user_profiles\n  WHERE ((user_profiles.id = notifications.user_id) AND (user_profiles.user_id = uid()))))"
+   "detail": "UPDATE for authenticated; allowed when: (EXISTS ( SELECT 1\n   FROM user_profiles\n  WHERE ((user_profiles.id = notifications.user_id) AND (user_profiles.user_id = uid()))))",
+   "tablename": "notifications",
+   "cmd": "UPDATE",
+   "roles": "authenticated",
+   "qual": "(EXISTS ( SELECT 1\n   FROM user_profiles\n  WHERE ((user_profiles.id = notifications.user_id) AND (user_profiles.user_id = uid()))))",
+   "with_check": "(EXISTS ( SELECT 1\n   FROM user_profiles\n  WHERE ((user_profiles.id = notifications.user_id) AND (user_profiles.user_id = uid()))))"
   },
   {
    "kind": "live-rule",
    "id": "notifications: Users can view own notifications",
    "where": "database:main",
-   "detail": "SELECT for authenticated; allowed when: (EXISTS ( SELECT 1\n   FROM user_profiles\n  WHERE ((user_profiles.id = notifications.user_id) AND (user_profiles.user_id = uid()))))"
+   "detail": "SELECT for authenticated; allowed when: (EXISTS ( SELECT 1\n   FROM user_profiles\n  WHERE ((user_profiles.id = notifications.user_id) AND (user_profiles.user_id = uid()))))",
+   "tablename": "notifications",
+   "cmd": "SELECT",
+   "roles": "authenticated",
+   "qual": "(EXISTS ( SELECT 1\n   FROM user_profiles\n  WHERE ((user_profiles.id = notifications.user_id) AND (user_profiles.user_id = uid()))))",
+   "with_check": null
+  },
+  {
+   "kind": "live-rule",
+   "id": "on_hold_message_templates: Active staff only",
+   "where": "database:main",
+   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "tablename": "on_hold_message_templates",
+   "cmd": "ALL",
+   "roles": "authenticated",
+   "qual": "( SELECT is_active_staff() AS is_active_staff)",
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
   },
   {
    "kind": "live-rule",
    "id": "on_hold_message_templates: Authenticated users can view on-hold templates",
    "where": "database:main",
-   "detail": "SELECT for authenticated; allowed when: true"
+   "detail": "SELECT for authenticated; allowed when: true",
+   "tablename": "on_hold_message_templates",
+   "cmd": "SELECT",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": null
   },
   {
    "kind": "live-rule",
    "id": "on_hold_message_templates: Office and admins can delete on-hold templates",
    "where": "database:main",
-   "detail": "DELETE for authenticated; allowed when: is_office_or_admin()"
+   "detail": "DELETE for authenticated; allowed when: is_office_or_admin()",
+   "tablename": "on_hold_message_templates",
+   "cmd": "DELETE",
+   "roles": "authenticated",
+   "qual": "is_office_or_admin()",
+   "with_check": null
   },
   {
    "kind": "live-rule",
    "id": "on_hold_message_templates: Office and admins can insert on-hold templates",
    "where": "database:main",
-   "detail": "INSERT for authenticated; allowed when: is_office_or_admin()"
+   "detail": "INSERT for authenticated; allowed when: is_office_or_admin()",
+   "tablename": "on_hold_message_templates",
+   "cmd": "INSERT",
+   "roles": "authenticated",
+   "qual": null,
+   "with_check": "is_office_or_admin()"
   },
   {
    "kind": "live-rule",
    "id": "on_hold_message_templates: Office and admins can update on-hold templates",
    "where": "database:main",
-   "detail": "UPDATE for authenticated; allowed when: is_office_or_admin()"
+   "detail": "UPDATE for authenticated; allowed when: is_office_or_admin()",
+   "tablename": "on_hold_message_templates",
+   "cmd": "UPDATE",
+   "roles": "authenticated",
+   "qual": "is_office_or_admin()",
+   "with_check": "is_office_or_admin()"
   },
   {
    "kind": "live-rule",
    "id": "on_hold_message_templates: Service role full access to on-hold templates",
    "where": "database:main",
-   "detail": "ALL for service_role; allowed when: true"
+   "detail": "ALL for service_role; allowed when: true",
+   "tablename": "on_hold_message_templates",
+   "cmd": "ALL",
+   "roles": "service_role",
+   "qual": "true",
+   "with_check": "true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "payments: Active staff only",
+   "where": "database:main",
+   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "tablename": "payments",
+   "cmd": "ALL",
+   "roles": "authenticated",
+   "qual": "( SELECT is_active_staff() AS is_active_staff)",
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
   },
   {
    "kind": "live-rule",
    "id": "payments: Authenticated users full access",
    "where": "database:main",
-   "detail": "ALL for authenticated; allowed when: true"
+   "detail": "ALL for authenticated; allowed when: true",
+   "tablename": "payments",
+   "cmd": "ALL",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": "true"
   },
   {
    "kind": "live-rule",
    "id": "payments: Service role payments",
    "where": "database:main",
-   "detail": "ALL for service_role; allowed when: true"
+   "detail": "ALL for service_role; allowed when: true",
+   "tablename": "payments",
+   "cmd": "ALL",
+   "roles": "service_role",
+   "qual": "true",
+   "with_check": "true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "photos: Active staff only",
+   "where": "database:main",
+   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "tablename": "photos",
+   "cmd": "ALL",
+   "roles": "authenticated",
+   "qual": "( SELECT is_active_staff() AS is_active_staff)",
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
   },
   {
    "kind": "live-rule",
    "id": "photos: Authenticated users full access",
    "where": "database:main",
-   "detail": "ALL for authenticated; allowed when: true"
+   "detail": "ALL for authenticated; allowed when: true",
+   "tablename": "photos",
+   "cmd": "ALL",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": "true"
   },
   {
    "kind": "live-rule",
    "id": "photos: Service role full access",
    "where": "database:main",
-   "detail": "ALL for service_role; allowed when: true"
+   "detail": "ALL for service_role; allowed when: true",
+   "tablename": "photos",
+   "cmd": "ALL",
+   "roles": "service_role",
+   "qual": "true",
+   "with_check": "true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "platform_settings: Active staff only",
+   "where": "database:main",
+   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "tablename": "platform_settings",
+   "cmd": "ALL",
+   "roles": "authenticated",
+   "qual": "( SELECT is_active_staff() AS is_active_staff)",
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
+  },
+  {
+   "kind": "live-rule",
+   "id": "pricing_change_log: Active staff only",
+   "where": "database:main",
+   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "tablename": "pricing_change_log",
+   "cmd": "ALL",
+   "roles": "authenticated",
+   "qual": "( SELECT is_active_staff() AS is_active_staff)",
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
   },
   {
    "kind": "live-rule",
    "id": "pricing_change_log: Pricing admins read change log",
    "where": "database:main",
-   "detail": "SELECT for authenticated; allowed when: is_pricing_admin()"
+   "detail": "SELECT for authenticated; allowed when: is_pricing_admin()",
+   "tablename": "pricing_change_log",
+   "cmd": "SELECT",
+   "roles": "authenticated",
+   "qual": "is_pricing_admin()",
+   "with_check": null
   },
   {
    "kind": "live-rule",
    "id": "pricing_change_log: Service role change log",
    "where": "database:main",
-   "detail": "ALL for service_role; allowed when: true"
+   "detail": "ALL for service_role; allowed when: true",
+   "tablename": "pricing_change_log",
+   "cmd": "ALL",
+   "roles": "service_role",
+   "qual": "true",
+   "with_check": "true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "pricing_config: Active staff only",
+   "where": "database:main",
+   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "tablename": "pricing_config",
+   "cmd": "ALL",
+   "roles": "authenticated",
+   "qual": "( SELECT is_active_staff() AS is_active_staff)",
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
   },
   {
    "kind": "live-rule",
    "id": "pricing_config: Authenticated read pricing_config",
    "where": "database:main",
-   "detail": "SELECT for authenticated; allowed when: true"
+   "detail": "SELECT for authenticated; allowed when: true",
+   "tablename": "pricing_config",
+   "cmd": "SELECT",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": null
   },
   {
    "kind": "live-rule",
    "id": "pricing_config: Pricing admins delete pricing_config",
    "where": "database:main",
-   "detail": "DELETE for authenticated; allowed when: is_pricing_admin()"
+   "detail": "DELETE for authenticated; allowed when: is_pricing_admin()",
+   "tablename": "pricing_config",
+   "cmd": "DELETE",
+   "roles": "authenticated",
+   "qual": "is_pricing_admin()",
+   "with_check": null
   },
   {
    "kind": "live-rule",
    "id": "pricing_config: Pricing admins insert pricing_config",
    "where": "database:main",
-   "detail": "INSERT for authenticated; allowed when: is_pricing_admin()"
+   "detail": "INSERT for authenticated; allowed when: is_pricing_admin()",
+   "tablename": "pricing_config",
+   "cmd": "INSERT",
+   "roles": "authenticated",
+   "qual": null,
+   "with_check": "is_pricing_admin()"
   },
   {
    "kind": "live-rule",
    "id": "pricing_config: Pricing admins update pricing_config",
    "where": "database:main",
-   "detail": "UPDATE for authenticated; allowed when: is_pricing_admin()"
+   "detail": "UPDATE for authenticated; allowed when: is_pricing_admin()",
+   "tablename": "pricing_config",
+   "cmd": "UPDATE",
+   "roles": "authenticated",
+   "qual": "is_pricing_admin()",
+   "with_check": "is_pricing_admin()"
   },
   {
    "kind": "live-rule",
    "id": "pricing_config: Service role pricing_config",
    "where": "database:main",
-   "detail": "ALL for service_role; allowed when: true"
+   "detail": "ALL for service_role; allowed when: true",
+   "tablename": "pricing_config",
+   "cmd": "ALL",
+   "roles": "service_role",
+   "qual": "true",
+   "with_check": "true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "pricing_smoke_baselines: Active staff only",
+   "where": "database:main",
+   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "tablename": "pricing_smoke_baselines",
+   "cmd": "ALL",
+   "roles": "authenticated",
+   "qual": "( SELECT is_active_staff() AS is_active_staff)",
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
   },
   {
    "kind": "live-rule",
    "id": "pricing_smoke_baselines: Pricing admins delete baselines",
    "where": "database:main",
-   "detail": "DELETE for authenticated; allowed when: is_pricing_admin()"
+   "detail": "DELETE for authenticated; allowed when: is_pricing_admin()",
+   "tablename": "pricing_smoke_baselines",
+   "cmd": "DELETE",
+   "roles": "authenticated",
+   "qual": "is_pricing_admin()",
+   "with_check": null
   },
   {
    "kind": "live-rule",
    "id": "pricing_smoke_baselines: Pricing admins insert baselines",
    "where": "database:main",
-   "detail": "INSERT for authenticated; allowed when: is_pricing_admin()"
+   "detail": "INSERT for authenticated; allowed when: is_pricing_admin()",
+   "tablename": "pricing_smoke_baselines",
+   "cmd": "INSERT",
+   "roles": "authenticated",
+   "qual": null,
+   "with_check": "is_pricing_admin()"
   },
   {
    "kind": "live-rule",
    "id": "pricing_smoke_baselines: Pricing admins read baselines",
    "where": "database:main",
-   "detail": "SELECT for authenticated; allowed when: is_pricing_admin()"
+   "detail": "SELECT for authenticated; allowed when: is_pricing_admin()",
+   "tablename": "pricing_smoke_baselines",
+   "cmd": "SELECT",
+   "roles": "authenticated",
+   "qual": "is_pricing_admin()",
+   "with_check": null
   },
   {
    "kind": "live-rule",
    "id": "pricing_smoke_baselines: Pricing admins update baselines",
    "where": "database:main",
-   "detail": "UPDATE for authenticated; allowed when: is_pricing_admin()"
+   "detail": "UPDATE for authenticated; allowed when: is_pricing_admin()",
+   "tablename": "pricing_smoke_baselines",
+   "cmd": "UPDATE",
+   "roles": "authenticated",
+   "qual": "is_pricing_admin()",
+   "with_check": "is_pricing_admin()"
   },
   {
    "kind": "live-rule",
    "id": "pricing_smoke_baselines: Service role baselines",
    "where": "database:main",
-   "detail": "ALL for service_role; allowed when: true"
+   "detail": "ALL for service_role; allowed when: true",
+   "tablename": "pricing_smoke_baselines",
+   "cmd": "ALL",
+   "roles": "service_role",
+   "qual": "true",
+   "with_check": "true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "quotation_acceptances: Active staff only",
+   "where": "database:main",
+   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "tablename": "quotation_acceptances",
+   "cmd": "ALL",
+   "roles": "authenticated",
+   "qual": "( SELECT is_active_staff() AS is_active_staff)",
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
   },
   {
    "kind": "live-rule",
    "id": "quotation_acceptances: Admin and office can read acceptances",
    "where": "database:main",
-   "detail": "SELECT for public; allowed when: (EXISTS ( SELECT 1\n   FROM user_profiles\n  WHERE ((user_profiles.id = uid()) AND (user_profiles.role = ANY (ARRAY['admin'::user_role, 'office'::user_role])) AND (user_profiles.is_active = true))))"
+   "detail": "SELECT for public; allowed when: (EXISTS ( SELECT 1\n   FROM user_profiles\n  WHERE ((user_profiles.id = uid()) AND (user_profiles.role = ANY (ARRAY['admin'::user_role, 'office'::user_role])) AND (user_profiles.is_active = true))))",
+   "tablename": "quotation_acceptances",
+   "cmd": "SELECT",
+   "roles": "public",
+   "qual": "(EXISTS ( SELECT 1\n   FROM user_profiles\n  WHERE ((user_profiles.id = uid()) AND (user_profiles.role = ANY (ARRAY['admin'::user_role, 'office'::user_role])) AND (user_profiles.is_active = true))))",
+   "with_check": null
+  },
+  {
+   "kind": "live-rule",
+   "id": "quotation_sections: Active staff only",
+   "where": "database:main",
+   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "tablename": "quotation_sections",
+   "cmd": "ALL",
+   "roles": "authenticated",
+   "qual": "( SELECT is_active_staff() AS is_active_staff)",
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
   },
   {
    "kind": "live-rule",
    "id": "quotation_sections: Authenticated users full access",
    "where": "database:main",
-   "detail": "ALL for authenticated; allowed when: true"
+   "detail": "ALL for authenticated; allowed when: true",
+   "tablename": "quotation_sections",
+   "cmd": "ALL",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": "true"
   },
   {
    "kind": "live-rule",
    "id": "quotation_sections: Service role quotation_sections",
    "where": "database:main",
-   "detail": "ALL for service_role; allowed when: true"
+   "detail": "ALL for service_role; allowed when: true",
+   "tablename": "quotation_sections",
+   "cmd": "ALL",
+   "roles": "service_role",
+   "qual": "true",
+   "with_check": "true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "quotation_views: Active staff only",
+   "where": "database:main",
+   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "tablename": "quotation_views",
+   "cmd": "ALL",
+   "roles": "authenticated",
+   "qual": "( SELECT is_active_staff() AS is_active_staff)",
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
   },
   {
    "kind": "live-rule",
    "id": "quotation_views: Authenticated users full access",
    "where": "database:main",
-   "detail": "ALL for authenticated; allowed when: true"
+   "detail": "ALL for authenticated; allowed when: true",
+   "tablename": "quotation_views",
+   "cmd": "ALL",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": "true"
   },
   {
    "kind": "live-rule",
    "id": "quotation_views: Public insert quotation views",
    "where": "database:main",
-   "detail": "INSERT for anon; allowed when: true"
+   "detail": "INSERT for anon; allowed when: true",
+   "tablename": "quotation_views",
+   "cmd": "INSERT",
+   "roles": "anon",
+   "qual": null,
+   "with_check": "true"
   },
   {
    "kind": "live-rule",
    "id": "quotation_views: Service role quotation_views",
    "where": "database:main",
-   "detail": "ALL for service_role; allowed when: true"
+   "detail": "ALL for service_role; allowed when: true",
+   "tablename": "quotation_views",
+   "cmd": "ALL",
+   "roles": "service_role",
+   "qual": "true",
+   "with_check": "true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "quotations: Active staff only",
+   "where": "database:main",
+   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "tablename": "quotations",
+   "cmd": "ALL",
+   "roles": "authenticated",
+   "qual": "( SELECT is_active_staff() AS is_active_staff)",
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
   },
   {
    "kind": "live-rule",
    "id": "quotations: Authenticated users full access",
    "where": "database:main",
-   "detail": "ALL for authenticated; allowed when: true"
+   "detail": "ALL for authenticated; allowed when: true",
+   "tablename": "quotations",
+   "cmd": "ALL",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": "true"
   },
   {
    "kind": "live-rule",
    "id": "quotations: Service role quotations",
    "where": "database:main",
-   "detail": "ALL for service_role; allowed when: true"
+   "detail": "ALL for service_role; allowed when: true",
+   "tablename": "quotations",
+   "cmd": "ALL",
+   "roles": "service_role",
+   "qual": "true",
+   "with_check": "true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "quote_reminders: Active staff only",
+   "where": "database:main",
+   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "tablename": "quote_reminders",
+   "cmd": "ALL",
+   "roles": "authenticated",
+   "qual": "( SELECT is_active_staff() AS is_active_staff)",
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
+  },
+  {
+   "kind": "live-rule",
+   "id": "report_templates: Active staff only",
+   "where": "database:main",
+   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "tablename": "report_templates",
+   "cmd": "ALL",
+   "roles": "authenticated",
+   "qual": "( SELECT is_active_staff() AS is_active_staff)",
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
   },
   {
    "kind": "live-rule",
    "id": "report_templates: Authenticated delete report_templates",
    "where": "database:main",
-   "detail": "DELETE for authenticated; allowed when: true"
+   "detail": "DELETE for authenticated; allowed when: true",
+   "tablename": "report_templates",
+   "cmd": "DELETE",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": null
   },
   {
    "kind": "live-rule",
    "id": "report_templates: Authenticated insert report_templates",
    "where": "database:main",
-   "detail": "INSERT for authenticated; allowed when: true"
+   "detail": "INSERT for authenticated; allowed when: true",
+   "tablename": "report_templates",
+   "cmd": "INSERT",
+   "roles": "authenticated",
+   "qual": null,
+   "with_check": "true"
   },
   {
    "kind": "live-rule",
    "id": "report_templates: Authenticated read report_templates",
    "where": "database:main",
-   "detail": "SELECT for authenticated; allowed when: true"
+   "detail": "SELECT for authenticated; allowed when: true",
+   "tablename": "report_templates",
+   "cmd": "SELECT",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": null
   },
   {
    "kind": "live-rule",
    "id": "report_templates: Authenticated update report_templates",
    "where": "database:main",
-   "detail": "UPDATE for authenticated; allowed when: true"
+   "detail": "UPDATE for authenticated; allowed when: true",
+   "tablename": "report_templates",
+   "cmd": "UPDATE",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": "true"
   },
   {
    "kind": "live-rule",
    "id": "report_templates: Service role report_templates",
    "where": "database:main",
-   "detail": "ALL for service_role; allowed when: true"
+   "detail": "ALL for service_role; allowed when: true",
+   "tablename": "report_templates",
+   "cmd": "ALL",
+   "roles": "service_role",
+   "qual": "true",
+   "with_check": "true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "report_views: Active staff only",
+   "where": "database:main",
+   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "tablename": "report_views",
+   "cmd": "ALL",
+   "roles": "authenticated",
+   "qual": "( SELECT is_active_staff() AS is_active_staff)",
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
   },
   {
    "kind": "live-rule",
    "id": "report_views: report_views_insert_public",
    "where": "database:main",
-   "detail": "INSERT for public; allowed when: true"
+   "detail": "INSERT for public; allowed when: true",
+   "tablename": "report_views",
+   "cmd": "INSERT",
+   "roles": "public",
+   "qual": null,
+   "with_check": "true"
   },
   {
    "kind": "live-rule",
    "id": "report_views: report_views_select_admin_office",
    "where": "database:main",
-   "detail": "SELECT for public; allowed when: (EXISTS ( SELECT 1\n   FROM user_profiles\n  WHERE ((user_profiles.user_id = uid()) AND (user_profiles.role = ANY (ARRAY['admin'::user_role, 'office'::user_role])) AND (user_profiles.is_active = true))))"
+   "detail": "SELECT for public; allowed when: (EXISTS ( SELECT 1\n   FROM user_profiles\n  WHERE ((user_profiles.user_id = uid()) AND (user_profiles.role = ANY (ARRAY['admin'::user_role, 'office'::user_role])) AND (user_profiles.is_active = true))))",
+   "tablename": "report_views",
+   "cmd": "SELECT",
+   "roles": "public",
+   "qual": "(EXISTS ( SELECT 1\n   FROM user_profiles\n  WHERE ((user_profiles.user_id = uid()) AND (user_profiles.role = ANY (ARRAY['admin'::user_role, 'office'::user_role])) AND (user_profiles.is_active = true))))",
+   "with_check": null
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_bookings: Active staff only",
+   "where": "database:main",
+   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "tablename": "survey_bookings",
+   "cmd": "ALL",
+   "roles": "authenticated",
+   "qual": "( SELECT is_active_staff() AS is_active_staff)",
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
   },
   {
    "kind": "live-rule",
    "id": "survey_bookings: Authenticated users can view bookings",
    "where": "database:main",
-   "detail": "SELECT for authenticated; allowed when: true"
+   "detail": "SELECT for authenticated; allowed when: true",
+   "tablename": "survey_bookings",
+   "cmd": "SELECT",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": null
   },
   {
    "kind": "live-rule",
    "id": "survey_bookings: Office and admins can delete bookings",
    "where": "database:main",
-   "detail": "DELETE for authenticated; allowed when: is_office_or_admin()"
+   "detail": "DELETE for authenticated; allowed when: is_office_or_admin()",
+   "tablename": "survey_bookings",
+   "cmd": "DELETE",
+   "roles": "authenticated",
+   "qual": "is_office_or_admin()",
+   "with_check": null
   },
   {
    "kind": "live-rule",
    "id": "survey_bookings: Office and admins can insert bookings",
    "where": "database:main",
-   "detail": "INSERT for authenticated; allowed when: is_office_or_admin()"
+   "detail": "INSERT for authenticated; allowed when: is_office_or_admin()",
+   "tablename": "survey_bookings",
+   "cmd": "INSERT",
+   "roles": "authenticated",
+   "qual": null,
+   "with_check": "is_office_or_admin()"
   },
   {
    "kind": "live-rule",
    "id": "survey_bookings: Office and admins can update bookings",
    "where": "database:main",
-   "detail": "UPDATE for authenticated; allowed when: is_office_or_admin()"
+   "detail": "UPDATE for authenticated; allowed when: is_office_or_admin()",
+   "tablename": "survey_bookings",
+   "cmd": "UPDATE",
+   "roles": "authenticated",
+   "qual": "is_office_or_admin()",
+   "with_check": "is_office_or_admin()"
   },
   {
    "kind": "live-rule",
    "id": "survey_bookings: Surveyors can update own bookings",
    "where": "database:main",
-   "detail": "UPDATE for authenticated; allowed when: (EXISTS ( SELECT 1\n   FROM user_profiles\n  WHERE ((user_profiles.id = survey_bookings.surveyor_id) AND (user_profiles.user_id = uid()) AND (user_profiles.is_surveyor = true))))"
+   "detail": "UPDATE for authenticated; allowed when: (EXISTS ( SELECT 1\n   FROM user_profiles\n  WHERE ((user_profiles.id = survey_bookings.surveyor_id) AND (user_profiles.user_id = uid()) AND (user_profiles.is_surveyor = true))))",
+   "tablename": "survey_bookings",
+   "cmd": "UPDATE",
+   "roles": "authenticated",
+   "qual": "(EXISTS ( SELECT 1\n   FROM user_profiles\n  WHERE ((user_profiles.id = survey_bookings.surveyor_id) AND (user_profiles.user_id = uid()) AND (user_profiles.is_surveyor = true))))",
+   "with_check": "(EXISTS ( SELECT 1\n   FROM user_profiles\n  WHERE ((user_profiles.id = survey_bookings.surveyor_id) AND (user_profiles.user_id = uid()) AND (user_profiles.is_surveyor = true))))"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_caf1: Active staff only",
+   "where": "database:main",
+   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "tablename": "survey_caf1",
+   "cmd": "ALL",
+   "roles": "authenticated",
+   "qual": "( SELECT is_active_staff() AS is_active_staff)",
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
   },
   {
    "kind": "live-rule",
    "id": "survey_caf1: Authenticated delete survey_caf1",
    "where": "database:main",
-   "detail": "DELETE for authenticated; allowed when: true"
+   "detail": "DELETE for authenticated; allowed when: true",
+   "tablename": "survey_caf1",
+   "cmd": "DELETE",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": null
   },
   {
    "kind": "live-rule",
    "id": "survey_caf1: Authenticated insert survey_caf1",
    "where": "database:main",
-   "detail": "INSERT for authenticated; allowed when: true"
+   "detail": "INSERT for authenticated; allowed when: true",
+   "tablename": "survey_caf1",
+   "cmd": "INSERT",
+   "roles": "authenticated",
+   "qual": null,
+   "with_check": "true"
   },
   {
    "kind": "live-rule",
    "id": "survey_caf1: Authenticated read survey_caf1",
    "where": "database:main",
-   "detail": "SELECT for authenticated; allowed when: true"
+   "detail": "SELECT for authenticated; allowed when: true",
+   "tablename": "survey_caf1",
+   "cmd": "SELECT",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": null
   },
   {
    "kind": "live-rule",
    "id": "survey_caf1: Authenticated update survey_caf1",
    "where": "database:main",
-   "detail": "UPDATE for authenticated; allowed when: true"
+   "detail": "UPDATE for authenticated; allowed when: true",
+   "tablename": "survey_caf1",
+   "cmd": "UPDATE",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": "true"
   },
   {
    "kind": "live-rule",
    "id": "survey_caf1: Service role survey_caf1",
    "where": "database:main",
-   "detail": "ALL for service_role; allowed when: true"
+   "detail": "ALL for service_role; allowed when: true",
+   "tablename": "survey_caf1",
+   "cmd": "ALL",
+   "roles": "service_role",
+   "qual": "true",
+   "with_check": "true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_condensation_report: Active staff only",
+   "where": "database:main",
+   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "tablename": "survey_condensation_report",
+   "cmd": "ALL",
+   "roles": "authenticated",
+   "qual": "( SELECT is_active_staff() AS is_active_staff)",
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
   },
   {
    "kind": "live-rule",
    "id": "survey_condensation_report: Authenticated delete survey_condensation_report",
    "where": "database:main",
-   "detail": "DELETE for authenticated; allowed when: true"
+   "detail": "DELETE for authenticated; allowed when: true",
+   "tablename": "survey_condensation_report",
+   "cmd": "DELETE",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": null
   },
   {
    "kind": "live-rule",
    "id": "survey_condensation_report: Authenticated insert survey_condensation_report",
    "where": "database:main",
-   "detail": "INSERT for authenticated; allowed when: true"
+   "detail": "INSERT for authenticated; allowed when: true",
+   "tablename": "survey_condensation_report",
+   "cmd": "INSERT",
+   "roles": "authenticated",
+   "qual": null,
+   "with_check": "true"
   },
   {
    "kind": "live-rule",
    "id": "survey_condensation_report: Authenticated read survey_condensation_report",
    "where": "database:main",
-   "detail": "SELECT for authenticated; allowed when: true"
+   "detail": "SELECT for authenticated; allowed when: true",
+   "tablename": "survey_condensation_report",
+   "cmd": "SELECT",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": null
   },
   {
    "kind": "live-rule",
    "id": "survey_condensation_report: Authenticated update survey_condensation_report",
    "where": "database:main",
-   "detail": "UPDATE for authenticated; allowed when: true"
+   "detail": "UPDATE for authenticated; allowed when: true",
+   "tablename": "survey_condensation_report",
+   "cmd": "UPDATE",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": "true"
   },
   {
    "kind": "live-rule",
    "id": "survey_condensation_report: Service role survey_condensation_report",
    "where": "database:main",
-   "detail": "ALL for service_role; allowed when: true"
+   "detail": "ALL for service_role; allowed when: true",
+   "tablename": "survey_condensation_report",
+   "cmd": "ALL",
+   "roles": "service_role",
+   "qual": "true",
+   "with_check": "true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_condensation_rooms: Active staff only",
+   "where": "database:main",
+   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "tablename": "survey_condensation_rooms",
+   "cmd": "ALL",
+   "roles": "authenticated",
+   "qual": "( SELECT is_active_staff() AS is_active_staff)",
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
   },
   {
    "kind": "live-rule",
    "id": "survey_condensation_rooms: Authenticated delete survey_condensation_rooms",
    "where": "database:main",
-   "detail": "DELETE for authenticated; allowed when: true"
+   "detail": "DELETE for authenticated; allowed when: true",
+   "tablename": "survey_condensation_rooms",
+   "cmd": "DELETE",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": null
   },
   {
    "kind": "live-rule",
    "id": "survey_condensation_rooms: Authenticated insert survey_condensation_rooms",
    "where": "database:main",
-   "detail": "INSERT for authenticated; allowed when: true"
+   "detail": "INSERT for authenticated; allowed when: true",
+   "tablename": "survey_condensation_rooms",
+   "cmd": "INSERT",
+   "roles": "authenticated",
+   "qual": null,
+   "with_check": "true"
   },
   {
    "kind": "live-rule",
    "id": "survey_condensation_rooms: Authenticated read survey_condensation_rooms",
    "where": "database:main",
-   "detail": "SELECT for authenticated; allowed when: true"
+   "detail": "SELECT for authenticated; allowed when: true",
+   "tablename": "survey_condensation_rooms",
+   "cmd": "SELECT",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": null
   },
   {
    "kind": "live-rule",
    "id": "survey_condensation_rooms: Authenticated update survey_condensation_rooms",
    "where": "database:main",
-   "detail": "UPDATE for authenticated; allowed when: true"
+   "detail": "UPDATE for authenticated; allowed when: true",
+   "tablename": "survey_condensation_rooms",
+   "cmd": "UPDATE",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": "true"
   },
   {
    "kind": "live-rule",
    "id": "survey_condensation_rooms: Service role survey_condensation_rooms",
    "where": "database:main",
-   "detail": "ALL for service_role; allowed when: true"
+   "detail": "ALL for service_role; allowed when: true",
+   "tablename": "survey_condensation_rooms",
+   "cmd": "ALL",
+   "roles": "service_role",
+   "qual": "true",
+   "with_check": "true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_costing_lines: Active staff only",
+   "where": "database:main",
+   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "tablename": "survey_costing_lines",
+   "cmd": "ALL",
+   "roles": "authenticated",
+   "qual": "( SELECT is_active_staff() AS is_active_staff)",
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
   },
   {
    "kind": "live-rule",
    "id": "survey_costing_lines: Authenticated delete survey_costing_lines",
    "where": "database:main",
-   "detail": "DELETE for authenticated; allowed when: true"
+   "detail": "DELETE for authenticated; allowed when: true",
+   "tablename": "survey_costing_lines",
+   "cmd": "DELETE",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": null
   },
   {
    "kind": "live-rule",
    "id": "survey_costing_lines: Authenticated insert survey_costing_lines",
    "where": "database:main",
-   "detail": "INSERT for authenticated; allowed when: true"
+   "detail": "INSERT for authenticated; allowed when: true",
+   "tablename": "survey_costing_lines",
+   "cmd": "INSERT",
+   "roles": "authenticated",
+   "qual": null,
+   "with_check": "true"
   },
   {
    "kind": "live-rule",
    "id": "survey_costing_lines: Authenticated read survey_costing_lines",
    "where": "database:main",
-   "detail": "SELECT for authenticated; allowed when: true"
+   "detail": "SELECT for authenticated; allowed when: true",
+   "tablename": "survey_costing_lines",
+   "cmd": "SELECT",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": null
   },
   {
    "kind": "live-rule",
    "id": "survey_costing_lines: Authenticated update survey_costing_lines",
    "where": "database:main",
-   "detail": "UPDATE for authenticated; allowed when: true"
+   "detail": "UPDATE for authenticated; allowed when: true",
+   "tablename": "survey_costing_lines",
+   "cmd": "UPDATE",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": "true"
   },
   {
    "kind": "live-rule",
    "id": "survey_costing_lines: Service role survey_costing_lines",
    "where": "database:main",
-   "detail": "ALL for service_role; allowed when: true"
+   "detail": "ALL for service_role; allowed when: true",
+   "tablename": "survey_costing_lines",
+   "cmd": "ALL",
+   "roles": "service_role",
+   "qual": "true",
+   "with_check": "true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_customer_summary: Active staff only",
+   "where": "database:main",
+   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "tablename": "survey_customer_summary",
+   "cmd": "ALL",
+   "roles": "authenticated",
+   "qual": "( SELECT is_active_staff() AS is_active_staff)",
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
   },
   {
    "kind": "live-rule",
    "id": "survey_customer_summary: Authenticated delete survey_customer_summary",
    "where": "database:main",
-   "detail": "DELETE for authenticated; allowed when: true"
+   "detail": "DELETE for authenticated; allowed when: true",
+   "tablename": "survey_customer_summary",
+   "cmd": "DELETE",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": null
   },
   {
    "kind": "live-rule",
    "id": "survey_customer_summary: Authenticated insert survey_customer_summary",
    "where": "database:main",
-   "detail": "INSERT for authenticated; allowed when: true"
+   "detail": "INSERT for authenticated; allowed when: true",
+   "tablename": "survey_customer_summary",
+   "cmd": "INSERT",
+   "roles": "authenticated",
+   "qual": null,
+   "with_check": "true"
   },
   {
    "kind": "live-rule",
    "id": "survey_customer_summary: Authenticated read survey_customer_summary",
    "where": "database:main",
-   "detail": "SELECT for authenticated; allowed when: true"
+   "detail": "SELECT for authenticated; allowed when: true",
+   "tablename": "survey_customer_summary",
+   "cmd": "SELECT",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": null
   },
   {
    "kind": "live-rule",
    "id": "survey_customer_summary: Authenticated update survey_customer_summary",
    "where": "database:main",
-   "detail": "UPDATE for authenticated; allowed when: true"
+   "detail": "UPDATE for authenticated; allowed when: true",
+   "tablename": "survey_customer_summary",
+   "cmd": "UPDATE",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": "true"
   },
   {
    "kind": "live-rule",
    "id": "survey_customer_summary: Service role survey_customer_summary",
    "where": "database:main",
-   "detail": "ALL for service_role; allowed when: true"
+   "detail": "ALL for service_role; allowed when: true",
+   "tablename": "survey_customer_summary",
+   "cmd": "ALL",
+   "roles": "service_role",
+   "qual": "true",
+   "with_check": "true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_damp_report: Active staff only",
+   "where": "database:main",
+   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "tablename": "survey_damp_report",
+   "cmd": "ALL",
+   "roles": "authenticated",
+   "qual": "( SELECT is_active_staff() AS is_active_staff)",
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
   },
   {
    "kind": "live-rule",
    "id": "survey_damp_report: Authenticated delete survey_damp_report",
    "where": "database:main",
-   "detail": "DELETE for authenticated; allowed when: true"
+   "detail": "DELETE for authenticated; allowed when: true",
+   "tablename": "survey_damp_report",
+   "cmd": "DELETE",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": null
   },
   {
    "kind": "live-rule",
    "id": "survey_damp_report: Authenticated insert survey_damp_report",
    "where": "database:main",
-   "detail": "INSERT for authenticated; allowed when: true"
+   "detail": "INSERT for authenticated; allowed when: true",
+   "tablename": "survey_damp_report",
+   "cmd": "INSERT",
+   "roles": "authenticated",
+   "qual": null,
+   "with_check": "true"
   },
   {
    "kind": "live-rule",
    "id": "survey_damp_report: Authenticated read survey_damp_report",
    "where": "database:main",
-   "detail": "SELECT for authenticated; allowed when: true"
+   "detail": "SELECT for authenticated; allowed when: true",
+   "tablename": "survey_damp_report",
+   "cmd": "SELECT",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": null
   },
   {
    "kind": "live-rule",
    "id": "survey_damp_report: Authenticated update survey_damp_report",
    "where": "database:main",
-   "detail": "UPDATE for authenticated; allowed when: true"
+   "detail": "UPDATE for authenticated; allowed when: true",
+   "tablename": "survey_damp_report",
+   "cmd": "UPDATE",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": "true"
   },
   {
    "kind": "live-rule",
    "id": "survey_damp_report: Service role survey_damp_report",
    "where": "database:main",
-   "detail": "ALL for service_role; allowed when: true"
+   "detail": "ALL for service_role; allowed when: true",
+   "tablename": "survey_damp_report",
+   "cmd": "ALL",
+   "roles": "service_role",
+   "qual": "true",
+   "with_check": "true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_damp_wall_readings: Active staff only",
+   "where": "database:main",
+   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "tablename": "survey_damp_wall_readings",
+   "cmd": "ALL",
+   "roles": "authenticated",
+   "qual": "( SELECT is_active_staff() AS is_active_staff)",
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
   },
   {
    "kind": "live-rule",
    "id": "survey_damp_wall_readings: Authenticated delete survey_damp_wall_readings",
    "where": "database:main",
-   "detail": "DELETE for authenticated; allowed when: true"
+   "detail": "DELETE for authenticated; allowed when: true",
+   "tablename": "survey_damp_wall_readings",
+   "cmd": "DELETE",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": null
   },
   {
    "kind": "live-rule",
    "id": "survey_damp_wall_readings: Authenticated insert survey_damp_wall_readings",
    "where": "database:main",
-   "detail": "INSERT for authenticated; allowed when: true"
+   "detail": "INSERT for authenticated; allowed when: true",
+   "tablename": "survey_damp_wall_readings",
+   "cmd": "INSERT",
+   "roles": "authenticated",
+   "qual": null,
+   "with_check": "true"
   },
   {
    "kind": "live-rule",
    "id": "survey_damp_wall_readings: Authenticated read survey_damp_wall_readings",
    "where": "database:main",
-   "detail": "SELECT for authenticated; allowed when: true"
+   "detail": "SELECT for authenticated; allowed when: true",
+   "tablename": "survey_damp_wall_readings",
+   "cmd": "SELECT",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": null
   },
   {
    "kind": "live-rule",
    "id": "survey_damp_wall_readings: Authenticated update survey_damp_wall_readings",
    "where": "database:main",
-   "detail": "UPDATE for authenticated; allowed when: true"
+   "detail": "UPDATE for authenticated; allowed when: true",
+   "tablename": "survey_damp_wall_readings",
+   "cmd": "UPDATE",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": "true"
   },
   {
    "kind": "live-rule",
    "id": "survey_damp_wall_readings: Service role survey_damp_wall_readings",
    "where": "database:main",
-   "detail": "ALL for service_role; allowed when: true"
+   "detail": "ALL for service_role; allowed when: true",
+   "tablename": "survey_damp_wall_readings",
+   "cmd": "ALL",
+   "roles": "service_role",
+   "qual": "true",
+   "with_check": "true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_documents: Active staff only",
+   "where": "database:main",
+   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "tablename": "survey_documents",
+   "cmd": "ALL",
+   "roles": "authenticated",
+   "qual": "( SELECT is_active_staff() AS is_active_staff)",
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_images: Active staff only",
+   "where": "database:main",
+   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "tablename": "survey_images",
+   "cmd": "ALL",
+   "roles": "authenticated",
+   "qual": "( SELECT is_active_staff() AS is_active_staff)",
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
   },
   {
    "kind": "live-rule",
    "id": "survey_images: Authenticated delete survey_images",
    "where": "database:main",
-   "detail": "DELETE for authenticated; allowed when: true"
+   "detail": "DELETE for authenticated; allowed when: true",
+   "tablename": "survey_images",
+   "cmd": "DELETE",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": null
   },
   {
    "kind": "live-rule",
    "id": "survey_images: Authenticated insert survey_images",
    "where": "database:main",
-   "detail": "INSERT for authenticated; allowed when: true"
+   "detail": "INSERT for authenticated; allowed when: true",
+   "tablename": "survey_images",
+   "cmd": "INSERT",
+   "roles": "authenticated",
+   "qual": null,
+   "with_check": "true"
   },
   {
    "kind": "live-rule",
    "id": "survey_images: Authenticated read survey_images",
    "where": "database:main",
-   "detail": "SELECT for authenticated; allowed when: true"
+   "detail": "SELECT for authenticated; allowed when: true",
+   "tablename": "survey_images",
+   "cmd": "SELECT",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": null
   },
   {
    "kind": "live-rule",
    "id": "survey_images: Authenticated update survey_images",
    "where": "database:main",
-   "detail": "UPDATE for authenticated; allowed when: true"
+   "detail": "UPDATE for authenticated; allowed when: true",
+   "tablename": "survey_images",
+   "cmd": "UPDATE",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": "true"
   },
   {
    "kind": "live-rule",
    "id": "survey_images: Service role survey_images",
    "where": "database:main",
-   "detail": "ALL for service_role; allowed when: true"
+   "detail": "ALL for service_role; allowed when: true",
+   "tablename": "survey_images",
+   "cmd": "ALL",
+   "roles": "service_role",
+   "qual": "true",
+   "with_check": "true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_installer_info: Active staff only",
+   "where": "database:main",
+   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "tablename": "survey_installer_info",
+   "cmd": "ALL",
+   "roles": "authenticated",
+   "qual": "( SELECT is_active_staff() AS is_active_staff)",
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
   },
   {
    "kind": "live-rule",
    "id": "survey_installer_info: Admins and surveyors can insert installer info",
    "where": "database:main",
-   "detail": "INSERT for authenticated; allowed when: (get_user_role() = ANY (ARRAY['admin'::user_role, 'surveyor'::user_role]))"
+   "detail": "INSERT for authenticated; allowed when: (get_user_role() = ANY (ARRAY['admin'::user_role, 'surveyor'::user_role]))",
+   "tablename": "survey_installer_info",
+   "cmd": "INSERT",
+   "roles": "authenticated",
+   "qual": null,
+   "with_check": "(get_user_role() = ANY (ARRAY['admin'::user_role, 'surveyor'::user_role]))"
   },
   {
    "kind": "live-rule",
    "id": "survey_installer_info: Admins and surveyors can update installer info",
    "where": "database:main",
-   "detail": "UPDATE for authenticated; allowed when: (get_user_role() = ANY (ARRAY['admin'::user_role, 'surveyor'::user_role]))"
+   "detail": "UPDATE for authenticated; allowed when: (get_user_role() = ANY (ARRAY['admin'::user_role, 'surveyor'::user_role]))",
+   "tablename": "survey_installer_info",
+   "cmd": "UPDATE",
+   "roles": "authenticated",
+   "qual": "(get_user_role() = ANY (ARRAY['admin'::user_role, 'surveyor'::user_role]))",
+   "with_check": "(get_user_role() = ANY (ARRAY['admin'::user_role, 'surveyor'::user_role]))"
   },
   {
    "kind": "live-rule",
    "id": "survey_installer_info: Authenticated users can view installer info",
    "where": "database:main",
-   "detail": "SELECT for authenticated; allowed when: true"
+   "detail": "SELECT for authenticated; allowed when: true",
+   "tablename": "survey_installer_info",
+   "cmd": "SELECT",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": null
   },
   {
    "kind": "live-rule",
    "id": "survey_installer_info: Service role full access to installer info",
    "where": "database:main",
-   "detail": "ALL for service_role; allowed when: true"
+   "detail": "ALL for service_role; allowed when: true",
+   "tablename": "survey_installer_info",
+   "cmd": "ALL",
+   "roles": "service_role",
+   "qual": "true",
+   "with_check": "true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_overheads: Active staff only",
+   "where": "database:main",
+   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "tablename": "survey_overheads",
+   "cmd": "ALL",
+   "roles": "authenticated",
+   "qual": "( SELECT is_active_staff() AS is_active_staff)",
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
   },
   {
    "kind": "live-rule",
    "id": "survey_overheads: Authenticated delete survey_overheads",
    "where": "database:main",
-   "detail": "DELETE for authenticated; allowed when: true"
+   "detail": "DELETE for authenticated; allowed when: true",
+   "tablename": "survey_overheads",
+   "cmd": "DELETE",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": null
   },
   {
    "kind": "live-rule",
    "id": "survey_overheads: Authenticated insert survey_overheads",
    "where": "database:main",
-   "detail": "INSERT for authenticated; allowed when: true"
+   "detail": "INSERT for authenticated; allowed when: true",
+   "tablename": "survey_overheads",
+   "cmd": "INSERT",
+   "roles": "authenticated",
+   "qual": null,
+   "with_check": "true"
   },
   {
    "kind": "live-rule",
    "id": "survey_overheads: Authenticated read survey_overheads",
    "where": "database:main",
-   "detail": "SELECT for authenticated; allowed when: true"
+   "detail": "SELECT for authenticated; allowed when: true",
+   "tablename": "survey_overheads",
+   "cmd": "SELECT",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": null
   },
   {
    "kind": "live-rule",
    "id": "survey_overheads: Authenticated update survey_overheads",
    "where": "database:main",
-   "detail": "UPDATE for authenticated; allowed when: true"
+   "detail": "UPDATE for authenticated; allowed when: true",
+   "tablename": "survey_overheads",
+   "cmd": "UPDATE",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": "true"
   },
   {
    "kind": "live-rule",
    "id": "survey_overheads: Service role survey_overheads",
    "where": "database:main",
-   "detail": "ALL for service_role; allowed when: true"
+   "detail": "ALL for service_role; allowed when: true",
+   "tablename": "survey_overheads",
+   "cmd": "ALL",
+   "roles": "service_role",
+   "qual": "true",
+   "with_check": "true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_reports: Active staff only",
+   "where": "database:main",
+   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "tablename": "survey_reports",
+   "cmd": "ALL",
+   "roles": "authenticated",
+   "qual": "( SELECT is_active_staff() AS is_active_staff)",
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
   },
   {
    "kind": "live-rule",
    "id": "survey_reports: Authenticated delete survey_reports",
    "where": "database:main",
-   "detail": "DELETE for authenticated; allowed when: true"
+   "detail": "DELETE for authenticated; allowed when: true",
+   "tablename": "survey_reports",
+   "cmd": "DELETE",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": null
   },
   {
    "kind": "live-rule",
    "id": "survey_reports: Authenticated insert survey_reports",
    "where": "database:main",
-   "detail": "INSERT for authenticated; allowed when: true"
+   "detail": "INSERT for authenticated; allowed when: true",
+   "tablename": "survey_reports",
+   "cmd": "INSERT",
+   "roles": "authenticated",
+   "qual": null,
+   "with_check": "true"
   },
   {
    "kind": "live-rule",
    "id": "survey_reports: Authenticated read survey_reports",
    "where": "database:main",
-   "detail": "SELECT for authenticated; allowed when: true"
+   "detail": "SELECT for authenticated; allowed when: true",
+   "tablename": "survey_reports",
+   "cmd": "SELECT",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": null
   },
   {
    "kind": "live-rule",
    "id": "survey_reports: Authenticated update survey_reports",
    "where": "database:main",
-   "detail": "UPDATE for authenticated; allowed when: true"
+   "detail": "UPDATE for authenticated; allowed when: true",
+   "tablename": "survey_reports",
+   "cmd": "UPDATE",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": "true"
   },
   {
    "kind": "live-rule",
    "id": "survey_reports: Service role survey_reports",
    "where": "database:main",
-   "detail": "ALL for service_role; allowed when: true"
+   "detail": "ALL for service_role; allowed when: true",
+   "tablename": "survey_reports",
+   "cmd": "ALL",
+   "roles": "service_role",
+   "qual": "true",
+   "with_check": "true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_rooms: Active staff only",
+   "where": "database:main",
+   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "tablename": "survey_rooms",
+   "cmd": "ALL",
+   "roles": "authenticated",
+   "qual": "( SELECT is_active_staff() AS is_active_staff)",
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
   },
   {
    "kind": "live-rule",
    "id": "survey_rooms: Authenticated users full access",
    "where": "database:main",
-   "detail": "ALL for authenticated; allowed when: true"
+   "detail": "ALL for authenticated; allowed when: true",
+   "tablename": "survey_rooms",
+   "cmd": "ALL",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": "true"
   },
   {
    "kind": "live-rule",
    "id": "survey_rooms: Service role full access",
    "where": "database:main",
-   "detail": "ALL for service_role; allowed when: true"
+   "detail": "ALL for service_role; allowed when: true",
+   "tablename": "survey_rooms",
+   "cmd": "ALL",
+   "roles": "service_role",
+   "qual": "true",
+   "with_check": "true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_subcontractor_costs: Active staff only",
+   "where": "database:main",
+   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "tablename": "survey_subcontractor_costs",
+   "cmd": "ALL",
+   "roles": "authenticated",
+   "qual": "( SELECT is_active_staff() AS is_active_staff)",
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
   },
   {
    "kind": "live-rule",
    "id": "survey_subcontractor_costs: Authenticated delete survey_subcontractor_costs",
    "where": "database:main",
-   "detail": "DELETE for authenticated; allowed when: true"
+   "detail": "DELETE for authenticated; allowed when: true",
+   "tablename": "survey_subcontractor_costs",
+   "cmd": "DELETE",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": null
   },
   {
    "kind": "live-rule",
    "id": "survey_subcontractor_costs: Authenticated insert survey_subcontractor_costs",
    "where": "database:main",
-   "detail": "INSERT for authenticated; allowed when: true"
+   "detail": "INSERT for authenticated; allowed when: true",
+   "tablename": "survey_subcontractor_costs",
+   "cmd": "INSERT",
+   "roles": "authenticated",
+   "qual": null,
+   "with_check": "true"
   },
   {
    "kind": "live-rule",
    "id": "survey_subcontractor_costs: Authenticated read survey_subcontractor_costs",
    "where": "database:main",
-   "detail": "SELECT for authenticated; allowed when: true"
+   "detail": "SELECT for authenticated; allowed when: true",
+   "tablename": "survey_subcontractor_costs",
+   "cmd": "SELECT",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": null
   },
   {
    "kind": "live-rule",
    "id": "survey_subcontractor_costs: Authenticated update survey_subcontractor_costs",
    "where": "database:main",
-   "detail": "UPDATE for authenticated; allowed when: true"
+   "detail": "UPDATE for authenticated; allowed when: true",
+   "tablename": "survey_subcontractor_costs",
+   "cmd": "UPDATE",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": "true"
   },
   {
    "kind": "live-rule",
    "id": "survey_subcontractor_costs: Service role survey_subcontractor_costs",
    "where": "database:main",
-   "detail": "ALL for service_role; allowed when: true"
+   "detail": "ALL for service_role; allowed when: true",
+   "tablename": "survey_subcontractor_costs",
+   "cmd": "ALL",
+   "roles": "service_role",
+   "qual": "true",
+   "with_check": "true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_timber_report: Active staff only",
+   "where": "database:main",
+   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "tablename": "survey_timber_report",
+   "cmd": "ALL",
+   "roles": "authenticated",
+   "qual": "( SELECT is_active_staff() AS is_active_staff)",
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
   },
   {
    "kind": "live-rule",
    "id": "survey_timber_report: Authenticated delete survey_timber_report",
    "where": "database:main",
-   "detail": "DELETE for authenticated; allowed when: true"
+   "detail": "DELETE for authenticated; allowed when: true",
+   "tablename": "survey_timber_report",
+   "cmd": "DELETE",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": null
   },
   {
    "kind": "live-rule",
    "id": "survey_timber_report: Authenticated insert survey_timber_report",
    "where": "database:main",
-   "detail": "INSERT for authenticated; allowed when: true"
+   "detail": "INSERT for authenticated; allowed when: true",
+   "tablename": "survey_timber_report",
+   "cmd": "INSERT",
+   "roles": "authenticated",
+   "qual": null,
+   "with_check": "true"
   },
   {
    "kind": "live-rule",
    "id": "survey_timber_report: Authenticated read survey_timber_report",
    "where": "database:main",
-   "detail": "SELECT for authenticated; allowed when: true"
+   "detail": "SELECT for authenticated; allowed when: true",
+   "tablename": "survey_timber_report",
+   "cmd": "SELECT",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": null
   },
   {
    "kind": "live-rule",
    "id": "survey_timber_report: Authenticated update survey_timber_report",
    "where": "database:main",
-   "detail": "UPDATE for authenticated; allowed when: true"
+   "detail": "UPDATE for authenticated; allowed when: true",
+   "tablename": "survey_timber_report",
+   "cmd": "UPDATE",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": "true"
   },
   {
    "kind": "live-rule",
    "id": "survey_timber_report: Service role survey_timber_report",
    "where": "database:main",
-   "detail": "ALL for service_role; allowed when: true"
+   "detail": "ALL for service_role; allowed when: true",
+   "tablename": "survey_timber_report",
+   "cmd": "ALL",
+   "roles": "service_role",
+   "qual": "true",
+   "with_check": "true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_timber_rooms: Active staff only",
+   "where": "database:main",
+   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "tablename": "survey_timber_rooms",
+   "cmd": "ALL",
+   "roles": "authenticated",
+   "qual": "( SELECT is_active_staff() AS is_active_staff)",
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
   },
   {
    "kind": "live-rule",
    "id": "survey_timber_rooms: Authenticated delete survey_timber_rooms",
    "where": "database:main",
-   "detail": "DELETE for authenticated; allowed when: true"
+   "detail": "DELETE for authenticated; allowed when: true",
+   "tablename": "survey_timber_rooms",
+   "cmd": "DELETE",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": null
   },
   {
    "kind": "live-rule",
    "id": "survey_timber_rooms: Authenticated insert survey_timber_rooms",
    "where": "database:main",
-   "detail": "INSERT for authenticated; allowed when: true"
+   "detail": "INSERT for authenticated; allowed when: true",
+   "tablename": "survey_timber_rooms",
+   "cmd": "INSERT",
+   "roles": "authenticated",
+   "qual": null,
+   "with_check": "true"
   },
   {
    "kind": "live-rule",
    "id": "survey_timber_rooms: Authenticated read survey_timber_rooms",
    "where": "database:main",
-   "detail": "SELECT for authenticated; allowed when: true"
+   "detail": "SELECT for authenticated; allowed when: true",
+   "tablename": "survey_timber_rooms",
+   "cmd": "SELECT",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": null
   },
   {
    "kind": "live-rule",
    "id": "survey_timber_rooms: Authenticated update survey_timber_rooms",
    "where": "database:main",
-   "detail": "UPDATE for authenticated; allowed when: true"
+   "detail": "UPDATE for authenticated; allowed when: true",
+   "tablename": "survey_timber_rooms",
+   "cmd": "UPDATE",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": "true"
   },
   {
    "kind": "live-rule",
    "id": "survey_timber_rooms: Service role survey_timber_rooms",
    "where": "database:main",
-   "detail": "ALL for service_role; allowed when: true"
+   "detail": "ALL for service_role; allowed when: true",
+   "tablename": "survey_timber_rooms",
+   "cmd": "ALL",
+   "roles": "service_role",
+   "qual": "true",
+   "with_check": "true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_woodworm_report: Active staff only",
+   "where": "database:main",
+   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "tablename": "survey_woodworm_report",
+   "cmd": "ALL",
+   "roles": "authenticated",
+   "qual": "( SELECT is_active_staff() AS is_active_staff)",
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
   },
   {
    "kind": "live-rule",
    "id": "survey_woodworm_report: Authenticated delete survey_woodworm_report",
    "where": "database:main",
-   "detail": "DELETE for authenticated; allowed when: true"
+   "detail": "DELETE for authenticated; allowed when: true",
+   "tablename": "survey_woodworm_report",
+   "cmd": "DELETE",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": null
   },
   {
    "kind": "live-rule",
    "id": "survey_woodworm_report: Authenticated insert survey_woodworm_report",
    "where": "database:main",
-   "detail": "INSERT for authenticated; allowed when: true"
+   "detail": "INSERT for authenticated; allowed when: true",
+   "tablename": "survey_woodworm_report",
+   "cmd": "INSERT",
+   "roles": "authenticated",
+   "qual": null,
+   "with_check": "true"
   },
   {
    "kind": "live-rule",
    "id": "survey_woodworm_report: Authenticated read survey_woodworm_report",
    "where": "database:main",
-   "detail": "SELECT for authenticated; allowed when: true"
+   "detail": "SELECT for authenticated; allowed when: true",
+   "tablename": "survey_woodworm_report",
+   "cmd": "SELECT",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": null
   },
   {
    "kind": "live-rule",
    "id": "survey_woodworm_report: Authenticated update survey_woodworm_report",
    "where": "database:main",
-   "detail": "UPDATE for authenticated; allowed when: true"
+   "detail": "UPDATE for authenticated; allowed when: true",
+   "tablename": "survey_woodworm_report",
+   "cmd": "UPDATE",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": "true"
   },
   {
    "kind": "live-rule",
    "id": "survey_woodworm_report: Service role survey_woodworm_report",
    "where": "database:main",
-   "detail": "ALL for service_role; allowed when: true"
+   "detail": "ALL for service_role; allowed when: true",
+   "tablename": "survey_woodworm_report",
+   "cmd": "ALL",
+   "roles": "service_role",
+   "qual": "true",
+   "with_check": "true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "surveyor_availability: Active staff only",
+   "where": "database:main",
+   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "tablename": "surveyor_availability",
+   "cmd": "ALL",
+   "roles": "authenticated",
+   "qual": "( SELECT is_active_staff() AS is_active_staff)",
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
   },
   {
    "kind": "live-rule",
    "id": "surveyor_availability: Admins can delete surveyor availability",
    "where": "database:main",
-   "detail": "DELETE for authenticated; allowed when: is_admin()"
+   "detail": "DELETE for authenticated; allowed when: is_admin()",
+   "tablename": "surveyor_availability",
+   "cmd": "DELETE",
+   "roles": "authenticated",
+   "qual": "is_admin()",
+   "with_check": null
   },
   {
    "kind": "live-rule",
    "id": "surveyor_availability: Admins can insert surveyor availability",
    "where": "database:main",
-   "detail": "INSERT for authenticated; allowed when: is_admin()"
+   "detail": "INSERT for authenticated; allowed when: is_admin()",
+   "tablename": "surveyor_availability",
+   "cmd": "INSERT",
+   "roles": "authenticated",
+   "qual": null,
+   "with_check": "is_admin()"
   },
   {
    "kind": "live-rule",
    "id": "surveyor_availability: Admins can update surveyor availability",
    "where": "database:main",
-   "detail": "UPDATE for authenticated; allowed when: is_admin()"
+   "detail": "UPDATE for authenticated; allowed when: is_admin()",
+   "tablename": "surveyor_availability",
+   "cmd": "UPDATE",
+   "roles": "authenticated",
+   "qual": "is_admin()",
+   "with_check": "is_admin()"
   },
   {
    "kind": "live-rule",
    "id": "surveyor_availability: Authenticated users can view surveyor availability",
    "where": "database:main",
-   "detail": "SELECT for authenticated; allowed when: true"
+   "detail": "SELECT for authenticated; allowed when: true",
+   "tablename": "surveyor_availability",
+   "cmd": "SELECT",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": null
+  },
+  {
+   "kind": "live-rule",
+   "id": "surveys: Active staff only",
+   "where": "database:main",
+   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "tablename": "surveys",
+   "cmd": "ALL",
+   "roles": "authenticated",
+   "qual": "( SELECT is_active_staff() AS is_active_staff)",
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
   },
   {
    "kind": "live-rule",
    "id": "surveys: Authenticated users can create surveys",
    "where": "database:main",
-   "detail": "INSERT for authenticated; allowed when: true"
+   "detail": "INSERT for authenticated; allowed when: true",
+   "tablename": "surveys",
+   "cmd": "INSERT",
+   "roles": "authenticated",
+   "qual": null,
+   "with_check": "true"
   },
   {
    "kind": "live-rule",
    "id": "surveys: Authenticated users can update surveys",
    "where": "database:main",
-   "detail": "UPDATE for authenticated; allowed when: true"
+   "detail": "UPDATE for authenticated; allowed when: true",
+   "tablename": "surveys",
+   "cmd": "UPDATE",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": "true"
   },
   {
    "kind": "live-rule",
    "id": "surveys: Authenticated users can view all surveys",
    "where": "database:main",
-   "detail": "SELECT for authenticated; allowed when: true"
+   "detail": "SELECT for authenticated; allowed when: true",
+   "tablename": "surveys",
+   "cmd": "SELECT",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": null
   },
   {
    "kind": "live-rule",
    "id": "surveys: Authenticated users full access",
    "where": "database:main",
-   "detail": "ALL for authenticated; allowed when: true"
+   "detail": "ALL for authenticated; allowed when: true",
+   "tablename": "surveys",
+   "cmd": "ALL",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": "true"
   },
   {
    "kind": "live-rule",
    "id": "surveys: Service role full access on surveys",
    "where": "database:main",
-   "detail": "ALL for service_role; allowed when: true"
+   "detail": "ALL for service_role; allowed when: true",
+   "tablename": "surveys",
+   "cmd": "ALL",
+   "roles": "service_role",
+   "qual": "true",
+   "with_check": "true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "user_profiles: Active staff only: add",
+   "where": "database:main",
+   "detail": "INSERT for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "tablename": "user_profiles",
+   "cmd": "INSERT",
+   "roles": "authenticated",
+   "qual": null,
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
+  },
+  {
+   "kind": "live-rule",
+   "id": "user_profiles: Active staff only: change",
+   "where": "database:main",
+   "detail": "UPDATE for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "tablename": "user_profiles",
+   "cmd": "UPDATE",
+   "roles": "authenticated",
+   "qual": "( SELECT is_active_staff() AS is_active_staff)",
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
+  },
+  {
+   "kind": "live-rule",
+   "id": "user_profiles: Active staff only: delete",
+   "where": "database:main",
+   "detail": "DELETE for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "tablename": "user_profiles",
+   "cmd": "DELETE",
+   "roles": "authenticated",
+   "qual": "( SELECT is_active_staff() AS is_active_staff)",
+   "with_check": null
+  },
+  {
+   "kind": "live-rule",
+   "id": "user_profiles: Active staff only: read",
+   "where": "database:main",
+   "detail": "SELECT for authenticated; allowed when: (( SELECT is_active_staff() AS is_active_staff) OR (user_id = uid()))",
+   "tablename": "user_profiles",
+   "cmd": "SELECT",
+   "roles": "authenticated",
+   "qual": "(( SELECT is_active_staff() AS is_active_staff) OR (user_id = uid()))",
+   "with_check": null
   },
   {
    "kind": "live-rule",
    "id": "user_profiles: Admins can delete profiles",
    "where": "database:main",
-   "detail": "DELETE for authenticated; allowed when: (EXISTS ( SELECT 1\n   FROM user_profiles user_profiles_1\n  WHERE ((user_profiles_1.user_id = uid()) AND (user_profiles_1.role = 'admin'::user_role))))"
+   "detail": "DELETE for authenticated; allowed when: is_admin()",
+   "tablename": "user_profiles",
+   "cmd": "DELETE",
+   "roles": "authenticated",
+   "qual": "is_admin()",
+   "with_check": null
   },
   {
    "kind": "live-rule",
    "id": "user_profiles: Admins can insert profiles",
    "where": "database:main",
-   "detail": "INSERT for authenticated; allowed when: (EXISTS ( SELECT 1\n   FROM user_profiles user_profiles_1\n  WHERE ((user_profiles_1.user_id = uid()) AND (user_profiles_1.role = 'admin'::user_role))))"
+   "detail": "INSERT for authenticated; allowed when: is_admin()",
+   "tablename": "user_profiles",
+   "cmd": "INSERT",
+   "roles": "authenticated",
+   "qual": null,
+   "with_check": "is_admin()"
   },
   {
    "kind": "live-rule",
    "id": "user_profiles: Admins can update any profile",
    "where": "database:main",
-   "detail": "UPDATE for public; allowed when: (EXISTS ( SELECT 1\n   FROM user_profiles up\n  WHERE ((up.user_id = uid()) AND (up.role = 'admin'::user_role))))"
+   "detail": "UPDATE for authenticated; allowed when: is_admin()",
+   "tablename": "user_profiles",
+   "cmd": "UPDATE",
+   "roles": "authenticated",
+   "qual": "is_admin()",
+   "with_check": "is_admin()"
   },
   {
    "kind": "live-rule",
    "id": "user_profiles: Authenticated users can view profiles",
    "where": "database:main",
-   "detail": "SELECT for authenticated; allowed when: true"
+   "detail": "SELECT for authenticated; allowed when: true",
+   "tablename": "user_profiles",
+   "cmd": "SELECT",
+   "roles": "authenticated",
+   "qual": "true",
+   "with_check": null
   },
   {
    "kind": "live-rule",
    "id": "user_profiles: Service role full access",
    "where": "database:main",
-   "detail": "ALL for service_role; allowed when: true"
+   "detail": "ALL for service_role; allowed when: true",
+   "tablename": "user_profiles",
+   "cmd": "ALL",
+   "roles": "service_role",
+   "qual": "true",
+   "with_check": "true"
   },
   {
    "kind": "live-rule",
    "id": "user_profiles: Users can update own profile",
    "where": "database:main",
-   "detail": "UPDATE for authenticated; allowed when: (user_id = uid())"
+   "detail": "UPDATE for authenticated; allowed when: (user_id = uid())",
+   "tablename": "user_profiles",
+   "cmd": "UPDATE",
+   "roles": "authenticated",
+   "qual": "(user_id = uid())",
+   "with_check": "(user_id = uid())"
   },
   {
    "kind": "live-trigger",
@@ -5120,6 +6637,12 @@
    "detail": "runs handle_user_profiles_updated_at when the table is written"
   },
   {
+   "kind": "live-trigger",
+   "id": "user_profiles: protect_user_profile_columns",
+   "where": "database:main",
+   "detail": "runs protect_user_profile_columns when the table is written"
+  },
+  {
    "kind": "live-function",
    "id": "get_user_role",
    "where": "database:main",
@@ -5130,6 +6653,12 @@
    "id": "handle_user_profiles_updated_at",
    "where": "database:main",
    "detail": "database function"
+  },
+  {
+   "kind": "live-function",
+   "id": "is_active_staff",
+   "where": "database:main",
+   "detail": "database function, runs with the owner's rights"
   },
   {
    "kind": "live-function",
@@ -5154,6 +6683,12 @@
    "id": "log_pricing_change",
    "where": "database:main",
    "detail": "database function, runs with the owner's rights"
+  },
+  {
+   "kind": "live-function",
+   "id": "protect_user_profile_columns",
+   "where": "database:main",
+   "detail": "database function"
   },
   {
    "kind": "live-function",
@@ -5939,8 +7474,8 @@
    "kind": "live-running",
    "id": "web",
    "where": "host",
-   "detail": "running since 2027-01-02, running commit cd57feb6ef24",
-   "commit": "cd57feb6ef24",
+   "detail": "running since 2027-01-02, running commit df2eac1a1862",
+   "commit": "df2eac1a1862",
    "container": "es4ws4gosc4g84gkosk4c008"
   },
   {
@@ -6177,43 +7712,43 @@
    "kind": "live-setting",
    "id": "DISABLE_SIGNUP",
    "where": "container:sign-in service",
-   "detail": "set"
+   "detail": "set to false"
   },
   {
    "kind": "live-setting",
    "id": "ENABLE_ANONYMOUS_USERS",
    "where": "container:sign-in service",
-   "detail": "set"
+   "detail": "set to false"
   },
   {
    "kind": "live-setting",
    "id": "ENABLE_EMAIL_AUTOCONFIRM",
    "where": "container:sign-in service",
-   "detail": "set"
+   "detail": "set to false"
   },
   {
    "kind": "live-setting",
    "id": "ENABLE_EMAIL_SIGNUP",
    "where": "container:sign-in service",
-   "detail": "set"
+   "detail": "set to true"
   },
   {
    "kind": "live-setting",
    "id": "ENABLE_PHONE_AUTOCONFIRM",
    "where": "container:sign-in service",
-   "detail": "set"
+   "detail": "set to true"
   },
   {
    "kind": "live-setting",
    "id": "ENABLE_PHONE_SIGNUP",
    "where": "container:sign-in service",
-   "detail": "set"
+   "detail": "set to true"
   },
   {
    "kind": "live-setting",
    "id": "FUNCTIONS_VERIFY_JWT",
    "where": "container:sign-in service",
-   "detail": "set"
+   "detail": "set to false"
   },
   {
    "kind": "live-setting",
@@ -6255,19 +7790,19 @@
    "kind": "live-setting",
    "id": "GOTRUE_EXTERNAL_ANONYMOUS_USERS_ENABLED",
    "where": "container:sign-in service",
-   "detail": "set"
+   "detail": "set to false"
   },
   {
    "kind": "live-setting",
    "id": "GOTRUE_EXTERNAL_EMAIL_ENABLED",
    "where": "container:sign-in service",
-   "detail": "set"
+   "detail": "set to true"
   },
   {
    "kind": "live-setting",
    "id": "GOTRUE_EXTERNAL_PHONE_ENABLED",
    "where": "container:sign-in service",
-   "detail": "set"
+   "detail": "set to true"
   },
   {
    "kind": "live-setting",
@@ -6399,7 +7934,7 @@
    "kind": "live-setting",
    "id": "GOTRUE_SMS_AUTOCONFIRM",
    "where": "container:sign-in service",
-   "detail": "set"
+   "detail": "set to true"
   },
   {
    "kind": "live-setting",
@@ -6447,7 +7982,7 @@
    "kind": "live-setting",
    "id": "IMGPROXY_ENABLE_WEBP_DETECTION",
    "where": "container:sign-in service",
-   "detail": "set"
+   "detail": "set to true"
   },
   {
    "kind": "live-setting",
@@ -6477,13 +8012,13 @@
    "kind": "live-setting",
    "id": "KONG_STORAGE_REQUEST_BUFFERING",
    "where": "container:sign-in service",
-   "detail": "set"
+   "detail": "set to false"
   },
   {
    "kind": "live-setting",
    "id": "KONG_STORAGE_RESPONSE_BUFFERING",
    "where": "container:sign-in service",
-   "detail": "set"
+   "detail": "set to false"
   },
   {
    "kind": "live-setting",
@@ -6972,6 +8507,27 @@
    "detail": "set"
   },
   {
+   "kind": "live-job",
+   "id": "booking-reminders: wget -q -O- --header=<not shown> --post-data=\"\" http://0.0.0.0:3000/api/cron/booking-reminders",
+   "where": "Coolify scheduled task",
+   "enabled": true,
+   "detail": "Coolify timed job, 0 16 * * *, on"
+  },
+  {
+   "kind": "live-job",
+   "id": "quote-chasers: wget -q -O- --header=<not shown> --post-data=\"\" http://0.0.0.0:3000/api/cron/quote-chasers",
+   "where": "Coolify scheduled task",
+   "enabled": true,
+   "detail": "Coolify timed job, 0 10 * * *, on"
+  },
+  {
+   "kind": "live-job",
+   "id": "release-unpaid-bookings: wget -q -O- --header=<not shown> --post-data=\"\" http://0.0.0.0:3000/api/cron/release-unpaid-bookings",
+   "where": "Coolify scheduled task",
+   "enabled": true,
+   "detail": "Coolify timed job, 0 9 * * *, on"
+  },
+  {
    "kind": "live-site",
    "id": "https://ttdp.dc81.io",
    "where": "web",
@@ -6983,5 +8539,20 @@
    "where": "web",
    "detail": "answers 401"
   }
- ]
+ ],
+ "since_last": {
+  "last_read": "2027-01-02 by blueprint-live.py",
+  "commit_then": [
+   "",
+   "7cc3101e2865"
+  ],
+  "commit_now": [
+   "",
+   "df2eac1a1862"
+  ],
+  "new_security": [],
+  "gone_security": [],
+  "new_differences": [],
+  "gone_differences": []
+ }
 }

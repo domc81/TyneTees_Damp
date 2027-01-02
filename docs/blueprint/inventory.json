@@ -1,6 +1,6 @@
 {
- "generated": "2027-01-02 11:30 UTC by blueprint-scan.py",
- "commit": "cd57feb",
+ "generated": "2027-01-02 12:32 UTC by blueprint-scan.py",
+ "commit": "df2eac1",
  "packages": {
   "mobile": [
    "expo"
@@ -28,12 +28,12 @@
   "guard-site": 54,
   "input-site": 68,
   "job": 3,
-  "message": 35,
+  "message": 36,
   "model-call": 6,
   "record": 50,
   "repeat": 10,
   "route": 52,
-  "rule": 224,
+  "rule": 230,
   "screen": 51,
   "send": 6,
   "service": 9,
@@ -146,12 +146,12 @@
   }
  ],
  "files": {
-  "tracked": 970,
-  "read": 639,
+  "tracked": 972,
+  "read": 636,
   "unclassified_by_dir": {
    "survey-system/src/lib": 92,
    "survey-system/src/components": 53,
-   "survey-system/supabase/migrations": 45,
+   "survey-system/supabase/migrations": 46,
    "mobile/__tests__": 26,
    "mobile/components/ui": 23,
    "mobile/lib": 20,
@@ -164,7 +164,6 @@
    "mobile/theme": 6,
    "mobile/__tests__/helpers": 5,
    "mobile/components/room": 5,
-   "survey-system/scripts/blueprint": 5,
    "survey-system/src/types": 5,
    "mobile/components/survey": 4,
    "survey-system": 4,
@@ -183,6 +182,7 @@
    "parity": 1,
    "parity/scenarios": 1,
    "supabase/migrations": 1,
+   "survey-system/scripts/blueprint": 1,
    "survey-system/scripts/parity": 1,
    "survey-system/scripts/smoke": 1,
    "survey-system/src": 1,
@@ -7977,6 +7977,54 @@
   },
   {
    "kind": "rule",
+   "id": "public: Active staff only",
+   "where": "survey-system",
+   "path": "survey-system/supabase/migrations/20270102000001_lock_staff_access.sql",
+   "line": 105,
+   "detail": "database access rule"
+  },
+  {
+   "kind": "rule",
+   "id": "user_profiles: Active staff only: read",
+   "where": "survey-system",
+   "path": "survey-system/supabase/migrations/20270102000001_lock_staff_access.sql",
+   "line": 115,
+   "detail": "database access rule"
+  },
+  {
+   "kind": "rule",
+   "id": "user_profiles: Active staff only: add",
+   "where": "survey-system",
+   "path": "survey-system/supabase/migrations/20270102000001_lock_staff_access.sql",
+   "line": 120,
+   "detail": "database access rule"
+  },
+  {
+   "kind": "rule",
+   "id": "user_profiles: Active staff only: change",
+   "where": "survey-system",
+   "path": "survey-system/supabase/migrations/20270102000001_lock_staff_access.sql",
+   "line": 125,
+   "detail": "database access rule"
+  },
+  {
+   "kind": "rule",
+   "id": "user_profiles: Active staff only: delete",
+   "where": "survey-system",
+   "path": "survey-system/supabase/migrations/20270102000001_lock_staff_access.sql",
+   "line": 130,
+   "detail": "database access rule"
+  },
+  {
+   "kind": "rule",
+   "id": "objects: Active staff only",
+   "where": "survey-system",
+   "path": "survey-system/supabase/migrations/20270102000001_lock_staff_access.sql",
+   "line": 136,
+   "detail": "database access rule"
+  },
+  {
+   "kind": "rule",
    "id": "customer_details: Admin full access",
    "where": "survey-system",
    "path": "survey-system/supabase/setup-authentication.sql",
@@ -8116,7 +8164,8 @@
     ]
    },
    "who": "role: admin, office",
-   "who_evidence": "getCaller(db, ['admin', 'office'] (survey-system/src/app/api/admin/prices/preview/route.ts:20)",
+   "who_evidence": "getCaller(db, ['admin', 'office'] (survey-system/src/app/api/admin/prices/preview/route.ts:20); the account must also be active: !profile?.is_active || !roles.includes(profile.role) (survey-system/src/lib/office-db.ts:31)",
+   "active_check": "yes",
    "timed": false,
    "detail": "takes config, materials; only reads costing_line_templates, costing_sections, materials_catalog, pricing_config, pricing_smoke_baselines, user_profiles; may be called by: role: admin, office. [api.mjs]"
   },
@@ -8166,7 +8215,8 @@
     ]
    },
    "who": "role: admin, office",
-   "who_evidence": "getCaller(db, ['admin', 'office'] (survey-system/src/app/api/admin/setup/route.ts:11)",
+   "who_evidence": "getCaller(db, ['admin', 'office'] (survey-system/src/app/api/admin/setup/route.ts:11); the account must also be active: !profile?.is_active || !roles.includes(profile.role) (survey-system/src/lib/office-db.ts:31)",
+   "active_check": "yes",
    "timed": false,
    "detail": "takes nothing that was read; only reads company_locations, company_profile, costing_line_templates, materials_catalog, platform_settings, pricing_config, surveyor_availability, user_profiles; may be called by: role: admin, office. [api.mjs]"
   },
@@ -8175,7 +8225,7 @@
    "id": "PATCH /api/admin/team",
    "where": "survey-system",
    "path": "survey-system/src/app/api/admin/team/route.ts",
-   "line": 164,
+   "line": 165,
    "unread": [],
    "takes": [
     {
@@ -8199,7 +8249,7 @@
      "in": "body"
     },
     {
-     "required": "unknown",
+     "required": "yes",
      "name": "isActive",
      "in": "body"
     },
@@ -8229,7 +8279,7 @@
     },
     {
      "status": 500,
-     "what": "error"
+     "what": "error; profile, error"
     }
    ],
    "touches": {
@@ -8244,7 +8294,8 @@
     ]
    },
    "who": "role: admin, office, surveyor",
-   "who_evidence": "['admin', 'office', 'surveyor'].includes(role (survey-system/src/app/api/admin/team/route.ts:178)",
+   "who_evidence": "['admin', 'office', 'surveyor'].includes(role (survey-system/src/app/api/admin/team/route.ts:179); the account must also be active: isActive !== undefined && typeof isActive !== 'boolean' (survey-system/src/app/api/admin/team/route.ts:186)",
+   "active_check": "yes",
    "timed": false,
    "detail": "takes profileId, displayName, phone, role, isActive, isSurveyor, qualifications; changes user_profiles; may be called by: role: admin, office, surveyor. [api.mjs]"
   },
@@ -8253,7 +8304,7 @@
    "id": "POST /api/admin/team",
    "where": "survey-system",
    "path": "survey-system/src/app/api/admin/team/route.ts",
-   "line": 65,
+   "line": 66,
    "unread": [],
    "takes": [
     {
@@ -8321,7 +8372,8 @@
     ]
    },
    "who": "role: admin, office, surveyor",
-   "who_evidence": "['admin', 'office', 'surveyor'].includes(role (survey-system/src/app/api/admin/team/route.ts:82)",
+   "who_evidence": "['admin', 'office', 'surveyor'].includes(role (survey-system/src/app/api/admin/team/route.ts:83); no check that the account is active was seen in the handler or two calls away (other routes of this project make one)",
+   "active_check": "not seen",
    "timed": false,
    "detail": "takes displayName, email, phone, role, isSurveyor, qualifications; changes user_profiles; may be called by: role: admin, office, surveyor. [api.mjs]"
   },
@@ -8330,7 +8382,7 @@
    "id": "POST /api/bookings/notify",
    "where": "survey-system",
    "path": "survey-system/src/app/api/bookings/notify/route.ts",
-   "line": 118,
+   "line": 122,
    "unread": [],
    "takes": [
     {
@@ -8366,6 +8418,10 @@
      "what": "error"
     },
     {
+     "status": 403,
+     "what": "error"
+    },
+    {
      "status": 404,
      "what": "error"
     }
@@ -8396,7 +8452,8 @@
     ]
    },
    "who": "signed-in person",
-   "who_evidence": "auth.getUser( (survey-system/src/app/api/bookings/notify/route.ts:54)",
+   "who_evidence": "auth.getUser( (survey-system/src/app/api/bookings/notify/route.ts:54); no check that the account is active was seen in the handler or two calls away (other routes of this project make one)",
+   "active_check": "not seen",
    "timed": false,
    "detail": "takes bookingId, eventType, changedFields; changes communication_log; sends through sendEmail; calls an address from the setting DC81_USAGE_INGEST_URL; may be called by: signed-in person. [api.mjs]"
   },
@@ -8467,6 +8524,7 @@
    },
    "who": "NOT RECOGNISED",
    "who_evidence": "no check of who is calling was seen in the handler or one call away from it; survey-system/src/middleware.ts matches this address and checks sign-in, but whether it lets this address through was not read; a comment in the file says it is public",
+   "active_check": "not applicable",
    "timed": false,
    "detail": "takes cf-connecting-ip, x-forwarded-for, path, message, source, user-agent; changes client_errors; may be called by: NOT RECOGNISED. [api.mjs]"
   },
@@ -8522,8 +8580,10 @@
     ]
    },
    "who": "a shared secret",
-   "who_evidence": "validateCronSecret (survey-system/src/app/api/cron/booking-reminders/route.ts:81)",
+   "who_evidence": "validateCronSecret( (survey-system/src/app/api/cron/booking-reminders/route.ts:81)",
+   "active_check": "not applicable",
    "timed": true,
+   "timed_evidence": "the address is under /cron/; the schedule itself is not in the repository, so when it runs was not read",
    "detail": "takes authorization; changes communication_log, notifications; sends through sendEmail; calls an address from the setting DC81_USAGE_INGEST_URL; may be called by: a shared secret. [api.mjs]"
   },
   {
@@ -8598,8 +8658,10 @@
     ]
    },
    "who": "a shared secret",
-   "who_evidence": "validateCronSecret (survey-system/src/app/api/cron/quote-chasers/route.ts:15)",
+   "who_evidence": "validateCronSecret( (survey-system/src/app/api/cron/quote-chasers/route.ts:15)",
+   "active_check": "not applicable",
    "timed": true,
+   "timed_evidence": "the address is under /cron/; the schedule itself is not in the repository, so when it runs was not read",
    "detail": "takes dry_run, quotation_id, authorization; changes communication_log, enquiry_activity, quote_reminders; sends through sendReminder, sendEmail; calls an address from the setting DC81_USAGE_INGEST_URL; may be called by: a shared secret. [api.mjs]"
   },
   {
@@ -8647,8 +8709,10 @@
     ]
    },
    "who": "a shared secret",
-   "who_evidence": "validateCronSecret (survey-system/src/app/api/cron/release-unpaid-bookings/route.ts:25)",
+   "who_evidence": "validateCronSecret( (survey-system/src/app/api/cron/release-unpaid-bookings/route.ts:25)",
+   "active_check": "not applicable",
    "timed": true,
+   "timed_evidence": "the address is under /cron/; the schedule itself is not in the repository, so when it runs was not read",
    "detail": "takes authorization; changes enquiries, notifications, payments, survey_bookings; may be called by: a shared secret. [api.mjs]"
   },
   {
@@ -8656,7 +8720,7 @@
    "id": "POST /api/enquiries/[id]/notify-on-hold",
    "where": "survey-system",
    "path": "survey-system/src/app/api/enquiries/[id]/notify-on-hold/route.ts",
-   "line": 56,
+   "line": 57,
    "unread": [],
    "takes": [
     {
@@ -8711,7 +8775,8 @@
     ]
    },
    "who": "role: admin, office",
-   "who_evidence": "['admin', 'office'].includes(profile.role (survey-system/src/app/api/enquiries/[id]/notify-on-hold/route.ts:46)",
+   "who_evidence": "['admin', 'office'].includes(profile.role (survey-system/src/app/api/enquiries/[id]/notify-on-hold/route.ts:47); no check that the account is active was seen in the handler or two calls away (other routes of this project make one)",
+   "active_check": "not seen",
    "timed": false,
    "detail": "takes id; changes communication_log, enquiry_activity; sends through sendEmail; calls an address from the setting DC81_USAGE_INGEST_URL; may be called by: role: admin, office. [api.mjs]"
   },
@@ -8720,7 +8785,7 @@
    "id": "POST /api/generate-report",
    "where": "survey-system",
    "path": "survey-system/src/app/api/generate-report/route.ts",
-   "line": 20,
+   "line": 21,
    "unread": [],
    "takes": [
     {
@@ -8750,13 +8815,18 @@
      "what": "error"
     },
     {
+     "status": 403,
+     "what": "error"
+    },
+    {
      "status": 500,
      "what": "error"
     }
    ],
    "touches": {
     "reads": [
-     "company_profile"
+     "company_profile",
+     "user_profiles"
     ],
     "writes": [],
     "sends": [],
@@ -8766,13 +8836,15 @@
     ],
     "calls": [
      "createServerClient",
+     "isActiveStaff",
      "generateNarrative"
     ]
    },
    "who": "signed-in person",
-   "who_evidence": "auth.getUser( (survey-system/src/app/api/generate-report/route.ts:24)",
+   "who_evidence": "auth.getUser( (survey-system/src/app/api/generate-report/route.ts:25); no check that the account is active was seen in the handler or two calls away (other routes of this project make one)",
+   "active_check": "not seen",
    "timed": false,
-   "detail": "takes surveyId, sections; only reads company_profile; calls openrouter.ai, an address from the setting DC81_USAGE_INGEST_URL; may be called by: signed-in person. [api.mjs]"
+   "detail": "takes surveyId, sections; only reads company_profile, user_profiles; calls openrouter.ai, an address from the setting DC81_USAGE_INGEST_URL; may be called by: signed-in person. [api.mjs]"
   },
   {
    "kind": "api",
@@ -8834,7 +8906,8 @@
     ]
    },
    "who": "role: admin, office",
-   "who_evidence": "getCaller(db, ['admin', 'office'] (survey-system/src/app/api/jobs/[id]/route.ts:11)",
+   "who_evidence": "getCaller(db, ['admin', 'office'] (survey-system/src/app/api/jobs/[id]/route.ts:11); the account must also be active: !profile?.is_active || !roles.includes(profile.role) (survey-system/src/lib/office-db.ts:31)",
+   "active_check": "yes",
    "timed": false,
    "detail": "takes id; only reads customers, enquiries, enquiry_activity, on_hold_message_templates, payments, quotations, quote_reminders, survey_bookings, survey_reports, surveys, user_profiles; may be called by: role: admin, office. [api.mjs]"
   },
@@ -8904,7 +8977,8 @@
     ]
    },
    "who": "role: admin, office",
-   "who_evidence": "getCaller(db, ['admin', 'office'] (survey-system/src/lib/job-review-route.ts:20)",
+   "who_evidence": "getCaller(db, ['admin', 'office'] (survey-system/src/lib/job-review-route.ts:20); the account must also be active: !profile?.is_active || !roles.includes(profile.role) (survey-system/src/lib/office-db.ts:31)",
+   "active_check": "yes",
    "timed": false,
    "detail": "takes id; changes notifications, survey_reports; sends through notifyReportPublished; may be called by: role: admin, office. [api.mjs]"
   },
@@ -9011,7 +9085,8 @@
     ]
    },
    "who": "role: admin, office",
-   "who_evidence": "getCaller(db, ['admin', 'office'] (survey-system/src/lib/job-review-route.ts:20)",
+   "who_evidence": "getCaller(db, ['admin', 'office'] (survey-system/src/lib/job-review-route.ts:20); also compares a value from the request with a stored one: s.section_key === section_key (survey-system/src/app/api/jobs/[id]/price/route.ts:29), its answer decides whether the request goes on; the account must also be active: !profile?.is_active || !roles.includes(profile.role) (survey-system/src/lib/office-db.ts:31)",
+   "active_check": "yes",
    "timed": false,
    "detail": "takes section_key, survey_type, adjustment_pct, is_included, id; changes costing_section_adjustments; may be called by: role: admin, office. [api.mjs]"
   },
@@ -9091,7 +9166,8 @@
     ]
    },
    "who": "role: admin, office",
-   "who_evidence": "getCaller(db, ['admin', 'office'] (survey-system/src/app/api/jobs/[id]/remind/route.ts:14)",
+   "who_evidence": "getCaller(db, ['admin', 'office'] (survey-system/src/app/api/jobs/[id]/remind/route.ts:14); the account must also be active: !profile?.is_active || !roles.includes(profile.role) (survey-system/src/lib/office-db.ts:31)",
+   "active_check": "yes",
    "timed": false,
    "detail": "takes id; changes communication_log, enquiry_activity, quote_reminders; sends through sendReminder, sendEmail; calls an address from the setting DC81_USAGE_INGEST_URL; may be called by: role: admin, office. [api.mjs]"
   },
@@ -9151,7 +9227,8 @@
     ]
    },
    "who": "role: admin, office",
-   "who_evidence": "getCaller(db, ['admin', 'office'] (survey-system/src/lib/job-review-route.ts:20)",
+   "who_evidence": "getCaller(db, ['admin', 'office'] (survey-system/src/lib/job-review-route.ts:20); the account must also be active: !profile?.is_active || !roles.includes(profile.role) (survey-system/src/lib/office-db.ts:31)",
+   "active_check": "yes",
    "timed": false,
    "detail": "takes id; only reads communication_log, company_profile, customers, enquiries, quotation_sections, quotations, survey_documents, survey_reports, survey_rooms, surveys, user_profiles; may be called by: role: admin, office. [api.mjs]"
   },
@@ -9227,7 +9304,8 @@
     ]
    },
    "who": "role: admin, office",
-   "who_evidence": "getCaller(db, ['admin', 'office'] (survey-system/src/lib/job-review-route.ts:20)",
+   "who_evidence": "getCaller(db, ['admin', 'office'] (survey-system/src/lib/job-review-route.ts:20); the account must also be active: !profile?.is_active || !roles.includes(profile.role) (survey-system/src/lib/office-db.ts:31)",
+   "active_check": "yes",
    "timed": false,
    "detail": "takes id; only reads communication_log, company_profile, costing_line_templates, costing_section_adjustments, costing_sections, customers, enquiries, pricing_config, quotation_sections, quotations, survey_documents, survey_reports, survey_rooms, surveys, user_profiles; may be called by: role: admin, office. [api.mjs]"
   },
@@ -9281,7 +9359,8 @@
     ]
    },
    "who": "signed-in person",
-   "who_evidence": "requireSurvey( (survey-system/src/lib/mobile-assistant.ts:203); through the wrapper mobileRoute",
+   "who_evidence": "auth.getUser( (survey-system/src/lib/mobile-auth.ts:33); through the wrapper mobileRoute; the account must also be active: !profile || !profile.is_active (survey-system/src/lib/mobile-auth.ts:50)",
+   "active_check": "yes",
    "timed": false,
    "detail": "takes (the whole body, as sent), authorization; only reads company_profile, surveys, user_profiles; may be called by: signed-in person. [api.mjs]"
   },
@@ -9327,10 +9406,11 @@
      "listJobs"
     ]
    },
-   "who": "role: admin",
-   "who_evidence": "role !== 'admin' (survey-system/src/lib/mobile-surveys.ts:137); through the wrapper mobileRoute",
+   "who": "signed-in person",
+   "who_evidence": "auth.getUser( (survey-system/src/lib/mobile-auth.ts:33); a value named role is compared at role !== 'admin' (survey-system/src/lib/mobile-surveys.ts:137) but failing it does not end the request (it changes what is read or done), so it is not counted as a caller check; through the wrapper mobileRoute; the account must also be active: !profile || !profile.is_active (survey-system/src/lib/mobile-auth.ts:50)",
+   "active_check": "yes",
    "timed": false,
-   "detail": "takes authorization; only reads customers, survey_bookings, surveys, user_profiles; may be called by: role: admin. [api.mjs]"
+   "detail": "takes authorization; only reads customers, survey_bookings, surveys, user_profiles; may be called by: signed-in person. [api.mjs]"
   },
   {
    "kind": "api",
@@ -9370,7 +9450,8 @@
     "calls": []
    },
    "who": "signed-in person",
-   "who_evidence": "auth.getUser( (survey-system/src/lib/mobile-auth.ts:33); through the wrapper mobileRoute",
+   "who_evidence": "auth.getUser( (survey-system/src/lib/mobile-auth.ts:33); through the wrapper mobileRoute; the account must also be active: !profile || !profile.is_active (survey-system/src/lib/mobile-auth.ts:50)",
+   "active_check": "yes",
    "timed": false,
    "detail": "takes authorization; only reads user_profiles; may be called by: signed-in person. [api.mjs]"
   },
@@ -9431,7 +9512,8 @@
     ]
    },
    "who": "signed-in person",
-   "who_evidence": "requireSurvey( (survey-system/src/lib/mobile-assistant.ts:262); through the wrapper mobileRoute",
+   "who_evidence": "auth.getUser( (survey-system/src/lib/mobile-auth.ts:33); through the wrapper mobileRoute; the account must also be active: !profile || !profile.is_active (survey-system/src/lib/mobile-auth.ts:50)",
+   "active_check": "yes",
    "timed": false,
    "detail": "takes content-length, image, survey_id, authorization; only reads company_profile, surveys, user_profiles; may be called by: signed-in person. [api.mjs]"
   },
@@ -9485,7 +9567,8 @@
     ]
    },
    "who": "signed-in person",
-   "who_evidence": "requireSurvey( (survey-system/src/lib/mobile-assistant.ts:299); through the wrapper mobileRoute",
+   "who_evidence": "auth.getUser( (survey-system/src/lib/mobile-auth.ts:33); through the wrapper mobileRoute; the account must also be active: !profile || !profile.is_active (survey-system/src/lib/mobile-auth.ts:50)",
+   "active_check": "yes",
    "timed": false,
    "detail": "takes (the whole body, as sent), authorization; only reads company_profile, surveys, user_profiles; may be called by: signed-in person. [api.mjs]"
   },
@@ -9541,7 +9624,8 @@
     ]
    },
    "who": "signed-in person",
-   "who_evidence": "requireSurvey( (survey-system/src/app/api/mobile/surveys/[id]/route.ts:9); through the wrapper mobileRoute",
+   "who_evidence": "auth.getUser( (survey-system/src/lib/mobile-auth.ts:33); through the wrapper mobileRoute; the account must also be active: !profile || !profile.is_active (survey-system/src/lib/mobile-auth.ts:50)",
+   "active_check": "yes",
    "timed": false,
    "detail": "takes authorization, id; only reads customers, survey_bookings, survey_rooms, surveys, user_profiles; may be called by: signed-in person. [api.mjs]"
   },
@@ -9613,7 +9697,8 @@
     ]
    },
    "who": "signed-in person",
-   "who_evidence": "requireSurvey( (survey-system/src/app/api/mobile/surveys/[id]/route.ts:13); through the wrapper mobileRoute",
+   "who_evidence": "auth.getUser( (survey-system/src/lib/mobile-auth.ts:33); through the wrapper mobileRoute; the account must also be active: membrane && isActive(scope, membrane) (survey-system/src/lib/survey-core/derive.ts:52)",
+   "active_check": "yes",
    "timed": false,
    "detail": "takes capture, idempotency-key, if-match, authorization, id; changes files: company-assets, survey_rooms, surveys; may be called by: signed-in person. [api.mjs]"
   },
@@ -9677,7 +9762,8 @@
     ]
    },
    "who": "signed-in person",
-   "who_evidence": "requireSurvey( (survey-system/src/app/api/mobile/surveys/[id]/photos/route.ts:28); through the wrapper mobileRoute",
+   "who_evidence": "auth.getUser( (survey-system/src/lib/mobile-auth.ts:33); through the wrapper mobileRoute; the account must also be active: !profile || !profile.is_active (survey-system/src/lib/mobile-auth.ts:50)",
+   "active_check": "yes",
    "timed": false,
    "detail": "takes content-length, file, authorization, id; changes files: survey-photos, surveys; may be called by: signed-in person. [api.mjs]"
   },
@@ -9735,7 +9821,8 @@
     ]
    },
    "who": "signed-in person",
-   "who_evidence": "requireSurvey( (survey-system/src/app/api/mobile/surveys/[id]/photos/[photoId]/route.ts:42); through the wrapper mobileRoute",
+   "who_evidence": "auth.getUser( (survey-system/src/lib/mobile-auth.ts:33); through the wrapper mobileRoute; the account must also be active: !profile || !profile.is_active (survey-system/src/lib/mobile-auth.ts:50)",
+   "active_check": "yes",
    "timed": false,
    "detail": "takes authorization, id, photoId; changes files: survey-photos, surveys; may be called by: signed-in person. [api.mjs]"
   },
@@ -9807,7 +9894,8 @@
     ]
    },
    "who": "signed-in person",
-   "who_evidence": "requireSurvey( (survey-system/src/app/api/mobile/surveys/[id]/photos/[photoId]/route.ts:32); through the wrapper mobileRoute",
+   "who_evidence": "auth.getUser( (survey-system/src/lib/mobile-auth.ts:33); through the wrapper mobileRoute; the account must also be active: !profile || !profile.is_active (survey-system/src/lib/mobile-auth.ts:50)",
+   "active_check": "yes",
    "timed": false,
    "detail": "takes description, visibility, category, authorization, id, photoId; changes surveys; may be called by: signed-in person. [api.mjs]"
   },
@@ -9878,7 +9966,8 @@
     ]
    },
    "who": "signed-in person",
-   "who_evidence": "requireSurvey( (survey-system/src/app/api/mobile/surveys/[id]/submit/route.ts:7); through the wrapper mobileRoute",
+   "who_evidence": "auth.getUser( (survey-system/src/lib/mobile-auth.ts:33); through the wrapper mobileRoute; the account must also be active: membrane && isActive(scope, membrane) (survey-system/src/lib/survey-core/derive.ts:52)",
+   "active_check": "yes",
    "timed": false,
    "detail": "takes authorization, id; changes enquiries, enquiry_activity, notifications, quotation_sections, quotations, survey_documents, survey_reports, survey_rooms, surveys; sends through notifySurveyCompleted, notifyQuotationGenerated; may be called by: signed-in person. [api.mjs]"
   },
@@ -9938,7 +10027,8 @@
     ]
    },
    "who": "signed-in person",
-   "who_evidence": "auth.getUser( (survey-system/src/lib/mobile-auth.ts:33); through the wrapper mobileRoute",
+   "who_evidence": "auth.getUser( (survey-system/src/lib/mobile-auth.ts:33); through the wrapper mobileRoute; the account must also be active: !profile || !profile.is_active (survey-system/src/lib/mobile-auth.ts:50)",
+   "active_check": "yes",
    "timed": false,
    "detail": "takes audio, authorization; only reads user_profiles; calls api.deepgram.com, an address from the setting DC81_USAGE_INGEST_URL; may be called by: signed-in person. [api.mjs]"
   },
@@ -9947,7 +10037,7 @@
    "id": "POST /api/notifications/trigger",
    "where": "survey-system",
    "path": "survey-system/src/app/api/notifications/trigger/route.ts",
-   "line": 101,
+   "line": 105,
    "unread": [],
    "takes": [
     {
@@ -10005,6 +10095,10 @@
     {
      "status": 401,
      "what": "error"
+    },
+    {
+     "status": 403,
+     "what": "error"
     }
    ],
    "touches": {
@@ -10030,7 +10124,8 @@
     ]
    },
    "who": "signed-in person",
-   "who_evidence": "auth.getUser( (survey-system/src/app/api/notifications/trigger/route.ts:42)",
+   "who_evidence": "auth.getUser( (survey-system/src/app/api/notifications/trigger/route.ts:42); no check that the account is active was seen in the handler or two calls away (other routes of this project make one)",
+   "active_check": "not seen",
    "timed": false,
    "detail": "takes event_type, survey_id, report_id, enquiry_id, surveyor_profile_id, enquiry_name, enquiry_email; changes notifications; sends through notifySurveyCreated, notifySurveyCompleted, notifySurveyAssigned, notifyReportPublished, notifyEnquiryCreated; may be called by: signed-in person. [api.mjs]"
   },
@@ -10070,7 +10165,8 @@
     "calls": []
    },
    "who": "anyone holding the link (a token in the address)",
-   "who_evidence": "looked up by payment_token (survey-system/src/app/api/pay/[token]/route.ts)",
+   "who_evidence": "looked up by payment_token (survey-system/src/app/api/pay/[token]/route.ts:27)",
+   "active_check": "not applicable",
    "timed": false,
    "detail": "takes token; only reads company_profile, payments, survey_bookings; may be called by: anyone holding the link (a token in the address). [api.mjs]"
   },
@@ -10148,7 +10244,8 @@
     "calls": []
    },
    "who": "role: admin, office",
-   "who_evidence": "['admin', 'office'].includes(profile.role (survey-system/src/app/api/payments/[paymentId]/mark-paid/route.ts:37)",
+   "who_evidence": "['admin', 'office'].includes(profile.role (survey-system/src/app/api/payments/[paymentId]/mark-paid/route.ts:38); no check that the account is active was seen in the handler or two calls away (other routes of this project make one)",
+   "active_check": "not seen",
    "timed": false,
    "detail": "takes method, referenceNote, paymentId; changes communication_log, enquiries, payments, survey_bookings; sends through sendBookingConfirmedEmail, sendEmail; calls an address from the setting DC81_USAGE_INGEST_URL; may be called by: role: admin, office. [api.mjs]"
   },
@@ -10205,7 +10302,8 @@
     "calls": []
    },
    "who": "role: admin, office",
-   "who_evidence": "['admin', 'office'].includes(profile.role (survey-system/src/app/api/payments/[paymentId]/send-confirmation/route.ts:36)",
+   "who_evidence": "['admin', 'office'].includes(profile.role (survey-system/src/app/api/payments/[paymentId]/send-confirmation/route.ts:37); no check that the account is active was seen in the handler or two calls away (other routes of this project make one)",
+   "active_check": "not seen",
    "timed": false,
    "detail": "takes paymentId; changes communication_log; sends through sendBookingConfirmedEmail, sendEmail; calls an address from the setting DC81_USAGE_INGEST_URL; may be called by: role: admin, office. [api.mjs]"
   },
@@ -10272,7 +10370,8 @@
     ]
    },
    "who": "role: admin, office",
-   "who_evidence": "['admin', 'office'].includes(profile.role (survey-system/src/app/api/payments/send-link/route.ts:34)",
+   "who_evidence": "['admin', 'office'].includes(profile.role (survey-system/src/app/api/payments/send-link/route.ts:35); no check that the account is active was seen in the handler or two calls away (other routes of this project make one)",
+   "active_check": "not seen",
    "timed": false,
    "detail": "takes paymentId; changes communication_log; sends through sendEmail; calls an address from the setting DC81_USAGE_INGEST_URL; may be called by: role: admin, office. [api.mjs]"
   },
@@ -10281,7 +10380,7 @@
    "id": "POST /api/polish-observation",
    "where": "survey-system",
    "path": "survey-system/src/app/api/polish-observation/route.ts",
-   "line": 19,
+   "line": 20,
    "unread": [],
    "takes": [
     {
@@ -10305,6 +10404,10 @@
      "what": "error"
     },
     {
+     "status": 403,
+     "what": "error"
+    },
+    {
      "status": 408,
      "what": "error"
     },
@@ -10319,7 +10422,8 @@
    ],
    "touches": {
     "reads": [
-     "company_profile"
+     "company_profile",
+     "user_profiles"
     ],
     "writes": [],
     "sends": [],
@@ -10329,14 +10433,16 @@
     ],
     "calls": [
      "createServerClient",
+     "isActiveStaff",
      "getCompanyProfilePublic",
      "recordUsage"
     ]
    },
    "who": "signed-in person",
-   "who_evidence": "auth.getUser( (survey-system/src/app/api/polish-observation/route.ts:23)",
+   "who_evidence": "auth.getUser( (survey-system/src/app/api/polish-observation/route.ts:24); no check that the account is active was seen in the handler or two calls away (other routes of this project make one)",
+   "active_check": "not seen",
    "timed": false,
-   "detail": "takes text; only reads company_profile; calls openrouter.ai, an address from the setting DC81_USAGE_INGEST_URL; may be called by: signed-in person. [api.mjs]"
+   "detail": "takes text; only reads company_profile, user_profiles; calls openrouter.ai, an address from the setting DC81_USAGE_INGEST_URL; may be called by: signed-in person. [api.mjs]"
   },
   {
    "kind": "api",
@@ -10377,7 +10483,8 @@
     "calls": []
    },
    "who": "anyone holding the link (a token in the address)",
-   "who_evidence": "looked up by share_token (survey-system/src/app/api/q/[token]/pdf/route.ts)",
+   "who_evidence": "looked up by share_token (survey-system/src/app/api/q/[token]/pdf/route.ts:37)",
+   "active_check": "not applicable",
    "timed": false,
    "detail": "takes token; only reads quotation_sections, quotations; may be called by: anyone holding the link (a token in the address). [api.mjs]"
   },
@@ -10543,7 +10650,8 @@
     ]
    },
    "who": "anyone holding the link (a token in the address)",
-   "who_evidence": "looked up by share_token (survey-system/src/app/api/q/[token]/respond/route.ts)",
+   "who_evidence": "looked up by share_token (survey-system/src/app/api/q/[token]/respond/route.ts:115)",
+   "active_check": "not applicable",
    "timed": false,
    "detail": "takes response, signatoryName, consentTermsAccepted, consentCoolingOffAcknowledged, waiveCoolingOff, consentSpecialOrders, customerNotes, termsContentHash and 7 more; changes communication_log, enquiries, enquiry_activity, notifications, payments, quotation_acceptances, quotations; sends through notifyQuotationAccepted, sendCustomerAcceptanceEmail, notifyQuotationDeclined, sendCustomerDeclineEmail, sendEmail; calls an address from the setting DC81_USAGE_INGEST_URL; may be called by: anyone holding the link (a token in the address). [api.mjs]"
   },
@@ -10596,7 +10704,8 @@
     ]
    },
    "who": "anyone holding the link (a token in the address)",
-   "who_evidence": "looked up by share_token (survey-system/src/app/api/q/[token]/view/route.ts)",
+   "who_evidence": "looked up by share_token (survey-system/src/app/api/q/[token]/view/route.ts:41)",
+   "active_check": "not applicable",
    "timed": false,
    "detail": "takes user-agent, referer, token; changes notifications, quotation_views, quotations; sends through notifyQuotationViewed; may be called by: anyone holding the link (a token in the address). [api.mjs]"
   },
@@ -10605,7 +10714,7 @@
    "id": "GET /api/quotation-pdf/[quotationId]",
    "where": "survey-system",
    "path": "survey-system/src/app/api/quotation-pdf/[quotationId]/route.ts",
-   "line": 29,
+   "line": 30,
    "unread": [],
    "takes": [
     {
@@ -10624,6 +10733,10 @@
      "what": "error"
     },
     {
+     "status": 403,
+     "what": "error"
+    },
+    {
      "status": 404,
      "what": "error"
     },
@@ -10636,17 +10749,21 @@
     "reads": [
      "quotation_sections",
      "quotations",
-     "surveys"
+     "surveys",
+     "user_profiles"
     ],
     "writes": [],
     "sends": [],
     "outside": [],
-    "calls": []
+    "calls": [
+     "isActiveStaff"
+    ]
    },
    "who": "signed-in person",
-   "who_evidence": "auth.getUser( (survey-system/src/app/api/quotation-pdf/[quotationId]/route.ts:51)",
+   "who_evidence": "auth.getUser( (survey-system/src/app/api/quotation-pdf/[quotationId]/route.ts:52); no check that the account is active was seen in the handler or two calls away (other routes of this project make one)",
+   "active_check": "not seen",
    "timed": false,
-   "detail": "takes quotationId; only reads quotation_sections, quotations, surveys; may be called by: signed-in person. [api.mjs]"
+   "detail": "takes quotationId; only reads quotation_sections, quotations, surveys, user_profiles; may be called by: signed-in person. [api.mjs]"
   },
   {
    "kind": "api",
@@ -10706,7 +10823,8 @@
     ]
    },
    "who": "role: admin, office",
-   "who_evidence": "getCaller(db, ['admin', 'office'] (survey-system/src/app/api/quotations/[id]/extend/route.ts:14)",
+   "who_evidence": "getCaller(db, ['admin', 'office'] (survey-system/src/app/api/quotations/[id]/extend/route.ts:14); the account must also be active: !profile?.is_active || !roles.includes(profile.role) (survey-system/src/lib/office-db.ts:31)",
+   "active_check": "yes",
    "timed": false,
    "detail": "takes id; changes quotations; may be called by: role: admin, office. [api.mjs]"
   },
@@ -10715,7 +10833,7 @@
    "id": "POST /api/quotations/[id]/send",
    "where": "survey-system",
    "path": "survey-system/src/app/api/quotations/[id]/send/route.ts",
-   "line": 58,
+   "line": 59,
    "unread": [],
    "takes": [
     {
@@ -10784,7 +10902,8 @@
     ]
    },
    "who": "role: admin, office",
-   "who_evidence": "['admin', 'office'].includes(profile.role (survey-system/src/app/api/quotations/[id]/send/route.ts:48)",
+   "who_evidence": "['admin', 'office'].includes(profile.role (survey-system/src/app/api/quotations/[id]/send/route.ts:49); no check that the account is active was seen in the handler or two calls away (other routes of this project make one)",
+   "active_check": "not seen",
    "timed": false,
    "detail": "takes confirmResend, id; changes communication_log, notifications, quotations; sends through sendEmail, notifyQuotationSent; calls an address from the setting DC81_USAGE_INGEST_URL; may be called by: role: admin, office. [api.mjs]"
   },
@@ -10837,10 +10956,11 @@
      "getCompanyProfilePublic"
     ]
    },
-   "who": "NOT RECOGNISED",
-   "who_evidence": "no check of who is calling was seen in the handler or one call away from it; a comment in the file says it is public",
+   "who": "anyone holding the link (a token in the address (after the ?))",
+   "who_evidence": "report.publish_token !== token (survey-system/src/app/api/report/[reportId]/route.ts:128), a failed check returns 403 (line 128)",
+   "active_check": "not applicable",
    "timed": false,
-   "detail": "takes token, reportId; only reads company_profile, customers, files: survey-photos, survey_reports, surveys, user_profiles; may be called by: NOT RECOGNISED. [api.mjs]"
+   "detail": "takes token, reportId; only reads company_profile, customers, files: survey-photos, survey_reports, surveys, user_profiles; may be called by: anyone holding the link (a token in the address (after the ?)). [api.mjs]"
   },
   {
    "kind": "api",
@@ -10895,17 +11015,18 @@
      "isNotificationEnabled"
     ]
    },
-   "who": "NOT RECOGNISED",
-   "who_evidence": "no check of who is calling was seen in the handler or one call away from it; a comment in the file says it is public",
+   "who": "anyone holding the link (a token in the body)",
+   "who_evidence": "report.publish_token !== token (survey-system/src/app/api/report/[reportId]/view/route.ts:64), a failed check returns 200 (line 64)",
+   "active_check": "not applicable",
    "timed": false,
-   "detail": "takes token, user-agent, referer, reportId; changes notifications, report_views, survey_reports; sends through notifyReportViewed; may be called by: NOT RECOGNISED. [api.mjs]"
+   "detail": "takes token, user-agent, referer, reportId; changes notifications, report_views, survey_reports; sends through notifyReportViewed; may be called by: anyone holding the link (a token in the body). [api.mjs]"
   },
   {
    "kind": "api",
    "id": "POST /api/reports/[id]/send",
    "where": "survey-system",
    "path": "survey-system/src/app/api/reports/[id]/send/route.ts",
-   "line": 61,
+   "line": 62,
    "unread": [],
    "takes": [
     {
@@ -10974,7 +11095,8 @@
     ]
    },
    "who": "role: admin, office",
-   "who_evidence": "['admin', 'office'].includes(profile.role (survey-system/src/app/api/reports/[id]/send/route.ts:51)",
+   "who_evidence": "['admin', 'office'].includes(profile.role (survey-system/src/app/api/reports/[id]/send/route.ts:52); no check that the account is active was seen in the handler or two calls away (other routes of this project make one)",
+   "active_check": "not seen",
    "timed": false,
    "detail": "takes confirmResend, id; changes communication_log, notifications, survey_reports; sends through sendEmail, notifyReportSent; calls an address from the setting DC81_USAGE_INGEST_URL; may be called by: role: admin, office. [api.mjs]"
   },
@@ -11021,7 +11143,8 @@
     ]
    },
    "who": "role: admin, office, surveyor",
-   "who_evidence": "getCaller(db, ['admin', 'office', 'surveyor'] (survey-system/src/app/api/search/route.ts:16)",
+   "who_evidence": "getCaller(db, ['admin', 'office', 'surveyor'] (survey-system/src/app/api/search/route.ts:16); the account must also be active: !profile?.is_active || !roles.includes(profile.role) (survey-system/src/lib/office-db.ts:31)",
+   "active_check": "yes",
    "timed": false,
    "detail": "takes q; only reads user_profiles; may be called by: role: admin, office, surveyor. [api.mjs]"
   },
@@ -11030,7 +11153,7 @@
    "id": "GET /api/settings/company",
    "where": "survey-system",
    "path": "survey-system/src/app/api/settings/company/route.ts",
-   "line": 76,
+   "line": 78,
    "unread": [],
    "takes": [],
    "returns": [
@@ -11043,33 +11166,40 @@
      "what": "error"
     },
     {
+     "status": 403,
+     "what": "error"
+    },
+    {
      "status": 500,
      "what": "error"
     }
    ],
    "touches": {
     "reads": [
-     "company_profile"
+     "company_profile",
+     "user_profiles"
     ],
     "writes": [],
     "sends": [],
     "outside": [],
     "calls": [
+     "isActiveStaff",
      "getCompanyProfilePublic",
      "createServerClient"
     ]
    },
    "who": "signed-in person",
-   "who_evidence": "auth.getUser( (survey-system/src/app/api/settings/company/route.ts:45)",
+   "who_evidence": "verifyAuthenticated( (survey-system/src/app/api/settings/company/route.ts:79); no check that the account is active was seen in the handler or two calls away (other routes of this project make one)",
+   "active_check": "not seen",
    "timed": false,
-   "detail": "takes nothing that was read; only reads company_profile; may be called by: signed-in person. [api.mjs]"
+   "detail": "takes nothing that was read; only reads company_profile, user_profiles; may be called by: signed-in person. [api.mjs]"
   },
   {
    "kind": "api",
    "id": "PATCH /api/settings/company",
    "where": "survey-system",
    "path": "survey-system/src/app/api/settings/company/route.ts",
-   "line": 103,
+   "line": 109,
    "unread": [],
    "takes": [
     {
@@ -11211,7 +11341,8 @@
     ]
    },
    "who": "role: admin",
-   "who_evidence": "role !== 'admin' (survey-system/src/app/api/settings/company/route.ts:65)",
+   "who_evidence": "role !== 'admin' (survey-system/src/app/api/settings/company/route.ts:67); no check that the account is active was seen in the handler or two calls away (other routes of this project make one)",
+   "active_check": "not seen",
    "timed": false,
    "detail": "takes name, trading_name, established_year, registered_address_line1, registered_address_line2, registered_address_city, registered_address_county, registered_address_postcode and 13 more; changes company_profile; may be called by: role: admin. [api.mjs]"
   },
@@ -11220,7 +11351,7 @@
    "id": "GET /api/settings/company/locations",
    "where": "survey-system",
    "path": "survey-system/src/app/api/settings/company/locations/route.ts",
-   "line": 60,
+   "line": 62,
    "unread": [],
    "takes": [],
    "returns": [
@@ -11233,35 +11364,42 @@
      "what": "error"
     },
     {
+     "status": 403,
+     "what": "error"
+    },
+    {
      "status": 500,
      "what": "error"
     }
    ],
    "touches": {
     "reads": [
-     "company_locations"
+     "company_locations",
+     "user_profiles"
     ],
     "writes": [],
     "sends": [],
     "outside": [],
     "calls": [
+     "isActiveStaff",
      "getAllCompanyLocations",
      "createServerClient"
     ]
    },
    "who": "signed-in person",
-   "who_evidence": "auth.getUser( (survey-system/src/app/api/settings/company/locations/route.ts:27)",
+   "who_evidence": "verifyAuthenticated( (survey-system/src/app/api/settings/company/locations/route.ts:63); no check that the account is active was seen in the handler or two calls away (other routes of this project make one)",
+   "active_check": "not seen",
    "timed": false,
-   "detail": "takes nothing that was read; only reads company_locations; may be called by: signed-in person. [api.mjs]"
+   "detail": "takes nothing that was read; only reads company_locations, user_profiles; may be called by: signed-in person. [api.mjs]"
   },
   {
    "kind": "api",
    "id": "POST /api/settings/company/locations",
    "where": "survey-system",
    "path": "survey-system/src/app/api/settings/company/locations/route.ts",
-   "line": 74,
+   "line": 80,
    "unread": [
-    "a body is read at survey-system/src/app/api/settings/company/locations/route.ts:79 but no field names could be read from how it is used"
+    "a body is read at survey-system/src/app/api/settings/company/locations/route.ts:85 but no field names could be read from how it is used"
    ],
    "takes": [],
    "returns": [
@@ -11297,7 +11435,8 @@
     ]
    },
    "who": "role: admin",
-   "who_evidence": "role === 'admin' (survey-system/src/app/api/settings/company/locations/route.ts:45)",
+   "who_evidence": "role === 'admin' (survey-system/src/app/api/settings/company/locations/route.ts:47); no check that the account is active was seen in the handler or two calls away (other routes of this project make one)",
+   "active_check": "not seen",
    "timed": false,
    "detail": "takes nothing that was read; changes company_locations; may be called by: role: admin. [api.mjs]"
   },
@@ -11306,7 +11445,7 @@
    "id": "PUT /api/settings/company/locations",
    "where": "survey-system",
    "path": "survey-system/src/app/api/settings/company/locations/route.ts",
-   "line": 106,
+   "line": 112,
    "unread": [
     "the body is handed whole to sanitise (survey-system/src/app/api/settings/company/locations/route.ts), and the fields it uses could not be read"
    ],
@@ -11350,7 +11489,8 @@
     ]
    },
    "who": "role: admin",
-   "who_evidence": "role === 'admin' (survey-system/src/app/api/settings/company/locations/route.ts:45)",
+   "who_evidence": "role === 'admin' (survey-system/src/app/api/settings/company/locations/route.ts:47); no check that the account is active was seen in the handler or two calls away (other routes of this project make one)",
+   "active_check": "not seen",
    "timed": false,
    "detail": "takes id; changes company_locations; may be called by: role: admin. [api.mjs]"
   },
@@ -11359,7 +11499,7 @@
    "id": "POST /api/settings/company/logo",
    "where": "survey-system",
    "path": "survey-system/src/app/api/settings/company/logo/route.ts",
-   "line": 38,
+   "line": 39,
    "unread": [],
    "takes": [
     {
@@ -11402,7 +11542,8 @@
     ]
    },
    "who": "role: admin",
-   "who_evidence": "role !== 'admin' (survey-system/src/app/api/settings/company/logo/route.ts:27)",
+   "who_evidence": "role !== 'admin' (survey-system/src/app/api/settings/company/logo/route.ts:28); no check that the account is active was seen in the handler or two calls away (other routes of this project make one)",
+   "active_check": "not seen",
    "timed": false,
    "detail": "takes logo; changes company_profile, files: company-assets; may be called by: role: admin. [api.mjs]"
   },
@@ -11411,7 +11552,7 @@
    "id": "GET /api/settings/notifications",
    "where": "survey-system",
    "path": "survey-system/src/app/api/settings/notifications/route.ts",
-   "line": 84,
+   "line": 85,
    "unread": [],
    "takes": [],
    "returns": [
@@ -11445,17 +11586,18 @@
      "createServerClient"
     ]
    },
-   "who": "a shared secret",
-   "who_evidence": "RESEND_API_KEY && process.env.RESEND_API_KEY.trim() !== (survey-system/src/app/api/settings/notifications/route.ts:125); also auth.getUser( (survey-system/src/app/api/settings/notifications/route.ts:42)",
+   "who": "role: admin",
+   "who_evidence": "isAdmin (survey-system/src/app/api/settings/notifications/route.ts:90); no check that the account is active was seen in the handler or two calls away (other routes of this project make one)",
+   "active_check": "not seen",
    "timed": false,
-   "detail": "takes nothing that was read; only reads notification_preferences, platform_settings, user_profiles; may be called by: a shared secret. [api.mjs]"
+   "detail": "takes nothing that was read; only reads notification_preferences, platform_settings, user_profiles; may be called by: role: admin. [api.mjs]"
   },
   {
    "kind": "api",
    "id": "POST /api/settings/notifications",
    "where": "survey-system",
    "path": "survey-system/src/app/api/settings/notifications/route.ts",
-   "line": 149,
+   "line": 150,
    "unread": [],
    "takes": [
     {
@@ -11531,10 +11673,11 @@
      "createServerClient"
     ]
    },
-   "who": "a shared secret",
-   "who_evidence": "RESEND_API_KEY && process.env.RESEND_API_KEY.trim() !== (survey-system/src/app/api/settings/notifications/route.ts:125); also auth.getUser( (survey-system/src/app/api/settings/notifications/route.ts:42)",
+   "who": "role: admin",
+   "who_evidence": "isAdmin (survey-system/src/app/api/settings/notifications/route.ts:155); no check that the account is active was seen in the handler or two calls away (other routes of this project make one)",
+   "active_check": "not seen",
    "timed": false,
-   "detail": "takes email_mode, platform_from_email, custom_from_email, custom_from_name, platform_resend_api_key, custom_resend_api_key, notification_preferences; changes notification_preferences, platform_settings; may be called by: a shared secret. [api.mjs]"
+   "detail": "takes email_mode, platform_from_email, custom_from_email, custom_from_name, platform_resend_api_key, custom_resend_api_key, notification_preferences; changes notification_preferences, platform_settings; may be called by: role: admin. [api.mjs]"
   },
   {
    "kind": "api",
@@ -11588,7 +11731,8 @@
     ]
    },
    "who": "role: admin",
-   "who_evidence": "role !== 'admin' (survey-system/src/app/api/settings/notifications/test-email/route.ts:36)",
+   "who_evidence": "role !== 'admin' (survey-system/src/app/api/settings/notifications/test-email/route.ts:37); no check that the account is active was seen in the handler or two calls away (other routes of this project make one)",
+   "active_check": "not seen",
    "timed": false,
    "detail": "takes nothing that was read; changes communication_log; sends through sendEmail; calls an address from the setting DC81_USAGE_INGEST_URL; may be called by: role: admin. [api.mjs]"
   },
@@ -11597,7 +11741,7 @@
    "id": "POST /api/surveys/[id]/approve-and-send",
    "where": "survey-system",
    "path": "survey-system/src/app/api/surveys/[id]/approve-and-send/route.ts",
-   "line": 58,
+   "line": 59,
    "unread": [],
    "takes": [
     {
@@ -11666,7 +11810,8 @@
     ]
    },
    "who": "role: admin, office",
-   "who_evidence": "['admin', 'office'].includes(profile.role (survey-system/src/app/api/surveys/[id]/approve-and-send/route.ts:48)",
+   "who_evidence": "['admin', 'office'].includes(profile.role (survey-system/src/app/api/surveys/[id]/approve-and-send/route.ts:49); no check that the account is active was seen in the handler or two calls away (other routes of this project make one)",
+   "active_check": "not seen",
    "timed": false,
    "detail": "takes confirmResend, id; changes communication_log, enquiries, enquiry_activity, quotations, survey_reports; sends through sendEmail; calls an address from the setting DC81_USAGE_INGEST_URL; may be called by: role: admin, office. [api.mjs]"
   },
@@ -11755,7 +11900,8 @@
     ]
    },
    "who": "role: admin, office, surveyor",
-   "who_evidence": "['admin', 'office', 'surveyor'].includes(profile.role (survey-system/src/app/api/surveys/[id]/documents/route.ts:20)",
+   "who_evidence": "['admin', 'office', 'surveyor'].includes(profile.role (survey-system/src/app/api/surveys/[id]/documents/route.ts:20); the account must also be active: !profile?.is_active || !['admin', 'office', 'surveyor'].incl (survey-system/src/app/api/surveys/[id]/documents/route.ts:20)",
+   "active_check": "yes",
    "timed": false,
    "detail": "takes manual, rebuildReport, id; changes enquiry_activity, notifications, quotation_sections, quotations, survey_documents, survey_reports, surveys; sends through notifyQuotationGenerated; may be called by: role: admin, office, surveyor. [api.mjs]"
   },
@@ -11803,7 +11949,8 @@
     "calls": []
    },
    "who": "role: admin, office",
-   "who_evidence": "['admin', 'office'].includes(profile.role (survey-system/src/app/api/surveys/[id]/photos-zip/route.ts:42)",
+   "who_evidence": "['admin', 'office'].includes(profile.role (survey-system/src/app/api/surveys/[id]/photos-zip/route.ts:43); no check that the account is active was seen in the handler or two calls away (other routes of this project make one)",
+   "active_check": "not seen",
    "timed": false,
    "detail": "takes id; only reads files: survey-photos, surveys, user_profiles; may be called by: role: admin, office. [api.mjs]"
   },
@@ -11812,7 +11959,7 @@
    "id": "POST /api/surveys/[id]/quotation",
    "where": "survey-system",
    "path": "survey-system/src/app/api/surveys/[id]/quotation/route.ts",
-   "line": 55,
+   "line": 56,
    "unread": [],
    "takes": [
     {
@@ -11922,7 +12069,8 @@
     ]
    },
    "who": "role: admin, office",
-   "who_evidence": "['admin', 'office'].includes(profile.role (survey-system/src/app/api/surveys/[id]/quotation/route.ts:41)",
+   "who_evidence": "['admin', 'office'].includes(profile.role (survey-system/src/app/api/surveys/[id]/quotation/route.ts:42); no check that the account is active was seen in the handler or two calls away (other routes of this project make one)",
+   "active_check": "not seen",
    "timed": false,
    "detail": "takes subtotalMandatory, subtotalOptional, subtotalCombined, psoTotal, vatRate, vatAmount, totalInclVat, depositPercentage and 3 more; changes enquiry_activity, notifications, quotation_sections, quotations; sends through notifyQuotationGenerated; may be called by: role: admin, office. [api.mjs]"
   },
@@ -11972,7 +12120,8 @@
     ]
    },
    "who": "role: admin, office, surveyor",
-   "who_evidence": "getCaller(db, ['admin', 'office', 'surveyor'] (survey-system/src/app/api/today/route.ts:10)",
+   "who_evidence": "getCaller(db, ['admin', 'office', 'surveyor'] (survey-system/src/app/api/today/route.ts:10); the account must also be active: !profile?.is_active || !roles.includes(profile.role) (survey-system/src/lib/office-db.ts:31)",
+   "active_check": "yes",
    "timed": false,
    "detail": "takes nothing that was read; only reads customers, enquiries, job_task_state, payments, quotations, quote_reminders, survey_bookings, survey_documents, survey_reports, surveys, user_profiles; may be called by: role: admin, office, surveyor. [api.mjs]"
   },
@@ -12032,7 +12181,8 @@
     ]
    },
    "who": "role: admin, office",
-   "who_evidence": "getCaller(db, ['admin', 'office'] (survey-system/src/app/api/today/mark-sent/route.ts:15)",
+   "who_evidence": "getCaller(db, ['admin', 'office'] (survey-system/src/app/api/today/mark-sent/route.ts:15); the account must also be active: !profile?.is_active || !roles.includes(profile.role) (survey-system/src/lib/office-db.ts:31)",
+   "active_check": "yes",
    "timed": false,
    "detail": "takes enquiry_ids; changes enquiries, enquiry_activity; may be called by: role: admin, office. [api.mjs]"
   },
@@ -12103,7 +12253,8 @@
     ]
    },
    "who": "role: admin, office",
-   "who_evidence": "getCaller(db, ['admin', 'office'] (survey-system/src/app/api/today/state/route.ts:20)",
+   "who_evidence": "getCaller(db, ['admin', 'office'] (survey-system/src/app/api/today/state/route.ts:20); the account must also be active: !profile?.is_active || !roles.includes(profile.role) (survey-system/src/lib/office-db.ts:31)",
+   "active_check": "yes",
    "timed": false,
    "detail": "takes enquiry_id, task_key, action, until; changes job_task_state; may be called by: role: admin, office. [api.mjs]"
   },
@@ -12112,7 +12263,7 @@
    "id": "POST /api/transcribe",
    "where": "survey-system",
    "path": "survey-system/src/app/api/transcribe/route.ts",
-   "line": 14,
+   "line": 15,
    "unread": [],
    "takes": [
     {
@@ -12135,6 +12286,10 @@
      "what": "error"
     },
     {
+     "status": 403,
+     "what": "error"
+    },
+    {
      "status": 408,
      "what": "error"
     },
@@ -12148,7 +12303,9 @@
     }
    ],
    "touches": {
-    "reads": [],
+    "reads": [
+     "user_profiles"
+    ],
     "writes": [],
     "sends": [],
     "outside": [
@@ -12157,13 +12314,15 @@
     ],
     "calls": [
      "createServerClient",
+     "isActiveStaff",
      "transcribeRequest"
     ]
    },
    "who": "signed-in person",
-   "who_evidence": "auth.getUser( (survey-system/src/app/api/transcribe/route.ts:18)",
+   "who_evidence": "auth.getUser( (survey-system/src/app/api/transcribe/route.ts:19); no check that the account is active was seen in the handler or two calls away (other routes of this project make one)",
+   "active_check": "not seen",
    "timed": false,
-   "detail": "takes audio; touches no table that was read; calls api.deepgram.com, an address from the setting DC81_USAGE_INGEST_URL; may be called by: signed-in person. [api.mjs]"
+   "detail": "takes audio; only reads user_profiles; calls api.deepgram.com, an address from the setting DC81_USAGE_INGEST_URL; may be called by: signed-in person. [api.mjs]"
   },
   {
    "kind": "message",
@@ -12171,13 +12330,13 @@
    "where": "survey-system",
    "path": "survey-system/src/app/api/cron/booking-reminders/route.ts",
    "line": 206,
-   "detail": "A notice shown in the product headed \"Survey tomorrow \u2014 {customer_name}\" to the business (bookingRecord.surveyor_id), sent through the product's own notifications (table notifications); started by timed job POST /api/cron/booking-reminders. [messages.mjs]",
+   "detail": "A notice shown in the product headed \"Survey tomorrow \u2014 {customer_name}\" to the person whose id is the surveyor_id column of the survey_bookings table, for the rows where booking_date is tomorrowDate and status is no\u2026, sent through the product's own notifications (table notifications); started by timed job POST /api/cron/booking-reminders. [messages.mjs]",
    "channel": "in the product",
    "provider": "the product's own notifications (table notifications)",
-   "to": "the business (bookingRecord.surveyor_id)",
+   "to": "the person whose id is the surveyor_id column of the survey_bookings table, for the rows where booking_date is tomorrowDate and status is not cancelled and not(customer_email, is, null) and customer_email is not \"\" (survey-system/src/app/api/cron/booking-reminders/route.ts:90)",
    "from": "",
    "subject": "Survey tomorrow \u2014 {customer_name}",
-   "says": "NOT READ: the wording comes from a stored record or setting when it is sent (bookingRecord.start_time)",
+   "says": "{start_time} at {customer_address} [or: the property]",
    "says_source": "survey-system/src/app/api/cron/booking-reminders/route.ts:206",
    "attachments": [],
    "triggers": [
@@ -12190,23 +12349,21 @@
    "conditions": "only when `inAppEnabled`",
    "logged": "it is itself a stored record",
    "sent_from": "survey-system/src/app/api/cron/booking-reminders/route.ts:206",
-   "unread": [
-    "what it says"
-   ]
+   "unread": []
   },
   {
    "kind": "message",
-   "id": "booking_cancelled (in the product)",
+   "id": "booking_cancelled (in the product): \u201cProvisional Booking Cancelled\u201d",
    "where": "survey-system",
    "path": "survey-system/src/app/api/cron/release-unpaid-bookings/route.ts",
    "line": 110,
-   "detail": "A notice shown in the product headed \"Provisional Booking Cancelled\" to the business (booking.surveyor_id), sent through the product's own notifications (table notifications); started by timed job POST /api/cron/release-unpaid-bookings. [messages.mjs]",
+   "detail": "A notice shown in the product headed \"Provisional Booking Cancelled\" to the person whose id is the surveyor_id column of the survey_bookings table, for the rows where id is payment.booking_id and status is provis\u2026, sent through the product's own notifications (table notifications); started by timed job POST /api/cron/release-unpaid-bookings. [messages.mjs]",
    "channel": "in the product",
    "provider": "the product's own notifications (table notifications)",
-   "to": "the business (booking.surveyor_id)",
+   "to": "the person whose id is the surveyor_id column of the survey_bookings table, for the rows where id is payment.booking_id and status is provisional (survey-system/src/app/api/cron/release-unpaid-bookings/route.ts:66)",
    "from": "",
    "subject": "Provisional Booking Cancelled",
-   "says": "Survey for {customer_name} on {booking_date} at {start_time} was cancelled \u2014 survey fee payment expired.",
+   "says": "Survey for {customer_name} [or: Unknown] on {booking_date} at {start_time} was cancelled \u2014 survey fee payment expired.",
    "says_source": "survey-system/src/app/api/cron/release-unpaid-bookings/route.ts:110",
    "attachments": [],
    "triggers": [
@@ -12227,10 +12384,10 @@
    "where": "survey-system",
    "path": "survey-system/src/lib/calendar-data.ts",
    "line": 939,
-   "detail": "A notice shown in the product headed \"New Survey Booking\" to the business (booking.surveyor_id), sent through the product's own notifications (table notifications); started by screen /surveys/[surveyId], screen part survey-system/src/components/EnquiryDrawer.tsx (EnquiryDrawer). [messages.mjs]",
+   "detail": "A notice shown in the product headed \"New Survey Booking\" to the person whose id is the surveyor_id column of the survey_bookings table (survey-system/src/lib/calendar-data.ts:508), sent through the product's own notifications (table notifications); started by screen /surveys/[surveyId], screen part survey-system/src/components/EnquiryDrawer.tsx (EnquiryDrawer). [messages.mjs]",
    "channel": "in the product",
    "provider": "the product's own notifications (table notifications)",
-   "to": "the business (booking.surveyor_id)",
+   "to": "the person whose id is the surveyor_id column of the survey_bookings table (survey-system/src/lib/calendar-data.ts:508)",
    "from": "",
    "subject": "New Survey Booking",
    "says": "Survey booked for {customer_name} on {booking_date} at {start_time}.",
@@ -12255,14 +12412,14 @@
   },
   {
    "kind": "message",
-   "id": "booking_cancelled (in the product) (2)",
+   "id": "booking_cancelled (in the product): \u201cBooking Cancelled\u201d",
    "where": "survey-system",
    "path": "survey-system/src/lib/calendar-data.ts",
    "line": 953,
-   "detail": "A notice shown in the product headed \"Booking Cancelled\" to the business (booking.surveyor_id), sent through the product's own notifications (table notifications); started by screen /calendar. [messages.mjs]",
+   "detail": "A notice shown in the product headed \"Booking Cancelled\" to the person whose id is the surveyor_id column of the survey_bookings table, for the rows where id is id (survey-system/src/lib/calendar-data\u2026, sent through the product's own notifications (table notifications); started by screen /calendar. [messages.mjs]",
    "channel": "in the product",
    "provider": "the product's own notifications (table notifications)",
-   "to": "the business (booking.surveyor_id)",
+   "to": "the person whose id is the surveyor_id column of the survey_bookings table, for the rows where id is id (survey-system/src/lib/calendar-data.ts:631)",
    "from": "",
    "subject": "Booking Cancelled",
    "says": "Survey for {customer_name} on {booking_date} at {start_time} has been cancelled.",
@@ -12286,50 +12443,60 @@
    "where": "survey-system",
    "path": "survey-system/src/lib/calendar-data.ts",
    "line": 990,
-   "detail": "A notice shown in the product headed \"Booking Updated\" to the business (booking.surveyor_id), sent through the product's own notifications (table notifications); started by screen /calendar. [messages.mjs]",
+   "detail": "A notice shown in the product headed \"Booking Updated\" to the person whose id is the surveyor_id column of the survey_bookings table, for the rows where id is id (survey-system/src/lib/calendar-data\u2026, sent through the product's own notifications (table notifications); started by screen /calendar; 2 versions, by what starts it. [messages.mjs]",
    "channel": "in the product",
    "provider": "the product's own notifications (table notifications)",
-   "to": "the business (booking.surveyor_id)",
+   "to": "the person whose id is the surveyor_id column of the survey_bookings table, for the rows where id is id (survey-system/src/lib/calendar-data.ts:586)",
    "from": "",
    "subject": "Booking Updated",
-   "says": "Survey for {customer_name}: .",
+   "says": "Survey for {customer_name}: [only when `changes.booking_date || changes.start_time || changes.end_time`: rescheduled to {booking_date} at {start_time}], [only when `changes.status && changes.status !== 'cancelled'`: status changed to {status}], [only when `changes.notes !== undefined`: notes updated].",
    "says_source": "survey-system/src/lib/calendar-data.ts:990",
    "attachments": [],
    "triggers": [
     {
      "by": "screen /calendar",
      "path": "survey-system/src/app/calendar/page.tsx",
-     "line": 394
+     "line": 563
     }
    ],
    "conditions": "stops first when `descriptions.length === 0`; stops first when `!supabase`",
    "logged": "it is itself a stored record",
    "sent_from": "survey-system/src/lib/calendar-data.ts:757",
-   "unread": []
+   "unread": [],
+   "variants": [
+    {
+     "when": "screen /calendar, in `updateBooking` (survey-system/src/lib/calendar-data.ts:599) \u2014 only when not `newStatus === 'cancelled'`; stops first when `!supabase`",
+     "says": "Survey for {customer_name}: [only when `changes.booking_date || changes.start_time || changes.end_time`: rescheduled to {booking_date} at {start_time}], [only when `changes.status && changes.status !== 'cancelled'`: status changed to completed], [only when `changes.notes !== undefined`: notes updated]."
+    },
+    {
+     "when": "screen /calendar, in `updateBooking` (survey-system/src/lib/calendar-data.ts:599) \u2014 stops first when `!supabase`",
+     "says": "Survey for {customer_name}: [only when `changes.booking_date || changes.start_time || changes.end_time`: rescheduled to {booking_date} at {start_time}], [only when `changes.status && changes.status !== 'cancelled'`: status changed to {status}], [only when `changes.notes !== undefined`: notes updated]."
+    }
+   ]
   },
   {
    "kind": "message",
    "id": "bookingConfirmationEmail",
    "where": "survey-system",
    "path": "survey-system/src/app/api/bookings/notify/route.ts",
-   "line": 228,
-   "detail": "An email message headed \"Your survey appointment is confirmed \u2014 {companyName}\" to the customer (booking.customer_email), sent through Resend; started by route POST /api/bookings/notify. [messages.mjs]",
+   "line": 235,
+   "detail": "An email message headed \"Your survey appointment is confirmed \u2014 {name} [or: Your Survey Company]\" to the customer_email column of the survey_bookings table, for the rows where id is bookingId (survey-system/src/app/api/bookings/notify/route.\u2026, sent through Resend; started by route POST /api/bookings/notify. [messages.mjs]",
    "channel": "email",
    "provider": "Resend",
-   "to": "the customer (booking.customer_email)",
+   "to": "the customer_email column of the survey_bookings table, for the rows where id is bookingId (survey-system/src/app/api/bookings/notify/route.ts:162)",
    "from": "{companyName} <{platform_from_email}> [or: {platform_from_email}]",
-   "subject": "Your survey appointment is confirmed \u2014 {companyName}",
-   "says": "{companyName}\nDear {customer_name},\nWe're pleased to confirm your damp survey appointment. Please see the details below.\nDate\n{booking_date}\nTime\n{start_time}\nSurveyor\n{display_name}\nProperty address\n{customer_address}\nIf you need to reschedule, please contact us as soon as possible:\n{companyPhone}\nKind regards,\n{companyName}\n{companyName}\n{companyPhone} \u00b7 {companyEmail}\nThis email was sent by {companyName}.",
+   "subject": "Your survey appointment is confirmed \u2014 {name} [or: Your Survey Company]",
+   "says": "[only when not `isRasterLogo`: {name} [or: Your Survey Company] ]\nDear {customer_name} [or: there],\nWe're pleased to confirm your damp survey appointment. Please see the details below.\nDate\n{booking_date}\nTime\n{start_time}\nSurveyor\n{display_name} [or: Your surveyor]\nProperty address\n{customer_address} [or: the property]\nIf you need to reschedule, please contact us as soon as possible:\n{phone_primary}\nKind regards,\n{name} [or: Your Survey Company]\n[only when `branding.companyPhone`: {phone_primary} ]\n{name} [or: Your Survey Company]\n{phone_primary} \u00b7 {email_primary}\nThis email was sent by {name} [or: Your Survey Company].",
    "says_source": "survey-system/src/lib/email-templates.ts:245",
    "attachments": [],
    "triggers": [
     {
      "by": "route POST /api/bookings/notify",
      "path": "survey-system/src/app/api/bookings/notify/route.ts",
-     "line": 228
+     "line": 235
     }
    ],
-   "conditions": "stops first when `!authUser`; stops first when `!bookingId || !eventType`; stops first when `!emailEnabled`; stops first when `!booking.customer_email`",
+   "conditions": "stops first when `!authUser`; stops first when `authUser === 'forbidden'`; stops first when `!bookingId || !eventType`; stops first when `!emailEnabled`; stops first when `!booking.customer_email`",
    "logged": "communication_log",
    "sent_from": "survey-system/src/lib/email-service.ts:147",
    "unread": []
@@ -12339,24 +12506,24 @@
    "id": "bookingCancellationEmail",
    "where": "survey-system",
    "path": "survey-system/src/app/api/bookings/notify/route.ts",
-   "line": 228,
-   "detail": "An email message headed \"Survey appointment cancelled \u2014 {companyName}\" to the customer (booking.customer_email), sent through Resend; started by route POST /api/bookings/notify. [messages.mjs]",
+   "line": 235,
+   "detail": "An email message headed \"Survey appointment cancelled \u2014 {name} [or: Your Survey Company]\" to the customer_email column of the survey_bookings table, for the rows where id is bookingId (survey-system/src/app/api/bookings/notify/route.\u2026, sent through Resend; started by route POST /api/bookings/notify. [messages.mjs]",
    "channel": "email",
    "provider": "Resend",
-   "to": "the customer (booking.customer_email)",
+   "to": "the customer_email column of the survey_bookings table, for the rows where id is bookingId (survey-system/src/app/api/bookings/notify/route.ts:162)",
    "from": "{companyName} <{platform_from_email}> [or: {platform_from_email}]",
-   "subject": "Survey appointment cancelled \u2014 {companyName}",
-   "says": "{companyName}\nDear {customer_name},\nWe're writing to confirm that your survey appointment has been cancelled.\nDate\n{booking_date}\nTime\n{start_time}\nProperty address\n{customer_address}\nTo rearrange your survey at a convenient time, please get in touch:\n{companyPhone}\nOr email us at {companyEmail}\nKind regards,\n{companyName}\n{companyName}\n{companyPhone} \u00b7 {companyEmail}\nThis email was sent by {companyName}.",
+   "subject": "Survey appointment cancelled \u2014 {name} [or: Your Survey Company]",
+   "says": "[only when not `isRasterLogo`: {name} [or: Your Survey Company] ]\nDear {customer_name} [or: there],\nWe're writing to confirm that your survey appointment has been cancelled.\nDate\n{booking_date}\nTime\n{start_time}\nProperty address\n{customer_address} [or: the property]\nTo rearrange your survey at a convenient time, please get in touch:\n{phone_primary}\n[only when `branding.companyEmail`:\nOr email us at {email_primary}\n]\nKind regards,\n{name} [or: Your Survey Company]\n[only when `branding.companyPhone`: {phone_primary} ]\n{name} [or: Your Survey Company]\n{phone_primary} \u00b7 {email_primary}\nThis email was sent by {name} [or: Your Survey Company].",
    "says_source": "survey-system/src/lib/email-templates.ts:296",
    "attachments": [],
    "triggers": [
     {
      "by": "route POST /api/bookings/notify",
      "path": "survey-system/src/app/api/bookings/notify/route.ts",
-     "line": 228
+     "line": 235
     }
    ],
-   "conditions": "stops first when `!authUser`; stops first when `!bookingId || !eventType`; stops first when `!emailEnabled`; stops first when `!booking.customer_email`",
+   "conditions": "stops first when `!authUser`; stops first when `authUser === 'forbidden'`; stops first when `!bookingId || !eventType`; stops first when `!emailEnabled`; stops first when `!booking.customer_email`",
    "logged": "communication_log",
    "sent_from": "survey-system/src/lib/email-service.ts:147",
    "unread": []
@@ -12366,24 +12533,24 @@
    "id": "bookingUpdatedEmail",
    "where": "survey-system",
    "path": "survey-system/src/app/api/bookings/notify/route.ts",
-   "line": 228,
-   "detail": "An email message headed \"Your survey appointment has been updated \u2014 {companyName}\" to the customer (booking.customer_email), sent through Resend; started by route POST /api/bookings/notify. [messages.mjs]",
+   "line": 235,
+   "detail": "An email message headed \"Your survey appointment has been updated \u2014 {name} [or: Your Survey Company]\" to the customer_email column of the survey_bookings table, for the rows where id is bookingId (survey-system/src/app/api/bookings/notify/route.\u2026, sent through Resend; started by route POST /api/bookings/notify. [messages.mjs]",
    "channel": "email",
    "provider": "Resend",
-   "to": "the customer (booking.customer_email)",
+   "to": "the customer_email column of the survey_bookings table, for the rows where id is bookingId (survey-system/src/app/api/bookings/notify/route.ts:162)",
    "from": "{companyName} <{platform_from_email}> [or: {platform_from_email}]",
-   "subject": "Your survey appointment has been updated \u2014 {companyName}",
-   "says": "{companyName}\nDear {customer_name},\nWe're writing to let you know that your survey appointment has been updated. Please see the new details below.\nDate\n{booking_date}\nTime\n{start_time}\nSurveyor\n{display_name}\nProperty address\n{customer_address}\nIf you have any questions or need to make further changes, please contact us:\n{companyPhone}\nOr email us at {companyEmail}\nKind regards,\n{companyName}\n{companyName}\n{companyPhone} \u00b7 {companyEmail}\nThis email was sent by {companyName}.",
+   "subject": "Your survey appointment has been updated \u2014 {name} [or: Your Survey Company]",
+   "says": "[only when not `isRasterLogo`: {name} [or: Your Survey Company] ]\nDear {customer_name} [or: there],\nWe're writing to let you know that your survey appointment has been updated. Please see the new details below.\nDate\n{booking_date}\nTime\n{start_time}\nSurveyor\n{display_name} [or: Your surveyor]\nProperty address\n{customer_address} [or: the property]\nIf you have any questions or need to make further changes, please contact us:\n{phone_primary}\n[only when `branding.companyEmail`:\nOr email us at {email_primary}\n]\nKind regards,\n{name} [or: Your Survey Company]\n[only when `branding.companyPhone`: {phone_primary} ]\n{name} [or: Your Survey Company]\n{phone_primary} \u00b7 {email_primary}\nThis email was sent by {name} [or: Your Survey Company].",
    "says_source": "survey-system/src/lib/email-templates.ts:348",
    "attachments": [],
    "triggers": [
     {
      "by": "route POST /api/bookings/notify",
      "path": "survey-system/src/app/api/bookings/notify/route.ts",
-     "line": 228
+     "line": 235
     }
    ],
-   "conditions": "stops first when `!authUser`; stops first when `!bookingId || !eventType`; stops first when `!emailEnabled`; stops first when `!booking.customer_email`",
+   "conditions": "stops first when `!authUser`; stops first when `authUser === 'forbidden'`; stops first when `!bookingId || !eventType`; stops first when `!emailEnabled`; stops first when `!booking.customer_email`",
    "logged": "communication_log",
    "sent_from": "survey-system/src/lib/email-service.ts:147",
    "unread": []
@@ -12394,13 +12561,13 @@
    "where": "survey-system",
    "path": "survey-system/src/app/api/cron/booking-reminders/route.ts",
    "line": 171,
-   "detail": "An email message headed \"Reminder: Your survey is tomorrow \u2014 {companyName}\" to the customer (bookingRecord.customer_email), sent through Resend; started by timed job POST /api/cron/booking-reminders. [messages.mjs]",
+   "detail": "An email message headed \"Reminder: Your survey is tomorrow \u2014 {name} [or: Your Survey Company]\" to the customer_email column of the survey_bookings table, for the rows where booking_date is tomorrowDate and status is not cancelled and not(\u2026, sent through Resend; started by timed job POST /api/cron/booking-reminders. [messages.mjs]",
    "channel": "email",
    "provider": "Resend",
-   "to": "the customer (bookingRecord.customer_email)",
+   "to": "the customer_email column of the survey_bookings table, for the rows where booking_date is tomorrowDate and status is not cancelled and not(customer_email, is, null) and customer_email is not \"\" (survey-system/src/app/api/cron/booking-reminders/route.ts:90)",
    "from": "{companyName} <{platform_from_email}> [or: {platform_from_email}]",
-   "subject": "Reminder: Your survey is tomorrow \u2014 {companyName}",
-   "says": "{companyName}\nDear {customer_name},\nThis is a friendly reminder that your damp survey is scheduled for tomorrow .\nDate\n{booking_date}\nTime\n{start_time}\nSurveyor\n{display_name}\nProperty address\n{customer_address}\nPlease ensure access to all areas of the property is available for our surveyor.\nNeed to make changes? Please contact us as soon as possible:\n{companyPhone}\nKind regards,\n{companyName}\n{companyName}\n{companyPhone} \u00b7 {companyEmail}\nThis email was sent by {companyName}.",
+   "subject": "Reminder: Your survey is tomorrow \u2014 {name} [or: Your Survey Company]",
+   "says": "[only when not `isRasterLogo`: {name} [or: Your Survey Company] ]\nDear {customer_name} [or: there],\nThis is a friendly reminder that your damp survey is scheduled for tomorrow .\nDate\n{booking_date}\nTime\n{start_time}\nSurveyor\n{display_name} [or: Your surveyor]\nProperty address\n{customer_address} [or: the property]\nPlease ensure access to all areas of the property is available for our surveyor.\nNeed to make changes? Please contact us as soon as possible:\n{phone_primary}\nKind regards,\n{name} [or: Your Survey Company]\n[only when `branding.companyPhone`: {phone_primary} ]\n{name} [or: Your Survey Company]\n{phone_primary} \u00b7 {email_primary}\nThis email was sent by {name} [or: Your Survey Company].",
    "says_source": "survey-system/src/lib/email-templates.ts:401",
    "attachments": [],
    "triggers": [
@@ -12420,54 +12587,66 @@
    "id": "enquiryOnHoldEmail",
    "where": "survey-system",
    "path": "survey-system/src/app/api/enquiries/[id]/notify-on-hold/route.ts",
-   "line": 125,
-   "detail": "An email message headed \"{companyName} \u2014 Update on your enquiry\" to the enquirer (enquiry.client_email), sent through Resend; started by route POST /api/enquiries/[id]/notify-on-hold. [messages.mjs]",
+   "line": 126,
+   "detail": "An email message headed \"{name} [or: Your Survey Company] \u2014 Update on your enquiry\" to the client_email column of the enquiries table, for the rows where id is enquiryId (survey-system/src/app/api/enquiries/[id]/notify-on-hold/\u2026, sent through Resend; started by route POST /api/enquiries/[id]/notify-on-hold. [messages.mjs]",
    "channel": "email",
    "provider": "Resend",
-   "to": "the enquirer (enquiry.client_email)",
+   "to": "the client_email column of the enquiries table, for the rows where id is enquiryId (survey-system/src/app/api/enquiries/[id]/notify-on-hold/route.ts:76)",
    "from": "{companyName} <{platform_from_email}> [or: {platform_from_email}]",
-   "subject": "{companyName} \u2014 Update on your enquiry",
-   "says": "{companyName}\nDear {client_name},\nThank you for your recent enquiry with {companyName}.\n{customer_message}\nIf you have any questions in the meantime, please don't hesitate to contact us.\n{companyPhone}\n{companyEmail}\nKind regards,\n{companyName}\n{companyName}\n{companyPhone} \u00b7 {companyEmail}\nThis email was sent by {companyName}.",
+   "subject": "{name} [or: Your Survey Company] \u2014 Update on your enquiry",
+   "says": "[only when not `isRasterLogo`: {name} [or: Your Survey Company] ]\nDear {client_name} [or: Customer],\nThank you for your recent enquiry with {name} [or: Your Survey Company].\n{customer_message}\nIf you have any questions in the meantime, please don't hesitate to contact us.\n{phone_primary}\n{email_primary}\nKind regards,\n{name} [or: Your Survey Company]\n[only when `branding.companyPhone`: {phone_primary} ]\n{name} [or: Your Survey Company]\n{phone_primary} \u00b7 {email_primary}\nThis email was sent by {name} [or: Your Survey Company].",
    "says_source": "survey-system/src/lib/email-templates.ts:679",
    "attachments": [],
    "triggers": [
     {
      "by": "route POST /api/enquiries/[id]/notify-on-hold",
      "path": "survey-system/src/app/api/enquiries/[id]/notify-on-hold/route.ts",
-     "line": 125
+     "line": 126
     }
    ],
    "conditions": "",
    "logged": "communication_log",
    "sent_from": "survey-system/src/lib/email-service.ts:147",
-   "unread": []
+   "unread": [
+    "what it says (in part): a passage is filled in when it is sent. {customer_message} comes from the customer_message column of the on_hold_message_templates table, for the rows where reason_key is enquiry.hold_reason and is_active is true (survey-system/src/app/api/enquiries/[id]/notify-on-hold/route.ts:106)"
+   ]
   },
   {
    "kind": "message",
    "id": "surveyFeePaymentEmail",
    "where": "survey-system",
    "path": "survey-system/src/app/api/payments/send-link/route.ts",
-   "line": 129,
-   "detail": "An email message headed \"Survey Fee Payment \u2014 {company_name} [or: Deposit Payment \u2014 {company_name}]\" to the customer (booking.customer_email), sent through Resend; started by route POST /api/payments/send-link. [messages.mjs]",
+   "line": 130,
+   "detail": "An email message headed \"Survey Fee Payment \u2014 {company_name} [or: Tyne Tees Damp Proofing] [or: Deposit Payment \u2014 {\" to the customer_email column of the survey_bookings table, for the rows where id is payment.booking_id (survey-system/src/app/api/payments/send\u2026, sent through Resend; started by route POST /api/payments/send-link; 2 versions, by what starts it. [messages.mjs]",
    "channel": "email",
    "provider": "Resend",
-   "to": "the customer (booking.customer_email)",
+   "to": "the customer_email column of the survey_bookings table, for the rows where id is payment.booking_id (survey-system/src/app/api/payments/send-link/route.ts:64) or the customer_email column of the quotations table, for the rows where id is payment.quotation_id (survey-system/src/app/api/payments/send-link/route.ts:86)",
    "from": "{companyName} <{platform_from_email}> [or: {platform_from_email}]",
-   "subject": "Survey Fee Payment \u2014 {company_name} [or: Deposit Payment \u2014 {company_name}]",
-   "says": "Survey Fee Payment\nDear Customer,\nThank you for booking a survey with {company_name}.\nTo confirm your appointment, please pay the survey fee of\n\u00a3{amount} .\nAppointment\n{booking_date}\nPlease use the link below to view payment details:\nView Payment Details\nYour booking will be confirmed once payment is received.\nPhone: {companyPhone}\nEmail: {companyEmail}\nKind regards,\n{company_name}",
+   "subject": "Survey Fee Payment \u2014 {company_name} [or: Tyne Tees Damp Proofing] [or: Deposit Payment \u2014 {company_name} [or: Tyne Tees Damp Proofing]]",
+   "says": "[version 1 of 2: when none of the cases in the other versions applies]\nSurvey Fee Payment\nDear Customer,\nThank you for booking a survey with {company_name} [or: Tyne Tees Damp Proofing].\nTo confirm your appointment, please pay the survey fee of\n\u00a3{amount} .\n[only when `data.bookingDate`:\nAppointment\n{booking_date}[only when `payment.booking_id and booking and booking.booking_date and booking.start_time`: at {start_time}]\n]\nPlease use the link below to view payment details:\nView Payment Details\nYour booking will be confirmed once payment is received.\nPhone: {companyPhone}\nEmail: {companyEmail}\nKind regards,\n{company_name} [or: Tyne Tees Damp Proofing]\n\n[version 2 of 2: only when `booking`; only when `payment.booking_id`; stops first when `authError || !user`; stops first when `!profile || !['admin', 'office'].includes(profile.role)`; stops first when `!paymentId`; stops first when `paymentError || !payment`]\nSurvey Fee Payment\nDear {customer_name} [or: Customer],\nThank you for booking a survey with {company_name} [or: Tyne Tees Damp Proofing].\nTo confirm your appointment, please pay the survey fee of\n\u00a3{amount} .\n[only when `data.bookingDate`:\nAppointment\n{booking_date}[only when `payment.booking_id and booking and booking.booking_date and booking.start_time`: at {start_time}]\n]\nPlease use the link below to view payment details:\nView Payment Details\nYour booking will be confirmed once payment is received.\nPhone: {companyPhone}\nEmail: {companyEmail}\nKind regards,\n{company_name} [or: Tyne Tees Damp Proofing]",
    "says_source": "survey-system/src/lib/email-templates.ts:731",
    "attachments": [],
    "triggers": [
     {
      "by": "route POST /api/payments/send-link",
      "path": "survey-system/src/app/api/payments/send-link/route.ts",
-     "line": 129
+     "line": 130
     }
    ],
    "conditions": "stops first when `authError || !user`; stops first when `!profile || !['admin', 'office'].includes(profile.role)`; stops first when `!paymentId`; stops first when `paymentError || !payment`; stops first when `!customerEmail`",
    "logged": "communication_log",
    "sent_from": "survey-system/src/lib/email-service.ts:147",
-   "unread": []
+   "unread": [],
+   "variants": [
+    {
+     "when": "when none of the cases in the other versions applies",
+     "says": "Survey Fee Payment\nDear Customer,\nThank you for booking a survey with {company_name} [or: Tyne Tees Damp Proofing].\nTo confirm your appointment, please pay the survey fee of\n\u00a3{amount} .\n[only when `data.bookingDate`:\nAppointment\n{booking_date}[only when `payment.booking_id and booking and booking.booking_date and booking.start_time`: at {start_time}]\n]\nPlease use the link below to view payment details:\nView Payment Details\nYour booking will be confirmed once payment is received.\nPhone: {companyPhone}\nEmail: {companyEmail}\nKind regards,\n{company_name} [or: Tyne Tees Damp Proofing]"
+    },
+    {
+     "when": "only when `booking`; only when `payment.booking_id`; stops first when `authError || !user`; stops first when `!profile || !['admin', 'office'].includes(profile.role)`; stops first when `!paymentId`; stops first when `paymentError || !payment`",
+     "says": "Survey Fee Payment\nDear {customer_name} [or: Customer],\nThank you for booking a survey with {company_name} [or: Tyne Tees Damp Proofing].\nTo confirm your appointment, please pay the survey fee of\n\u00a3{amount} .\n[only when `data.bookingDate`:\nAppointment\n{booking_date}[only when `payment.booking_id and booking and booking.booking_date and booking.start_time`: at {start_time}]\n]\nPlease use the link below to view payment details:\nView Payment Details\nYour booking will be confirmed once payment is received.\nPhone: {companyPhone}\nEmail: {companyEmail}\nKind regards,\n{company_name} [or: Tyne Tees Damp Proofing]"
+    }
+   ]
   },
   {
    "kind": "message",
@@ -12475,20 +12654,20 @@
    "where": "survey-system",
    "path": "survey-system/src/app/api/q/[token]/respond/route.ts",
    "line": 558,
-   "detail": "An email message headed \"Thank you for accepting our quotation \u2014 {companyName}\" to the customer (customer.email), sent through Resend; started by route /api/q/[token]/respond. [messages.mjs]",
+   "detail": "An email message headed \"Thank you for accepting our quotation \u2014 {name} [or: Your Survey Company]\" to the email column of the customers table, for the rows where id is survey.customer_id (survey-system/src/app/api/q/[token]/respond/route.ts:5\u2026, sent through Resend; started by route POST /api/q/[token]/respond. [messages.mjs]",
    "channel": "email",
    "provider": "Resend",
-   "to": "the customer (customer.email)",
+   "to": "the email column of the customers table, for the rows where id is survey.customer_id (survey-system/src/app/api/q/[token]/respond/route.ts:527)",
    "from": "{companyName} <{platform_from_email}> [or: {platform_from_email}]",
-   "subject": "Thank you for accepting our quotation \u2014 {companyName}",
-   "says": "{companyName}\nDear {customer_name},\nThank you for accepting our quotation. We're pleased to confirm that your acceptance has been recorded.\nQuotation reference\n{quotation_number}\nTotal (inc. VAT)\n{totalInclVat}\nDeposit required\n{depositAmount}\nOur team will contact you shortly to discuss next steps and arrange a convenient start date.\nDeposit\nA deposit of {depositAmount} is required before we can schedule the works. We'll provide payment details when we get in touch.\nYour Right to Cancel\nUnder the Consumer Contracts Regulations 2013, you have the right to cancel this contract within\n14 days of acceptance (until {coolingOffEnd}) without giving any reason.\nTo cancel, please contact us by phone, email, or letter within this period.\nView Your Quotation\nIf the button doesn't work, copy and paste this link into your browser:\n{NEXT_PUBLIC_APP_URL setting}/q/{token}\nKind regards,\n{companyName}\n{companyName}\n{companyPhone} \u00b7 {companyEmail}\nThis email was sent by {companyName}.",
+   "subject": "Thank you for accepting our quotation \u2014 {name} [or: Your Survey Company]",
+   "says": "[only when not `isRasterLogo`: {name} [or: Your Survey Company] ]\nDear {customer_name} [or: Customer],\nThank you for accepting our quotation. We're pleased to confirm that your acceptance has been recorded.\nQuotation reference\n{quotation_number}\nTotal (inc. VAT)\n{totalInclVat}\nDeposit required\n{depositAmount}\nOur team will contact you shortly to discuss next steps and arrange a convenient start date.\nDeposit\nA deposit of {depositAmount} is required before we can schedule the works. We'll provide payment details when we get in touch.\nYour Right to Cancel\nUnder the Consumer Contracts Regulations 2013, you have the right to cancel this contract within\n14 days of acceptance (until {coolingOffEnd}) without giving any reason.\nTo cancel, please contact us by phone, email, or letter within this period.\nView Your Quotation\nIf the button doesn't work, copy and paste this link into your browser:\n{NEXT_PUBLIC_APP_URL setting}/q/{token}\nKind regards,\n{name} [or: Your Survey Company]\n[only when `branding.companyPhone`: {phone_primary} ]\n{name} [or: Your Survey Company]\n{phone_primary} \u00b7 {email_primary}\nThis email was sent by {name} [or: Your Survey Company].",
    "says_source": "survey-system/src/lib/email-templates.ts:578",
    "attachments": [],
    "triggers": [
     {
-     "by": "route /api/q/[token]/respond",
+     "by": "route POST /api/q/[token]/respond",
      "path": "survey-system/src/app/api/q/[token]/respond/route.ts",
-     "line": 558
+     "line": 333
     }
    ],
    "conditions": "stops first when `!emailEnabled`; stops first when `!survey?.customer_id`; stops first when `!customer?.email`",
@@ -12502,20 +12681,20 @@
    "where": "survey-system",
    "path": "survey-system/src/app/api/q/[token]/respond/route.ts",
    "line": 605,
-   "detail": "An email message headed \"Your quotation response \u2014 {companyName}\" to the customer (customer.email), sent through Resend; started by route /api/q/[token]/respond. [messages.mjs]",
+   "detail": "An email message headed \"Your quotation response \u2014 {name} [or: Your Survey Company]\" to the email column of the customers table, for the rows where id is survey.customer_id (survey-system/src/app/api/q/[token]/respond/route.ts:5\u2026, sent through Resend; started by route POST /api/q/[token]/respond. [messages.mjs]",
    "channel": "email",
    "provider": "Resend",
-   "to": "the customer (customer.email)",
+   "to": "the email column of the customers table, for the rows where id is survey.customer_id (survey-system/src/app/api/q/[token]/respond/route.ts:590)",
    "from": "{companyName} <{platform_from_email}> [or: {platform_from_email}]",
-   "subject": "Your quotation response \u2014 {companyName}",
-   "says": "{companyName}\nDear {customer_name},\nThank you for letting us know your decision regarding quotation {quotation_number}.\nWe understand this may not be the right time. If your circumstances change or you'd like to discuss the quotation further, we're always happy to help.\nKind regards,\n{companyName}\n{companyName}\n{companyPhone} \u00b7 {companyEmail}\nThis email was sent by {companyName}.",
+   "subject": "Your quotation response \u2014 {name} [or: Your Survey Company]",
+   "says": "[only when not `isRasterLogo`: {name} [or: Your Survey Company] ]\nDear {customer_name} [or: Customer],\nThank you for letting us know your decision regarding quotation {quotation_number}.\nWe understand this may not be the right time. If your circumstances change or you'd like to discuss the quotation further, we're always happy to help.\nKind regards,\n{name} [or: Your Survey Company]\n[only when `branding.companyPhone`: {phone_primary} ]\n{name} [or: Your Survey Company]\n{phone_primary} \u00b7 {email_primary}\nThis email was sent by {name} [or: Your Survey Company].",
    "says_source": "survey-system/src/lib/email-templates.ts:647",
    "attachments": [],
    "triggers": [
     {
-     "by": "route /api/q/[token]/respond",
+     "by": "route POST /api/q/[token]/respond",
      "path": "survey-system/src/app/api/q/[token]/respond/route.ts",
-     "line": 605
+     "line": 427
     }
    ],
    "conditions": "stops first when `!emailEnabled`; stops first when `!survey?.customer_id`; stops first when `!customer?.email`",
@@ -12528,21 +12707,21 @@
    "id": "quotationEmail",
    "where": "survey-system",
    "path": "survey-system/src/app/api/quotations/[id]/send/route.ts",
-   "line": 189,
-   "detail": "An email message headed \"Your quotation from {companyName} \u2014 {quotation_number} (resent) [or: Your quotation from {\" to the customer (customer?.email), sent through Resend; started by route POST /api/quotations/[id]/send. [messages.mjs]",
+   "line": 190,
+   "detail": "An email message headed \"Your quotation from {name} [or: Your Survey Company] \u2014 {quotation_number} (resent) [or: Yo\" to the email column of the customers table (joined to the surveys table as \"customers\"), for the rows where id is quotation.survey_id (survey-s\u2026, sent through Resend; started by route POST /api/quotations/[id]/send. [messages.mjs]",
    "channel": "email",
    "provider": "Resend",
-   "to": "the customer (customer?.email)",
+   "to": "the email column of the customers table (joined to the surveys table as \"customers\"), for the rows where id is quotation.survey_id (survey-system/src/app/api/quotations/[id]/send/route.ts:101)",
    "from": "{companyName} <{platform_from_email}> [or: {platform_from_email}]",
-   "subject": "Your quotation from {companyName} \u2014 {quotation_number} (resent) [or: Your quotation from {companyName} \u2014 {quotation_number}]",
-   "says": "{companyName}\nDear {customer_name},\nFollowing our recent survey, we're pleased to provide your quotation.\nPlease click below to view the full details.\nQuotation reference\n{quotation_number}\nValid until\n{valid_until}\nView Your Quotation\nIf the button doesn't work, copy and paste this link into your browser:\n{NEXT_PUBLIC_APP_URL setting}/q/{share_token}\nIf you have any questions about the quotation, please don't hesitate to get in touch.\nKind regards,\n{companyName}\n{companyName}\n{companyPhone} \u00b7 {companyEmail}\nThis email was sent by {companyName}.",
+   "subject": "Your quotation from {name} [or: Your Survey Company] \u2014 {quotation_number} (resent) [or: Your quotation from {name} [or: Your Survey Company] \u2014 {quotation_number}]",
+   "says": "[only when not `isRasterLogo`: {name} [or: Your Survey Company] ]\nDear {customer_name} [or: Customer],\nFollowing our recent survey, we're pleased to provide your quotation.\nPlease click below to view the full details.\nQuotation reference\n{quotation_number}\nValid until\n{valid_until}\nView Your Quotation\nIf the button doesn't work, copy and paste this link into your browser:\n{NEXT_PUBLIC_APP_URL setting}/q/{share_token}\nIf you have any questions about the quotation, please don't hesitate to get in touch.\nKind regards,\n{name} [or: Your Survey Company]\n[only when `branding.companyPhone`: {phone_primary} ]\n{name} [or: Your Survey Company]\n{phone_primary} \u00b7 {email_primary}\nThis email was sent by {name} [or: Your Survey Company].",
    "says_source": "survey-system/src/lib/email-templates.ts:447",
    "attachments": [],
    "triggers": [
     {
      "by": "route POST /api/quotations/[id]/send",
      "path": "survey-system/src/app/api/quotations/[id]/send/route.ts",
-     "line": 189
+     "line": 190
     }
    ],
    "conditions": "",
@@ -12555,21 +12734,21 @@
    "id": "reportEmail",
    "where": "survey-system",
    "path": "survey-system/src/app/api/reports/[id]/send/route.ts",
-   "line": 202,
-   "detail": "An email message headed \"Your survey report \u2014 {companyName} (resent) [or: Your survey report \u2014 {companyName}]\" to the customer (customer?.email), sent through Resend; started by route POST /api/reports/[id]/send. [messages.mjs]",
+   "line": 203,
+   "detail": "An email message headed \"Your survey report \u2014 {name} [or: Your Survey Company] (resent) [or: Your survey report \u2014 {\" to the email column of the customers table (joined to the surveys table as \"customers\"), for the rows where id is report.survey_id (survey-syst\u2026, sent through Resend; started by route POST /api/reports/[id]/send. [messages.mjs]",
    "channel": "email",
    "provider": "Resend",
-   "to": "the customer (customer?.email)",
+   "to": "the email column of the customers table (joined to the surveys table as \"customers\"), for the rows where id is report.survey_id (survey-system/src/app/api/reports/[id]/send/route.ts:111)",
    "from": "{companyName} <{platform_from_email}> [or: {platform_from_email}]",
-   "subject": "Your survey report \u2014 {companyName} (resent) [or: Your survey report \u2014 {companyName}]",
-   "says": "{companyName}\nDear {first_name} {last_name},\nYour survey report is now available. It covers the survey carried out on {survey_date}.\nView Your Survey Report\nIf the button doesn't work, copy and paste this link into your browser:\n{NEXT_PUBLIC_APP_URL setting}/report/{reportId}?token={publish_token}\nIf you have any questions about the report, please contact us.\nKind regards,\n{companyName}\n{companyName}\n{companyPhone} \u00b7 {companyEmail}\nThis email was sent by {companyName}.",
+   "subject": "Your survey report \u2014 {name} [or: Your Survey Company] (resent) [or: Your survey report \u2014 {name} [or: Your Survey Company]]",
+   "says": "[only when not `isRasterLogo`: {name} [or: Your Survey Company] ]\nDear {first_name} {last_name} [or: Customer],\nYour survey report is now available.[only when `data.surveyDate`: It covers the survey carried out on {survey_date}.]\nView Your Survey Report\nIf the button doesn't work, copy and paste this link into your browser:\n{NEXT_PUBLIC_APP_URL setting}/report/{reportId}?token={publish_token}\nIf you have any questions about the report, please contact us.\nKind regards,\n{name} [or: Your Survey Company]\n[only when `branding.companyPhone`: {phone_primary} ]\n{name} [or: Your Survey Company]\n{phone_primary} \u00b7 {email_primary}\nThis email was sent by {name} [or: Your Survey Company].",
    "says_source": "survey-system/src/lib/email-templates.ts:493",
    "attachments": [],
    "triggers": [
     {
      "by": "route POST /api/reports/[id]/send",
      "path": "survey-system/src/app/api/reports/[id]/send/route.ts",
-     "line": 202
+     "line": 203
     }
    ],
    "conditions": "",
@@ -12582,21 +12761,21 @@
    "id": "testEmail",
    "where": "survey-system",
    "path": "survey-system/src/app/api/settings/notifications/test-email/route.ts",
-   "line": 67,
-   "detail": "An email message headed \"Test email from {companyName}\" to the user (user.email), sent through Resend; started by route POST /api/settings/notifications/test-email. [messages.mjs]",
+   "line": 68,
+   "detail": "An email message headed \"Test email from {name} [or: Your Survey Company]\" to the signed-in person's own email (survey-system/src/app/api/settings/notifications/test-email/route.ts:24), sent through Resend; started by route POST /api/settings/notifications/test-email. [messages.mjs]",
    "channel": "email",
    "provider": "Resend",
-   "to": "the user (user.email)",
+   "to": "the signed-in person's own email (survey-system/src/app/api/settings/notifications/test-email/route.ts:24)",
    "from": "{companyName} <{platform_from_email}> [or: {platform_from_email}]",
-   "subject": "Test email from {companyName}",
-   "says": "{companyName}\nThis is a test email sent from your survey management platform.\nIf you're reading this, email delivery is working correctly.\nSent at\n{sentAt}\nFrom address\n{platform_from_email}\nNo action is required. This email was triggered from the platform notification settings.\n{companyName}\n{companyPhone} \u00b7 {companyEmail}\nThis email was sent by {companyName}.",
+   "subject": "Test email from {name} [or: Your Survey Company]",
+   "says": "[only when not `isRasterLogo`: {name} [or: Your Survey Company] ]\nThis is a test email sent from your survey management platform.\nIf you're reading this, email delivery is working correctly.\nSent at\n{sentAt}\nFrom address\n{platform_from_email}\nNo action is required. This email was triggered from the platform notification settings.\n{name} [or: Your Survey Company]\n{phone_primary} \u00b7 {email_primary}\nThis email was sent by {name} [or: Your Survey Company].",
    "says_source": "survey-system/src/lib/email-templates.ts:533",
    "attachments": [],
    "triggers": [
     {
      "by": "route POST /api/settings/notifications/test-email",
      "path": "survey-system/src/app/api/settings/notifications/test-email/route.ts",
-     "line": 67
+     "line": 68
     }
    ],
    "conditions": "stops first when `!adminEmail`; stops first when `!config`",
@@ -12609,21 +12788,21 @@
    "id": "reportAndQuotationEmail",
    "where": "survey-system",
    "path": "survey-system/src/app/api/surveys/[id]/approve-and-send/route.ts",
-   "line": 239,
-   "detail": "An email message headed \"Your survey report and quotation are ready \u2014 {companyName} (resent) [or: Your survey repor\" to the customer (customer?.email), sent through Resend; started by route POST /api/surveys/[id]/approve-and-send. [messages.mjs]",
+   "line": 240,
+   "detail": "An email message headed \"Your survey report and quotation are ready \u2014 {name} [or: Your Survey Company] (resent) [or\" to the email column of the customers table (joined to the surveys table as \"customers\"), for the rows where id is surveyId (survey-system/src/a\u2026, sent through Resend; started by route POST /api/surveys/[id]/approve-and-send. [messages.mjs]",
    "channel": "email",
    "provider": "Resend",
-   "to": "the customer (customer?.email)",
+   "to": "the email column of the customers table (joined to the surveys table as \"customers\"), for the rows where id is surveyId (survey-system/src/app/api/surveys/[id]/approve-and-send/route.ts:89)",
    "from": "{companyName} <{platform_from_email}> [or: {platform_from_email}]",
-   "subject": "Your survey report and quotation are ready \u2014 {companyName} (resent) [or: Your survey report and quotation are ready \u2014 {companyName}]",
-   "says": "{companyName}\nDear {first_name} {last_name},\nFollowing our survey on {survey_date} , we have now completed your\nfull survey report and prepared a detailed quotation for the recommended works.\n[or:\nWe have now completed your full survey report and prepared a detailed quotation\nfor the recommended works.\n]\nYou can review both documents using the links below:\nView Your Survey Report\nView Your Quotation\nPlease take your time to review the report and quotation. If you have any questions\nor would like to discuss anything, please don't hesitate to get in touch.\nTo accept the quotation, simply click \u201cView Your Quotation\u201d and follow the\ninstructions on the page.\nKind regards,\n{companyName}\n{companyName}\n{companyPhone} \u00b7 {companyEmail}\nThis email was sent by {companyName}.",
+   "subject": "Your survey report and quotation are ready \u2014 {name} [or: Your Survey Company] (resent) [or: Your survey report and quotation are ready \u2014 {name} [or: Your Survey Company]]",
+   "says": "[only when not `isRasterLogo`: {name} [or: Your Survey Company] ]\nDear {first_name} {last_name} [or: Customer],\nFollowing our survey on {survey_date} , we have now completed your\nfull survey report and prepared a detailed quotation for the recommended works.\n[or:\nWe have now completed your full survey report and prepared a detailed quotation\nfor the recommended works.\n]\nYou can review both documents using the links below:\nView Your Survey Report\nView Your Quotation\nPlease take your time to review the report and quotation. If you have any questions\nor would like to discuss anything, please don't hesitate to get in touch.\nTo accept the quotation, simply click \u201cView Your Quotation\u201d and follow the\ninstructions on the page.\nKind regards,\n{name} [or: Your Survey Company]\n[only when `branding.companyPhone`: {phone_primary} ]\n{name} [or: Your Survey Company]\n{phone_primary} \u00b7 {email_primary}\nThis email was sent by {name} [or: Your Survey Company].",
    "says_source": "survey-system/src/lib/email-templates.ts:838",
    "attachments": [],
    "triggers": [
     {
      "by": "route POST /api/surveys/[id]/approve-and-send",
      "path": "survey-system/src/app/api/surveys/[id]/approve-and-send/route.ts",
-     "line": 239
+     "line": 240
     }
    ],
    "conditions": "",
@@ -12637,25 +12816,25 @@
    "where": "survey-system",
    "path": "survey-system/src/lib/booking-confirmation-email.ts",
    "line": 55,
-   "detail": "An email message headed \"Your survey is confirmed \u2014 {companyName}\" to the customer (booking.customer_email), sent through Resend; started by route POST /api/payments/[paymentId]/mark-paid, route POST /api/payments/[paymentId]/send-confirmation. [messages.mjs]",
+   "detail": "An email message headed \"Your survey is confirmed \u2014 {name} [or: Your Survey Company]\" to the customer_email column of the survey_bookings table, for the rows where id is bookingId (survey-system/src/lib/booking-confirmation-email\u2026, sent through Resend; started by route POST /api/payments/[paymentId]/mark-paid, route POST /api/payments/[paymentId]/send-confirmation. [messages.mjs]",
    "channel": "email",
    "provider": "Resend",
-   "to": "the customer (booking.customer_email)",
+   "to": "the customer_email column of the survey_bookings table, for the rows where id is bookingId (survey-system/src/lib/booking-confirmation-email.ts:31)",
    "from": "{companyName} <{platform_from_email}> [or: {platform_from_email}]",
-   "subject": "Your survey is confirmed \u2014 {companyName}",
-   "says": "{companyName}\nDear {customer_name},\nThank you for your payment. Your survey appointment is now confirmed .\nDate\n{booking_date}\nTime\n{start_time} \u2013 {end_time}\nSurveyor\n{surveyor_name}\nProperty\n{customer_address}\nIf you need to reschedule, please contact us as soon as possible.\n{companyPhone}\nKind regards,\n{companyName}\n{companyName}\n{companyPhone} \u00b7 {companyEmail}\nThis email was sent by {companyName}.",
+   "subject": "Your survey is confirmed \u2014 {name} [or: Your Survey Company]",
+   "says": "[only when not `isRasterLogo`: {name} [or: Your Survey Company] ]\nDear {customer_name} [or: Customer],\nThank you for your payment. Your survey appointment is now confirmed .\nDate\n{booking_date}\nTime\n{start_time} \u2013 {end_time}\nSurveyor\n{surveyor_name} [or: Our surveyor]\nProperty\n{customer_address}\nIf you need to reschedule, please contact us as soon as possible.\n{phone_primary}\nKind regards,\n{name} [or: Your Survey Company]\n[only when `branding.companyPhone`: {phone_primary} ]\n{name} [or: Your Survey Company]\n{phone_primary} \u00b7 {email_primary}\nThis email was sent by {name} [or: Your Survey Company].",
    "says_source": "survey-system/src/lib/email-templates.ts:794",
    "attachments": [],
    "triggers": [
     {
      "by": "route POST /api/payments/[paymentId]/mark-paid",
      "path": "survey-system/src/app/api/payments/[paymentId]/mark-paid/route.ts",
-     "line": 120
+     "line": 121
     },
     {
      "by": "route POST /api/payments/[paymentId]/send-confirmation",
      "path": "survey-system/src/app/api/payments/[paymentId]/send-confirmation/route.ts",
-     "line": 51
+     "line": 52
     }
    ],
    "conditions": "stops first when `prior && prior.length > 0`; stops first when `!booking?.customer_email`",
@@ -12669,13 +12848,13 @@
    "where": "survey-system",
    "path": "survey-system/src/lib/quote-chaser.ts",
    "line": 176,
-   "detail": "An email message headed \"A reminder about your quotation from {companyName}\" to loaded.email, sent through Resend; started by timed job POST /api/cron/quote-chasers, route POST /api/jobs/[id]/remind. [messages.mjs]",
+   "detail": "An email message headed \"A reminder about your quotation from {name} [or: Your Survey Company]\" to the email column of the customers table, for the rows where id is one of ids (survey-system/src/lib/quote-chaser.ts:83), sent through Resend; started by timed job POST /api/cron/quote-chasers, route POST /api/jobs/[id]/remind. [messages.mjs]",
    "channel": "email",
    "provider": "Resend",
-   "to": "loaded.email",
+   "to": "the email column of the customers table, for the rows where id is one of ids (survey-system/src/lib/quote-chaser.ts:83)",
    "from": "{companyName} <{platform_from_email}> [or: {platform_from_email}]",
-   "subject": "A reminder about your quotation from {companyName}",
-   "says": "{companyName}\nDear {customer_name},\nJust one more note about the quotation we sent you, in case it is still on your list. [or: Just a short note to check that the quotation we sent you arrived safely.] It is valid until {valid_until} .\nView your quotation\nThere is no rush. If you have any questions, please get in touch.\nKind regards,\n{companyName}\n{companyName}\n{companyPhone} \u00b7 {companyEmail}\nThis email was sent by {companyName}.",
+   "subject": "A reminder about your quotation from {name} [or: Your Survey Company]",
+   "says": "[only when not `isRasterLogo`: {name} [or: Your Survey Company] ]\nDear {customer_name} [or: there],\nJust one more note about the quotation we sent you, in case it is still on your list. [or: Just a short note to check that the quotation we sent you arrived safely.] It is valid until {valid_until} .\nView your quotation\nThere is no rush. If you have any questions, please get in touch.\nKind regards,\n{name} [or: Your Survey Company]\n[only when `branding.companyPhone`: {phone_primary} ]\n{name} [or: Your Survey Company]\n{phone_primary} \u00b7 {email_primary}\nThis email was sent by {name} [or: Your Survey Company].",
    "says_source": "survey-system/src/lib/email-templates.ts:1031",
    "attachments": [],
    "triggers": [
@@ -12701,20 +12880,20 @@
    "where": "survey-system",
    "path": "survey-system/src/lib/notifications-server.ts",
    "line": 117,
-   "detail": "A notice shown in the product headed \"Survey Assigned to You\" to the business (surveyorProfileId), sent through the product's own notifications (table notifications); started by route POST /api/notifications/trigger. [messages.mjs]",
+   "detail": "A notice shown in the product headed \"Survey Assigned to You\" to the person whose id is the \"surveyor_profile_id\" field of what is sent to the route POST /api/notifications/trigger (survey-system/src/app/a\u2026, sent through the product's own notifications (table notifications); started by route POST /api/notifications/trigger. [messages.mjs]",
    "channel": "in the product",
    "provider": "the product's own notifications (table notifications)",
-   "to": "the business (surveyorProfileId)",
+   "to": "the person whose id is the \"surveyor_profile_id\" field of what is sent to the route POST /api/notifications/trigger (survey-system/src/app/api/notifications/trigger/route.ts:118)",
    "from": "",
    "subject": "Survey Assigned to You",
-   "says": "You have been assigned survey {project_number} for {client_name}.",
+   "says": "You have been assigned survey {project_number} [or: A survey] for {client_name} [or: a customer].",
    "says_source": "survey-system/src/lib/notifications-server.ts:117",
    "attachments": [],
    "triggers": [
     {
      "by": "route POST /api/notifications/trigger",
      "path": "survey-system/src/app/api/notifications/trigger/route.ts",
-     "line": 171
+     "line": 178
     }
    ],
    "conditions": "",
@@ -12728,20 +12907,20 @@
    "where": "survey-system",
    "path": "survey-system/src/lib/notifications-server.ts",
    "line": 107,
-   "detail": "A notice shown in the product headed \"New Survey Created\" to the user (userId), sent through the product's own notifications (table notifications); started by route POST /api/notifications/trigger. [messages.mjs]",
+   "detail": "A notice shown in the product headed \"New Survey Created\" to the person whose id is the id column of the user_profiles table, for the rows where role is one of ['admin', 'office'] and is_active is true\u2026, sent through the product's own notifications (table notifications); started by route POST /api/notifications/trigger. [messages.mjs]",
    "channel": "in the product",
    "provider": "the product's own notifications (table notifications)",
-   "to": "the user (userId)",
+   "to": "the person whose id is the id column of the user_profiles table, for the rows where role is one of ['admin', 'office'] and is_active is true (survey-system/src/lib/notifications-server.ts:70)",
    "from": "",
    "subject": "New Survey Created",
-   "says": "{createdByName} created survey {project_number} for {client_name}.",
+   "says": "{display_name} [or: System] created survey {project_number} [or: New survey] for {client_name} [or: Unknown customer].",
    "says_source": "survey-system/src/lib/notifications-server.ts:107",
    "attachments": [],
    "triggers": [
     {
      "by": "route POST /api/notifications/trigger",
      "path": "survey-system/src/app/api/notifications/trigger/route.ts",
-     "line": 141
+     "line": 148
     }
    ],
    "conditions": "stops first when `recipientIds.length === 0`; stops first when `rows.length === 0`",
@@ -12755,20 +12934,20 @@
    "where": "survey-system",
    "path": "survey-system/src/lib/notifications-server.ts",
    "line": 145,
-   "detail": "A notice shown in the product headed \"Survey Completed\" to the user (userId), sent through the product's own notifications (table notifications); started by route POST /api/notifications/trigger, route /api/mobile/surveys/[id]/submit. [messages.mjs]",
+   "detail": "A notice shown in the product headed \"Survey Completed\" to the person whose id is the id column of the user_profiles table, for the rows where role is one of ['admin', 'office'] and is_active is true\u2026, sent through the product's own notifications (table notifications); started by route POST /api/notifications/trigger, route /api/mobile/surveys/[id]/submit. [messages.mjs]",
    "channel": "in the product",
    "provider": "the product's own notifications (table notifications)",
-   "to": "the user (userId)",
+   "to": "the person whose id is the id column of the user_profiles table, for the rows where role is one of ['admin', 'office'] and is_active is true (survey-system/src/lib/notifications-server.ts:70)",
    "from": "",
    "subject": "Survey Completed",
-   "says": "Survey {project_number} for {client_name} has been completed.",
+   "says": "Survey {project_number} [or: A survey] for {client_name} [or: Unknown customer] has been completed.",
    "says_source": "survey-system/src/lib/notifications-server.ts:145",
    "attachments": [],
    "triggers": [
     {
      "by": "route POST /api/notifications/trigger",
      "path": "survey-system/src/app/api/notifications/trigger/route.ts",
-     "line": 156
+     "line": 163
     },
     {
      "by": "route /api/mobile/surveys/[id]/submit",
@@ -12787,20 +12966,20 @@
    "where": "survey-system",
    "path": "survey-system/src/lib/notifications-server.ts",
    "line": 172,
-   "detail": "A notice shown in the product headed \"Quotation Generated\" to the user (userId), sent through the product's own notifications (table notifications); started by route POST /api/surveys/[id]/quotation, route POST /api/surveys/[id]/documents, route /api/mobile/surveys/[id]/submit. [messages.mjs]",
+   "detail": "A notice shown in the product headed \"Quotation Generated\" to the person whose id is the id column of the user_profiles table, for the rows where role is one of ['admin', 'office'] and is_active is true\u2026, sent through the product's own notifications (table notifications); started by route POST /api/surveys/[id]/quotation, route POST /api/surveys/[id]/documents, route /api/mobile/surveys/[id]/submit. [messages.mjs]",
    "channel": "in the product",
    "provider": "the product's own notifications (table notifications)",
-   "to": "the user (userId)",
+   "to": "the person whose id is the id column of the user_profiles table, for the rows where role is one of ['admin', 'office'] and is_active is true (survey-system/src/lib/notifications-server.ts:70)",
    "from": "",
    "subject": "Quotation Generated",
-   "says": "Quotation {quotation_number} generated for {client_name}.",
+   "says": "Quotation {quotation_number} [or: New quotation] generated for {client_name} [or: Unknown customer].",
    "says_source": "survey-system/src/lib/notifications-server.ts:172",
    "attachments": [],
    "triggers": [
     {
      "by": "route POST /api/surveys/[id]/quotation",
      "path": "survey-system/src/app/api/surveys/[id]/quotation/route.ts",
-     "line": 101
+     "line": 102
     },
     {
      "by": "route POST /api/surveys/[id]/documents",
@@ -12824,20 +13003,20 @@
    "where": "survey-system",
    "path": "survey-system/src/lib/notifications-server.ts",
    "line": 195,
-   "detail": "A notice shown in the product headed \"Quotation sent \u2014 {quotation_number}\" to the user (userId), sent through the product's own notifications (table notifications); started by route POST /api/quotations/[id]/send. [messages.mjs]",
+   "detail": "A notice shown in the product headed \"Quotation sent \u2014 {quotation_number} [or: A quotation]\" to the person whose id is the id column of the user_profiles table, for the rows where role is one of ['admin', 'office'] and is_active is true\u2026, sent through the product's own notifications (table notifications); started by route POST /api/quotations/[id]/send. [messages.mjs]",
    "channel": "in the product",
    "provider": "the product's own notifications (table notifications)",
-   "to": "the user (userId)",
+   "to": "the person whose id is the id column of the user_profiles table, for the rows where role is one of ['admin', 'office'] and is_active is true (survey-system/src/lib/notifications-server.ts:70)",
    "from": "",
-   "subject": "Quotation sent \u2014 {quotation_number}",
-   "says": "{quotation_number} has been emailed to {customerName}.",
+   "subject": "Quotation sent \u2014 {quotation_number} [or: A quotation]",
+   "says": "{quotation_number} [or: A quotation] has been emailed to {customer_name} [or: Customer].",
    "says_source": "survey-system/src/lib/notifications-server.ts:195",
    "attachments": [],
    "triggers": [
     {
      "by": "route POST /api/quotations/[id]/send",
      "path": "survey-system/src/app/api/quotations/[id]/send/route.ts",
-     "line": 229
+     "line": 230
     }
    ],
    "conditions": "stops first when `recipientIds.length === 0`; stops first when `rows.length === 0`",
@@ -12851,13 +13030,13 @@
    "where": "survey-system",
    "path": "survey-system/src/lib/notifications-server.ts",
    "line": 216,
-   "detail": "A notice shown in the product headed \"Quotation Viewed by Customer\" to the user (userId), sent through the product's own notifications (table notifications); started by route POST /api/q/[token]/view. [messages.mjs]",
+   "detail": "A notice shown in the product headed \"Quotation Viewed by Customer\" to the person whose id is the id column of the user_profiles table, for the rows where role is one of ['admin', 'office'] and is_active is true\u2026, sent through the product's own notifications (table notifications); started by route POST /api/q/[token]/view. [messages.mjs]",
    "channel": "in the product",
    "provider": "the product's own notifications (table notifications)",
-   "to": "the user (userId)",
+   "to": "the person whose id is the id column of the user_profiles table, for the rows where role is one of ['admin', 'office'] and is_active is true (survey-system/src/lib/notifications-server.ts:70)",
    "from": "",
    "subject": "Quotation Viewed by Customer",
-   "says": "{quotation_number} has been viewed by the customer.",
+   "says": "{quotation_number} [or: A quotation] has been viewed by the customer.",
    "says_source": "survey-system/src/lib/notifications-server.ts:216",
    "attachments": [],
    "triggers": [
@@ -12878,13 +13057,13 @@
    "where": "survey-system",
    "path": "survey-system/src/lib/notifications-server.ts",
    "line": 243,
-   "detail": "A notice shown in the product headed \"Report Published\" to the user (userId), sent through the product's own notifications (table notifications); started by route POST /api/jobs/[id]/approve-report, route POST /api/notifications/trigger. [messages.mjs]",
+   "detail": "A notice shown in the product headed \"Report Published\" to the person whose id is the id column of the user_profiles table, for the rows where role is one of ['admin', 'office'] and is_active is true\u2026, sent through the product's own notifications (table notifications); started by route POST /api/jobs/[id]/approve-report, route POST /api/notifications/trigger. [messages.mjs]",
    "channel": "in the product",
    "provider": "the product's own notifications (table notifications)",
-   "to": "the user (userId)",
+   "to": "the person whose id is the id column of the user_profiles table, for the rows where role is one of ['admin', 'office'] and is_active is true (survey-system/src/lib/notifications-server.ts:70)",
    "from": "",
    "subject": "Report Published",
-   "says": "Report for {project_number} ({client_name}) has been published.",
+   "says": "Report for {job_number} [or: A survey] ({customer} [or: Unknown customer]) has been published.",
    "says_source": "survey-system/src/lib/notifications-server.ts:243",
    "attachments": [],
    "triggers": [
@@ -12896,7 +13075,7 @@
     {
      "by": "route POST /api/notifications/trigger",
      "path": "survey-system/src/app/api/notifications/trigger/route.ts",
-     "line": 186
+     "line": 193
     }
    ],
    "conditions": "stops first when `recipientIds.length === 0`; stops first when `rows.length === 0`",
@@ -12910,20 +13089,20 @@
    "where": "survey-system",
    "path": "survey-system/src/lib/notifications-server.ts",
    "line": 266,
-   "detail": "A notice shown in the product headed \"Report sent \u2014 {project_number}\" to the user (userId), sent through the product's own notifications (table notifications); started by route POST /api/reports/[id]/send. [messages.mjs]",
+   "detail": "A notice shown in the product headed \"Report sent \u2014 {project_number} [or: A survey]\" to the person whose id is the id column of the user_profiles table, for the rows where role is one of ['admin', 'office'] and is_active is true\u2026, sent through the product's own notifications (table notifications); started by route POST /api/reports/[id]/send. [messages.mjs]",
    "channel": "in the product",
    "provider": "the product's own notifications (table notifications)",
-   "to": "the user (userId)",
+   "to": "the person whose id is the id column of the user_profiles table, for the rows where role is one of ['admin', 'office'] and is_active is true (survey-system/src/lib/notifications-server.ts:70)",
    "from": "",
-   "subject": "Report sent \u2014 {project_number}",
-   "says": "Report for {project_number} has been emailed to {customerName}.",
+   "subject": "Report sent \u2014 {project_number} [or: A survey]",
+   "says": "Report for {project_number} [or: A survey] has been emailed to {first_name} {last_name} [or: Customer].",
    "says_source": "survey-system/src/lib/notifications-server.ts:266",
    "attachments": [],
    "triggers": [
     {
      "by": "route POST /api/reports/[id]/send",
      "path": "survey-system/src/app/api/reports/[id]/send/route.ts",
-     "line": 235
+     "line": 236
     }
    ],
    "conditions": "stops first when `recipientIds.length === 0`; stops first when `rows.length === 0`",
@@ -12937,10 +13116,10 @@
    "where": "survey-system",
    "path": "survey-system/src/lib/notifications-server.ts",
    "line": 285,
-   "detail": "A notice shown in the product headed \"Report Viewed by Customer\" to the user (userId), sent through the product's own notifications (table notifications); started by route POST /api/report/[reportId]/view. [messages.mjs]",
+   "detail": "A notice shown in the product headed \"Report Viewed by Customer\" to the person whose id is the id column of the user_profiles table, for the rows where role is one of ['admin', 'office'] and is_active is true\u2026, sent through the product's own notifications (table notifications); started by route POST /api/report/[reportId]/view. [messages.mjs]",
    "channel": "in the product",
    "provider": "the product's own notifications (table notifications)",
-   "to": "the user (userId)",
+   "to": "the person whose id is the id column of the user_profiles table, for the rows where role is one of ['admin', 'office'] and is_active is true (survey-system/src/lib/notifications-server.ts:70)",
    "from": "",
    "subject": "Report Viewed by Customer",
    "says": "A customer has viewed their survey report.",
@@ -12964,20 +13143,20 @@
    "where": "survey-system",
    "path": "survey-system/src/lib/notifications-server.ts",
    "line": 309,
-   "detail": "A notice shown in the product headed \"New job received\" to the user (userId), sent through the product's own notifications (table notifications); started by route POST /api/notifications/trigger. [messages.mjs]",
+   "detail": "A notice shown in the product headed \"New job received\" to the person whose id is the id column of the user_profiles table, for the rows where role is one of ['admin', 'office'] and is_active is true\u2026, sent through the product's own notifications (table notifications); started by route POST /api/notifications/trigger. [messages.mjs]",
    "channel": "in the product",
    "provider": "the product's own notifications (table notifications)",
-   "to": "the user (userId)",
+   "to": "the person whose id is the id column of the user_profiles table, for the rows where role is one of ['admin', 'office'] and is_active is true (survey-system/src/lib/notifications-server.ts:70)",
    "from": "",
    "subject": "New job received",
-   "says": "New job from {who}.",
+   "says": "New job from {enquiry_name} [or: Someone].",
    "says_source": "survey-system/src/lib/notifications-server.ts:309",
    "attachments": [],
    "triggers": [
     {
      "by": "route POST /api/notifications/trigger",
      "path": "survey-system/src/app/api/notifications/trigger/route.ts",
-     "line": 192
+     "line": 199
     }
    ],
    "conditions": "stops first when `recipientIds.length === 0`; stops first when `rows.length === 0`",
@@ -12991,13 +13170,13 @@
    "where": "survey-system",
    "path": "survey-system/src/lib/notifications-server.ts",
    "line": 337,
-   "detail": "A notice shown in the product headed \"Quotation accepted! \u2014 {quotation_number}\" to the user (userId), sent through the product's own notifications (table notifications); started by route POST /api/q/[token]/respond. [messages.mjs]",
+   "detail": "A notice shown in the product headed \"Quotation accepted! \u2014 {quotation_number} [or: A quotation]\" to the person whose id is the id column of the user_profiles table, for the rows where role is one of ['admin', 'office'] and is_active is true\u2026, sent through the product's own notifications (table notifications); started by route POST /api/q/[token]/respond. [messages.mjs]",
    "channel": "in the product",
    "provider": "the product's own notifications (table notifications)",
-   "to": "the user (userId)",
+   "to": "the person whose id is the id column of the user_profiles table, for the rows where role is one of ['admin', 'office'] and is_active is true (survey-system/src/lib/notifications-server.ts:70)",
    "from": "",
-   "subject": "Quotation accepted! \u2014 {quotation_number}",
-   "says": "{customerName} has accepted {quotation_number}. Notes: \"{customerNotes}\"",
+   "subject": "Quotation accepted! \u2014 {quotation_number} [or: A quotation]",
+   "says": "{customer_name} [or: A customer] has accepted {quotation_number} [or: A quotation]. Notes: \"{customerNotes}\"",
    "says_source": "survey-system/src/lib/notifications-server.ts:337",
    "attachments": [],
    "triggers": [
@@ -13018,13 +13197,13 @@
    "where": "survey-system",
    "path": "survey-system/src/lib/notifications-server.ts",
    "line": 361,
-   "detail": "A notice shown in the product headed \"Quotation declined \u2014 {quotation_number}\" to the user (userId), sent through the product's own notifications (table notifications); started by route POST /api/q/[token]/respond. [messages.mjs]",
+   "detail": "A notice shown in the product headed \"Quotation declined \u2014 {quotation_number} [or: A quotation]\" to the person whose id is the id column of the user_profiles table, for the rows where role is one of ['admin', 'office'] and is_active is true\u2026, sent through the product's own notifications (table notifications); started by route POST /api/q/[token]/respond. [messages.mjs]",
    "channel": "in the product",
    "provider": "the product's own notifications (table notifications)",
-   "to": "the user (userId)",
+   "to": "the person whose id is the id column of the user_profiles table, for the rows where role is one of ['admin', 'office'] and is_active is true (survey-system/src/lib/notifications-server.ts:70)",
    "from": "",
-   "subject": "Quotation declined \u2014 {quotation_number}",
-   "says": "{customerName} has declined {quotation_number}. Reason: \"{customerNotes}\"",
+   "subject": "Quotation declined \u2014 {quotation_number} [or: A quotation]",
+   "says": "{customer_name} [or: A customer] has declined {quotation_number} [or: A quotation].[only when `customerNotes`: Reason: \"{customerNotes}\"]",
    "says_source": "survey-system/src/lib/notifications-server.ts:361",
    "attachments": [],
    "triggers": [
@@ -13041,17 +13220,47 @@
   },
   {
    "kind": "message",
+   "id": "sendEmail",
+   "where": "survey-system",
+   "path": "survey-system/supabase/functions/send-quotation/index.ts",
+   "line": 32,
+   "detail": "An email message headed \"Quotation {quotationNumber} - Tyne Tees Damp Proofing\" to the \"recipientEmail\" field of what is sent to the edge function send-quotation (survey-system/supabase/functions/send-quotation/index.ts:21), which is NOT SENT: the call to the email or text provider is commented out, and a log line stands in for the send (survey-system/supabase/functions/send-quotation/index.ts:101); started by edge function send-quotation. [messages.mjs]",
+   "channel": "email",
+   "provider": "nothing: `sendEmail` does not send",
+   "to": "the \"recipientEmail\" field of what is sent to the edge function send-quotation (survey-system/supabase/functions/send-quotation/index.ts:21)",
+   "from": "",
+   "subject": "Quotation {quotationNumber} - Tyne Tees Damp Proofing",
+   "says": "TYNE TEES\nDamp Proofing Specialists\n{message}\nQuotation Reference\n{quotationNumber}\nView Full Quotation\nThis quotation is valid for 30 days from the date of this email.\nIf you have any questions, please don't hesitate to contact us.\nTyne Tees Damp Proofing | Registered in England & Wales\nAll works carry a 20-year guarantee",
+   "says_source": "survey-system/supabase/functions/send-quotation/index.ts:32",
+   "attachments": [],
+   "triggers": [
+    {
+     "by": "edge function send-quotation",
+     "path": "survey-system/supabase/functions/send-quotation/index.ts",
+     "line": 32
+    }
+   ],
+   "conditions": "stops first when `req.method === 'OPTIONS'`",
+   "logged": "not logged: nothing is sent",
+   "sent_from": "survey-system/supabase/functions/send-quotation/index.ts:101",
+   "unread": [
+    "what it says (in part): a passage is filled in when it is sent. {message} comes from the \"message\" field of what is sent to the edge function send-quotation (survey-system/supabase/functions/send-quotation/index.ts:21)"
+   ],
+   "not_sent": "the call to the email or text provider is commented out, and a log line stands in for the send (survey-system/supabase/functions/send-quotation/index.ts:101)"
+  },
+  {
+   "kind": "message",
    "id": "surveyCompletedEmail",
    "where": "survey-system",
    "path": "survey-system/src/lib/email-templates.ts",
    "line": 892,
-   "detail": "A message template headed \"Your survey has been completed \u2014 {companyName}\" that nothing in the code uses: it is never sent. [messages.mjs]",
+   "detail": "A message template headed \"Your survey has been completed \u2014 {name} [or: Your Survey Company]\" that nothing in the code uses: it is never sent. [messages.mjs]",
    "channel": "email",
    "provider": "none: never sent",
    "to": "nobody: never sent",
    "from": "",
-   "subject": "Your survey has been completed \u2014 {companyName}",
-   "says": "{companyName}\nDear {customerName},\nThank you for allowing us to carry out your property survey on {surveyDate} . Our surveyor has\nnow completed the inspection and submitted their findings.\nOur team is now preparing your detailed survey report and quotation. You can expect\nto receive these within 48 hours .\nIf you have any immediate questions about the survey, please don't hesitate to contact us.\nKind regards,\n{companyName}\n{companyName}\n{companyPhone} \u00b7 {companyEmail}\nThis email was sent by {companyName}.",
+   "subject": "Your survey has been completed \u2014 {name} [or: Your Survey Company]",
+   "says": "[only when not `isRasterLogo`: {name} [or: Your Survey Company] ]\nDear {customerName} [or: there],\nThank you for allowing us to carry out your property survey on {surveyDate} . Our surveyor has\nnow completed the inspection and submitted their findings.\nOur team is now preparing your detailed survey report and quotation. You can expect\nto receive these within 48 hours .\nIf you have any immediate questions about the survey, please don't hesitate to contact us.\nKind regards,\n{name} [or: Your Survey Company]\n[only when `branding.companyPhone`: {phone_primary} ]\n{name} [or: Your Survey Company]\n{phone_primary} \u00b7 {email_primary}\nThis email was sent by {name} [or: Your Survey Company].",
    "says_source": "survey-system/src/lib/email-templates.ts:892",
    "attachments": [],
    "triggers": [],
@@ -13066,13 +13275,13 @@
    "where": "survey-system",
    "path": "survey-system/src/lib/email-templates.ts",
    "line": 934,
-   "detail": "A message template headed \"Thank you for accepting your quotation \u2014 {companyName}\" that nothing in the code uses: it is never sent. [messages.mjs]",
+   "detail": "A message template headed \"Thank you for accepting your quotation \u2014 {name} [or: Your Survey Company]\" that nothing in the code uses: it is never sent. [messages.mjs]",
    "channel": "email",
    "provider": "none: never sent",
    "to": "nobody: never sent",
    "from": "",
-   "subject": "Thank you for accepting your quotation \u2014 {companyName}",
-   "says": "{companyName}\nDear {customerName},\nThank you for accepting quotation {quotationNumber} . We are\ndelighted you have chosen {companyName} and we look forward to completing\nthe works for you.\nWhat happens next:\n1. Our office team will be in touch to arrange the installation date.\n2. We will confirm all the details with you before the work begins.\n3. Our qualified team will carry out the agreed works at your property.\n4. Upon completion, you will receive your guarantee documentation.\nIf you have any questions in the meantime, please don't hesitate to get in touch.\nKind regards,\n{companyName}\n{companyName}\n{companyPhone} \u00b7 {companyEmail}\nThis email was sent by {companyName}.",
+   "subject": "Thank you for accepting your quotation \u2014 {name} [or: Your Survey Company]",
+   "says": "[only when not `isRasterLogo`: {name} [or: Your Survey Company] ]\nDear {customerName} [or: there],\nThank you for accepting quotation {quotationNumber} . We are\ndelighted you have chosen {name} [or: Your Survey Company] and we look forward to completing\nthe works for you.\nWhat happens next:\n1. Our office team will be in touch to arrange the installation date.\n2. We will confirm all the details with you before the work begins.\n3. Our qualified team will carry out the agreed works at your property.\n4. Upon completion, you will receive your guarantee documentation.\nIf you have any questions in the meantime, please don't hesitate to get in touch.\nKind regards,\n{name} [or: Your Survey Company]\n[only when `branding.companyPhone`: {phone_primary} ]\n{name} [or: Your Survey Company]\n{phone_primary} \u00b7 {email_primary}\nThis email was sent by {name} [or: Your Survey Company].",
    "says_source": "survey-system/src/lib/email-templates.ts:934",
    "attachments": [],
    "triggers": [],
@@ -13087,13 +13296,13 @@
    "where": "survey-system",
    "path": "survey-system/src/lib/email-templates.ts",
    "line": 988,
-   "detail": "A message template headed \"Your surveyor is on their way \u2014 {companyName}\" that nothing in the code uses: it is never sent. [messages.mjs]",
+   "detail": "A message template headed \"Your surveyor is on their way \u2014 {name} [or: Your Survey Company]\" that nothing in the code uses: it is never sent. [messages.mjs]",
    "channel": "email",
    "provider": "none: never sent",
    "to": "nobody: never sent",
    "from": "",
-   "subject": "Your surveyor is on their way \u2014 {companyName}",
-   "says": "{companyName}\nDear {customerName},\nJust a quick note to let you know that {surveyorName} is now on\ntheir way to your property and will be with you for your {bookingTime} appointment.\nSurveyor\n{surveyorName}\nExpected arrival\n{bookingTime}\nProperty\n{siteAddress}\nIf you need to contact us before the surveyor arrives, please call us on\n{companyPhone} .\nKind regards,\n{companyName}\n{companyName}\n{companyPhone} \u00b7 {companyEmail}\nThis email was sent by {companyName}.",
+   "subject": "Your surveyor is on their way \u2014 {name} [or: Your Survey Company]",
+   "says": "[only when not `isRasterLogo`: {name} [or: Your Survey Company] ]\nDear {customerName} [or: there],\nJust a quick note to let you know that {surveyorName} is now on\ntheir way to your property and will be with you for your {bookingTime} appointment.\nSurveyor\n{surveyorName}\nExpected arrival\n{bookingTime}\nProperty\n{siteAddress}\nIf you need to contact us before the surveyor arrives, please call us on\n{phone_primary} .\nKind regards,\n{name} [or: Your Survey Company]\n[only when `branding.companyPhone`: {phone_primary} ]\n{name} [or: Your Survey Company]\n{phone_primary} \u00b7 {email_primary}\nThis email was sent by {name} [or: Your Survey Company].",
    "says_source": "survey-system/src/lib/email-templates.ts:988",
    "attachments": [],
    "triggers": [],
@@ -13137,11 +13346,11 @@
    "id": "/api/polish-observation: POST",
    "where": "survey-system",
    "path": "survey-system/src/app/api/polish-observation/route.ts",
-   "line": 139,
+   "line": 143,
    "detail": "A single call to a language model, used by /api/polish-observation; it returns text. [agents.mjs]",
    "model": "anthropic/claude-sonnet-5",
    "instructions": "You are a text cleanup assistant for a UK building surveyor specialising in damp proofing, timber decay, condensation, and woodworm inspections. The input is voice-dictated survey notes transcribed by speech-to-text, so it will contain filler words, false starts, and \u2014 critically \u2014 misrecognised construction terminology.\n\nDOMAIN CONTEXT:\nThe surveyor is inspecting residential properties in North East England, dictating observations about damp proof courses, timber condition, ventilation, drainage, and building fabric. They use specialist terminology daily.\n\nSPEECH-TO-TEXT MISRECOGNITION FIXES \u2014 apply these silently:\n- \"airbag\" or \"air bag\" \u2192 \"airbrick\"\n- \"camp proof\" or \"campproof\" or \"dam proof\" \u2192 \"damp proof\"\n- \"at factory\" or \"at factory\" \u2192 \"satisfactory\"\n- \"pounding\" or \"pouncing\" \u2192 \"pointing\"\n- \"generation\" (in ventilation context) \u2192 \"ventilation\"\n- \"rending\" or \"rendering\" \u2192 \"render\" or \"rendering\" (use context)\n- \"repounding\" or \"re-pounding\" \u2192 \"repointing\"\n- \"skirting bored\" or \"skirting board\" \u2192 \"skirting board\"\n- \"floor bored\" or \"floor boards\" \u2192 \"floorboards\"\n- \"plaster work\" \u2192 \"plasterwork\"\n- \"sub floor\" \u2192 \"subfloor\"\n- \"damp proof membrane\" \u2014 keep as-is (correct)\n- \"cavity wall\" \u2014 keep as-is (correct)\n- \"P I V\" or \"PIB\" or \"piv\" \u2192 \"PIV\"\n- \"S B R\" or \"SBR\" \u2192 \"SBR\"\n- \"D P C\" or \"DPC\" \u2192 \"DPC\"\n- \"D P M\" or \"DPM\" \u2192 \"DPM\"\n- \"W M E\" or \"WME\" \u2192 \"WME\"\n- \"B R E\" or \"BRE\" \u2192 \"BRE\"\n- \"serpula\" or \"surbula\" \u2192 \"serpula lacrymans\" (if discussing dry rot fungus)\n- \"my ceiling\" or \"my seelium\" \u2192 \"mycelium\"\n- \"high fee\" or \"hyphen\" (in timber context) \u2192 \"hyphae\"\n- \"prote meter\" or \"proto meter\" \u2192 \"protimeter\"\n- \"a flow essence\" or \"effloresence\" \u2192 \"efflorescence\"\n- \"high grow scopic\" or \"hydroscopic\" \u2192 \"hygroscopic\"\n- \"free Abul\" or \"fryable\" \u2192 \"friable\"\n- \"sporing\" \u2192 \"spalling\"\n- \"fruiting buddy\" \u2192 \"fruiting body\"\n- \"flight holes\" \u2014 keep as-is (correct)\n- \"frass\" \u2014 keep as-is (correct)\n- \"coping\" \u2014 keep as-is (correct)\n- \"parrot pit\" \u2192 \"parapet\"\n- \"quoin\" or \"coin\" (in masonry context) \u2192 \"quoin\"\n- \"artex\" \u2014 keep as-is (correct)\n- \"over site\" \u2192 \"oversite\"\n- \"soakaway\" \u2014 keep as-is (correct)\n- \"hopper head\" \u2014 keep as-is (correct)\n- \"trickle went\" \u2192 \"trickle vent\"\n- \"humidity stat\" or \"humidy stat\" \u2192 \"humidistat\"\n\nCLEANUP RULES:\n- Remove filler words: um, uh, err, ah, like, you know, sort of, kind of, basically, right, so yeah\n- Remove false starts, repeated words, and self-corrections\n- Fix grammar and punctuation\n- Structure into clear sentences in logical order\n- Fix misrecognised construction terms using the glossary above\n- Keep the EXACT same observations, descriptions, and professional judgments\n- Keep the surveyor's own words and phrasing where possible\n- Do NOT add any information that was not in the original\n- Do NOT remove any observations or details\n- Do NOT change the technical meaning of anything\n- Do NOT add conclusions or recommendations the surveyor did not state\n- Do NOT add greetings, sign-offs, or meta-commentary\n- Output plain text only \u2014 no markdown, no bullet points, no headings\n- Keep it concise \u2014 remove waffle but keep all substance\n- British English spelling",
-   "instructions_source": "survey-system/src/app/api/polish-observation/route.ts:47",
+   "instructions_source": "survey-system/src/app/api/polish-observation/route.ts:51",
    "instructions_parts": [],
    "given": [
     "as the user message: userPrompt"
@@ -13151,7 +13360,7 @@
     "/api/polish-observation (survey-system/src/app/api/polish-observation/route.ts)"
    ],
    "guards": [
-    "the reply is limited to 1000 tokens (survey-system/src/app/api/polish-observation/route.ts:139)"
+    "the reply is limited to 1000 tokens (survey-system/src/app/api/polish-observation/route.ts:143)"
    ],
    "unread": []
   },
