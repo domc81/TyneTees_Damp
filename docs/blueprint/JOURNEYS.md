@@ -32,7 +32,7 @@ Three rules hold in every journey: the job's stage moves only as a result of the
 | 5 | Native surveyor app | Rooms: adds a room, enters length, width and height. Once the rooms of a floor are in, places them where they sit beside each other (new, D56) | Draws each room's plan with four walls, and a map of each floor from where the rooms were placed | no |
 | 6 | Native surveyor app | Room: taps affected walls, adds meter readings, records findings, takes photos | May read a meter photo and ask the surveyor to confirm the number | Photo to the AI, if used |
 | 7 | Native surveyor app | Works: switches on each treatment for the room | Fills in what it can work out; suggests the rest, which counts only once accepted | no |
-| 8 | Native surveyor app | Whole property: property-wide works, travel | Saves | no |
+| 8 | Native surveyor app | Whole property: property-wide works, travel. May fill in the access, health and safety and additional information for the installers; it is never required (D59, D76) | Saves | no |
 | 9 | Native surveyor app | Check and submit | Lists the works that will be quoted (no prices) and anything missing, with a link to it; submit is blocked until clear (D14) | no |
 | 10 | Native surveyor app | Submits | Sends when there is signal. Job moves to Surveyed, the booking is marked completed, the office is told by the bell, and a draft quote and report are written | Text to the AI writer. Nothing to the customer |
 
@@ -93,12 +93,15 @@ Automatic reminders stay off until the owner switches them on.
 
 | Step | Surface | What the user does | What the product does | Leaves the product? |
 | --- | --- | --- | --- | --- |
-| 1 | Outside the product | Takes the first payment in Contractor Foreman | Nothing | n/a |
-| 2 | Office web app | Presses "Mark first payment paid" on the job page | Records it; asks for the Contractor Foreman reference (can be skipped) | no |
-| 3 | Office web app | Opens the handover pack | Offers the customer file, the estimate file, the photos, the summary, the quote and the report | no |
-| 4 | Contractor Foreman hand-off | Downloads the files and uploads them to Contractor Foreman by hand | Nothing | Files leave by hand |
-| 5 | Office web app | Opens Operations, reads the access, health and safety and additional information the surveyor recorded, reads or adds the site notes for the installers, assigns sections to operatives, prints the work instruction | Works out pay, travel and the materials to buy, with quantities; puts the site notes, and the access, health and safety and additional information the surveyor recorded, on the work instruction and in the handover pack (D18, D59) | Paper to the operative |
-| 6 | Office web app | Presses "Mark as handed over" | Job moves to Handed over | no |
+| 1 | Outside the product | Takes the deposit in Contractor Foreman | Nothing | n/a |
+| 2 | Office web app | Presses "Mark deposit paid" on the job page | Records it; the job moves to Won; asks for the Contractor Foreman reference, which can be skipped and added later from the job page (D72) | no |
+| 3 | Office web app | Opens Operations from the job page, reads the access, health and safety and additional information the surveyor recorded, reads or adds the site notes for the installers, assigns sections to operatives, prints the work instruction | Works out pay, travel and the materials to buy, with quantities; puts the site notes, and the access, health and safety and additional information, on the work instruction and in the handover pack (D18, D59). Operations can be changed until the job is handed over (D75) | Paper to the operative |
+| 4 | Office web app | Opens the handover pack and presses Download all, or downloads single files | Gives one zip file holding the customer file, the estimate file, the photos, the summary and the access, health and safety and additional information (D74); the quote and the report are links | no |
+| 5 | Contractor Foreman hand-off | Uploads each file to Contractor Foreman by hand and ticks each one "Added to Contractor Foreman" | Keeps the ticks | Files leave by hand |
+| 6 | Office web app | Presses "Mark as handed over" | Job moves to Handed over; Operations locks (D75) | no |
+| 7 | Office web app | If something must change afterwards: presses Unlock on Operations and confirms the warning | Warns that the handover pack must be made again and the latest files uploaded to Contractor Foreman, above all the estimate; then opens Operations for changes and shows a notice on the handover pack (D75) | no |
+
+The word is "deposit" throughout (D71).
 
 ## J8 Change a price
 

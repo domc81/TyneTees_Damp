@@ -4943,6 +4943,32 @@
   },
   {
    "stage": "Office",
+   "screen": "W12 Handover pack",
+   "group": "Download all",
+   "label": "Download all (one zip file holding every handover file)",
+   "unit": "",
+   "how": "pressed",
+   "required": "no",
+   "source": "D74",
+   "order": 13,
+   "feeds": "changes: downloads every handover file in one zipped file and records on the handover pack when each was downloaded (D74)",
+   "new": "NEW (D74)"
+  },
+  {
+   "stage": "Office",
+   "screen": "W14 Operations",
+   "group": "Locked after handover",
+   "label": "Unlock (on Operations, once the job is handed over; asks the office to confirm a warning first)",
+   "unit": "",
+   "how": "pressed",
+   "required": "no",
+   "source": "D75",
+   "order": 14,
+   "feeds": "changes: opens Operations for changes again after handover, adds a line to the job history and puts a notice on the handover pack to make it again and upload the latest files (D75)",
+   "new": "NEW (D75)"
+  },
+  {
+   "stage": "Office",
    "screen": "W09 Costing",
    "group": "Office-added line",
    "label": "A priced line the office adds before the quote is sent (what it is, price)",
@@ -4950,7 +4976,7 @@
    "how": "typed by the office",
    "required": "no",
    "source": "D45",
-   "order": 13,
+   "order": 15,
    "feeds": "none: outside the workbooks (D45)",
    "new": "NEW (D45)"
   }

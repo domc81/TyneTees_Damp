@@ -768,7 +768,7 @@
         },
         {
           "text": "Download the handover pack for Contractor Foreman",
-          "verdict": "stays; the access, health and safety and additional information joins the pack (D59)",
+          "verdict": "stays; the access, health and safety and additional information joins the pack (D59), and Download all gives one zip file (D74)",
           "rows": [
             {
               "screen": "W09 Costing",
@@ -776,7 +776,7 @@
             },
             {
               "screen": "W12 Handover pack",
-              "match": "^(?:Copied\\ /\\ Copy|Download|Download\\ CF\\ Estimate|Download\\ CSV|Preparing\\ ZIP\\.\\.\\.\\ /\\ Download\\ Photos\\ ZIP|Download\\ \\(the\\ access.*)$"
+              "match": "^(?:Copied\\ /\\ Copy|Download|Download\\ CF\\ Estimate|Download\\ CSV|Preparing\\ ZIP\\.\\.\\.\\ /\\ Download\\ Photos\\ ZIP|Download\\ \\(the\\ access.*|Download\\ all\\ \\(one.*)$"
             }
           ],
           "holds": [
@@ -795,11 +795,11 @@
         },
         {
           "text": "Assign operatives with their pay and travel",
-          "verdict": "stays",
+          "verdict": "stays; comes before the handover pack, locks once the job is handed over, Unlock behind a warning (D75)",
           "rows": [
             {
               "screen": "W14 Operations",
-              "match": "^(?:Assigned\\ to|Notes|Recalculate)$"
+              "match": "^(?:Assigned\\ to|Notes|Recalculate|Unlock\\ \\(on\\ Operations.*)$"
             }
           ],
           "holds": [
