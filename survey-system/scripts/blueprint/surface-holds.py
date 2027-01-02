@@ -111,7 +111,7 @@ SURFACES = [
           why='Buttons that copy the customer\'s link so the office can paste it into a text or WhatsApp, and one that downloads the quote as a PDF to attach or print. Neither records that anything was sent.'),
         A('Send once and resend on purpose', 'stays', [('W05', r'Send to customer|Sending'), ('W11', r'Sending'), ('W04', r'Approve & Send'), ('O16', '')]),
         A('See that the customer opened and answered', 'stays'),
-        A('Chase or extend an unanswered quote', 'stays; Extend quote (D63)', [('W01', r'Send reminder|Extend quote'), ('W04', r'Send reminder')]),
+        A('Chase or extend an unanswered quote', 'stays; Extend quote once the date has passed is new (D63)', [('W01', r'Send reminder|Extend quote'), ('W04', r'Send reminder|Extend quote')]),
         A('Mark the deposit paid', 'stays', [('O06', r'first payment|Deposit'), ('W04', r'Mark deposit paid')]),
         A('Type the Contractor Foreman project reference on a won job', f'{ND}. Suggested: stays, until the delivery module', [('O08', ''), ('W04', r'Contract')], found=True,
           why='When a job is won the office is asked for the project number they created by hand in Contractor Foreman (Save or Skip), and can edit it later. It ties the platform job to the Contractor Foreman job. It is free text and never checked.'),

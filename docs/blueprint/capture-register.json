@@ -11665,6 +11665,34 @@
   },
   {
    "stage": "Office",
+   "screen": "W04 Job page",
+   "group": "A quote that has passed its date",
+   "label": "Extend quote (on the job page, once the quote has run out)",
+   "unit": "",
+   "how": "pressed",
+   "required": "no",
+   "cell": "changes: gives the unanswered quote a fresh validity period starting today and adds a line to the job history, with nothing sent to the customer (D63)",
+   "source": "D63",
+   "order": 10,
+   "isNew": true,
+   "feeds": "changes: gives the unanswered quote a fresh validity period starting today and adds a line to the job history, with nothing sent to the customer (D63)"
+  },
+  {
+   "stage": "Office",
+   "screen": "W01 Today",
+   "group": "A quote that has passed its date",
+   "label": "Extend quote (on a card that reads \"Quote ran out on ...\")",
+   "unit": "",
+   "how": "pressed",
+   "required": "no",
+   "cell": "changes: gives the unanswered quote a fresh validity period starting today, and the card goes, with nothing sent to the customer (D63)",
+   "source": "D63",
+   "order": 11,
+   "isNew": true,
+   "feeds": "changes: gives the unanswered quote a fresh validity period starting today, and the card goes, with nothing sent to the customer (D63)"
+  },
+  {
+   "stage": "Office",
    "screen": "W09 Costing",
    "group": "Office-added line",
    "label": "A priced line the office adds before the quote is sent (what it is, price)",
@@ -11673,7 +11701,7 @@
    "required": "no",
    "cell": "none: outside the workbooks (D45)",
    "source": "D45",
-   "order": 10,
+   "order": 12,
    "isNew": true,
    "feeds": "none: outside the workbooks (D45)"
   }

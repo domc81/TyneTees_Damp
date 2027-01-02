@@ -81,8 +81,9 @@ The quote shows payment stages (30%, then 50% of the remainder, then the final 5
 
 | Step | Surface | What the user does | What the product does | Leaves the product? |
 | --- | --- | --- | --- | --- |
-| 1 | Office web app | Sees the job on Today | Shows "Send reminder", or "Extend quote" if it has passed its date | no |
-| 2 | Office web app | Presses it | Sends one reminder a day at most; or moves the date | Reminder email to the customer |
+| 1 | Office web app | Sees the job on Today | Shows "Send reminder" (not opened, 3 days after sending), "Call customer" (opened, 5 days with no answer), or "Extend quote" (5 days or fewer before the quote's date, and after the date has passed, D63) | no |
+| 2 | Office web app | Presses Send reminder, on Today or on the job page | Sends one reminder a day at most; the job page's button is Call customer for the rest of the day and the history gains a line | Reminder email to the customer |
+| 3 | Office web app | Presses Extend quote, on Today or on the job page of a quote that has run out (D63) | Moves the quote's date on by its full validity period, counted from today; the customer's link works again; the history gains a line; nothing is sent | no |
 
 Automatic reminders stay off until the owner switches them on.
 

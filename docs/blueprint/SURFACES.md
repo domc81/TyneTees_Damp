@@ -46,7 +46,7 @@ The twelve surfaces and their belongs-here tests were approved by the owner on 3
 
 In the target nothing the office can do today is removed; only the duplicate screens for the same task go (D8). The owner asked for this to be stated outright (31 December 2026).
 
-Built by `survey-system/scripts/blueprint/surface-holds.py` from the capture register (834 rows: inputs, worked-out figures and presses) and the inventory (51 screens, 3 timed jobs, 6 sends). Do not edit by hand: change the script and run it. Every register row, screen, timed job and send sits under exactly one line, and the script stops if one sits under none. The last column counts the register rows a line stands for and names their screens; a line with none is a thing a person sees or receives, or is new.
+Built by `survey-system/scripts/blueprint/surface-holds.py` from the capture register (836 rows: inputs, worked-out figures and presses) and the inventory (51 screens, 3 timed jobs, 6 sends). Do not edit by hand: change the script and run it. Every register row, screen, timed job and send sits under exactly one line, and the script stops if one sits under none. The last column counts the register rows a line stands for and names their screens; a line with none is a thing a person sees or receives, or is new.
 
 26 lines are marked **NOT DECIDED**: each is something a person can do today that was on no list until the register was read on 2 January 2027. They wait for the owner's stays, moves or goes; the suggestion beside each is the agent's and decides nothing.
 
@@ -112,7 +112,7 @@ Built by `survey-system/scripts/blueprint/surface-holds.py` from the capture reg
 | Copy the customer link to a quote or a report, and download the quote as a PDF | **NOT DECIDED. Suggested: stays** | 5 rows: W04, W05, W11, W12 |
 | Send once and resend on purpose | stays | 7 rows: O16, W04, W05, W11 |
 | See that the customer opened and answered | stays | none |
-| Chase or extend an unanswered quote | stays; Extend quote (D63) | 3 rows: W01, W04 |
+| Chase or extend an unanswered quote | stays; Extend quote once the date has passed is new (D63) | 5 rows: W01, W04 |
 | Mark the deposit paid | stays | 2 rows: O06 |
 | Type the Contractor Foreman project reference on a won job | **NOT DECIDED. Suggested: stays, until the delivery module** | 3 rows: O08, W04 |
 | Download the handover pack for Contractor Foreman | stays | 6 rows: W09, W12 |
