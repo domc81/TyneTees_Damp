@@ -131,7 +131,7 @@ The Price book becomes the only price screen, so it must reach everything the th
 | 1 | Office web app | Presses "Put on hold" or "Mark lost" on the job page | Asks for a reason | no |
 | 2 | Office web app | Confirms | Moves the job; for on hold, may tell the customer | On-hold email to the customer, if chosen |
 
-The pipeline board shows jobs by stage and opens them, but a job is no longer moved by dragging (P3). Stage changes happen on the job page, which offers only the moves that make sense.
+The pipeline board shows jobs by stage and opens them, but a job is no longer moved by dragging (P3). A job is not moved to a stage by hand at all (D66): each stage follows from what was done (booked, paid, surveyed, sent, accepted). The two moves a person makes are the ones in this journey, on hold and lost.
 
 ## J11 Move or cancel a booking
 
@@ -141,6 +141,8 @@ The pipeline board shows jobs by stage and opens them, but a job is no longer mo
 | --- | --- | --- | --- | --- |
 | 1 | Office web app | Opens the calendar and the booking | Shows the booking with the customer, address and notes | no |
 | 2 | Office web app | Picks a new time, or cancels with a reason | Moves or releases the slot; a cancelled booking returns the job to New | Booking changed or cancelled email to the customer |
+
+On the booking the office can also mark a no-show. Marking a booking completed by hand goes: the product sets it when the survey is submitted. Confirming a provisional booking without a payment goes: it is confirmed by Mark fee paid (D66).
 
 When an unpaid survey fee runs out, the product releases the slot itself, returns the job to New, and tells the office by the bell and on Today (P4).
 

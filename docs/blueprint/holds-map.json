@@ -128,23 +128,17 @@
     },
     {
      "text": "Read the damp meter with the camera instead of typing the number, and confirm what it read",
-     "verdict": "NOT DECIDED",
+     "verdict": "stays (D66)",
      "rows": [
       {
        "screen": "M05 Room",
        "match": "^(?:Take\\ the\\ photograph|Yes,\\ use\\ \\(its\\ name\\)\\(its\\ name\\))$"
       }
-     ],
-     "suggest": "stays",
-     "touches": [
-      "money",
-      "data"
-     ],
-     "why": "On a wall, the surveyor can photograph the meter; the app reads the number and asks \"Yes, use 23%\". The surveyor always confirms. Each reading sends the photo to the AI service and costs a small amount per use. Dropping it means every reading is typed."
+     ]
     },
     {
      "text": "Talk a stage through out loud, or dictate a note, and accept or refuse what the app heard",
-     "verdict": "NOT DECIDED",
+     "verdict": "stays (D66)",
      "rows": [
       {
        "screen": "M05 Room",
@@ -154,13 +148,7 @@
        "screen": "M04b Outside",
        "match": "^(?:Add|Add\\ all|Finish|Finish\\ talking\\ /\\ Talk\\ it\\ through|Not\\ this|Remove)$"
       }
-     ],
-     "suggest": "stays",
-     "touches": [
-      "money",
-      "data"
-     ],
-     "why": "\"Talk it through\" records the surveyor speaking, turns it into suggested entries and shows each one to add or refuse; \"Dictate a note\" fills a notes box by voice. Nothing is saved until the surveyor accepts it. The recording goes to the speech service and the AI service and costs a small amount per use. Dropping it means everything is tapped or typed."
+     ]
     },
     {
      "text": "Take photos, draw on them and caption them",
@@ -177,33 +165,23 @@
     },
     {
      "text": "Choose what goes on the report: proposal items, limitations and my own comments",
-     "verdict": "NOT DECIDED",
+     "verdict": "stays (D66)",
      "rows": [
       {
        "screen": "M04e Check: what goes on the report",
        "match": "^(?:Cellar\\ restrictions|Client\\ to\\ arrange\\ others|Comments|Concealed\\ timbers|Extractor\\ /\\ Cvent|Fitted\\ wardrobes|Floor\\ coverings|French\\ drain\\ /\\ lower\\ ground\\ levels|Furniture|High\\-level\\ areas|Improve\\ sub\\-floor\\ ventilation|Inaccessible\\ sub\\-floor\\ void|Injection\\ damp\\ proof\\ course|Install\\ damp\\ proofing\\ system|Kitchen\\ units|Loft\\ restrictions|Mould\\ treatment|PIV\\ unit|Pre\\-purchase\\ /\\ dry\\ areas\\ —\\ no\\ works\\ proposed|Stored\\ items|Strip\\ plaster/render|Tenant\\ occupied|Timber\\ opening\\ up\\ /\\ investigation|Timber\\ repair/treatment|Wall\\ linings\\ /\\ plasterboard|Woodworm\\ treatment)$"
       }
-     ],
-     "suggest": "stays",
-     "touches": [
-      "customer"
-     ],
-     "why": "On the Check stage the surveyor ticks which standard proposal lines and which limitations (no access to the loft, furniture not moved) go on the customer report, and adds comments. The office can still edit the report. Dropping it moves that work to the office."
+     ]
     },
     {
      "text": "Ask for a second look at the survey before sending it",
-     "verdict": "NOT DECIDED",
+     "verdict": "stays (D66)",
      "rows": [
       {
        "screen": "M04e Check and submit",
        "match": "^(?:Look\\ again\\ /\\ Have\\ a\\ look)$"
       }
-     ],
-     "suggest": "stays",
-     "touches": [
-      "money"
-     ],
-     "why": "A button on Check that has the AI service read the survey through and list anything that looks missed or odd. It changes nothing by itself and costs a small amount per use. Dropping it removes a safety net, nothing else."
+     ]
     },
     {
      "text": "See the works that will be quoted and what is missing, then submit",
@@ -406,7 +384,7 @@
     },
     {
      "text": "Mark a booked survey as completed, or as a no-show, by hand",
-     "verdict": "NOT DECIDED",
+     "verdict": "stays in part (D66): marking a no-show by hand stays; marking a booking completed by hand goes, the platform sets it when the survey is submitted",
      "rows": [
       {
        "screen": "W15",
@@ -417,29 +395,19 @@
        "match": "^(?:Completed|Mark\\ Completed|No\\ Show)$"
       }
      ],
-     "suggest": "no-show stays, \"completed\" goes",
-     "touches": [
-      "data"
-     ],
-     "why": "Two buttons in the booking window. \"Completed\" marks only the booking: it does not complete the survey or move the job, and submitting a survey does not mark the booking either (24 bookings for finished surveys still read Scheduled today; none reads Completed). \"No show\" records that the customer was not in, which nothing else records. Dropping \"Completed\" loses nothing; dropping \"No show\" loses that record.",
      "records": [
       "survey_bookings"
      ]
     },
     {
      "text": "Confirm a provisional booking without a payment",
-     "verdict": "NOT DECIDED",
+     "verdict": "goes (D66)",
      "rows": [
       {
        "screen": "O04 Booking",
        "match": "^(?:Confirm\\ Booking)$"
       }
      ],
-     "suggest": "goes",
-     "touches": [
-      "money"
-     ],
-     "why": "A booking waiting on its survey fee can be forced to \"scheduled\" from the calendar with no payment recorded. The fee stays unpaid and the job stays at Awaiting payment; when the fee later runs out the job is left stuck there. Booking with \"No survey fee\" and Mark paid already cover the two honest cases.",
      "records": [
       "survey_bookings",
       "payments"
@@ -516,7 +484,7 @@
     },
     {
      "text": "Move a job to any stage by hand (menu on the card, dragging the card, or the status buttons in the job)",
-     "verdict": "NOT DECIDED",
+     "verdict": "goes (D66), except putting a job on hold and marking it lost, which stay",
      "rows": [
       {
        "screen": "W03 Pipeline",
@@ -527,12 +495,6 @@
        "match": "^(?:Status\\ \\[one\\ button\\ each:\\ New\\ /\\ Awaiting\\ payment\\ /\\ Booked\\ /\\ Surveyed\\ /\\ Sent\\ /\\ Won\\ /\\ Handed\\ over\\ /\\ On\\ hold\\ /\\ Lost\\])$"
       }
      ],
-     "suggest": "goes, except on hold and lost",
-     "touches": [
-      "money",
-      "data"
-     ],
-     "why": "Today the office can set any job to any of the nine stages. Every stage except On hold and Lost is reached by doing the work (booking, paying, submitting, sending, the customer accepting). Moving by hand is how a job ends up \"Won\" with no deposit or \"Sent\" with no quote.",
      "records": [
       "enquiries",
       "enquiry_activity"
@@ -594,18 +556,13 @@
     },
     {
      "text": "Record a date the customer would like the survey",
-     "verdict": "NOT DECIDED",
+     "verdict": "goes (D66): \"The booking is where the date is set so goes\"",
      "rows": [
       {
        "screen": "W04 Job page",
        "match": "^(?:Proposed\\ Survey\\ Date)$"
       }
      ],
-     "suggest": "goes, if the booking is where the date is set",
-     "touches": [
-      "data"
-     ],
-     "why": "A date box on the job, \"Proposed Survey Date\". When the survey is booked it is copied onto the survey as its date; the booking then holds the real day and time. Keeping both means two dates that can disagree.",
      "records": [
       "enquiries"
      ]
@@ -644,7 +601,7 @@
     },
     {
      "text": "Write the quote or the report again from the latest survey (\"Update quote\", \"Rebuild report\", \"Prepare quote and report\")",
-     "verdict": "NOT DECIDED",
+     "verdict": "stays (D66)",
      "rows": [
       {
        "screen": "W09 Costing",
@@ -659,11 +616,6 @@
        "match": "^(?:Prepare\\ quote\\ and\\ report|Rebuild\\ report|Update\\ quote)$"
       }
      ],
-     "suggest": "stays",
-     "touches": [
-      "customer"
-     ],
-     "why": "If the survey or the prices change after the drafts were written, these buttons write the quote or the report again. A rebuilt report keeps the same customer link. Without them a changed survey never reaches the documents.",
      "records": [
       "survey_documents",
       "quotations",
@@ -685,19 +637,13 @@
     },
     {
      "text": "Have one section of the report written again by the writing assistant",
-     "verdict": "NOT DECIDED",
+     "verdict": "stays (D66), on the executive summary only",
      "rows": [
       {
        "screen": "W11 Report editor",
        "match": "^(?:\\[the\\ rewrite\\ button\\ on\\ a\\ section:\\ writes\\ that\\ section\\ again\\])$"
       }
-     ],
-     "suggest": "stays, on the executive summary only",
-     "touches": [
-      "customer",
-      "money"
-     ],
-     "why": "Each written section shows a small rewrite button, but read through the code it only rewrites the executive summary; on any other section it does nothing. The office reads it before anything is sent."
+     ]
     },
     {
      "text": "Upload a sketch plan file to the report, or remove it",
@@ -711,18 +657,13 @@
     },
     {
      "text": "Step a report through Reviewed, Finalised and Published, and unpublish it",
-     "verdict": "NOT DECIDED",
+     "verdict": "goes (D66): Review and send does it in one step",
      "rows": [
       {
        "screen": "W11 Report editor",
        "match": "^(?:Finalise\\ Report|Mark\\ as\\ Reviewed|Publish\\ Report|Publishing\\.\\.\\.\\ /\\ Publish\\ Report|Unpublish)$"
       }
      ],
-     "suggest": "goes; Review and send does it in one step",
-     "touches": [
-      "customer"
-     ],
-     "why": "The report editor has four buttons that move a report through stages before the customer link works, and one that takes the link down. Review and send (W05) publishes and sends in one press. \"Unpublish\" is the only way today to take a report link away from a customer; say if that must stay.",
      "records": [
       "survey_reports"
      ]
@@ -733,7 +674,7 @@
     },
     {
      "text": "Copy the customer link to a quote or a report, and download the quote as a PDF",
-     "verdict": "NOT DECIDED",
+     "verdict": "stays (D66)",
      "rows": [
       {
        "screen": "W12 Handover pack",
@@ -751,12 +692,7 @@
        "screen": "W04 Job page",
        "match": "^(?:Copied!\\ /\\ Copy\\ Customer\\ Link)$"
       }
-     ],
-     "suggest": "stays",
-     "touches": [
-      "customer"
-     ],
-     "why": "Buttons that copy the customer's link so the office can paste it into a text or WhatsApp, and one that downloads the quote as a PDF to attach or print. Neither records that anything was sent."
+     ]
     },
     {
      "text": "Send once and resend on purpose",
@@ -1330,7 +1266,10 @@
      "holds": [
       "/api/cron/booking-reminders",
       "/api/cron/quote-chasers",
-      "/api/cron/release-unpaid-bookings"
+      "/api/cron/release-unpaid-bookings",
+      "booking-reminders: wget -q -O- --header=<not shown> --post-data=\"\" http://0.0.0.0:3000/api/cron/booking-reminders",
+      "quote-chasers: wget -q -O- --header=<not shown> --post-data=\"\" http://0.0.0.0:3000/api/cron/quote-chasers",
+      "release-unpaid-bookings: wget -q -O- --header=<not shown> --post-data=\"\" http://0.0.0.0:3000/api/cron/release-unpaid-bookings"
      ]
     }
    ]
