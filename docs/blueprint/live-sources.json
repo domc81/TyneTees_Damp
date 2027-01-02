@@ -1,0 +1,23 @@
+{
+  "databases": [
+    {
+      "name": "main",
+      "container": "supabase-db-y04kk0wwoswogw0oowcs04gw",
+      "user": "supabase_admin",
+      "database": "postgres",
+      "schemas": ["public"],
+      "message_logs": [
+        {"table": "communication_log", "time": "created_at", "group": ["channel", "template_name", "status"]},
+        {"table": "notifications", "time": "created_at", "group": ["type"]}
+      ]
+    }
+  ],
+  "containers": [
+    {"name": "web", "match": "es4ws4gosc4g84gkosk4c008",
+     "is_set": ["CRON_SECRET", "RESEND_API_KEY", "OPENROUTER_API_KEY", "DEEPGRAM_API_KEY", "SUPABASE_SERVICE_ROLE_KEY", "NEXT_PUBLIC_SUPABASE_URL", "NEXT_PUBLIC_SUPABASE_ANON_KEY", "NEXT_PUBLIC_APP_URL", "NEXT_PUBLIC_SITE_URL", "DC81_USAGE_INGEST_KEY", "DC81_USAGE_INGEST_URL", "DC81_USAGE_PROJECT"]},
+    {"name": "sign-in service", "match": "supabase-auth-y04kk0wwoswogw0oowcs04gw",
+     "is_set": ["GOTRUE_SMTP_HOST", "GOTRUE_SMTP_USER", "GOTRUE_SITE_URL", "GOTRUE_DISABLE_SIGNUP", "GOTRUE_MAILER_AUTOCONFIRM"]}
+  ],
+  "schedules": [{"match": "ttdp.dc81.io"}, {"match": "TyneTees_Damp"}],
+  "sites": [{"url": "https://ttdp.dc81.io"}, {"url": "https://api.ttdp.dc81.io"}]
+}

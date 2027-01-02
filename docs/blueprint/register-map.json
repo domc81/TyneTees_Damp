@@ -1,0 +1,1768 @@
+{
+ "_about": "Which file is which screen, for the shared register engine (app-dc81/scripts/blueprint-register/register.mjs). The app's files are marked inputs: false because the app's inputs are drawn from the work catalogue and are read by survey-system/scripts/blueprint/app-rows.ts, whose rows are merged in (docs/blueprint/register-merge.json).",
+ "files": {
+  "survey-system/src/components/EnquiryDrawer.tsx": {
+   "screen": "W04 Job page",
+   "today": "Job drawer",
+   "stage": "Office",
+   "split": [
+    {
+     "marker": "function InlineField(",
+     "screen": "drop",
+     "today": "the edit-in-place controls themselves; each use of them is read further down"
+    },
+    {
+     "marker": "export default function EnquiryDrawer(",
+     "screen": "W04 Job page",
+     "today": "Job drawer"
+    },
+    {
+     "marker": "Create Mode ─",
+     "screen": "O02 New job",
+     "today": "Job drawer: New job"
+    },
+    {
+     "marker": "View/Edit Mode ─",
+     "screen": "W04 Job page",
+     "today": "Job drawer"
+    },
+    {
+     "marker": "{/* AWAITING PAYMENT — Confirm Payment */}",
+     "screen": "O06 Mark paid",
+     "today": "Job drawer: confirm the survey fee"
+    },
+    {
+     "marker": "{/* BOOKED — Survey Scheduled */}",
+     "screen": "W04 Job page",
+     "today": "Job drawer"
+    },
+    {
+     "marker": "Convert & Book Flow ─",
+     "screen": "O03 Book survey",
+     "today": "Job drawer: Convert & Book"
+    },
+    {
+     "marker": "{/* Customer Information */}",
+     "screen": "O18 Edit job details",
+     "today": "Job drawer, Info tab, edited in place"
+    },
+    {
+     "marker": "{/* Job details */}",
+     "screen": "W04 Job page",
+     "today": "Job drawer, Info tab"
+    },
+    {
+     "marker": "{/* ────── Activity Tab",
+     "screen": "W04 Job page",
+     "today": "Job drawer, Timeline tab"
+    },
+    {
+     "marker": "{/* Survey Fee Payment */}",
+     "screen": "O06 Mark paid",
+     "today": "Job drawer, Records tab: survey fee"
+    },
+    {
+     "marker": "{/* Quotation Card */}",
+     "screen": "W04 Job page",
+     "today": "Job drawer, Records tab"
+    },
+    {
+     "marker": "{/* Deposit payment */}",
+     "screen": "O06 Mark paid",
+     "today": "Job drawer, Records tab: first payment"
+    },
+    {
+     "marker": "{/* Won workflow",
+     "screen": "W04 Job page",
+     "today": "Job drawer, Records tab"
+    }
+   ]
+  },
+  "survey-system/src/app/enquiries/page.tsx": {
+   "screen": "W03 Pipeline",
+   "today": "Pipeline board",
+   "stage": "Office",
+   "split": [
+    {
+     "marker": "function OnHoldModal(",
+     "screen": "O07 On hold or lost",
+     "today": "Pipeline board: on hold"
+    },
+    {
+     "marker": "function LostModal(",
+     "screen": "O07 On hold or lost",
+     "today": "Pipeline board: lost"
+    },
+    {
+     "marker": "function MoveConfirmModal(",
+     "screen": "W03 Pipeline",
+     "today": "Pipeline board"
+    }
+   ]
+  },
+  "survey-system/src/app/calendar/page.tsx": {
+   "screen": "W15 Calendar",
+   "today": "Calendar",
+   "stage": "Office",
+   "split": [
+    {
+     "marker": "function BookingDetailModal(",
+     "screen": "O04 Booking",
+     "today": "Calendar: the booking window"
+    }
+   ]
+  },
+  "survey-system/src/components/calendar/SlotPicker.tsx": {
+   "screen": "O03 Book survey",
+   "today": "Time-slot picker (booking)",
+   "stage": "Office"
+  },
+  "survey-system/src/components/layout.tsx": {
+   "screen": "O05 Job search",
+   "today": "Top bar",
+   "stage": "Office"
+  },
+  "survey-system/src/app/survey/[projectId]/handover/page.tsx": {
+   "screen": "W12 Handover pack",
+   "today": "Handover pack",
+   "stage": "Office"
+  },
+  "survey-system/src/components/today/MarkPaidDialog.tsx": {
+   "screen": "O06 Mark paid",
+   "today": "Mark paid",
+   "stage": "Office"
+  },
+  "survey-system/src/components/CfReferencePrompt.tsx": {
+   "screen": "O08 Contractor Foreman reference",
+   "today": "Contractor Foreman reference prompt",
+   "stage": "Office"
+  },
+  "survey-system/src/components/search/SearchPanel.tsx": {
+   "screen": "O05 Job search",
+   "today": "Job search",
+   "stage": "Office"
+  },
+  "survey-system/src/components/review/PriceDrivers.tsx": {
+   "screen": "W05 Review and send",
+   "today": "Review and send: price drivers",
+   "stage": "Office"
+  },
+  "survey-system/src/app/survey/[projectId]/costing/page.tsx": {
+   "screen": "W09 Costing",
+   "today": "Costing",
+   "stage": "Office"
+  },
+  "survey-system/src/app/survey/[projectId]/report/page.tsx": {
+   "screen": "W11 Report editor",
+   "today": "Report editor",
+   "stage": "Office"
+  },
+  "survey-system/src/app/survey/[projectId]/quotation/[quotationId]/page.tsx": {
+   "screen": "W05 Review and send",
+   "today": "Quotation page (goes, D8)",
+   "stage": "Office"
+  },
+  "survey-system/src/app/survey/[projectId]/operations/page.tsx": {
+   "screen": "W14 Operations",
+   "today": "Operations",
+   "stage": "Office"
+  },
+  "survey-system/src/app/survey/[projectId]/installer-info/page.tsx": {
+   "screen": "W14 Operations",
+   "today": "Installer info page (its notes move into Operations, D18)",
+   "stage": "Office",
+   "split": [
+    {
+     "marker": "function FieldRenderer(",
+     "screen": "drop",
+     "today": "draws each question from the list in types/installer-info.types.ts, which is read instead"
+    },
+    {
+     "marker": "function CategorySection(",
+     "screen": "W14 Operations",
+     "today": "Installer info page (its notes move into Operations, D18)"
+    }
+   ]
+  },
+  "survey-system/src/components/installer-info/InstallerPhotoUpload.tsx": {
+   "screen": "W14 Operations",
+   "today": "Installer info page: photos (D18)",
+   "stage": "Office"
+  },
+  "survey-system/src/app/surveys/[surveyId]/page.tsx": {
+   "screen": "W04 Job page",
+   "today": "Survey hub (goes, D8)",
+   "stage": "Office"
+  },
+  "survey-system/src/app/surveys/page.tsx": {
+   "screen": "H01 My surveys",
+   "today": "Surveys list",
+   "stage": "Office"
+  },
+  "survey-system/src/app/admin/rates/page.tsx": {
+   "screen": "W18 Price book",
+   "today": "All rates (goes into the Price book, D8)",
+   "stage": "Admin"
+  },
+  "survey-system/src/app/admin/materials/page.tsx": {
+   "screen": "W18 Price book",
+   "today": "All materials (goes into the Price book, D8)",
+   "stage": "Admin"
+  },
+  "survey-system/src/app/admin/costing/page.tsx": {
+   "screen": "W18 Price book",
+   "today": "Costing templates (goes into the Price book, D8)",
+   "stage": "Admin"
+  },
+  "survey-system/src/components/prices/PriceBookView.tsx": {
+   "screen": "W18 Price book",
+   "today": "Price book",
+   "stage": "Admin"
+  },
+  "survey-system/src/components/prices/MaterialList.tsx": {
+   "screen": "W18 Price book",
+   "today": "Price book: materials",
+   "stage": "Admin"
+  },
+  "survey-system/src/app/admin/team/page.tsx": {
+   "screen": "W22 Team",
+   "today": "Team",
+   "stage": "Admin"
+  },
+  "survey-system/src/app/admin/availability/page.tsx": {
+   "screen": "W23 Availability",
+   "today": "Availability",
+   "stage": "Admin"
+  },
+  "survey-system/src/app/settings/company/page.tsx": {
+   "screen": "W27 Company",
+   "today": "Company settings",
+   "stage": "Admin"
+  },
+  "survey-system/src/components/settings/CompanyLocationsSection.tsx": {
+   "screen": "W27 Company",
+   "today": "Company settings: addresses",
+   "stage": "Admin"
+  },
+  "survey-system/src/app/settings/notifications/page.tsx": {
+   "screen": "W28 Email and notifications",
+   "today": "Email and notifications",
+   "stage": "Admin"
+  },
+  "survey-system/src/app/login/page.tsx": {
+   "screen": "W34 Sign in",
+   "today": "Sign in",
+   "stage": "Sign-in"
+  },
+  "survey-system/src/app/forgot-password/page.tsx": {
+   "screen": "W35 Forgot password",
+   "today": "Forgot password",
+   "stage": "Sign-in"
+  },
+  "survey-system/src/app/update-password/page.tsx": {
+   "screen": "W36 Set password",
+   "today": "Set password",
+   "stage": "Sign-in"
+  },
+  "survey-system/src/app/change-password/page.tsx": {
+   "screen": "W36 Set password",
+   "today": "Change password, forced (goes)",
+   "stage": "Sign-in"
+  },
+  "survey-system/src/app/q/[token]/client.tsx": {
+   "screen": "O14 Accept or decline",
+   "today": "Customer quote page",
+   "stage": "Customer"
+  },
+  "survey-system/src/components/today/TodayHome.tsx": {
+   "screen": "W01 Today",
+   "stage": "Office"
+  },
+  "survey-system/src/components/today/OlderSection.tsx": {
+   "screen": "W01 Today",
+   "today": "Older jobs",
+   "stage": "Office"
+  },
+  "survey-system/src/components/today/TaskCard.tsx": {
+   "screen": "W01 Today",
+   "today": "A job card",
+   "stage": "Office"
+  },
+  "survey-system/src/components/today/TaskGroup.tsx": {
+   "screen": "W01 Today",
+   "today": "A group of job cards",
+   "stage": "Office"
+  },
+  "survey-system/src/components/today/TaskMenu.tsx": {
+   "screen": "W01 Today",
+   "today": "The menu on a job card",
+   "stage": "Office"
+  },
+  "survey-system/src/components/today/Placeholders.tsx": {
+   "screen": "W01 Today",
+   "stage": "Office"
+  },
+  "survey-system/src/components/job/JobScreen.tsx": {
+   "screen": "W04 Job page",
+   "stage": "Office"
+  },
+  "survey-system/src/components/job/JobView.tsx": {
+   "screen": "W04 Job page",
+   "stage": "Office"
+  },
+  "survey-system/src/components/review/ReviewScreen.tsx": {
+   "screen": "W05 Review and send",
+   "stage": "Office"
+  },
+  "survey-system/src/components/review/DecisionBar.tsx": {
+   "screen": "W05 Review and send",
+   "stage": "Office"
+  },
+  "survey-system/src/components/review/Issues.tsx": {
+   "screen": "W05 Review and send",
+   "today": "Worth adding before you send",
+   "stage": "Office"
+  },
+  "survey-system/src/components/review/ReviewMenu.tsx": {
+   "screen": "W05 Review and send",
+   "today": "The menu",
+   "stage": "Office"
+  },
+  "survey-system/src/components/search/JobSearch.tsx": {
+   "screen": "O05 Job search",
+   "stage": "Office"
+  },
+  "survey-system/src/components/search/SearchDialog.tsx": {
+   "screen": "O05 Job search",
+   "stage": "Office"
+  },
+  "survey-system/src/components/NotificationBell.tsx": {
+   "screen": "O09 Notification bell",
+   "stage": "Office"
+  },
+  "survey-system/src/components/offline/InstallHint.tsx": {
+   "screen": "H01 My surveys",
+   "today": "Surveys list: install hint (goes with the web wizard)",
+   "stage": "Office"
+  },
+  "survey-system/src/components/offline/OfflineReadyBadge.tsx": {
+   "screen": "H01 My surveys",
+   "today": "Surveys list: offline badge (goes with the web wizard)",
+   "stage": "Office"
+  },
+  "survey-system/src/components/offline/SyncStatusPill.tsx": {
+   "screen": "H01 My surveys",
+   "today": "Surveys list: waiting to send (goes with the web wizard)",
+   "stage": "Office"
+  },
+  "survey-system/src/components/report/PhotoLightbox.tsx": {
+   "screen": "W40 Report",
+   "today": "Customer report page: a photo, enlarged",
+   "stage": "Customer"
+  },
+  "survey-system/src/components/prices/PriceBook.tsx": {
+   "screen": "W18 Price book",
+   "today": "Price book",
+   "stage": "Admin"
+  },
+  "survey-system/src/components/prices/PreviewPanel.tsx": {
+   "screen": "W18 Price book",
+   "today": "Price book: five example jobs",
+   "stage": "Admin"
+  },
+  "survey-system/src/components/admin/PricingSmokeCheck.tsx": {
+   "screen": "W18 Price book",
+   "today": "Price check against the five example jobs",
+   "stage": "Admin"
+  },
+  "survey-system/src/components/admin/PricingChangeLog.tsx": {
+   "screen": "W18 Price book",
+   "today": "Recent price changes",
+   "stage": "Admin"
+  },
+  "survey-system/src/components/admin/PricingSaveConfirm.tsx": {
+   "screen": "O13 Confirm price changes",
+   "stage": "Admin"
+  },
+  "survey-system/src/components/setup/SetupList.tsx": {
+   "screen": "W17 Admin",
+   "today": "Setup checklist (goes: the Admin menu is the one menu)",
+   "stage": "Admin"
+  },
+  "mobile/app/index.tsx": {
+   "screen": "M01 Today",
+   "stage": "App",
+   "inputs": false
+  },
+  "mobile/components/survey/HeroCard.tsx": {
+   "screen": "M01 Today",
+   "today": "The next survey",
+   "stage": "App",
+   "inputs": false
+  },
+  "mobile/components/survey/SyncStatus.tsx": {
+   "screen": "M01 Today",
+   "today": "Waiting to send (shown on several screens)",
+   "stage": "App",
+   "inputs": false
+  },
+  "mobile/app/surveys.tsx": {
+   "screen": "M02 All surveys",
+   "stage": "App",
+   "inputs": false
+  },
+  "mobile/components/survey/JobRow.tsx": {
+   "screen": "M02 All surveys",
+   "today": "One survey in a list",
+   "stage": "App",
+   "inputs": false
+  },
+  "mobile/app/survey/[id]/index.tsx": {
+   "screen": "M03 Survey home",
+   "stage": "App",
+   "inputs": false
+  },
+  "mobile/components/survey/AboutJob.tsx": {
+   "screen": "M03 Survey home",
+   "today": "About this job",
+   "stage": "App",
+   "inputs": false
+  },
+  "mobile/components/survey/StageList.tsx": {
+   "screen": "M03 Survey home",
+   "today": "The five stages",
+   "stage": "App",
+   "inputs": false
+  },
+  "mobile/components/stages/Property.tsx": {
+   "screen": "M04a Property",
+   "stage": "App",
+   "inputs": false
+  },
+  "mobile/components/stages/Outside.tsx": {
+   "screen": "M04b Outside",
+   "stage": "App",
+   "inputs": false
+  },
+  "mobile/components/capture/CustomDefectSheet.tsx": {
+   "screen": "M04b Outside",
+   "today": "Something else",
+   "stage": "App",
+   "inputs": false
+  },
+  "mobile/components/talk/TalkButton.tsx": {
+   "screen": "M04b Outside",
+   "today": "Talk it through (on each capture stage)",
+   "stage": "App",
+   "inputs": false
+  },
+  "mobile/components/talk/TalkTray.tsx": {
+   "screen": "M04b Outside",
+   "today": "Talk it through (on each capture stage)",
+   "stage": "App",
+   "inputs": false
+  },
+  "mobile/components/talk/ProposalSheet.tsx": {
+   "screen": "M04b Outside",
+   "today": "Talk it through: what it heard",
+   "stage": "App",
+   "inputs": false
+  },
+  "mobile/components/talk/ProposalCard.tsx": {
+   "screen": "M04b Outside",
+   "today": "Talk it through: what it heard",
+   "stage": "App",
+   "inputs": false
+  },
+  "mobile/components/talk/PendingRow.tsx": {
+   "screen": "M04e Check and submit",
+   "today": "Suggestions still waiting",
+   "stage": "App",
+   "inputs": false
+  },
+  "mobile/components/stages/Rooms.tsx": {
+   "screen": "M04c Rooms",
+   "stage": "App",
+   "inputs": false
+  },
+  "mobile/app/survey/[id]/room/[roomId].tsx": {
+   "screen": "M05 Room",
+   "stage": "App",
+   "inputs": false
+  },
+  "mobile/components/room/Dimensions.tsx": {
+   "screen": "M05 Room",
+   "today": "Sizes",
+   "stage": "App",
+   "inputs": false
+  },
+  "mobile/components/room/Issues.tsx": {
+   "screen": "M05 Room",
+   "today": "Issues",
+   "stage": "App",
+   "inputs": false
+  },
+  "mobile/components/room/RoomSheets.tsx": {
+   "screen": "M05 Room",
+   "today": "Room sheets",
+   "stage": "App",
+   "inputs": false
+  },
+  "mobile/components/room/WallSheet.tsx": {
+   "screen": "M05 Room",
+   "today": "One wall",
+   "stage": "App",
+   "inputs": false
+  },
+  "mobile/components/room/Elevation.tsx": {
+   "screen": "M05 Room",
+   "today": "One wall: the wall drawing",
+   "stage": "App",
+   "inputs": false
+  },
+  "mobile/components/meter/MeterCamera.tsx": {
+   "screen": "M05 Room",
+   "today": "One wall: meter camera",
+   "stage": "App",
+   "inputs": false
+  },
+  "mobile/components/capture/NotesField.tsx": {
+   "screen": "M05 Room",
+   "today": "Notes box (wherever notes are taken)",
+   "stage": "App",
+   "inputs": false
+  },
+  "mobile/components/room/RoomPlan.tsx": {
+   "screen": "M05a Room plan, full screen",
+   "stage": "App",
+   "inputs": false
+  },
+  "mobile/app/survey/[id]/works/[roomId].tsx": {
+   "screen": "M06 Works",
+   "stage": "App",
+   "inputs": false
+  },
+  "mobile/components/works/WorkList.tsx": {
+   "screen": "M06 Works",
+   "stage": "App",
+   "inputs": false
+  },
+  "mobile/components/works/WorkBody.tsx": {
+   "screen": "M06 Works",
+   "stage": "App",
+   "inputs": false
+  },
+  "mobile/components/works/FieldControl.tsx": {
+   "screen": "M06 Works",
+   "stage": "App",
+   "inputs": false
+  },
+  "mobile/components/stages/Whole.tsx": {
+   "screen": "M04d Whole property",
+   "stage": "App",
+   "inputs": false
+  },
+  "mobile/components/stages/Check.tsx": {
+   "screen": "M04e Check and submit",
+   "stage": "App",
+   "inputs": false
+  },
+  "mobile/components/check/CheckRows.tsx": {
+   "screen": "M04e Check and submit",
+   "stage": "App",
+   "inputs": false
+  },
+  "mobile/components/check/SecondLook.tsx": {
+   "screen": "M04e Check and submit",
+   "today": "A second look",
+   "stage": "App",
+   "inputs": false
+  },
+  "mobile/components/check/Extras.tsx": {
+   "screen": "M04e Check and submit",
+   "today": "What goes on the report",
+   "stage": "App",
+   "inputs": false
+  },
+  "mobile/app/survey/[id]/photo/[photoId].tsx": {
+   "screen": "M07 Photo",
+   "stage": "App",
+   "inputs": false
+  },
+  "mobile/components/capture/PhotoStrip.tsx": {
+   "screen": "M07 Photo",
+   "today": "Photo strip (wherever photos are taken)",
+   "stage": "App",
+   "inputs": false
+  },
+  "mobile/components/capture/PhotoThumb.tsx": {
+   "screen": "M07 Photo",
+   "today": "Photo strip (wherever photos are taken)",
+   "stage": "App",
+   "inputs": false
+  },
+  "mobile/components/capture/usePhotoAdd.tsx": {
+   "screen": "M07 Photo",
+   "today": "Adding a photo",
+   "stage": "App",
+   "inputs": false
+  },
+  "mobile/app/survey/[id]/sent.tsx": {
+   "screen": "M08 Sent",
+   "stage": "App",
+   "inputs": false
+  },
+  "mobile/components/check/Moment.tsx": {
+   "screen": "M08 Sent",
+   "stage": "App",
+   "inputs": false
+  },
+  "mobile/components/check/Review.tsx": {
+   "screen": "M08 Sent",
+   "stage": "App",
+   "inputs": false
+  },
+  "mobile/app/account.tsx": {
+   "screen": "M09 Account",
+   "stage": "App",
+   "inputs": false
+  },
+  "mobile/app/sign-in.tsx": {
+   "screen": "M10 Sign in",
+   "stage": "App",
+   "inputs": false
+  },
+  "mobile/app/lock.tsx": {
+   "screen": "M11 Lock",
+   "stage": "App",
+   "inputs": false
+  }
+ },
+ "not_read": {
+  "survey-system/src/components/ui/input.tsx": "the control itself",
+  "survey-system/src/components/calendar/SurveyorSelect.tsx": "the control itself: the surveyor list; each use of it is read",
+  "survey-system/src/components/ui/confirm-dialog.tsx": "the control itself: the type-a-word box of a confirmation; its callers are read",
+  "survey-system/src/components/admin/NumberField.tsx": "the control itself",
+  "survey-system/src/components/prices/PriceInput.tsx": "the control itself",
+  "survey-system/src/app/materials/page.tsx": "search and filter on a read-only list that goes",
+  "survey-system/src/components/wizard/AdditionalWorksStep.tsx": "web wizard: goes (D2, D13); the app captures the same survey",
+  "survey-system/src/components/wizard/CondensationFields.tsx": "web wizard: goes (D2, D13)",
+  "survey-system/src/components/wizard/DampFields.tsx": "web wizard: goes (D2, D13)",
+  "survey-system/src/components/wizard/ExternalInspectionStep.tsx": "web wizard: goes (D2, D13)",
+  "survey-system/src/components/wizard/PhotoCapture.tsx": "web wizard: goes (D2, D13)",
+  "survey-system/src/components/wizard/ReviewStep.tsx": "web wizard: goes (D2, D13)",
+  "survey-system/src/components/wizard/RoomInspectionStep.tsx": "web wizard: goes (D2, D13)",
+  "survey-system/src/components/wizard/SiteDetailsStep.tsx": "web wizard: goes (D2, D13)",
+  "survey-system/src/components/wizard/TimberFields.tsx": "web wizard: goes (D2, D13)",
+  "survey-system/src/components/wizard/WoodwormFields.tsx": "web wizard: goes (D2, D13)",
+  "survey-system/src/app/error.tsx": "error page: \"Try again\" only",
+  "survey-system/src/app/not-found.tsx": "page-not-found: a way back only",
+  "survey-system/src/components/PublicErrorFallback.tsx": "error page on a customer link: \"Try again\" only",
+  "survey-system/src/components/job/Fold.tsx": "the control itself: a section that folds open and shut",
+  "survey-system/src/app/survey/[projectId]/wizard/page.tsx": "web wizard: goes (D2, D13); the app captures the same survey",
+  "survey-system/src/components/wizard/AudioRecorder.tsx": "web wizard: goes (D2, D13); the app captures the same survey",
+  "survey-system/src/components/wizard/SurveyContextHeader.tsx": "web wizard: goes (D2, D13); the app captures the same survey",
+  "survey-system/src/components/wizard/UrgencySelector.tsx": "web wizard: goes (D2, D13); the app captures the same survey",
+  "survey-system/src/components/wizard/WizardStepper.tsx": "web wizard: goes (D2, D13); the app captures the same survey",
+  "survey-system/src/components/training/TableOfContents.tsx": "training pages: go (D5)",
+  "survey-system/src/components/training/TrainingImage.tsx": "training pages: go (D5)",
+  "mobile/components/Avatar.tsx": "the control itself: each screen that uses it is read",
+  "mobile/components/TextField.tsx": "the control itself: each screen that uses it is read",
+  "mobile/components/capture/ChoiceChip.tsx": "the control itself: each screen that uses it is read",
+  "mobile/components/capture/NumberField.tsx": "the control itself: each screen that uses it is read",
+  "mobile/components/room/IssueTile.tsx": "the control itself: each screen that uses it is read",
+  "mobile/components/ui/Button.tsx": "the control itself: each screen that uses it is read",
+  "mobile/components/ui/Card.tsx": "the control itself: each screen that uses it is read",
+  "mobile/components/ui/Chip.tsx": "the control itself: each screen that uses it is read",
+  "mobile/components/ui/EmptyState.tsx": "the control itself: each screen that uses it is read",
+  "mobile/components/ui/IconButton.tsx": "the control itself: each screen that uses it is read",
+  "mobile/components/ui/ListRow.tsx": "the control itself: each screen that uses it is read",
+  "mobile/components/ui/NumberPad.tsx": "the control itself: each screen that uses it is read",
+  "mobile/components/ui/PressableScale.tsx": "the control itself: each screen that uses it is read",
+  "mobile/components/ui/SegmentedControl.tsx": "the control itself: each screen that uses it is read",
+  "mobile/components/ui/Sheet.tsx": "the control itself: each screen that uses it is read",
+  "mobile/components/ui/StepCapsule.tsx": "the control itself: each screen that uses it is read",
+  "mobile/components/ui/SwitchCard.tsx": "the control itself: each screen that uses it is read",
+  "mobile/components/ui/SyncPill.tsx": "the control itself: each screen that uses it is read",
+  "mobile/components/ui/Toast.tsx": "the control itself: each screen that uses it is read",
+  "mobile/components/ui/TrafficLight.tsx": "the control itself: each screen that uses it is read",
+  "mobile/lib/app.tsx": "the frame around every screen; it draws nothing a person presses to change a survey",
+  "survey-system/src/app/admin/prices/page.tsx": "holds no control or press of its own: it only places components/prices/PriceBookView.tsx, read on W18 Price book",
+  "survey-system/src/app/jobs/[id]/page.tsx": "holds no control or press of its own: it only places components/today/MarkPaidDialog.tsx and components/ui/confirm-dialog.tsx, read on W04 Job page",
+  "survey-system/src/components/ui/use-confirm.tsx": "holds no control or press of its own: it only places components/ui/confirm-dialog.tsx, read on every screen that asks \"are you sure?\""
+ },
+ "places": {
+  "survey-system/src/components/prices/PriceBook.tsx": {
+   "places": [
+    "survey-system/src/components/prices/PriceBookView.tsx"
+   ],
+   "screen": "W18 Price book"
+  },
+  "survey-system/src/components/job/JobScreen.tsx": {
+   "places": [
+    "survey-system/src/components/today/MarkPaidDialog.tsx",
+    "survey-system/src/components/ui/confirm-dialog.tsx"
+   ],
+   "screen": "W04 Job page"
+  },
+  "survey-system/src/components/review/ReviewScreen.tsx": {
+   "places": [
+    "survey-system/src/components/review/PriceDrivers.tsx",
+    "survey-system/src/components/ui/confirm-dialog.tsx"
+   ],
+   "screen": "W05 Review and send"
+  },
+  "survey-system/src/components/today/TodayHome.tsx": {
+   "places": [
+    "survey-system/src/components/today/MarkPaidDialog.tsx",
+    "survey-system/src/components/ui/confirm-dialog.tsx"
+   ],
+   "screen": "W01 Today"
+  },
+  "survey-system/src/components/today/OlderSection.tsx": {
+   "places": [
+    "survey-system/src/components/ui/confirm-dialog.tsx"
+   ],
+   "screen": "W01 Today"
+  }
+ },
+ "controls": {
+  "NumberField": "typed, number",
+  "PriceInput": "typed, price",
+  "InlineField": "typed, edited in place",
+  "InlineTextareaField": "typed, free text, edited in place",
+  "InlineSelectField": "chosen, edited in place",
+  "InlineDateField": "chosen, date, edited in place",
+  "SectionDefaultAdjInput": "typed, number",
+  "ToggleSwitch": "switch",
+  "SearchField": "typed, search",
+  "SlotPicker": "chosen, a free time slot",
+  "SurveyorSelect": "chosen, a surveyor",
+  "SketchUpload": "file",
+  "InstallerPhotoUpload": "photo",
+  "AddToCFCheckbox": "tick box",
+  "SignaturePad": "drawn, signature",
+  "SignatureCanvas": "drawn, signature",
+  "Toggle": null
+ },
+ "no_words": {
+  "survey-system/src/components/EnquiryDrawer.tsx|SlotPicker": {
+   "label": "[calendar of the chosen surveyor's free time slots]",
+   "check": "<SlotPicker"
+  },
+  "survey-system/src/app/calendar/page.tsx|SlotPicker": {
+   "label": "[calendar of the surveyor's free time slots, to move the booking]",
+   "check": "<SlotPicker"
+  },
+  "survey-system/src/app/surveys/[surveyId]/page.tsx|SlotPicker": {
+   "label": "[calendar of the surveyor's free time slots]",
+   "check": "<SlotPicker"
+  },
+  "survey-system/src/app/enquiries/page.tsx|enquiry.follow_up_date": {
+   "label": "[follow-up date, opened from the clock button on a job card]",
+   "check": "CalendarClock"
+  },
+  "survey-system/src/components/layout.tsx|SearchField": {
+   "label": "[search box in the side bar; opens Job search]",
+   "check": "setSearchOpen(true)"
+  },
+  "survey-system/src/app/survey/[projectId]/handover/page.tsx|AddToCFCheckbox": {
+   "label": "Added to Contractor Foreman",
+   "check": "Added to Contractor Foreman"
+  },
+  "survey-system/src/app/survey/[projectId]/report/page.tsx|SketchUpload": {
+   "drop": "drawn by SketchUpload in the same file; its file chooser is read there",
+   "check": "function SketchUpload("
+  },
+  "survey-system/src/app/survey/[projectId]/report/page.tsx|handleFileSelect": {
+   "label": "[sketch plan file, chosen from the dashed upload box]",
+   "check": "Sketch plan generated from the survey"
+  },
+  "survey-system/src/app/survey/[projectId]/installer-info/page.tsx|InstallerPhotoUpload": {
+   "drop": "drawn by InstallerPhotoUpload.tsx, which is read",
+   "check": "<InstallerPhotoUpload"
+  },
+  "survey-system/src/components/installer-info/InstallerPhotoUpload.tsx|handleFileSelected": {
+   "label": "[photo, taken or chosen, under each group of questions]",
+   "check": "capture=\"environment\""
+  },
+  "survey-system/src/app/admin/costing/page.tsx|SectionDefaultAdjInput": {
+   "drop": "drawn by SectionDefaultAdjInput in the same file; its box is read there",
+   "check": "function SectionDefaultAdjInput("
+  },
+  "survey-system/src/app/settings/company/page.tsx|handleLogoUpload": {
+   "label": "[company logo file]",
+   "check": "PNG, JPG, SVG, or WebP"
+  }
+ },
+ "press_words": {
+  "survey-system/src/app/admin/costing/page.tsx|updateField": {
+   "label": "Active (the switch at the end of each priced line)",
+   "check": "{/* Active toggle */}"
+  },
+  "survey-system/src/app/calendar/page.tsx|handleSurveyorToggle": {
+   "label": "[one button for each surveyor: show or hide their bookings]",
+   "check": "handleSurveyorToggle(s.id)"
+  },
+  "survey-system/src/app/survey/[projectId]/report/page.tsx|regenerateSection": {
+   "label": "[the rewrite button on a section: writes that section again]",
+   "check": "onClick={onRegenerate}"
+  },
+  "survey-system/src/components/EnquiryDrawer.tsx|linkExistingCustomer": {
+   "label": "[an existing customer the search found: press to use them]",
+   "check": "linkExistingCustomer(c)"
+  },
+  "survey-system/src/components/EnquiryDrawer.tsx|updateEnquiryStatus": {
+   "label": "Status [one button each: New / Awaiting payment / Booked / Surveyed / Sent / Won / Handed over / On hold / Lost]",
+   "check": "handleStatusChange(status)"
+  },
+  "survey-system/src/components/EnquiryDrawer.tsx|logEnquiryActivity": {
+   "label": "Priority [one button each: Low / Medium / High / Urgent]",
+   "check": "handlePriorityChange(priority)"
+  },
+  "survey-system/src/components/EnquiryDrawer.tsx|assignEnquiry": {
+   "label": "Assigned to [one button for each member of staff]",
+   "check": "handleAssignment(member.id)"
+  },
+  "survey-system/src/components/admin/PricingSaveConfirm.tsx|updateCostingLineTemplateBatch": {
+   "label": "[the confirm button: \"Save N changes\"]",
+   "check": "onClick={onConfirm}"
+  },
+  "mobile/components/room/RoomSheets.tsx|add(name)": {
+   "label": "[one button for each suggested room name: adds that room]",
+   "check": "void add(name)"
+  },
+  "survey-system/src/components/search/SearchPanel.tsx|saveRecent": {
+   "drop": "a search result: a door to that job",
+   "check": "href={item.href}"
+  },
+  "survey-system/src/app/settings/notifications/page.tsx|togglePref": {
+   "label": "[a switch for each kind of event, one for in-app and one for email]",
+   "check": "'in_app_enabled'"
+  },
+  "survey-system/src/components/job/JobView.tsx|onAction": {
+   "drop": "drawn from the list of job actions in lib/job-page-rules.ts, which is read instead",
+   "check": "action.label"
+  },
+  "survey-system/src/components/review/Issues.tsx|onFix": {
+   "drop": "drawn from the list of things worth fixing in lib/job-review.ts, which is read instead",
+   "check": "action.label"
+  },
+  "survey-system/src/components/today/TaskCard.tsx|onAction": {
+   "drop": "drawn from the list of Today actions in components/today/actions.ts, which is read instead",
+   "check": "onAction(task, primary)"
+  },
+  "survey-system/src/components/today/TaskCard.tsx|onClick": {
+   "drop": "drawn from the list of Today actions in components/today/actions.ts, which is read instead",
+   "check": "onAction(task, primary)"
+  },
+  "survey-system/src/components/today/TaskMenu.tsx|onAction": {
+   "drop": "drawn from the list of Today actions in components/today/actions.ts, which is read instead",
+   "check": "onAction(a)"
+  },
+  "mobile/app/survey/[id]/photo/[photoId].tsx|setColour": {
+   "label": "[pen colour, one button for each colour]",
+   "check": "accessibilityRole=\"radio\""
+  },
+  "mobile/components/survey/SyncStatus.tsx|syncNow": {
+   "label": "[the waiting-to-send pill: press to send now]",
+   "check": "void syncNow()"
+  },
+  "mobile/components/meter/MeterCamera.tsx|PressableScale": {
+   "drop": "the pill control itself; each use of it is read",
+   "check": "function ScrimPill("
+  }
+ },
+ "from_list": {
+  "survey-system/src/app/admin/costing/page.tsx|formula_params": {
+   "check": "const EDITABLE_PARAMS",
+   "items": [
+    {
+     "label": "Cream Divisor",
+     "group": "Costing templates (goes into the Price book, D8): figures of a \"dpc injection\" line"
+    },
+    {
+     "label": "Holes Per Meter",
+     "group": "Costing templates (goes into the Price book, D8): figures of a \"dpc injection\" line"
+    },
+    {
+     "label": "Labour Hrs / LM",
+     "group": "Costing templates (goes into the Price book, D8): figures of a \"dpc injection\" line"
+    },
+    {
+     "label": "Bag Threshold",
+     "group": "Costing templates (goes into the Price book, D8): figures of a \"tiered disposal\" line"
+    },
+    {
+     "label": "Min Charge (£)",
+     "group": "Costing templates (goes into the Price book, D8): figures of a \"tiered disposal\" line"
+    },
+    {
+     "label": "Per Bag Over (£)",
+     "group": "Costing templates (goes into the Price book, D8): figures of a \"tiered disposal\" line"
+    },
+    {
+     "label": "Hours Per Bag",
+     "group": "Costing templates (goes into the Price book, D8): figures of a \"bag and cart\" line"
+    },
+    {
+     "label": "Cost Per Bag (£)",
+     "group": "Costing templates (goes into the Price book, D8): figures of a \"bag and cart\" line"
+    },
+    {
+     "label": "Pack Size (units)",
+     "group": "Costing templates (goes into the Price book, D8): figures of a \"whole pack\" line"
+    },
+    {
+     "label": "Minimum Quantity",
+     "group": "Costing templates (goes into the Price book, D8): figures of a \"standard\" line"
+    },
+    {
+     "label": "Labour Block (m²)",
+     "group": "Costing templates (goes into the Price book, D8): figures of a \"ceiling coverage\" line"
+    },
+    {
+     "label": "Hours Per Block",
+     "group": "Costing templates (goes into the Price book, D8): figures of a \"ceiling coverage\" line"
+    },
+    {
+     "label": "Min Labour Hours",
+     "group": "Costing templates (goes into the Price book, D8): figures of a \"ceiling coverage\" line"
+    }
+   ]
+  },
+  "survey-system/src/components/prices/PriceBookView.tsx|PriceInput": {
+   "check": "CONFIG_FIELDS",
+   "items": [
+    {
+     "label": "Hourly labour rate",
+     "how": "typed, price (5 to 200)",
+     "unit": "£"
+    },
+    {
+     "label": "Labour markup",
+     "how": "typed, percent (0 to 500)",
+     "unit": "%"
+    },
+    {
+     "label": "Material markup",
+     "how": "typed, percent (0 to 500)",
+     "unit": "%"
+    },
+    {
+     "label": "Wastage allowance",
+     "how": "typed, percent (0 to 100)",
+     "unit": "%"
+    },
+    {
+     "label": "Vehicle cost per mile",
+     "how": "typed, price (0 to 5)",
+     "unit": "£"
+    },
+    {
+     "label": "Skip hire, 8 yard",
+     "how": "typed, price (0 to 2000)",
+     "unit": "£"
+    },
+    {
+     "label": "VAT",
+     "how": "typed, percent (0 to 100)",
+     "unit": "%"
+    },
+    {
+     "label": "Survey fee",
+     "how": "typed, price (0 to 1000)",
+     "unit": "£"
+    },
+    {
+     "label": "Damp deposit",
+     "how": "typed, percent (0 to 100)",
+     "unit": "%"
+    },
+    {
+     "label": "Condensation deposit",
+     "how": "typed, percent (0 to 100)",
+     "unit": "%"
+    },
+    {
+     "label": "Timber deposit",
+     "how": "typed, percent (0 to 100)",
+     "unit": "%"
+    },
+    {
+     "label": "Woodworm deposit",
+     "how": "typed, percent (0 to 100)",
+     "unit": "%"
+    }
+   ]
+  },
+  "survey-system/src/components/EnquiryDrawer.tsx|enquiry.survey_type": {
+   "check": "{ value: 'comprehensive', label: 'Comprehensive' },",
+   "items": [
+    {
+     "label": "Survey Type",
+     "how": "chosen, edited in place: Damp / Condensation / Timber / Woodworm / Structural / Comprehensive"
+    }
+   ]
+  },
+  "survey-system/src/components/EnquiryDrawer.tsx|enquiry.source": {
+   "check": "{ value: 'Repeat Customer', label: 'Repeat Customer' },",
+   "items": [
+    {
+     "label": "Source",
+     "how": "chosen, edited in place: — Not set — / Website / Phone / Email / Referral / Repeat Customer"
+    }
+   ]
+  }
+ },
+ "extra_rows": [
+  {
+   "file": "survey-system/src/app/survey/[projectId]/installer-info/page.tsx",
+   "check": "INSTALLER_INFO_CATEGORIES",
+   "rows": [
+    {
+     "group": "General Access",
+     "label": "Parking",
+     "unit": "",
+     "how": "chosen: Driveway / On-Street / Permit Required / Limited / No Parking Nearby",
+     "required": "no",
+     "field": "site_info.general_access.parking",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "General Access",
+     "label": "Parking Notes",
+     "unit": "",
+     "how": "typed, text",
+     "required": "no; shown when \"Parking\" is answered yes",
+     "field": "site_info.general_access.parking_notes",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "General Access",
+     "label": "Access Method",
+     "unit": "",
+     "how": "chosen: Key Safe / Owner Present / Letting Agent / Neighbour / Other",
+     "required": "no",
+     "field": "site_info.general_access.access_method",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "General Access",
+     "label": "Access Notes",
+     "unit": "",
+     "how": "typed, text",
+     "required": "no",
+     "field": "site_info.general_access.access_notes",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "General Access",
+     "label": "Property Occupied?",
+     "unit": "",
+     "how": "chosen: Yes / No",
+     "required": "no",
+     "field": "site_info.general_access.property_occupied",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "General Access",
+     "label": "Occupant Present During Works?",
+     "unit": "",
+     "how": "chosen: Yes / No",
+     "required": "no",
+     "field": "site_info.general_access.occupant_present_during_works",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "General Access",
+     "label": "Pets on Site?",
+     "unit": "",
+     "how": "chosen: Yes / No",
+     "required": "no",
+     "field": "site_info.general_access.pets_on_site",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "General Access",
+     "label": "Pet Details",
+     "unit": "",
+     "how": "typed, text",
+     "required": "no; shown when \"Pets on Site?\" is answered yes",
+     "field": "site_info.general_access.pet_details",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "General Access",
+     "label": "Vulnerable Occupants?",
+     "unit": "",
+     "how": "chosen: Yes / No",
+     "required": "no",
+     "field": "site_info.general_access.vulnerable_occupants",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "General Access",
+     "label": "Vulnerable Occupant Notes",
+     "unit": "",
+     "how": "typed, text",
+     "required": "no; shown when \"Vulnerable Occupants?\" is answered yes",
+     "field": "site_info.general_access.vulnerable_occupant_notes",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "General Access",
+     "label": "Furniture Removal Needed?",
+     "unit": "",
+     "how": "chosen: Yes / No",
+     "required": "no",
+     "field": "site_info.general_access.furniture_removal_needed",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "General Access",
+     "label": "Furniture Notes",
+     "unit": "",
+     "how": "typed, text",
+     "required": "no; shown when \"Furniture Removal Needed?\" is answered yes",
+     "field": "site_info.general_access.furniture_notes",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "General Access",
+     "label": "Floor Coverings to Protect?",
+     "unit": "",
+     "how": "chosen: Yes / No",
+     "required": "no",
+     "field": "site_info.general_access.floor_coverings_to_protect",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "General Access",
+     "label": "Floor Covering Details",
+     "unit": "",
+     "how": "typed, text",
+     "required": "no; shown when \"Floor Coverings to Protect?\" is answered yes",
+     "field": "site_info.general_access.floor_covering_notes",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "Electrical",
+     "label": "DB Board Location",
+     "unit": "",
+     "how": "typed, text",
+     "required": "no",
+     "field": "site_info.electrical.db_board_location",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "Electrical",
+     "label": "DB Board Type",
+     "unit": "",
+     "how": "chosen: Consumer Unit / Old Fuse Box / RCBO Board / Unknown",
+     "required": "no",
+     "field": "site_info.electrical.db_board_type",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "Electrical",
+     "label": "Power Available on Site?",
+     "unit": "",
+     "how": "chosen: Yes / No / Unknown",
+     "required": "no",
+     "field": "site_info.electrical.power_available",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "Electrical",
+     "label": "Nearest Socket to Work Areas",
+     "unit": "",
+     "how": "typed, text",
+     "required": "no",
+     "field": "site_info.electrical.nearest_socket_location",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "Electrical",
+     "label": "Generator Required?",
+     "unit": "",
+     "how": "chosen: Yes / No",
+     "required": "no",
+     "field": "site_info.electrical.generator_required",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "Electrical",
+     "label": "Isolation Required Before Works?",
+     "unit": "",
+     "how": "chosen: Yes / No",
+     "required": "no",
+     "field": "site_info.electrical.isolation_required",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "Electrical",
+     "label": "Isolation Notes",
+     "unit": "",
+     "how": "typed, text",
+     "required": "no; shown when \"Isolation Required Before Works?\" is answered yes",
+     "field": "site_info.electrical.isolation_notes",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "Health & Safety",
+     "label": "Asbestos Known or Suspected?",
+     "unit": "",
+     "how": "chosen: Yes / No / Unknown",
+     "required": "no",
+     "field": "site_info.health_and_safety.asbestos_suspected",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "Health & Safety",
+     "label": "Asbestos Survey Done?",
+     "unit": "",
+     "how": "chosen: Yes / No",
+     "required": "no; shown when \"Asbestos Known or Suspected?\" is answered yes",
+     "field": "site_info.health_and_safety.asbestos_survey_done",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "Health & Safety",
+     "label": "Asbestos Notes",
+     "unit": "",
+     "how": "typed, free text",
+     "required": "no; shown when \"Asbestos Known or Suspected?\" is answered yes",
+     "field": "site_info.health_and_safety.asbestos_notes",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "Health & Safety",
+     "label": "Lead Paint Suspected?",
+     "unit": "",
+     "how": "chosen: Yes / No / Unknown",
+     "required": "no",
+     "field": "site_info.health_and_safety.lead_paint_suspected",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "Health & Safety",
+     "label": "Confined Spaces?",
+     "unit": "",
+     "how": "chosen: Yes / No",
+     "required": "no",
+     "field": "site_info.health_and_safety.confined_spaces",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "Health & Safety",
+     "label": "Confined Space Details",
+     "unit": "",
+     "how": "typed, text",
+     "required": "no; shown when \"Confined Spaces?\" is answered yes",
+     "field": "site_info.health_and_safety.confined_space_details",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "Health & Safety",
+     "label": "Working at Height Required?",
+     "unit": "",
+     "how": "chosen: Yes / No",
+     "required": "no",
+     "field": "site_info.health_and_safety.working_at_height",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "Health & Safety",
+     "label": "Height Work Details",
+     "unit": "",
+     "how": "typed, text",
+     "required": "no; shown when \"Working at Height Required?\" is answered yes",
+     "field": "site_info.health_and_safety.height_details",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "Health & Safety",
+     "label": "Floor Condition Issues?",
+     "unit": "",
+     "how": "chosen: Yes / No",
+     "required": "no",
+     "field": "site_info.health_and_safety.floor_condition_issues",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "Health & Safety",
+     "label": "Floor Condition Notes",
+     "unit": "",
+     "how": "typed, text",
+     "required": "no; shown when \"Floor Condition Issues?\" is answered yes",
+     "field": "site_info.health_and_safety.floor_condition_notes",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "Health & Safety",
+     "label": "Other Hazards",
+     "unit": "",
+     "how": "typed, free text",
+     "required": "no",
+     "field": "site_info.health_and_safety.other_hazards",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "Health & Safety",
+     "label": "Additional PPE Requirements",
+     "unit": "",
+     "how": "typed, text",
+     "required": "no",
+     "field": "site_info.health_and_safety.ppe_requirements",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "Loft",
+     "label": "Loft Hatch Location",
+     "unit": "",
+     "how": "typed, text",
+     "required": "no",
+     "field": "site_info.loft.loft_hatch_location",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "Loft",
+     "label": "Loft Access Type",
+     "unit": "",
+     "how": "chosen: Pull-Down Ladder / Fixed Ladder / Hatch Only (no ladder) / No Access",
+     "required": "no",
+     "field": "site_info.loft.loft_access_type",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "Loft",
+     "label": "Loft Boarding",
+     "unit": "",
+     "how": "chosen: Fully Boarded / Partially Boarded / No Boarding",
+     "required": "no",
+     "field": "site_info.loft.loft_boarding",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "Loft",
+     "label": "Loft Insulation Present?",
+     "unit": "",
+     "how": "chosen: Yes / No / Unknown",
+     "required": "no",
+     "field": "site_info.loft.loft_insulation_present",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "Loft",
+     "label": "Head Height Adequate?",
+     "unit": "",
+     "how": "chosen: Yes / No",
+     "required": "no",
+     "field": "site_info.loft.head_height_adequate",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "Loft",
+     "label": "Obstructions",
+     "unit": "",
+     "how": "chosen (several): Water Tanks / HVAC Equipment / Low Beams / Wiring / Stored Items / Pipework",
+     "required": "no",
+     "field": "site_info.loft.obstructions",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "Loft",
+     "label": "Loft Notes",
+     "unit": "",
+     "how": "typed, free text",
+     "required": "no",
+     "field": "site_info.loft.loft_notes",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "External Works",
+     "label": "Scaffold Required?",
+     "unit": "",
+     "how": "chosen: Yes / No",
+     "required": "no",
+     "field": "site_info.external_works.scaffold_required",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "External Works",
+     "label": "Scaffold Type",
+     "unit": "",
+     "how": "chosen: Full Scaffold / Tower Scaffold / Mobile Tower",
+     "required": "no; shown when \"Scaffold Required?\" is answered yes",
+     "field": "site_info.external_works.scaffold_type",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "External Works",
+     "label": "Scaffold Notes",
+     "unit": "",
+     "how": "typed, text",
+     "required": "no; shown when \"Scaffold Required?\" is answered yes",
+     "field": "site_info.external_works.scaffold_notes",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "External Works",
+     "label": "External Wall Access",
+     "unit": "",
+     "how": "chosen: Clear / Restricted / No Access",
+     "required": "no",
+     "field": "site_info.external_works.external_wall_access",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "External Works",
+     "label": "Access Restriction Details",
+     "unit": "",
+     "how": "typed, text",
+     "required": "no; shown when \"External Wall Access\" is answered yes",
+     "field": "site_info.external_works.access_restriction_details",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "External Works",
+     "label": "Ground Conditions",
+     "unit": "",
+     "how": "chosen: Paved / Flagged / Concrete / Grassed / Soil / Gravel / Mixed",
+     "required": "no",
+     "field": "site_info.external_works.ground_conditions",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "External Works",
+     "label": "Items to Move?",
+     "unit": "",
+     "how": "chosen: Yes / No",
+     "required": "no",
+     "field": "site_info.external_works.items_to_move",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "External Works",
+     "label": "Items to Move Details",
+     "unit": "",
+     "how": "typed, text",
+     "required": "no; shown when \"Items to Move?\" is answered yes",
+     "field": "site_info.external_works.items_to_move_notes",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "External Works",
+     "label": "Conservatory / Extension Obstructing?",
+     "unit": "",
+     "how": "chosen: Yes / No",
+     "required": "no",
+     "field": "site_info.external_works.conservatory_obstructing",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "External Works",
+     "label": "External Core Hole Drilling?",
+     "unit": "",
+     "how": "chosen: Yes / No",
+     "required": "no",
+     "field": "site_info.external_works.core_hole_drilling_needed",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "External Works",
+     "label": "Core Hole Size",
+     "unit": "mm",
+     "how": "typed, number",
+     "required": "no; shown when \"External Core Hole Drilling?\" is answered yes",
+     "field": "site_info.external_works.core_hole_size_mm",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "External Works",
+     "label": "External Works Notes",
+     "unit": "",
+     "how": "typed, free text",
+     "required": "no",
+     "field": "site_info.external_works.external_notes",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "Ventilation",
+     "label": "PIV Unit Location",
+     "unit": "",
+     "how": "typed, text",
+     "required": "no",
+     "field": "site_info.ventilation.piv_location",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "Ventilation",
+     "label": "Electrical Supply Available for PIV?",
+     "unit": "",
+     "how": "chosen: Yes / No",
+     "required": "no",
+     "field": "site_info.ventilation.piv_power_available",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "Ventilation",
+     "label": "Extraction Fan Locations",
+     "unit": "",
+     "how": "typed, free text",
+     "required": "no",
+     "field": "site_info.ventilation.fan_locations",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "Ventilation",
+     "label": "Core Hole Drilling Needed?",
+     "unit": "",
+     "how": "chosen: Yes / No",
+     "required": "no",
+     "field": "site_info.ventilation.core_hole_drilling_needed",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "Ventilation",
+     "label": "Core Hole Size",
+     "unit": "mm",
+     "how": "typed, number",
+     "required": "no; shown when \"Core Hole Drilling Needed?\" is answered yes",
+     "field": "site_info.ventilation.core_hole_size_mm",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "Ventilation",
+     "label": "Airbrick Locations",
+     "unit": "",
+     "how": "typed, free text",
+     "required": "no",
+     "field": "site_info.ventilation.airbrick_locations",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "Ventilation",
+     "label": "External Vent Positions",
+     "unit": "",
+     "how": "typed, text",
+     "required": "no",
+     "field": "site_info.ventilation.external_vent_positions",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "Ventilation",
+     "label": "Ventilation Notes",
+     "unit": "",
+     "how": "typed, free text",
+     "required": "no",
+     "field": "site_info.ventilation.ventilation_notes",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "Groundworks",
+     "label": "Dig Required?",
+     "unit": "",
+     "how": "chosen: Yes / No",
+     "required": "no",
+     "field": "site_info.groundworks.dig_required",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "Groundworks",
+     "label": "Estimated Dig Depth",
+     "unit": "mm",
+     "how": "typed, number",
+     "required": "no; shown when \"Dig Required?\" is answered yes",
+     "field": "site_info.groundworks.dig_depth_estimated_mm",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "Groundworks",
+     "label": "Ground Type",
+     "unit": "",
+     "how": "chosen: Soil / Clay / Rock / Chalk / Mixed",
+     "required": "no",
+     "field": "site_info.groundworks.ground_type",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "Groundworks",
+     "label": "Underground Services Known?",
+     "unit": "",
+     "how": "chosen: Yes / No / Unknown",
+     "required": "no",
+     "field": "site_info.groundworks.underground_services_known",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "Groundworks",
+     "label": "Service Markings Done?",
+     "unit": "",
+     "how": "chosen: Yes / No",
+     "required": "no; shown when \"Underground Services Known?\" is answered yes",
+     "field": "site_info.groundworks.service_markings_done",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "Groundworks",
+     "label": "Skip Access Available?",
+     "unit": "",
+     "how": "chosen: Yes / No",
+     "required": "no",
+     "field": "site_info.groundworks.skip_access",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "Groundworks",
+     "label": "Skip Location Notes",
+     "unit": "",
+     "how": "typed, text",
+     "required": "no; shown when \"Skip Access Available?\" is answered yes",
+     "field": "site_info.groundworks.skip_location_notes",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "Groundworks",
+     "label": "Drainage Tie-In Needed?",
+     "unit": "",
+     "how": "chosen: Yes / No",
+     "required": "no",
+     "field": "site_info.groundworks.drainage_tie_in_needed",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    },
+    {
+     "group": "Groundworks",
+     "label": "Groundworks Notes",
+     "unit": "",
+     "how": "typed, free text",
+     "required": "no",
+     "field": "site_info.groundworks.groundworks_notes",
+     "source": "types/installer-info.types.ts (drawn by app/survey/[projectId]/installer-info/page.tsx)"
+    }
+   ]
+  }
+ ],
+ "action_lists": [
+  {
+   "file": "survey-system/src/components/today/actions.ts",
+   "screen": "W01 Today",
+   "stage": "Office",
+   "today": "A job card and its menu",
+   "door_kinds": [
+    "link",
+    "call"
+   ]
+  },
+  {
+   "file": "survey-system/src/lib/job-page-rules.ts",
+   "screen": "W04 Job page",
+   "stage": "Office",
+   "today": "The job page's one next action",
+   "door_kinds": [
+    "link",
+    "call"
+   ]
+  },
+  {
+   "file": "survey-system/src/lib/job-review-rules.ts",
+   "screen": "W05 Review and send",
+   "stage": "Office",
+   "today": "Worth adding before you send",
+   "door_kinds": [
+    "link",
+    "call"
+   ]
+  }
+ ],
+ "view_handlers": [
+  "toggleSectionCollapse",
+  "onToggleCollapse",
+  "toggleSummary",
+  "onDialogKeyDown",
+  "handleEditSection",
+  "startDelete",
+  "load",
+  "onBookingClick",
+  "handleNotificationClick",
+  "toggleMobileSection",
+  "remember",
+  "r\\.sectionDeltas"
+ ],
+ "reload_calls": [
+  "review\\.reload"
+ ],
+ "view_calls": [
+  "toggleSummary"
+ ],
+ "door_calls": [
+  "openPhoto",
+  "call",
+  "openJob",
+  "openSurvey",
+  "openRoom",
+  "openWorks",
+  "openStage",
+  "ask"
+ ],
+ "view_words": [
+  "Edit",
+  "Re-check",
+  "Done",
+  "Done with .*",
+  "Next room",
+  "Next: .*",
+  "Keep them",
+  "Stay signed in",
+  "Something else",
+  "Previous week",
+  "Next week",
+  "Try next week",
+  "No customer email.*",
+  "Wall details",
+  "Rename, change floor.*",
+  "Measure the room",
+  "Continue",
+  "Reset",
+  "Discard",
+  "Search jobs",
+  "Grand Total.*",
+  "More for .*",
+  "More about.*",
+  "Show fewer.*"
+ ],
+ "view_setters": [
+  "Pad",
+  "Upwards",
+  "All",
+  "Opened",
+  "Tried",
+  "ActiveSectionKey",
+  "ActiveSurveyType",
+  "WeekStart",
+  "Date",
+  "Text",
+  "Torch",
+  "Shot",
+  "Outcome",
+  "Unsent",
+  "OtherUnsent",
+  "DrawerConvertFlow"
+ ],
+ "confirm_setters": [
+  "ConfirmAction",
+  "PendingDrag",
+  "ConfirmRebuild",
+  "Asked"
+ ],
+ "choice_calls": {
+  "toggleTheme": "light or dark theme"
+ },
+ "typed_word_props": [
+  {
+   "prop": "requireText",
+   "screen": "O16 Send again"
+  }
+ ]
+}

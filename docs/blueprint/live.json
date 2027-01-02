@@ -1,0 +1,6987 @@
+{
+ "generated": "2027-01-02 by blueprint-live.py",
+ "root": "TyneTees_Damp",
+ "summary": {
+  "live-table": 50,
+  "live-rule": 175,
+  "live-trigger": 21,
+  "live-function": 11,
+  "live-values": 11,
+  "live-check": 26,
+  "live-link": 67,
+  "live-store": 2,
+  "live-accounts": 1,
+  "live-message": 18,
+  "live-running": 2,
+  "live-setting": 170,
+  "live-site": 2
+ },
+ "differences": [
+  {
+   "what": "Live tables that hold nothing",
+   "items": [
+    "client_errors",
+    "job_task_state",
+    "photos",
+    "quote_reminders",
+    "survey_caf1",
+    "survey_condensation_report",
+    "survey_condensation_rooms",
+    "survey_costing_lines",
+    "survey_customer_summary",
+    "survey_damp_report",
+    "survey_damp_wall_readings",
+    "survey_documents",
+    "survey_images",
+    "survey_overheads",
+    "survey_timber_report",
+    "survey_timber_rooms",
+    "survey_woodworm_report"
+   ]
+  },
+  {
+   "what": "Settings the code reads that no running container carries (they may be build-time, optional, or missing)",
+   "items": [
+    "MOBILE_API_BASE",
+    "NEXT_PUBLIC_SITE_URL",
+    "RESEND_API_KEY"
+   ]
+  },
+  {
+   "what": "Settings the project named to check that are not set",
+   "items": [
+    "GOTRUE_SMTP_HOST (container:sign-in service)",
+    "GOTRUE_SMTP_USER (container:sign-in service)",
+    "NEXT_PUBLIC_SITE_URL (container:web)",
+    "RESEND_API_KEY (container:web)"
+   ]
+  },
+  {
+   "what": "Timed jobs in the repository that no schedule read here calls (the schedule may be one this script could not read)",
+   "items": [
+    "/api/cron/booking-reminders",
+    "/api/cron/quote-chasers",
+    "/api/cron/release-unpaid-bookings"
+   ]
+  }
+ ],
+ "not_read": [
+  "The root user's schedule: this session cannot read it. Read it in a root session and list this project's lines by hand, marked as such.",
+  "Outside services' own settings: webhooks registered with them, message templates held there, sender domains, phone numbers, payment and store accounts.",
+  "How often each screen is opened: no page-view log is read.",
+  "What is stored on people's own devices.",
+  "The contents of any row, and the value of any setting: by design."
+ ],
+ "items": [
+  {
+   "kind": "live-table",
+   "id": "availability_blocks",
+   "where": "database:main",
+   "detail": "holds rows; last written 2026-03-02; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "schema": "public",
+   "empty": false,
+   "rows_est": 0,
+   "last_written": "2026-03-02",
+   "rules_on": true,
+   "columns": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "surveyor_id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "start_date",
+     "type": "date",
+     "required": true
+    },
+    {
+     "name": "end_date",
+     "type": "date",
+     "required": true
+    },
+    {
+     "name": "block_type",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "reason",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "created_by",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "created_at",
+     "type": "timestamp with time zone",
+     "required": true
+    }
+   ]
+  },
+  {
+   "kind": "live-table",
+   "id": "client_errors",
+   "where": "database:main",
+   "detail": "empty; no date column to tell when it was last written; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "schema": "public",
+   "empty": true,
+   "rows_est": 0,
+   "last_written": null,
+   "rules_on": true,
+   "columns": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "occurred_at",
+     "type": "timestamp with time zone",
+     "required": true
+    },
+    {
+     "name": "path",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "user_agent",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "message",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "source",
+     "type": "text",
+     "required": true
+    }
+   ]
+  },
+  {
+   "kind": "live-table",
+   "id": "communication_log",
+   "where": "database:main",
+   "detail": "holds rows; last written 2026-07-20; since 2026-12-23: 4 added, 3 changed, 4 removed; access rules on",
+   "schema": "public",
+   "empty": false,
+   "rows_est": 0,
+   "last_written": "2026-07-20",
+   "rules_on": true,
+   "columns": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "channel",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "direction",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "status",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "recipient_email",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "recipient_phone",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "recipient_name",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "subject",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "template_name",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "message_id",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "error_message",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "customer_id",
+     "type": "uuid",
+     "required": false
+    },
+    {
+     "name": "survey_id",
+     "type": "uuid",
+     "required": false
+    },
+    {
+     "name": "quotation_id",
+     "type": "uuid",
+     "required": false
+    },
+    {
+     "name": "booking_id",
+     "type": "uuid",
+     "required": false
+    },
+    {
+     "name": "sent_by",
+     "type": "uuid",
+     "required": false
+    },
+    {
+     "name": "metadata",
+     "type": "jsonb",
+     "required": false
+    },
+    {
+     "name": "created_at",
+     "type": "timestamp with time zone",
+     "required": true
+    },
+    {
+     "name": "enquiry_id",
+     "type": "uuid",
+     "required": false
+    }
+   ]
+  },
+  {
+   "kind": "live-table",
+   "id": "company_locations",
+   "where": "database:main",
+   "detail": "holds rows; last written 2026-07-12; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "schema": "public",
+   "empty": false,
+   "rows_est": 0,
+   "last_written": "2026-07-12",
+   "rules_on": true,
+   "columns": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "label",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "type",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "address_line1",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "address_line2",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "city",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "county",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "postcode",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "phone",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "display_order",
+     "type": "integer",
+     "required": true
+    },
+    {
+     "name": "is_active",
+     "type": "boolean",
+     "required": true
+    },
+    {
+     "name": "created_at",
+     "type": "timestamp with time zone",
+     "required": true
+    },
+    {
+     "name": "updated_at",
+     "type": "timestamp with time zone",
+     "required": true
+    }
+   ]
+  },
+  {
+   "kind": "live-table",
+   "id": "company_profile",
+   "where": "database:main",
+   "detail": "holds rows; last written 2026-07-12; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "schema": "public",
+   "empty": false,
+   "rows_est": 0,
+   "last_written": "2026-07-12",
+   "rules_on": true,
+   "columns": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "is_singleton",
+     "type": "boolean",
+     "required": true
+    },
+    {
+     "name": "name",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "trading_name",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "established_year",
+     "type": "integer",
+     "required": false
+    },
+    {
+     "name": "registered_address_line1",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "registered_address_line2",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "registered_address_city",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "registered_address_county",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "registered_address_postcode",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "phone_primary",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "phone_secondary",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "email_primary",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "email_secondary",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "website",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "logo_url",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "about_us_text",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "terms_and_conditions",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "default_deposit_note",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "guarantee_years",
+     "type": "integer",
+     "required": false
+    },
+    {
+     "name": "guarantee_scheme_name",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "company_registration_number",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "vat_number",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "created_at",
+     "type": "timestamp with time zone",
+     "required": true
+    },
+    {
+     "name": "updated_at",
+     "type": "timestamp with time zone",
+     "required": true
+    }
+   ]
+  },
+  {
+   "kind": "live-table",
+   "id": "costing_line_templates",
+   "where": "database:main",
+   "detail": "holds rows; no date column to tell when it was last written; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "schema": "public",
+   "empty": false,
+   "rows_est": 0,
+   "last_written": null,
+   "rules_on": true,
+   "columns": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "section_id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "line_key",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "description",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "uom",
+     "type": "uom_type",
+     "required": true
+    },
+    {
+     "name": "base_unit_cost",
+     "type": "numeric(14,8)",
+     "required": false
+    },
+    {
+     "name": "wastage_factor",
+     "type": "numeric(5,3)",
+     "required": false
+    },
+    {
+     "name": "coverage_rate",
+     "type": "numeric(14,8)",
+     "required": false
+    },
+    {
+     "name": "material_markup",
+     "type": "numeric(5,3)",
+     "required": false
+    },
+    {
+     "name": "labour_rate_per_unit",
+     "type": "numeric(14,8)",
+     "required": false
+    },
+    {
+     "name": "labour_markup",
+     "type": "numeric(5,3)",
+     "required": false
+    },
+    {
+     "name": "cost_formula",
+     "type": "cost_formula_type",
+     "required": true
+    },
+    {
+     "name": "formula_params",
+     "type": "jsonb",
+     "required": false
+    },
+    {
+     "name": "product_url",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "display_order",
+     "type": "integer",
+     "required": true
+    },
+    {
+     "name": "is_active",
+     "type": "boolean",
+     "required": false
+    }
+   ]
+  },
+  {
+   "kind": "live-table",
+   "id": "costing_section_adjustments",
+   "where": "database:main",
+   "detail": "holds rows; no date column to tell when it was last written; since 2026-12-23: 2 added, 2 changed, 2 removed; access rules on",
+   "schema": "public",
+   "empty": false,
+   "rows_est": 0,
+   "last_written": null,
+   "rules_on": true,
+   "columns": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "survey_id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "section_id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "adjustment_pct",
+     "type": "numeric(5,2)",
+     "required": false
+    },
+    {
+     "name": "is_included",
+     "type": "boolean",
+     "required": true
+    }
+   ]
+  },
+  {
+   "kind": "live-table",
+   "id": "costing_sections",
+   "where": "database:main",
+   "detail": "holds rows; no date column to tell when it was last written; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "schema": "public",
+   "empty": false,
+   "rows_est": 0,
+   "last_written": null,
+   "rules_on": true,
+   "columns": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "survey_type",
+     "type": "survey_type",
+     "required": true
+    },
+    {
+     "name": "section_key",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "section_name",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "display_order",
+     "type": "integer",
+     "required": true
+    },
+    {
+     "name": "is_optional",
+     "type": "boolean",
+     "required": false
+    },
+    {
+     "name": "default_adjustment_pct",
+     "type": "numeric(6,3)",
+     "required": true
+    }
+   ]
+  },
+  {
+   "kind": "live-table",
+   "id": "customers",
+   "where": "database:main",
+   "detail": "about 1 rows; last written 2026-12-30; since 2026-12-23: 1 added, 1 changed, 1 removed; access rules on",
+   "schema": "public",
+   "empty": false,
+   "rows_est": 1,
+   "last_written": "2026-12-30",
+   "rules_on": true,
+   "columns": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "first_name",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "last_name",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "email",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "phone",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "mobile",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "address_line1",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "address_line2",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "city",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "county",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "postcode",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "notes",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "created_at",
+     "type": "timestamp with time zone",
+     "required": false
+    },
+    {
+     "name": "updated_at",
+     "type": "timestamp with time zone",
+     "required": false
+    },
+    {
+     "name": "title",
+     "type": "character varying(20)",
+     "required": false
+    }
+   ]
+  },
+  {
+   "kind": "live-table",
+   "id": "enquiries",
+   "where": "database:main",
+   "detail": "about 39 rows; last written 2026-12-30; since 2026-12-23: 7 added, 219 changed, 7 removed; access rules on",
+   "schema": "public",
+   "empty": false,
+   "rows_est": 39,
+   "last_written": "2026-12-30",
+   "rules_on": true,
+   "columns": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "enquiry_number",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "internal_reference",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "client_name",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "client_email",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "client_phone",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "site_address_1",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "site_address_2",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "site_city",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "site_county",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "site_postcode",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "survey_type",
+     "type": "survey_type",
+     "required": true
+    },
+    {
+     "name": "status",
+     "type": "enquiry_status",
+     "required": true
+    },
+    {
+     "name": "source",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "enquiry_date",
+     "type": "date",
+     "required": true
+    },
+    {
+     "name": "proposed_survey_date",
+     "type": "date",
+     "required": false
+    },
+    {
+     "name": "notes",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "created_at",
+     "type": "timestamp with time zone",
+     "required": true
+    },
+    {
+     "name": "updated_at",
+     "type": "timestamp with time zone",
+     "required": true
+    },
+    {
+     "name": "distance_miles",
+     "type": "numeric(6,1)",
+     "required": false
+    },
+    {
+     "name": "reported_problem",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "customer_id",
+     "type": "uuid",
+     "required": false
+    },
+    {
+     "name": "assigned_to",
+     "type": "uuid",
+     "required": false
+    },
+    {
+     "name": "priority",
+     "type": "enquiry_priority",
+     "required": false
+    },
+    {
+     "name": "follow_up_date",
+     "type": "date",
+     "required": false
+    },
+    {
+     "name": "estimated_value",
+     "type": "numeric(10,2)",
+     "required": false
+    },
+    {
+     "name": "loss_reason",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "hold_reason",
+     "type": "on_hold_reason",
+     "required": false
+    },
+    {
+     "name": "hold_reason_note",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "status_changed_at",
+     "type": "timestamp with time zone",
+     "required": false
+    },
+    {
+     "name": "won_at",
+     "type": "timestamp with time zone",
+     "required": false
+    },
+    {
+     "name": "cf_exported_at",
+     "type": "timestamp with time zone",
+     "required": false
+    }
+   ]
+  },
+  {
+   "kind": "live-table",
+   "id": "enquiry_activity",
+   "where": "database:main",
+   "detail": "about 119 rows; last written 2026-12-29; since 2026-12-23: 92 added, 3 changed, 92 removed; access rules on",
+   "schema": "public",
+   "empty": false,
+   "rows_est": 119,
+   "last_written": "2026-12-29",
+   "rules_on": true,
+   "columns": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "enquiry_id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "user_id",
+     "type": "uuid",
+     "required": false
+    },
+    {
+     "name": "activity_type",
+     "type": "enquiry_activity_type",
+     "required": true
+    },
+    {
+     "name": "title",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "description",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "metadata",
+     "type": "jsonb",
+     "required": false
+    },
+    {
+     "name": "created_at",
+     "type": "timestamp with time zone",
+     "required": true
+    }
+   ]
+  },
+  {
+   "kind": "live-table",
+   "id": "job_task_state",
+   "where": "database:main",
+   "detail": "empty; no date column to tell when it was last written; since 2026-12-23: 3 added, 9 changed, 3 removed; access rules on",
+   "schema": "public",
+   "empty": true,
+   "rows_est": 0,
+   "last_written": null,
+   "rules_on": true,
+   "columns": [
+    {
+     "name": "enquiry_id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "task_key",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "snoozed_until",
+     "type": "timestamp with time zone",
+     "required": false
+    },
+    {
+     "name": "dismissed_at",
+     "type": "timestamp with time zone",
+     "required": false
+    },
+    {
+     "name": "updated_by",
+     "type": "uuid",
+     "required": false
+    }
+   ]
+  },
+  {
+   "kind": "live-table",
+   "id": "materials_catalog",
+   "where": "database:main",
+   "detail": "holds rows; last written 2026-07-11; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "schema": "public",
+   "empty": false,
+   "rows_est": 0,
+   "last_written": "2026-07-11",
+   "rules_on": true,
+   "columns": [
+    {
+     "name": "id",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "name",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "supplier",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "supplier_url",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "unit_cost",
+     "type": "numeric(12,4)",
+     "required": true
+    },
+    {
+     "name": "unit",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "coverage",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "category",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "default_quantity",
+     "type": "integer",
+     "required": true
+    },
+    {
+     "name": "is_active",
+     "type": "boolean",
+     "required": true
+    },
+    {
+     "name": "created_at",
+     "type": "timestamp with time zone",
+     "required": true
+    },
+    {
+     "name": "updated_at",
+     "type": "timestamp with time zone",
+     "required": true
+    },
+    {
+     "name": "product_key",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "coverage_m2",
+     "type": "numeric(10,2)",
+     "required": false
+    },
+    {
+     "name": "unit_size",
+     "type": "text",
+     "required": false
+    }
+   ]
+  },
+  {
+   "kind": "live-table",
+   "id": "notification_preferences",
+   "where": "database:main",
+   "detail": "holds rows; last written 2026-03-02; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "schema": "public",
+   "empty": false,
+   "rows_est": 0,
+   "last_written": "2026-03-02",
+   "rules_on": true,
+   "columns": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "event_type",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "in_app_enabled",
+     "type": "boolean",
+     "required": true
+    },
+    {
+     "name": "email_enabled",
+     "type": "boolean",
+     "required": true
+    },
+    {
+     "name": "email_recipient_type",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "description",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "created_at",
+     "type": "timestamp with time zone",
+     "required": true
+    },
+    {
+     "name": "updated_at",
+     "type": "timestamp with time zone",
+     "required": true
+    }
+   ]
+  },
+  {
+   "kind": "live-table",
+   "id": "notifications",
+   "where": "database:main",
+   "detail": "about 1230 rows; last written 2026-12-30; since 2026-12-23: 267 added, 45 changed, 265 removed; access rules on",
+   "schema": "public",
+   "empty": false,
+   "rows_est": 1230,
+   "last_written": "2026-12-30",
+   "rules_on": true,
+   "columns": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "user_id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "type",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "title",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "message",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "booking_id",
+     "type": "uuid",
+     "required": false
+    },
+    {
+     "name": "read",
+     "type": "boolean",
+     "required": true
+    },
+    {
+     "name": "created_at",
+     "type": "timestamp with time zone",
+     "required": true
+    },
+    {
+     "name": "survey_id",
+     "type": "uuid",
+     "required": false
+    },
+    {
+     "name": "quotation_id",
+     "type": "uuid",
+     "required": false
+    },
+    {
+     "name": "report_id",
+     "type": "uuid",
+     "required": false
+    },
+    {
+     "name": "enquiry_id",
+     "type": "uuid",
+     "required": false
+    },
+    {
+     "name": "link_url",
+     "type": "text",
+     "required": false
+    }
+   ]
+  },
+  {
+   "kind": "live-table",
+   "id": "on_hold_message_templates",
+   "where": "database:main",
+   "detail": "holds rows; last written 2026-03-03; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "schema": "public",
+   "empty": false,
+   "rows_est": 0,
+   "last_written": "2026-03-03",
+   "rules_on": true,
+   "columns": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "reason_key",
+     "type": "on_hold_reason",
+     "required": true
+    },
+    {
+     "name": "display_label",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "customer_message",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "display_order",
+     "type": "integer",
+     "required": true
+    },
+    {
+     "name": "is_active",
+     "type": "boolean",
+     "required": true
+    },
+    {
+     "name": "created_at",
+     "type": "timestamp with time zone",
+     "required": true
+    },
+    {
+     "name": "updated_at",
+     "type": "timestamp with time zone",
+     "required": true
+    }
+   ]
+  },
+  {
+   "kind": "live-table",
+   "id": "payments",
+   "where": "database:main",
+   "detail": "holds rows; last written 2026-12-30; since 2026-12-23: 11 added, 2 changed, 11 removed; access rules on",
+   "schema": "public",
+   "empty": false,
+   "rows_est": 0,
+   "last_written": "2026-12-30",
+   "rules_on": true,
+   "columns": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "booking_id",
+     "type": "uuid",
+     "required": false
+    },
+    {
+     "name": "quotation_id",
+     "type": "uuid",
+     "required": false
+    },
+    {
+     "name": "payment_type",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "amount",
+     "type": "numeric(10,2)",
+     "required": true
+    },
+    {
+     "name": "currency",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "status",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "payment_method",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "recorded_by",
+     "type": "uuid",
+     "required": false
+    },
+    {
+     "name": "recorded_at",
+     "type": "timestamp with time zone",
+     "required": false
+    },
+    {
+     "name": "reference_note",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "stripe_payment_intent_id",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "stripe_checkout_session_id",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "stripe_receipt_url",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "payment_token",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "paid_at",
+     "type": "timestamp with time zone",
+     "required": false
+    },
+    {
+     "name": "expires_at",
+     "type": "timestamp with time zone",
+     "required": false
+    },
+    {
+     "name": "created_at",
+     "type": "timestamp with time zone",
+     "required": true
+    },
+    {
+     "name": "updated_at",
+     "type": "timestamp with time zone",
+     "required": true
+    }
+   ]
+  },
+  {
+   "kind": "live-table",
+   "id": "photos",
+   "where": "database:main",
+   "detail": "empty; never written; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "schema": "public",
+   "empty": true,
+   "rows_est": 0,
+   "last_written": null,
+   "rules_on": true,
+   "columns": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "project_id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "room_id",
+     "type": "uuid",
+     "required": false
+    },
+    {
+     "name": "file_path",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "file_name",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "category",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "description",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "created_at",
+     "type": "timestamp with time zone",
+     "required": true
+    },
+    {
+     "name": "question_id",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "storage_path",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "file_size",
+     "type": "integer",
+     "required": false
+    },
+    {
+     "name": "mime_type",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "photo_category",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "taken_at",
+     "type": "timestamp with time zone",
+     "required": false
+    },
+    {
+     "name": "uploaded_by",
+     "type": "text",
+     "required": false
+    }
+   ]
+  },
+  {
+   "kind": "live-table",
+   "id": "platform_settings",
+   "where": "database:main",
+   "detail": "about 3 rows; last written 2026-12-30; since 2026-12-23: 3 added, 11 changed, 0 removed; access rules on",
+   "schema": "public",
+   "empty": false,
+   "rows_est": 3,
+   "last_written": "2026-12-30",
+   "rules_on": true,
+   "columns": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "key",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "value",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "is_sensitive",
+     "type": "boolean",
+     "required": true
+    },
+    {
+     "name": "description",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "created_at",
+     "type": "timestamp with time zone",
+     "required": true
+    },
+    {
+     "name": "updated_at",
+     "type": "timestamp with time zone",
+     "required": true
+    },
+    {
+     "name": "updated_by",
+     "type": "uuid",
+     "required": false
+    }
+   ]
+  },
+  {
+   "kind": "live-table",
+   "id": "pricing_change_log",
+   "where": "database:main",
+   "detail": "holds rows; no date column to tell when it was last written; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "schema": "public",
+   "empty": false,
+   "rows_est": 0,
+   "last_written": null,
+   "rules_on": true,
+   "columns": [
+    {
+     "name": "id",
+     "type": "bigint",
+     "required": true
+    },
+    {
+     "name": "changed_at",
+     "type": "timestamp with time zone",
+     "required": true
+    },
+    {
+     "name": "table_name",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "row_pk",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "row_label",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "operation",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "changed_by",
+     "type": "uuid",
+     "required": false
+    },
+    {
+     "name": "changed_by_name",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "changed_fields",
+     "type": "text[]",
+     "required": false
+    },
+    {
+     "name": "old_values",
+     "type": "jsonb",
+     "required": false
+    },
+    {
+     "name": "new_values",
+     "type": "jsonb",
+     "required": false
+    }
+   ]
+  },
+  {
+   "kind": "live-table",
+   "id": "pricing_config",
+   "where": "database:main",
+   "detail": "holds rows; last written 2026-07-11; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "schema": "public",
+   "empty": false,
+   "rows_est": 0,
+   "last_written": "2026-07-11",
+   "rules_on": true,
+   "columns": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "config_key",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "config_value",
+     "type": "numeric(10,4)",
+     "required": true
+    },
+    {
+     "name": "description",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "effective_from",
+     "type": "date",
+     "required": true
+    },
+    {
+     "name": "updated_at",
+     "type": "timestamp with time zone",
+     "required": false
+    }
+   ]
+  },
+  {
+   "kind": "live-table",
+   "id": "pricing_smoke_baselines",
+   "where": "database:main",
+   "detail": "holds rows; no date column to tell when it was last written; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "schema": "public",
+   "empty": false,
+   "rows_est": 0,
+   "last_written": null,
+   "rules_on": true,
+   "columns": [
+    {
+     "name": "scenario_id",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "label",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "totals",
+     "type": "jsonb",
+     "required": true
+    },
+    {
+     "name": "sections",
+     "type": "jsonb",
+     "required": true
+    },
+    {
+     "name": "accepted_at",
+     "type": "timestamp with time zone",
+     "required": true
+    },
+    {
+     "name": "accepted_by",
+     "type": "uuid",
+     "required": false
+    }
+   ]
+  },
+  {
+   "kind": "live-table",
+   "id": "quotation_acceptances",
+   "where": "database:main",
+   "detail": "holds rows; last written 2026-07-05; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "schema": "public",
+   "empty": false,
+   "rows_est": 0,
+   "last_written": "2026-07-05",
+   "rules_on": true,
+   "columns": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "quotation_id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "response",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "signatory_name",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "signatory_typed_at",
+     "type": "timestamp with time zone",
+     "required": false
+    },
+    {
+     "name": "consent_terms_accepted",
+     "type": "boolean",
+     "required": true
+    },
+    {
+     "name": "consent_cooling_off_acknowledged",
+     "type": "boolean",
+     "required": true
+    },
+    {
+     "name": "waive_cooling_off",
+     "type": "boolean",
+     "required": true
+    },
+    {
+     "name": "consent_special_orders",
+     "type": "boolean",
+     "required": true
+    },
+    {
+     "name": "terms_content_hash",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "terms_content_snapshot",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "quotation_snapshot",
+     "type": "jsonb",
+     "required": true
+    },
+    {
+     "name": "customer_notes",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "ip_address",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "user_agent",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "screen_resolution",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "responded_at",
+     "type": "timestamp with time zone",
+     "required": true
+    },
+    {
+     "name": "created_at",
+     "type": "timestamp with time zone",
+     "required": true
+    }
+   ]
+  },
+  {
+   "kind": "live-table",
+   "id": "quotation_sections",
+   "where": "database:main",
+   "detail": "about 247 rows; last written 2026-07-20; since 2026-12-23: 175 added, 0 changed, 175 removed; access rules on",
+   "schema": "public",
+   "empty": false,
+   "rows_est": 247,
+   "last_written": "2026-07-20",
+   "rules_on": true,
+   "columns": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "quotation_id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "survey_type",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "section_key",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "display_name",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "display_order",
+     "type": "integer",
+     "required": true
+    },
+    {
+     "name": "material_total",
+     "type": "numeric(10,2)",
+     "required": true
+    },
+    {
+     "name": "labour_total",
+     "type": "numeric(10,2)",
+     "required": true
+    },
+    {
+     "name": "section_total",
+     "type": "numeric(10,2)",
+     "required": true
+    },
+    {
+     "name": "is_optional",
+     "type": "boolean",
+     "required": true
+    },
+    {
+     "name": "is_included",
+     "type": "boolean",
+     "required": true
+    },
+    {
+     "name": "created_at",
+     "type": "timestamp with time zone",
+     "required": true
+    }
+   ]
+  },
+  {
+   "kind": "live-table",
+   "id": "quotation_views",
+   "where": "database:main",
+   "detail": "holds rows; no date column to tell when it was last written; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "schema": "public",
+   "empty": false,
+   "rows_est": 0,
+   "last_written": null,
+   "rules_on": true,
+   "columns": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "quotation_id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "viewed_at",
+     "type": "timestamp with time zone",
+     "required": true
+    },
+    {
+     "name": "ip_address",
+     "type": "inet",
+     "required": false
+    },
+    {
+     "name": "user_agent",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "duration_seconds",
+     "type": "integer",
+     "required": false
+    },
+    {
+     "name": "referrer",
+     "type": "text",
+     "required": false
+    }
+   ]
+  },
+  {
+   "kind": "live-table",
+   "id": "quotations",
+   "where": "database:main",
+   "detail": "about 53 rows; last written 2026-07-20; since 2026-12-23: 40 added, 54 changed, 40 removed; access rules on",
+   "schema": "public",
+   "empty": false,
+   "rows_est": 53,
+   "last_written": "2026-07-20",
+   "rules_on": true,
+   "columns": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "survey_id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "version",
+     "type": "integer",
+     "required": true
+    },
+    {
+     "name": "quotation_number",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "share_token",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "status",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "subtotal_mandatory",
+     "type": "numeric(10,2)",
+     "required": true
+    },
+    {
+     "name": "subtotal_optional",
+     "type": "numeric(10,2)",
+     "required": true
+    },
+    {
+     "name": "subtotal_combined",
+     "type": "numeric(10,2)",
+     "required": true
+    },
+    {
+     "name": "pso_total",
+     "type": "numeric(10,2)",
+     "required": true
+    },
+    {
+     "name": "vat_rate",
+     "type": "numeric(5,4)",
+     "required": true
+    },
+    {
+     "name": "vat_amount",
+     "type": "numeric(10,2)",
+     "required": true
+    },
+    {
+     "name": "total_incl_vat",
+     "type": "numeric(10,2)",
+     "required": true
+    },
+    {
+     "name": "deposit_percentage",
+     "type": "numeric(5,4)",
+     "required": true
+    },
+    {
+     "name": "deposit_amount",
+     "type": "numeric(10,2)",
+     "required": true
+    },
+    {
+     "name": "validity_days",
+     "type": "integer",
+     "required": true
+    },
+    {
+     "name": "valid_until",
+     "type": "date",
+     "required": true
+    },
+    {
+     "name": "notes",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "terms",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "customer_name",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "customer_address",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "site_address",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "surveyor_name",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "surveyor_qualifications",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "company_name",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "company_phone",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "company_email",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "first_viewed_at",
+     "type": "timestamp with time zone",
+     "required": false
+    },
+    {
+     "name": "last_viewed_at",
+     "type": "timestamp with time zone",
+     "required": false
+    },
+    {
+     "name": "view_count",
+     "type": "integer",
+     "required": true
+    },
+    {
+     "name": "sent_at",
+     "type": "timestamp with time zone",
+     "required": false
+    },
+    {
+     "name": "accepted_at",
+     "type": "timestamp with time zone",
+     "required": false
+    },
+    {
+     "name": "declined_at",
+     "type": "timestamp with time zone",
+     "required": false
+    },
+    {
+     "name": "created_at",
+     "type": "timestamp with time zone",
+     "required": true
+    },
+    {
+     "name": "updated_at",
+     "type": "timestamp with time zone",
+     "required": true
+    },
+    {
+     "name": "responded_at",
+     "type": "timestamp with time zone",
+     "required": false
+    },
+    {
+     "name": "customer_response_notes",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "acceptance_id",
+     "type": "uuid",
+     "required": false
+    }
+   ]
+  },
+  {
+   "kind": "live-table",
+   "id": "quote_reminders",
+   "where": "database:main",
+   "detail": "empty; never written; since 2026-12-23: 1 added, 1 changed, 1 removed; access rules on",
+   "schema": "public",
+   "empty": true,
+   "rows_est": 0,
+   "last_written": null,
+   "rules_on": true,
+   "columns": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "quotation_id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "reminder_key",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "sent_at",
+     "type": "timestamp with time zone",
+     "required": false
+    },
+    {
+     "name": "created_by",
+     "type": "uuid",
+     "required": false
+    },
+    {
+     "name": "created_at",
+     "type": "timestamp with time zone",
+     "required": true
+    }
+   ]
+  },
+  {
+   "kind": "live-table",
+   "id": "report_templates",
+   "where": "database:main",
+   "detail": "holds rows; last written 2026-02-20; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "schema": "public",
+   "empty": false,
+   "rows_est": 0,
+   "last_written": "2026-02-20",
+   "rules_on": true,
+   "columns": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "name",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "survey_type",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "version",
+     "type": "integer",
+     "required": false
+    },
+    {
+     "name": "sections",
+     "type": "jsonb",
+     "required": true
+    },
+    {
+     "name": "settings",
+     "type": "jsonb",
+     "required": true
+    },
+    {
+     "name": "is_default",
+     "type": "boolean",
+     "required": false
+    },
+    {
+     "name": "created_at",
+     "type": "timestamp with time zone",
+     "required": false
+    },
+    {
+     "name": "updated_at",
+     "type": "timestamp with time zone",
+     "required": false
+    }
+   ]
+  },
+  {
+   "kind": "live-table",
+   "id": "report_views",
+   "where": "database:main",
+   "detail": "holds rows; no date column to tell when it was last written; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "schema": "public",
+   "empty": false,
+   "rows_est": 0,
+   "last_written": null,
+   "rules_on": true,
+   "columns": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "report_id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "viewed_at",
+     "type": "timestamp with time zone",
+     "required": true
+    },
+    {
+     "name": "ip_address",
+     "type": "inet",
+     "required": false
+    },
+    {
+     "name": "user_agent",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "duration_seconds",
+     "type": "integer",
+     "required": false
+    },
+    {
+     "name": "referrer",
+     "type": "text",
+     "required": false
+    }
+   ]
+  },
+  {
+   "kind": "live-table",
+   "id": "survey_bookings",
+   "where": "database:main",
+   "detail": "about 40 rows; last written 2026-12-30; since 2026-12-23: 7 added, 46 changed, 7 removed; access rules on",
+   "schema": "public",
+   "empty": false,
+   "rows_est": 40,
+   "last_written": "2026-12-30",
+   "rules_on": true,
+   "columns": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "survey_id",
+     "type": "uuid",
+     "required": false
+    },
+    {
+     "name": "surveyor_id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "customer_name",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "customer_phone",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "customer_email",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "customer_address",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "booking_date",
+     "type": "date",
+     "required": true
+    },
+    {
+     "name": "start_time",
+     "type": "time without time zone",
+     "required": true
+    },
+    {
+     "name": "end_time",
+     "type": "time without time zone",
+     "required": true
+    },
+    {
+     "name": "status",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "notes",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "created_by",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "created_at",
+     "type": "timestamp with time zone",
+     "required": true
+    },
+    {
+     "name": "updated_at",
+     "type": "timestamp with time zone",
+     "required": true
+    }
+   ]
+  },
+  {
+   "kind": "live-table",
+   "id": "survey_caf1",
+   "where": "database:main",
+   "detail": "empty; never written; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "schema": "public",
+   "empty": true,
+   "rows_est": 0,
+   "last_written": null,
+   "rules_on": true,
+   "columns": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "survey_id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "subtotal_ex_vat",
+     "type": "numeric(10,2)",
+     "required": false
+    },
+    {
+     "name": "vat_amount",
+     "type": "numeric(10,2)",
+     "required": false
+    },
+    {
+     "name": "total_inc_vat",
+     "type": "numeric(10,2)",
+     "required": false
+    },
+    {
+     "name": "deposit_pct",
+     "type": "numeric(5,2)",
+     "required": false
+    },
+    {
+     "name": "deposit_ex_vat",
+     "type": "numeric(10,2)",
+     "required": false
+    },
+    {
+     "name": "deposit_inc_vat",
+     "type": "numeric(10,2)",
+     "required": false
+    },
+    {
+     "name": "payment_method",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "signed",
+     "type": "boolean",
+     "required": false
+    },
+    {
+     "name": "signed_at",
+     "type": "timestamp with time zone",
+     "required": false
+    },
+    {
+     "name": "signatory_name",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "waive_cooling_off",
+     "type": "boolean",
+     "required": false
+    },
+    {
+     "name": "notes",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "created_at",
+     "type": "timestamp with time zone",
+     "required": false
+    },
+    {
+     "name": "updated_at",
+     "type": "timestamp with time zone",
+     "required": false
+    }
+   ]
+  },
+  {
+   "kind": "live-table",
+   "id": "survey_condensation_report",
+   "where": "database:main",
+   "detail": "empty; never written; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "schema": "public",
+   "empty": true,
+   "rows_est": 0,
+   "last_written": null,
+   "rules_on": true,
+   "columns": [
+    {
+     "name": "survey_id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "condensation_on_windows",
+     "type": "boolean",
+     "required": false
+    },
+    {
+     "name": "low_temp_dew_points",
+     "type": "boolean",
+     "required": false
+    },
+    {
+     "name": "black_spot_mould",
+     "type": "boolean",
+     "required": false
+    },
+    {
+     "name": "lack_of_ventilation",
+     "type": "boolean",
+     "required": false
+    },
+    {
+     "name": "piv_recommended",
+     "type": "boolean",
+     "required": false
+    },
+    {
+     "name": "piv_type",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "trickle_vents_adequate",
+     "type": "boolean",
+     "required": false
+    },
+    {
+     "name": "airbricks_adequate",
+     "type": "boolean",
+     "required": false
+    },
+    {
+     "name": "created_at",
+     "type": "timestamp with time zone",
+     "required": false
+    },
+    {
+     "name": "updated_at",
+     "type": "timestamp with time zone",
+     "required": false
+    }
+   ]
+  },
+  {
+   "kind": "live-table",
+   "id": "survey_condensation_rooms",
+   "where": "database:main",
+   "detail": "empty; never written; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "schema": "public",
+   "empty": true,
+   "rows_est": 0,
+   "last_written": null,
+   "rules_on": true,
+   "columns": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "survey_id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "room_name",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "has_mould",
+     "type": "boolean",
+     "required": false
+    },
+    {
+     "name": "mould_severity",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "has_condensation",
+     "type": "boolean",
+     "required": false
+    },
+    {
+     "name": "ventilation_notes",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "detailed_findings",
+     "type": "jsonb",
+     "required": false
+    },
+    {
+     "name": "display_order",
+     "type": "integer",
+     "required": false
+    },
+    {
+     "name": "created_at",
+     "type": "timestamp with time zone",
+     "required": false
+    }
+   ]
+  },
+  {
+   "kind": "live-table",
+   "id": "survey_costing_lines",
+   "where": "database:main",
+   "detail": "empty; never written; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "schema": "public",
+   "empty": true,
+   "rows_est": 0,
+   "last_written": null,
+   "rules_on": true,
+   "columns": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "survey_id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "template_id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "input_quantity",
+     "type": "numeric(10,2)",
+     "required": false
+    },
+    {
+     "name": "input_dimension",
+     "type": "numeric(10,2)",
+     "required": false
+    },
+    {
+     "name": "calculated_area",
+     "type": "numeric(10,2)",
+     "required": false
+    },
+    {
+     "name": "material_unit_cost",
+     "type": "numeric(10,4)",
+     "required": false
+    },
+    {
+     "name": "material_adjusted_cost",
+     "type": "numeric(10,4)",
+     "required": false
+    },
+    {
+     "name": "material_total",
+     "type": "numeric(10,2)",
+     "required": false
+    },
+    {
+     "name": "labour_hours",
+     "type": "numeric(10,2)",
+     "required": false
+    },
+    {
+     "name": "labour_total",
+     "type": "numeric(10,2)",
+     "required": false
+    },
+    {
+     "name": "line_total",
+     "type": "numeric(10,2)",
+     "required": false
+    },
+    {
+     "name": "contractor_mat_cost",
+     "type": "numeric(10,2)",
+     "required": false
+    },
+    {
+     "name": "contractor_lab_cost",
+     "type": "numeric(10,2)",
+     "required": false
+    },
+    {
+     "name": "material_markup_override",
+     "type": "numeric(5,3)",
+     "required": false
+    },
+    {
+     "name": "labour_markup_override",
+     "type": "numeric(5,3)",
+     "required": false
+    },
+    {
+     "name": "created_at",
+     "type": "timestamp with time zone",
+     "required": false
+    },
+    {
+     "name": "updated_at",
+     "type": "timestamp with time zone",
+     "required": false
+    }
+   ]
+  },
+  {
+   "kind": "live-table",
+   "id": "survey_customer_summary",
+   "where": "database:main",
+   "detail": "empty; no date column to tell when it was last written; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "schema": "public",
+   "empty": true,
+   "rows_est": 0,
+   "last_written": null,
+   "rules_on": true,
+   "columns": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "survey_id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "section_key",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "section_name",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "material_total",
+     "type": "numeric(10,2)",
+     "required": false
+    },
+    {
+     "name": "labour_total",
+     "type": "numeric(10,2)",
+     "required": false
+    },
+    {
+     "name": "section_total",
+     "type": "numeric(10,2)",
+     "required": false
+    },
+    {
+     "name": "is_optional",
+     "type": "boolean",
+     "required": false
+    },
+    {
+     "name": "display_order",
+     "type": "integer",
+     "required": false
+    }
+   ]
+  },
+  {
+   "kind": "live-table",
+   "id": "survey_damp_report",
+   "where": "database:main",
+   "detail": "empty; never written; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "schema": "public",
+   "empty": true,
+   "rows_est": 0,
+   "last_written": null,
+   "rules_on": true,
+   "columns": [
+    {
+     "name": "survey_id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "existing_dpc_found",
+     "type": "boolean",
+     "required": false
+    },
+    {
+     "name": "existing_dpc_type",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "ground_level_issue",
+     "type": "boolean",
+     "required": false
+    },
+    {
+     "name": "ground_level_details",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "internal_tanking_observed",
+     "type": "boolean",
+     "required": false
+    },
+    {
+     "name": "solid_floor_type",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "solid_floor_membrane_found",
+     "type": "boolean",
+     "required": false
+    },
+    {
+     "name": "wall_ties_issue",
+     "type": "boolean",
+     "required": false
+    },
+    {
+     "name": "wall_ties_details",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "drain_issue",
+     "type": "boolean",
+     "required": false
+    },
+    {
+     "name": "drain_details",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "external_aquaban_required",
+     "type": "boolean",
+     "required": false
+    },
+    {
+     "name": "digital_dpc_offered",
+     "type": "boolean",
+     "required": false
+    },
+    {
+     "name": "digital_dpc_type",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "digital_dpc_radius",
+     "type": "numeric(4,1)",
+     "required": false
+    },
+    {
+     "name": "created_at",
+     "type": "timestamp with time zone",
+     "required": false
+    },
+    {
+     "name": "updated_at",
+     "type": "timestamp with time zone",
+     "required": false
+    }
+   ]
+  },
+  {
+   "kind": "live-table",
+   "id": "survey_damp_wall_readings",
+   "where": "database:main",
+   "detail": "empty; never written; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "schema": "public",
+   "empty": true,
+   "rows_est": 0,
+   "last_written": null,
+   "rules_on": true,
+   "columns": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "survey_id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "wall_location",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "room_name",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "reading_value",
+     "type": "numeric(5,1)",
+     "required": false
+    },
+    {
+     "name": "reading_unit",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "height_mm",
+     "type": "integer",
+     "required": false
+    },
+    {
+     "name": "notes",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "display_order",
+     "type": "integer",
+     "required": false
+    },
+    {
+     "name": "created_at",
+     "type": "timestamp with time zone",
+     "required": false
+    }
+   ]
+  },
+  {
+   "kind": "live-table",
+   "id": "survey_documents",
+   "where": "database:main",
+   "detail": "empty; no date column to tell when it was last written; since 2026-12-23: 17 added, 23 changed, 13 removed; access rules on",
+   "schema": "public",
+   "empty": true,
+   "rows_est": 0,
+   "last_written": null,
+   "rules_on": true,
+   "columns": [
+    {
+     "name": "survey_id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "status",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "started_at",
+     "type": "timestamp with time zone",
+     "required": true
+    },
+    {
+     "name": "finished_at",
+     "type": "timestamp with time zone",
+     "required": false
+    },
+    {
+     "name": "error",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "quotation_id",
+     "type": "uuid",
+     "required": false
+    },
+    {
+     "name": "report_id",
+     "type": "uuid",
+     "required": false
+    },
+    {
+     "name": "input_hash",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "report_hash",
+     "type": "text",
+     "required": false
+    }
+   ]
+  },
+  {
+   "kind": "live-table",
+   "id": "survey_images",
+   "where": "database:main",
+   "detail": "empty; never written; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "schema": "public",
+   "empty": true,
+   "rows_est": 0,
+   "last_written": null,
+   "rules_on": true,
+   "columns": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "survey_id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "section_key",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "image_url",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "description",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "display_order",
+     "type": "integer",
+     "required": false
+    },
+    {
+     "name": "created_at",
+     "type": "timestamp with time zone",
+     "required": false
+    }
+   ]
+  },
+  {
+   "kind": "live-table",
+   "id": "survey_installer_info",
+   "where": "database:main",
+   "detail": "holds rows; last written 2026-07-12; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "schema": "public",
+   "empty": false,
+   "rows_est": 0,
+   "last_written": "2026-07-12",
+   "rules_on": true,
+   "columns": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "survey_id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "site_info",
+     "type": "jsonb",
+     "required": true
+    },
+    {
+     "name": "categories_applicable",
+     "type": "text[]",
+     "required": true
+    },
+    {
+     "name": "completed",
+     "type": "boolean",
+     "required": true
+    },
+    {
+     "name": "notes",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "created_at",
+     "type": "timestamp with time zone",
+     "required": true
+    },
+    {
+     "name": "updated_at",
+     "type": "timestamp with time zone",
+     "required": true
+    }
+   ]
+  },
+  {
+   "kind": "live-table",
+   "id": "survey_overheads",
+   "where": "database:main",
+   "detail": "empty; never written; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "schema": "public",
+   "empty": true,
+   "rows_est": 0,
+   "last_written": null,
+   "rules_on": true,
+   "columns": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "survey_id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "overhead_type",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "description",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "quantity",
+     "type": "numeric(6,1)",
+     "required": false
+    },
+    {
+     "name": "unit_cost",
+     "type": "numeric(10,2)",
+     "required": false
+    },
+    {
+     "name": "total_cost",
+     "type": "numeric(10,2)",
+     "required": false
+    },
+    {
+     "name": "display_order",
+     "type": "integer",
+     "required": false
+    },
+    {
+     "name": "created_at",
+     "type": "timestamp with time zone",
+     "required": false
+    }
+   ]
+  },
+  {
+   "kind": "live-table",
+   "id": "survey_reports",
+   "where": "database:main",
+   "detail": "about 25 rows; last written 2026-07-20; since 2026-12-23: 18 added, 43 changed, 18 removed; access rules on",
+   "schema": "public",
+   "empty": false,
+   "rows_est": 25,
+   "last_written": "2026-07-20",
+   "rules_on": true,
+   "columns": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "survey_id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "template_id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "status",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "sections",
+     "type": "jsonb",
+     "required": true
+    },
+    {
+     "name": "generated_at",
+     "type": "timestamp with time zone",
+     "required": false
+    },
+    {
+     "name": "reviewed_by",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "finalised_at",
+     "type": "timestamp with time zone",
+     "required": false
+    },
+    {
+     "name": "created_at",
+     "type": "timestamp with time zone",
+     "required": false
+    },
+    {
+     "name": "updated_at",
+     "type": "timestamp with time zone",
+     "required": false
+    },
+    {
+     "name": "publish_token",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "published_at",
+     "type": "timestamp with time zone",
+     "required": false
+    },
+    {
+     "name": "sent_at",
+     "type": "timestamp with time zone",
+     "required": false
+    },
+    {
+     "name": "sent_to_email",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "first_viewed_at",
+     "type": "timestamp with time zone",
+     "required": false
+    },
+    {
+     "name": "last_viewed_at",
+     "type": "timestamp with time zone",
+     "required": false
+    },
+    {
+     "name": "view_count",
+     "type": "integer",
+     "required": true
+    }
+   ]
+  },
+  {
+   "kind": "live-table",
+   "id": "survey_rooms",
+   "where": "database:main",
+   "detail": "about 49 rows; last written 2026-12-30; since 2026-12-23: 196 added, 734 changed, 195 removed; access rules on",
+   "schema": "public",
+   "empty": false,
+   "rows_est": 49,
+   "last_written": "2026-12-30",
+   "rules_on": true,
+   "columns": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "survey_id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "name",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "room_type",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "floor_level",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "display_order",
+     "type": "integer",
+     "required": true
+    },
+    {
+     "name": "wall_type",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "plaster_type",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "floor_type",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "findings",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "recommendations",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "surveyor_notes",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "is_completed",
+     "type": "boolean",
+     "required": true
+    },
+    {
+     "name": "completed_at",
+     "type": "timestamp with time zone",
+     "required": false
+    },
+    {
+     "name": "created_at",
+     "type": "timestamp with time zone",
+     "required": true
+    },
+    {
+     "name": "updated_at",
+     "type": "timestamp with time zone",
+     "required": true
+    },
+    {
+     "name": "issues_identified",
+     "type": "text[]",
+     "required": false
+    },
+    {
+     "name": "room_data",
+     "type": "jsonb",
+     "required": false
+    }
+   ]
+  },
+  {
+   "kind": "live-table",
+   "id": "survey_subcontractor_costs",
+   "where": "database:main",
+   "detail": "holds rows; last written 2026-07-12; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "schema": "public",
+   "empty": false,
+   "rows_est": 0,
+   "last_written": "2026-07-12",
+   "rules_on": true,
+   "columns": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "survey_id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "section_key",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "section_name",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "contractor_mat_cost",
+     "type": "numeric(10,2)",
+     "required": false
+    },
+    {
+     "name": "contractor_lab_cost",
+     "type": "numeric(10,2)",
+     "required": false
+    },
+    {
+     "name": "contractor_total",
+     "type": "numeric(10,2)",
+     "required": false
+    },
+    {
+     "name": "projected_hours",
+     "type": "numeric(6,1)",
+     "required": false
+    },
+    {
+     "name": "assigned_to",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "notes",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "display_order",
+     "type": "integer",
+     "required": false
+    },
+    {
+     "name": "created_at",
+     "type": "timestamp with time zone",
+     "required": false
+    }
+   ]
+  },
+  {
+   "kind": "live-table",
+   "id": "survey_timber_report",
+   "where": "database:main",
+   "detail": "empty; never written; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "schema": "public",
+   "empty": true,
+   "rows_est": 0,
+   "last_written": null,
+   "rules_on": true,
+   "columns": [
+    {
+     "name": "survey_id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "non_guaranteed_work_note",
+     "type": "boolean",
+     "required": false
+    },
+    {
+     "name": "party_wall_letter_required",
+     "type": "boolean",
+     "required": false
+    },
+    {
+     "name": "created_at",
+     "type": "timestamp with time zone",
+     "required": false
+    },
+    {
+     "name": "updated_at",
+     "type": "timestamp with time zone",
+     "required": false
+    }
+   ]
+  },
+  {
+   "kind": "live-table",
+   "id": "survey_timber_rooms",
+   "where": "database:main",
+   "detail": "empty; never written; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "schema": "public",
+   "empty": true,
+   "rows_est": 0,
+   "last_written": null,
+   "rules_on": true,
+   "columns": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "survey_id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "room_number",
+     "type": "integer",
+     "required": true
+    },
+    {
+     "name": "room_name",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "is_visible",
+     "type": "boolean",
+     "required": false
+    },
+    {
+     "name": "floor_type",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "floor_condition",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "joist_accessible",
+     "type": "boolean",
+     "required": false
+    },
+    {
+     "name": "joist_condition",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "joist_moisture_reading",
+     "type": "numeric(5,1)",
+     "required": false
+    },
+    {
+     "name": "fungal_attack_found",
+     "type": "boolean",
+     "required": false
+    },
+    {
+     "name": "fungal_type",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "fungal_details",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "insect_attack_found",
+     "type": "boolean",
+     "required": false
+    },
+    {
+     "name": "insect_type",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "insect_status",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "insect_details",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "treatment_required",
+     "type": "boolean",
+     "required": false
+    },
+    {
+     "name": "treatment_notes",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "detailed_findings",
+     "type": "jsonb",
+     "required": false
+    },
+    {
+     "name": "display_order",
+     "type": "integer",
+     "required": false
+    },
+    {
+     "name": "created_at",
+     "type": "timestamp with time zone",
+     "required": false
+    },
+    {
+     "name": "updated_at",
+     "type": "timestamp with time zone",
+     "required": false
+    }
+   ]
+  },
+  {
+   "kind": "live-table",
+   "id": "survey_woodworm_report",
+   "where": "database:main",
+   "detail": "empty; never written; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "schema": "public",
+   "empty": true,
+   "rows_est": 0,
+   "last_written": null,
+   "rules_on": true,
+   "columns": [
+    {
+     "name": "survey_id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "infestation_status",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "beetle_species",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "ground_floor_affected",
+     "type": "boolean",
+     "required": false
+    },
+    {
+     "name": "first_floor_affected",
+     "type": "boolean",
+     "required": false
+    },
+    {
+     "name": "loft_affected",
+     "type": "boolean",
+     "required": false
+    },
+    {
+     "name": "ground_floor_rooms",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "first_floor_rooms",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "loft_details",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "created_at",
+     "type": "timestamp with time zone",
+     "required": false
+    },
+    {
+     "name": "updated_at",
+     "type": "timestamp with time zone",
+     "required": false
+    }
+   ]
+  },
+  {
+   "kind": "live-table",
+   "id": "surveyor_availability",
+   "where": "database:main",
+   "detail": "holds rows; last written 2026-07-09; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "schema": "public",
+   "empty": false,
+   "rows_est": 0,
+   "last_written": "2026-07-09",
+   "rules_on": true,
+   "columns": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "surveyor_id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "day_of_week",
+     "type": "integer",
+     "required": true
+    },
+    {
+     "name": "start_time",
+     "type": "time without time zone",
+     "required": true
+    },
+    {
+     "name": "end_time",
+     "type": "time without time zone",
+     "required": true
+    },
+    {
+     "name": "is_active",
+     "type": "boolean",
+     "required": true
+    },
+    {
+     "name": "created_at",
+     "type": "timestamp with time zone",
+     "required": true
+    },
+    {
+     "name": "updated_at",
+     "type": "timestamp with time zone",
+     "required": true
+    }
+   ]
+  },
+  {
+   "kind": "live-table",
+   "id": "surveys",
+   "where": "database:main",
+   "detail": "about 37 rows; last written 2026-12-30; since 2026-12-23: 7 added, 553 changed, 7 removed; access rules on",
+   "schema": "public",
+   "empty": false,
+   "rows_est": 37,
+   "last_written": "2026-12-30",
+   "rules_on": true,
+   "columns": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "enquiry_id",
+     "type": "uuid",
+     "required": false
+    },
+    {
+     "name": "project_number",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "survey_type",
+     "type": "survey_type",
+     "required": true
+    },
+    {
+     "name": "status",
+     "type": "project_status",
+     "required": true
+    },
+    {
+     "name": "survey_date",
+     "type": "date",
+     "required": false
+    },
+    {
+     "name": "weather_conditions",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "site_address",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "site_postcode",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "notes",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "created_at",
+     "type": "timestamp with time zone",
+     "required": true
+    },
+    {
+     "name": "updated_at",
+     "type": "timestamp with time zone",
+     "required": true
+    },
+    {
+     "name": "survey_data",
+     "type": "jsonb",
+     "required": false
+    },
+    {
+     "name": "survey_skipped_sections",
+     "type": "text[]",
+     "required": false
+    },
+    {
+     "name": "survey_progress",
+     "type": "integer",
+     "required": false
+    },
+    {
+     "name": "survey_completed",
+     "type": "boolean",
+     "required": false
+    },
+    {
+     "name": "customer_id",
+     "type": "uuid",
+     "required": false
+    },
+    {
+     "name": "surveyor_id",
+     "type": "uuid",
+     "required": false
+    },
+    {
+     "name": "client_name",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "site_address_line2",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "site_city",
+     "type": "character varying(100)",
+     "required": false
+    },
+    {
+     "name": "site_county",
+     "type": "character varying(100)",
+     "required": false
+    },
+    {
+     "name": "reported_problem",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "reported_problem_override",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "completion_pct",
+     "type": "integer",
+     "required": false
+    },
+    {
+     "name": "is_complete",
+     "type": "boolean",
+     "required": false
+    },
+    {
+     "name": "submitted_at",
+     "type": "timestamp with time zone",
+     "required": false
+    },
+    {
+     "name": "office_notes",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "survey_tags",
+     "type": "text[]",
+     "required": false
+    },
+    {
+     "name": "cf_project_reference",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "capture_data",
+     "type": "jsonb",
+     "required": false
+    },
+    {
+     "name": "capture_source",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "plan_svg_path",
+     "type": "text",
+     "required": false
+    }
+   ]
+  },
+  {
+   "kind": "live-table",
+   "id": "user_profiles",
+   "where": "database:main",
+   "detail": "holds rows; last written 2026-12-30; since 2026-12-23: 0 added, 22 changed, 0 removed; access rules on",
+   "schema": "public",
+   "empty": false,
+   "rows_est": 0,
+   "last_written": "2026-12-30",
+   "rules_on": true,
+   "columns": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "user_id",
+     "type": "uuid",
+     "required": true
+    },
+    {
+     "name": "role",
+     "type": "user_role",
+     "required": true
+    },
+    {
+     "name": "display_name",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "email",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "phone",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "is_active",
+     "type": "boolean",
+     "required": true
+    },
+    {
+     "name": "created_at",
+     "type": "timestamp with time zone",
+     "required": false
+    },
+    {
+     "name": "updated_at",
+     "type": "timestamp with time zone",
+     "required": false
+    },
+    {
+     "name": "must_change_password",
+     "type": "boolean",
+     "required": true
+    },
+    {
+     "name": "is_surveyor",
+     "type": "boolean",
+     "required": true
+    },
+    {
+     "name": "qualifications",
+     "type": "text",
+     "required": false
+    }
+   ]
+  },
+  {
+   "kind": "live-rule",
+   "id": "availability_blocks: Authenticated users can view availability blocks",
+   "where": "database:main",
+   "detail": "SELECT for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "availability_blocks: Office and admins can delete availability blocks",
+   "where": "database:main",
+   "detail": "DELETE for authenticated; allowed when: is_office_or_admin()"
+  },
+  {
+   "kind": "live-rule",
+   "id": "availability_blocks: Office and admins can insert availability blocks",
+   "where": "database:main",
+   "detail": "INSERT for authenticated; allowed when: is_office_or_admin()"
+  },
+  {
+   "kind": "live-rule",
+   "id": "availability_blocks: Office and admins can update availability blocks",
+   "where": "database:main",
+   "detail": "UPDATE for authenticated; allowed when: is_office_or_admin()"
+  },
+  {
+   "kind": "live-rule",
+   "id": "communication_log: Office and admins can insert communication log",
+   "where": "database:main",
+   "detail": "INSERT for authenticated; allowed when: is_office_or_admin()"
+  },
+  {
+   "kind": "live-rule",
+   "id": "communication_log: Office and admins can view communication log",
+   "where": "database:main",
+   "detail": "SELECT for authenticated; allowed when: is_office_or_admin()"
+  },
+  {
+   "kind": "live-rule",
+   "id": "company_profile: Authenticated users can update company profile",
+   "where": "database:main",
+   "detail": "UPDATE for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "company_profile: Authenticated users can view company profile",
+   "where": "database:main",
+   "detail": "SELECT for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "costing_line_templates: Authenticated read costing_line_templates",
+   "where": "database:main",
+   "detail": "SELECT for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "costing_line_templates: Pricing admins delete costing_line_templates",
+   "where": "database:main",
+   "detail": "DELETE for authenticated; allowed when: is_pricing_admin()"
+  },
+  {
+   "kind": "live-rule",
+   "id": "costing_line_templates: Pricing admins insert costing_line_templates",
+   "where": "database:main",
+   "detail": "INSERT for authenticated; allowed when: is_pricing_admin()"
+  },
+  {
+   "kind": "live-rule",
+   "id": "costing_line_templates: Pricing admins update costing_line_templates",
+   "where": "database:main",
+   "detail": "UPDATE for authenticated; allowed when: is_pricing_admin()"
+  },
+  {
+   "kind": "live-rule",
+   "id": "costing_line_templates: Service role costing_line_templates",
+   "where": "database:main",
+   "detail": "ALL for service_role; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "costing_section_adjustments: Authenticated delete costing_section_adjustments",
+   "where": "database:main",
+   "detail": "DELETE for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "costing_section_adjustments: Authenticated insert costing_section_adjustments",
+   "where": "database:main",
+   "detail": "INSERT for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "costing_section_adjustments: Authenticated read costing_section_adjustments",
+   "where": "database:main",
+   "detail": "SELECT for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "costing_section_adjustments: Authenticated update costing_section_adjustments",
+   "where": "database:main",
+   "detail": "UPDATE for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "costing_section_adjustments: Service role costing_section_adjustments",
+   "where": "database:main",
+   "detail": "ALL for service_role; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "costing_sections: Authenticated read costing_sections",
+   "where": "database:main",
+   "detail": "SELECT for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "costing_sections: Pricing admins delete costing_sections",
+   "where": "database:main",
+   "detail": "DELETE for authenticated; allowed when: is_pricing_admin()"
+  },
+  {
+   "kind": "live-rule",
+   "id": "costing_sections: Pricing admins insert costing_sections",
+   "where": "database:main",
+   "detail": "INSERT for authenticated; allowed when: is_pricing_admin()"
+  },
+  {
+   "kind": "live-rule",
+   "id": "costing_sections: Pricing admins update costing_sections",
+   "where": "database:main",
+   "detail": "UPDATE for authenticated; allowed when: is_pricing_admin()"
+  },
+  {
+   "kind": "live-rule",
+   "id": "costing_sections: Service role costing_sections",
+   "where": "database:main",
+   "detail": "ALL for service_role; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "customers: Authenticated users full access",
+   "where": "database:main",
+   "detail": "ALL for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "customers: Service role full access",
+   "where": "database:main",
+   "detail": "ALL for service_role; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "enquiries: Authenticated users full access",
+   "where": "database:main",
+   "detail": "ALL for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "enquiries: Service role full access",
+   "where": "database:main",
+   "detail": "ALL for service_role; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "enquiry_activity: Authenticated users can insert enquiry activity",
+   "where": "database:main",
+   "detail": "INSERT for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "enquiry_activity: Authenticated users can view enquiry activity",
+   "where": "database:main",
+   "detail": "SELECT for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "enquiry_activity: Service role full access to enquiry activity",
+   "where": "database:main",
+   "detail": "ALL for service_role; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "materials_catalog: Authenticated read materials_catalog",
+   "where": "database:main",
+   "detail": "SELECT for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "materials_catalog: Pricing admins delete materials_catalog",
+   "where": "database:main",
+   "detail": "DELETE for authenticated; allowed when: is_pricing_admin()"
+  },
+  {
+   "kind": "live-rule",
+   "id": "materials_catalog: Pricing admins insert materials_catalog",
+   "where": "database:main",
+   "detail": "INSERT for authenticated; allowed when: is_pricing_admin()"
+  },
+  {
+   "kind": "live-rule",
+   "id": "materials_catalog: Pricing admins update materials_catalog",
+   "where": "database:main",
+   "detail": "UPDATE for authenticated; allowed when: is_pricing_admin()"
+  },
+  {
+   "kind": "live-rule",
+   "id": "materials_catalog: Service role full access",
+   "where": "database:main",
+   "detail": "ALL for service_role; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "notification_preferences: Admins can delete notification preferences",
+   "where": "database:main",
+   "detail": "DELETE for authenticated; allowed when: is_admin()"
+  },
+  {
+   "kind": "live-rule",
+   "id": "notification_preferences: Admins can insert notification preferences",
+   "where": "database:main",
+   "detail": "INSERT for authenticated; allowed when: is_admin()"
+  },
+  {
+   "kind": "live-rule",
+   "id": "notification_preferences: Admins can update notification preferences",
+   "where": "database:main",
+   "detail": "UPDATE for authenticated; allowed when: is_admin()"
+  },
+  {
+   "kind": "live-rule",
+   "id": "notification_preferences: Authenticated users can read notification preferences",
+   "where": "database:main",
+   "detail": "SELECT for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "notifications: Office and admins can insert notifications",
+   "where": "database:main",
+   "detail": "INSERT for authenticated; allowed when: is_office_or_admin()"
+  },
+  {
+   "kind": "live-rule",
+   "id": "notifications: Service role full access to notifications",
+   "where": "database:main",
+   "detail": "ALL for service_role; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "notifications: Users can update own notifications",
+   "where": "database:main",
+   "detail": "UPDATE for authenticated; allowed when: (EXISTS ( SELECT 1\n   FROM user_profiles\n  WHERE ((user_profiles.id = notifications.user_id) AND (user_profiles.user_id = uid()))))"
+  },
+  {
+   "kind": "live-rule",
+   "id": "notifications: Users can view own notifications",
+   "where": "database:main",
+   "detail": "SELECT for authenticated; allowed when: (EXISTS ( SELECT 1\n   FROM user_profiles\n  WHERE ((user_profiles.id = notifications.user_id) AND (user_profiles.user_id = uid()))))"
+  },
+  {
+   "kind": "live-rule",
+   "id": "on_hold_message_templates: Authenticated users can view on-hold templates",
+   "where": "database:main",
+   "detail": "SELECT for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "on_hold_message_templates: Office and admins can delete on-hold templates",
+   "where": "database:main",
+   "detail": "DELETE for authenticated; allowed when: is_office_or_admin()"
+  },
+  {
+   "kind": "live-rule",
+   "id": "on_hold_message_templates: Office and admins can insert on-hold templates",
+   "where": "database:main",
+   "detail": "INSERT for authenticated; allowed when: is_office_or_admin()"
+  },
+  {
+   "kind": "live-rule",
+   "id": "on_hold_message_templates: Office and admins can update on-hold templates",
+   "where": "database:main",
+   "detail": "UPDATE for authenticated; allowed when: is_office_or_admin()"
+  },
+  {
+   "kind": "live-rule",
+   "id": "on_hold_message_templates: Service role full access to on-hold templates",
+   "where": "database:main",
+   "detail": "ALL for service_role; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "payments: Authenticated users full access",
+   "where": "database:main",
+   "detail": "ALL for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "payments: Service role payments",
+   "where": "database:main",
+   "detail": "ALL for service_role; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "photos: Authenticated users full access",
+   "where": "database:main",
+   "detail": "ALL for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "photos: Service role full access",
+   "where": "database:main",
+   "detail": "ALL for service_role; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "pricing_change_log: Pricing admins read change log",
+   "where": "database:main",
+   "detail": "SELECT for authenticated; allowed when: is_pricing_admin()"
+  },
+  {
+   "kind": "live-rule",
+   "id": "pricing_change_log: Service role change log",
+   "where": "database:main",
+   "detail": "ALL for service_role; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "pricing_config: Authenticated read pricing_config",
+   "where": "database:main",
+   "detail": "SELECT for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "pricing_config: Pricing admins delete pricing_config",
+   "where": "database:main",
+   "detail": "DELETE for authenticated; allowed when: is_pricing_admin()"
+  },
+  {
+   "kind": "live-rule",
+   "id": "pricing_config: Pricing admins insert pricing_config",
+   "where": "database:main",
+   "detail": "INSERT for authenticated; allowed when: is_pricing_admin()"
+  },
+  {
+   "kind": "live-rule",
+   "id": "pricing_config: Pricing admins update pricing_config",
+   "where": "database:main",
+   "detail": "UPDATE for authenticated; allowed when: is_pricing_admin()"
+  },
+  {
+   "kind": "live-rule",
+   "id": "pricing_config: Service role pricing_config",
+   "where": "database:main",
+   "detail": "ALL for service_role; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "pricing_smoke_baselines: Pricing admins delete baselines",
+   "where": "database:main",
+   "detail": "DELETE for authenticated; allowed when: is_pricing_admin()"
+  },
+  {
+   "kind": "live-rule",
+   "id": "pricing_smoke_baselines: Pricing admins insert baselines",
+   "where": "database:main",
+   "detail": "INSERT for authenticated; allowed when: is_pricing_admin()"
+  },
+  {
+   "kind": "live-rule",
+   "id": "pricing_smoke_baselines: Pricing admins read baselines",
+   "where": "database:main",
+   "detail": "SELECT for authenticated; allowed when: is_pricing_admin()"
+  },
+  {
+   "kind": "live-rule",
+   "id": "pricing_smoke_baselines: Pricing admins update baselines",
+   "where": "database:main",
+   "detail": "UPDATE for authenticated; allowed when: is_pricing_admin()"
+  },
+  {
+   "kind": "live-rule",
+   "id": "pricing_smoke_baselines: Service role baselines",
+   "where": "database:main",
+   "detail": "ALL for service_role; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "quotation_acceptances: Admin and office can read acceptances",
+   "where": "database:main",
+   "detail": "SELECT for public; allowed when: (EXISTS ( SELECT 1\n   FROM user_profiles\n  WHERE ((user_profiles.id = uid()) AND (user_profiles.role = ANY (ARRAY['admin'::user_role, 'office'::user_role])) AND (user_profiles.is_active = true))))"
+  },
+  {
+   "kind": "live-rule",
+   "id": "quotation_sections: Authenticated users full access",
+   "where": "database:main",
+   "detail": "ALL for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "quotation_sections: Service role quotation_sections",
+   "where": "database:main",
+   "detail": "ALL for service_role; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "quotation_views: Authenticated users full access",
+   "where": "database:main",
+   "detail": "ALL for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "quotation_views: Public insert quotation views",
+   "where": "database:main",
+   "detail": "INSERT for anon; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "quotation_views: Service role quotation_views",
+   "where": "database:main",
+   "detail": "ALL for service_role; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "quotations: Authenticated users full access",
+   "where": "database:main",
+   "detail": "ALL for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "quotations: Service role quotations",
+   "where": "database:main",
+   "detail": "ALL for service_role; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "report_templates: Authenticated delete report_templates",
+   "where": "database:main",
+   "detail": "DELETE for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "report_templates: Authenticated insert report_templates",
+   "where": "database:main",
+   "detail": "INSERT for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "report_templates: Authenticated read report_templates",
+   "where": "database:main",
+   "detail": "SELECT for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "report_templates: Authenticated update report_templates",
+   "where": "database:main",
+   "detail": "UPDATE for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "report_templates: Service role report_templates",
+   "where": "database:main",
+   "detail": "ALL for service_role; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "report_views: report_views_insert_public",
+   "where": "database:main",
+   "detail": "INSERT for public; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "report_views: report_views_select_admin_office",
+   "where": "database:main",
+   "detail": "SELECT for public; allowed when: (EXISTS ( SELECT 1\n   FROM user_profiles\n  WHERE ((user_profiles.user_id = uid()) AND (user_profiles.role = ANY (ARRAY['admin'::user_role, 'office'::user_role])) AND (user_profiles.is_active = true))))"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_bookings: Authenticated users can view bookings",
+   "where": "database:main",
+   "detail": "SELECT for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_bookings: Office and admins can delete bookings",
+   "where": "database:main",
+   "detail": "DELETE for authenticated; allowed when: is_office_or_admin()"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_bookings: Office and admins can insert bookings",
+   "where": "database:main",
+   "detail": "INSERT for authenticated; allowed when: is_office_or_admin()"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_bookings: Office and admins can update bookings",
+   "where": "database:main",
+   "detail": "UPDATE for authenticated; allowed when: is_office_or_admin()"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_bookings: Surveyors can update own bookings",
+   "where": "database:main",
+   "detail": "UPDATE for authenticated; allowed when: (EXISTS ( SELECT 1\n   FROM user_profiles\n  WHERE ((user_profiles.id = survey_bookings.surveyor_id) AND (user_profiles.user_id = uid()) AND (user_profiles.is_surveyor = true))))"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_caf1: Authenticated delete survey_caf1",
+   "where": "database:main",
+   "detail": "DELETE for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_caf1: Authenticated insert survey_caf1",
+   "where": "database:main",
+   "detail": "INSERT for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_caf1: Authenticated read survey_caf1",
+   "where": "database:main",
+   "detail": "SELECT for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_caf1: Authenticated update survey_caf1",
+   "where": "database:main",
+   "detail": "UPDATE for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_caf1: Service role survey_caf1",
+   "where": "database:main",
+   "detail": "ALL for service_role; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_condensation_report: Authenticated delete survey_condensation_report",
+   "where": "database:main",
+   "detail": "DELETE for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_condensation_report: Authenticated insert survey_condensation_report",
+   "where": "database:main",
+   "detail": "INSERT for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_condensation_report: Authenticated read survey_condensation_report",
+   "where": "database:main",
+   "detail": "SELECT for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_condensation_report: Authenticated update survey_condensation_report",
+   "where": "database:main",
+   "detail": "UPDATE for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_condensation_report: Service role survey_condensation_report",
+   "where": "database:main",
+   "detail": "ALL for service_role; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_condensation_rooms: Authenticated delete survey_condensation_rooms",
+   "where": "database:main",
+   "detail": "DELETE for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_condensation_rooms: Authenticated insert survey_condensation_rooms",
+   "where": "database:main",
+   "detail": "INSERT for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_condensation_rooms: Authenticated read survey_condensation_rooms",
+   "where": "database:main",
+   "detail": "SELECT for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_condensation_rooms: Authenticated update survey_condensation_rooms",
+   "where": "database:main",
+   "detail": "UPDATE for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_condensation_rooms: Service role survey_condensation_rooms",
+   "where": "database:main",
+   "detail": "ALL for service_role; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_costing_lines: Authenticated delete survey_costing_lines",
+   "where": "database:main",
+   "detail": "DELETE for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_costing_lines: Authenticated insert survey_costing_lines",
+   "where": "database:main",
+   "detail": "INSERT for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_costing_lines: Authenticated read survey_costing_lines",
+   "where": "database:main",
+   "detail": "SELECT for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_costing_lines: Authenticated update survey_costing_lines",
+   "where": "database:main",
+   "detail": "UPDATE for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_costing_lines: Service role survey_costing_lines",
+   "where": "database:main",
+   "detail": "ALL for service_role; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_customer_summary: Authenticated delete survey_customer_summary",
+   "where": "database:main",
+   "detail": "DELETE for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_customer_summary: Authenticated insert survey_customer_summary",
+   "where": "database:main",
+   "detail": "INSERT for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_customer_summary: Authenticated read survey_customer_summary",
+   "where": "database:main",
+   "detail": "SELECT for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_customer_summary: Authenticated update survey_customer_summary",
+   "where": "database:main",
+   "detail": "UPDATE for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_customer_summary: Service role survey_customer_summary",
+   "where": "database:main",
+   "detail": "ALL for service_role; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_damp_report: Authenticated delete survey_damp_report",
+   "where": "database:main",
+   "detail": "DELETE for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_damp_report: Authenticated insert survey_damp_report",
+   "where": "database:main",
+   "detail": "INSERT for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_damp_report: Authenticated read survey_damp_report",
+   "where": "database:main",
+   "detail": "SELECT for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_damp_report: Authenticated update survey_damp_report",
+   "where": "database:main",
+   "detail": "UPDATE for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_damp_report: Service role survey_damp_report",
+   "where": "database:main",
+   "detail": "ALL for service_role; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_damp_wall_readings: Authenticated delete survey_damp_wall_readings",
+   "where": "database:main",
+   "detail": "DELETE for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_damp_wall_readings: Authenticated insert survey_damp_wall_readings",
+   "where": "database:main",
+   "detail": "INSERT for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_damp_wall_readings: Authenticated read survey_damp_wall_readings",
+   "where": "database:main",
+   "detail": "SELECT for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_damp_wall_readings: Authenticated update survey_damp_wall_readings",
+   "where": "database:main",
+   "detail": "UPDATE for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_damp_wall_readings: Service role survey_damp_wall_readings",
+   "where": "database:main",
+   "detail": "ALL for service_role; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_images: Authenticated delete survey_images",
+   "where": "database:main",
+   "detail": "DELETE for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_images: Authenticated insert survey_images",
+   "where": "database:main",
+   "detail": "INSERT for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_images: Authenticated read survey_images",
+   "where": "database:main",
+   "detail": "SELECT for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_images: Authenticated update survey_images",
+   "where": "database:main",
+   "detail": "UPDATE for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_images: Service role survey_images",
+   "where": "database:main",
+   "detail": "ALL for service_role; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_installer_info: Admins and surveyors can insert installer info",
+   "where": "database:main",
+   "detail": "INSERT for authenticated; allowed when: (get_user_role() = ANY (ARRAY['admin'::user_role, 'surveyor'::user_role]))"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_installer_info: Admins and surveyors can update installer info",
+   "where": "database:main",
+   "detail": "UPDATE for authenticated; allowed when: (get_user_role() = ANY (ARRAY['admin'::user_role, 'surveyor'::user_role]))"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_installer_info: Authenticated users can view installer info",
+   "where": "database:main",
+   "detail": "SELECT for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_installer_info: Service role full access to installer info",
+   "where": "database:main",
+   "detail": "ALL for service_role; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_overheads: Authenticated delete survey_overheads",
+   "where": "database:main",
+   "detail": "DELETE for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_overheads: Authenticated insert survey_overheads",
+   "where": "database:main",
+   "detail": "INSERT for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_overheads: Authenticated read survey_overheads",
+   "where": "database:main",
+   "detail": "SELECT for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_overheads: Authenticated update survey_overheads",
+   "where": "database:main",
+   "detail": "UPDATE for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_overheads: Service role survey_overheads",
+   "where": "database:main",
+   "detail": "ALL for service_role; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_reports: Authenticated delete survey_reports",
+   "where": "database:main",
+   "detail": "DELETE for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_reports: Authenticated insert survey_reports",
+   "where": "database:main",
+   "detail": "INSERT for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_reports: Authenticated read survey_reports",
+   "where": "database:main",
+   "detail": "SELECT for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_reports: Authenticated update survey_reports",
+   "where": "database:main",
+   "detail": "UPDATE for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_reports: Service role survey_reports",
+   "where": "database:main",
+   "detail": "ALL for service_role; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_rooms: Authenticated users full access",
+   "where": "database:main",
+   "detail": "ALL for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_rooms: Service role full access",
+   "where": "database:main",
+   "detail": "ALL for service_role; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_subcontractor_costs: Authenticated delete survey_subcontractor_costs",
+   "where": "database:main",
+   "detail": "DELETE for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_subcontractor_costs: Authenticated insert survey_subcontractor_costs",
+   "where": "database:main",
+   "detail": "INSERT for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_subcontractor_costs: Authenticated read survey_subcontractor_costs",
+   "where": "database:main",
+   "detail": "SELECT for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_subcontractor_costs: Authenticated update survey_subcontractor_costs",
+   "where": "database:main",
+   "detail": "UPDATE for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_subcontractor_costs: Service role survey_subcontractor_costs",
+   "where": "database:main",
+   "detail": "ALL for service_role; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_timber_report: Authenticated delete survey_timber_report",
+   "where": "database:main",
+   "detail": "DELETE for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_timber_report: Authenticated insert survey_timber_report",
+   "where": "database:main",
+   "detail": "INSERT for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_timber_report: Authenticated read survey_timber_report",
+   "where": "database:main",
+   "detail": "SELECT for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_timber_report: Authenticated update survey_timber_report",
+   "where": "database:main",
+   "detail": "UPDATE for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_timber_report: Service role survey_timber_report",
+   "where": "database:main",
+   "detail": "ALL for service_role; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_timber_rooms: Authenticated delete survey_timber_rooms",
+   "where": "database:main",
+   "detail": "DELETE for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_timber_rooms: Authenticated insert survey_timber_rooms",
+   "where": "database:main",
+   "detail": "INSERT for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_timber_rooms: Authenticated read survey_timber_rooms",
+   "where": "database:main",
+   "detail": "SELECT for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_timber_rooms: Authenticated update survey_timber_rooms",
+   "where": "database:main",
+   "detail": "UPDATE for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_timber_rooms: Service role survey_timber_rooms",
+   "where": "database:main",
+   "detail": "ALL for service_role; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_woodworm_report: Authenticated delete survey_woodworm_report",
+   "where": "database:main",
+   "detail": "DELETE for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_woodworm_report: Authenticated insert survey_woodworm_report",
+   "where": "database:main",
+   "detail": "INSERT for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_woodworm_report: Authenticated read survey_woodworm_report",
+   "where": "database:main",
+   "detail": "SELECT for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_woodworm_report: Authenticated update survey_woodworm_report",
+   "where": "database:main",
+   "detail": "UPDATE for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "survey_woodworm_report: Service role survey_woodworm_report",
+   "where": "database:main",
+   "detail": "ALL for service_role; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "surveyor_availability: Admins can delete surveyor availability",
+   "where": "database:main",
+   "detail": "DELETE for authenticated; allowed when: is_admin()"
+  },
+  {
+   "kind": "live-rule",
+   "id": "surveyor_availability: Admins can insert surveyor availability",
+   "where": "database:main",
+   "detail": "INSERT for authenticated; allowed when: is_admin()"
+  },
+  {
+   "kind": "live-rule",
+   "id": "surveyor_availability: Admins can update surveyor availability",
+   "where": "database:main",
+   "detail": "UPDATE for authenticated; allowed when: is_admin()"
+  },
+  {
+   "kind": "live-rule",
+   "id": "surveyor_availability: Authenticated users can view surveyor availability",
+   "where": "database:main",
+   "detail": "SELECT for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "surveys: Authenticated users can create surveys",
+   "where": "database:main",
+   "detail": "INSERT for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "surveys: Authenticated users can update surveys",
+   "where": "database:main",
+   "detail": "UPDATE for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "surveys: Authenticated users can view all surveys",
+   "where": "database:main",
+   "detail": "SELECT for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "surveys: Authenticated users full access",
+   "where": "database:main",
+   "detail": "ALL for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "surveys: Service role full access on surveys",
+   "where": "database:main",
+   "detail": "ALL for service_role; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "user_profiles: Admins can delete profiles",
+   "where": "database:main",
+   "detail": "DELETE for authenticated; allowed when: (EXISTS ( SELECT 1\n   FROM user_profiles user_profiles_1\n  WHERE ((user_profiles_1.user_id = uid()) AND (user_profiles_1.role = 'admin'::user_role))))"
+  },
+  {
+   "kind": "live-rule",
+   "id": "user_profiles: Admins can insert profiles",
+   "where": "database:main",
+   "detail": "INSERT for authenticated; allowed when: (EXISTS ( SELECT 1\n   FROM user_profiles user_profiles_1\n  WHERE ((user_profiles_1.user_id = uid()) AND (user_profiles_1.role = 'admin'::user_role))))"
+  },
+  {
+   "kind": "live-rule",
+   "id": "user_profiles: Admins can update any profile",
+   "where": "database:main",
+   "detail": "UPDATE for public; allowed when: (EXISTS ( SELECT 1\n   FROM user_profiles up\n  WHERE ((up.user_id = uid()) AND (up.role = 'admin'::user_role))))"
+  },
+  {
+   "kind": "live-rule",
+   "id": "user_profiles: Authenticated users can view profiles",
+   "where": "database:main",
+   "detail": "SELECT for authenticated; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "user_profiles: Service role full access",
+   "where": "database:main",
+   "detail": "ALL for service_role; allowed when: true"
+  },
+  {
+   "kind": "live-rule",
+   "id": "user_profiles: Users can update own profile",
+   "where": "database:main",
+   "detail": "UPDATE for authenticated; allowed when: (user_id = uid())"
+  },
+  {
+   "kind": "live-trigger",
+   "id": "company_profile: set_company_profile_updated_at",
+   "where": "database:main",
+   "detail": "runs update_updated_at when the table is written"
+  },
+  {
+   "kind": "live-trigger",
+   "id": "costing_line_templates: trg_audit_costing_line_templates",
+   "where": "database:main",
+   "detail": "runs log_pricing_change when the table is written"
+  },
+  {
+   "kind": "live-trigger",
+   "id": "costing_sections: trg_audit_costing_sections",
+   "where": "database:main",
+   "detail": "runs log_pricing_change when the table is written"
+  },
+  {
+   "kind": "live-trigger",
+   "id": "customers: set_customers_updated_at",
+   "where": "database:main",
+   "detail": "runs update_updated_at when the table is written"
+  },
+  {
+   "kind": "live-trigger",
+   "id": "enquiries: set_enquiries_status_changed_at",
+   "where": "database:main",
+   "detail": "runs <not shown> when the table is written"
+  },
+  {
+   "kind": "live-trigger",
+   "id": "enquiries: set_enquiries_updated_at",
+   "where": "database:main",
+   "detail": "runs update_updated_at when the table is written"
+  },
+  {
+   "kind": "live-trigger",
+   "id": "materials_catalog: set_materials_catalog_updated_at",
+   "where": "database:main",
+   "detail": "runs update_updated_at when the table is written"
+  },
+  {
+   "kind": "live-trigger",
+   "id": "materials_catalog: trg_audit_materials_catalog",
+   "where": "database:main",
+   "detail": "runs log_pricing_change when the table is written"
+  },
+  {
+   "kind": "live-trigger",
+   "id": "notification_preferences: set_notification_preferences_updated_at",
+   "where": "database:main",
+   "detail": "runs update_updated_at when the table is written"
+  },
+  {
+   "kind": "live-trigger",
+   "id": "on_hold_message_templates: set_on_hold_message_templates_updated_at",
+   "where": "database:main",
+   "detail": "runs update_updated_at when the table is written"
+  },
+  {
+   "kind": "live-trigger",
+   "id": "payments: set_payments_updated_at",
+   "where": "database:main",
+   "detail": "runs update_updated_at when the table is written"
+  },
+  {
+   "kind": "live-trigger",
+   "id": "platform_settings: set_platform_settings_updated_at",
+   "where": "database:main",
+   "detail": "runs update_updated_at when the table is written"
+  },
+  {
+   "kind": "live-trigger",
+   "id": "pricing_config: trg_audit_pricing_config",
+   "where": "database:main",
+   "detail": "runs log_pricing_change when the table is written"
+  },
+  {
+   "kind": "live-trigger",
+   "id": "quotations: set_quotation_defaults",
+   "where": "database:main",
+   "detail": "runs set_quotation_defaults when the table is written"
+  },
+  {
+   "kind": "live-trigger",
+   "id": "quotations: set_quotations_updated_at",
+   "where": "database:main",
+   "detail": "runs update_updated_at when the table is written"
+  },
+  {
+   "kind": "live-trigger",
+   "id": "survey_bookings: set_survey_bookings_updated_at",
+   "where": "database:main",
+   "detail": "runs update_updated_at when the table is written"
+  },
+  {
+   "kind": "live-trigger",
+   "id": "survey_installer_info: set_installer_info_updated_at",
+   "where": "database:main",
+   "detail": "runs update_updated_at when the table is written"
+  },
+  {
+   "kind": "live-trigger",
+   "id": "survey_rooms: set_survey_rooms_updated_at",
+   "where": "database:main",
+   "detail": "runs update_updated_at when the table is written"
+  },
+  {
+   "kind": "live-trigger",
+   "id": "surveyor_availability: set_surveyor_availability_updated_at",
+   "where": "database:main",
+   "detail": "runs update_updated_at when the table is written"
+  },
+  {
+   "kind": "live-trigger",
+   "id": "surveys: set_projects_updated_at",
+   "where": "database:main",
+   "detail": "runs update_updated_at when the table is written"
+  },
+  {
+   "kind": "live-trigger",
+   "id": "user_profiles: on_user_profiles_updated",
+   "where": "database:main",
+   "detail": "runs handle_user_profiles_updated_at when the table is written"
+  },
+  {
+   "kind": "live-function",
+   "id": "get_user_role",
+   "where": "database:main",
+   "detail": "database function, runs with the owner's rights"
+  },
+  {
+   "kind": "live-function",
+   "id": "handle_user_profiles_updated_at",
+   "where": "database:main",
+   "detail": "database function"
+  },
+  {
+   "kind": "live-function",
+   "id": "is_admin",
+   "where": "database:main",
+   "detail": "database function, runs with the owner's rights"
+  },
+  {
+   "kind": "live-function",
+   "id": "is_office_or_admin",
+   "where": "database:main",
+   "detail": "database function, runs with the owner's rights"
+  },
+  {
+   "kind": "live-function",
+   "id": "is_pricing_admin",
+   "where": "database:main",
+   "detail": "database function, runs with the owner's rights"
+  },
+  {
+   "kind": "live-function",
+   "id": "log_pricing_change",
+   "where": "database:main",
+   "detail": "database function, runs with the owner's rights"
+  },
+  {
+   "kind": "live-function",
+   "id": "replace_draft_quotation",
+   "where": "database:main",
+   "detail": "database function"
+  },
+  {
+   "kind": "live-function",
+   "id": "search_jobs",
+   "where": "database:main",
+   "detail": "database function"
+  },
+  {
+   "kind": "live-function",
+   "id": "set_quotation_defaults",
+   "where": "database:main",
+   "detail": "database function"
+  },
+  {
+   "kind": "live-function",
+   "id": "update_enquiry_status_changed_at",
+   "where": "database:main",
+   "detail": "database function"
+  },
+  {
+   "kind": "live-function",
+   "id": "update_updated_at",
+   "where": "database:main",
+   "detail": "database function"
+  },
+  {
+   "kind": "live-values",
+   "id": "cost_formula_type",
+   "where": "database:main",
+   "detail": "fixed list: standard, ceiling_coverage, tiered_disposal, dpc_injection, digital_dpc, bag_and_cart, ancillary_refit, compound_material, fixed_price, per_room_fixed, skip_hire, whole_pack"
+  },
+  {
+   "kind": "live-values",
+   "id": "defect_severity",
+   "where": "database:main",
+   "detail": "fixed list: minor, moderate, significant, severe, critical"
+  },
+  {
+   "kind": "live-values",
+   "id": "enquiry_activity_type",
+   "where": "database:main",
+   "detail": "fixed list: status_change, assignment_change, note_added, call_logged, email_sent, survey_created, quotation_generated, quotation_sent, customer_notified, follow_up_set, priority_changed, on_hold_reason_set, created"
+  },
+  {
+   "kind": "live-values",
+   "id": "enquiry_priority",
+   "where": "database:main",
+   "detail": "fixed list: low, medium, high, urgent"
+  },
+  {
+   "kind": "live-values",
+   "id": "enquiry_status",
+   "where": "database:main",
+   "detail": "fixed list: new, awaiting_payment, booked, survey_complete, sent, won, closed, lost, assigned, surveyed, quoted, accepted, declined, on_hold, completed, handed_over"
+  },
+  {
+   "kind": "live-values",
+   "id": "item_type",
+   "where": "database:main",
+   "detail": "fixed list: MTL, LBR, SUB, OVR, TRA"
+  },
+  {
+   "kind": "live-values",
+   "id": "on_hold_reason",
+   "where": "database:main",
+   "detail": "fixed list: awaiting_supplier, awaiting_customer_info, scheduling_conflict, specialist_assessment, customer_requested, other"
+  },
+  {
+   "kind": "live-values",
+   "id": "project_status",
+   "where": "database:main",
+   "detail": "fixed list: draft, in_progress, pending_review, completed, archived"
+  },
+  {
+   "kind": "live-values",
+   "id": "survey_type",
+   "where": "database:main",
+   "detail": "fixed list: damp, timber, woodworm, condensation, structural, comprehensive, site_preparation"
+  },
+  {
+   "kind": "live-values",
+   "id": "uom_type",
+   "where": "database:main",
+   "detail": "fixed list: m2, lm, each, hours, bags, pairs"
+  },
+  {
+   "kind": "live-values",
+   "id": "user_role",
+   "where": "database:main",
+   "detail": "fixed list: admin, office, surveyor"
+  },
+  {
+   "kind": "live-check",
+   "id": "availability_blocks: availability_blocks_block_type_check",
+   "where": "database:main",
+   "detail": "CHECK ((block_type = ANY (ARRAY['annual_leave'::text, 'sickness'::text, 'training'::text, 'other'::text])))"
+  },
+  {
+   "kind": "live-check",
+   "id": "availability_blocks: availability_blocks_date_order",
+   "where": "database:main",
+   "detail": "CHECK ((end_date >= start_date))"
+  },
+  {
+   "kind": "live-check",
+   "id": "communication_log: communication_log_channel_check",
+   "where": "database:main",
+   "detail": "CHECK ((channel = ANY (ARRAY['email'::text, 'sms'::text, 'in_app'::text, 'phone'::text, 'whatsapp'::text, 'in_person'::text])))"
+  },
+  {
+   "kind": "live-check",
+   "id": "communication_log: communication_log_direction_check",
+   "where": "database:main",
+   "detail": "CHECK ((direction = ANY (ARRAY['outbound'::text, 'inbound'::text])))"
+  },
+  {
+   "kind": "live-check",
+   "id": "communication_log: communication_log_status_check",
+   "where": "database:main",
+   "detail": "CHECK ((status = ANY (ARRAY['sent'::text, 'failed'::text, 'pending'::text, 'delivered'::text, 'bounced'::text, 'logged'::text])))"
+  },
+  {
+   "kind": "live-check",
+   "id": "company_locations: company_locations_type_check",
+   "where": "database:main",
+   "detail": "CHECK ((type = ANY (ARRAY['registered'::text, 'regional_office'::text, 'service_area'::text, 'contact_number'::text])))"
+  },
+  {
+   "kind": "live-check",
+   "id": "company_profile: company_profile_is_singleton_check",
+   "where": "database:main",
+   "detail": "CHECK ((is_singleton = true))"
+  },
+  {
+   "kind": "live-check",
+   "id": "costing_section_adjustments: costing_section_adjustments_adjustment_pct_check",
+   "where": "database:main",
+   "detail": "CHECK (((adjustment_pct >= ('-5'::integer)::numeric) AND (adjustment_pct <= (50)::numeric)))"
+  },
+  {
+   "kind": "live-check",
+   "id": "customers: customers_title_check",
+   "where": "database:main",
+   "detail": "CHECK (((title)::text = ANY (ARRAY[('Mr<not shown>Mrs<not shown>Miss<not shown>Ms<not shown>Dr<not shown>Other'::character varying)::text])))"
+  },
+  {
+   "kind": "live-check",
+   "id": "customers: valid_email",
+   "where": "database:main",
+   "detail": "CHECK ((email ~* <not shown>::text))"
+  },
+  {
+   "kind": "live-check",
+   "id": "notification_preferences: notification_preferences_email_recipient_type_check",
+   "where": "database:main",
+   "detail": "CHECK ((email_recipient_type = ANY (ARRAY['internal'::text, 'customer'::text, 'both'::text])))"
+  },
+  {
+   "kind": "live-check",
+   "id": "notifications: notifications_type_check",
+   "where": "database:main",
+   "detail": "CHECK ((type = ANY (ARRAY['booking_created'::text, 'booking_updated'::text, 'booking_cancelled'::text, 'booking_reminder'::text, 'survey_created'::text, 'survey_assigned'::text, 'survey_completed'::text, 'survey_status_changed'::text, 'quotation_generated'::text, 'quotation_sent'::text, 'quotation_viewed'::text, 'quotation_accepted'::text, 'quotation_declined'::text, 'report_generated'::text, 'rep"
+  },
+  {
+   "kind": "live-check",
+   "id": "payments: payments_payment_method_check",
+   "where": "database:main",
+   "detail": "CHECK ((payment_method = ANY (ARRAY['bank_transfer'::text, 'card_phone'::text, 'cash'::text, 'cheque'::text, 'online'::text])))"
+  },
+  {
+   "kind": "live-check",
+   "id": "payments: payments_payment_type_check",
+   "where": "database:main",
+   "detail": "CHECK ((payment_type = ANY (ARRAY['survey_fee'::text, 'deposit'::text])))"
+  },
+  {
+   "kind": "live-check",
+   "id": "payments: payments_status_check",
+   "where": "database:main",
+   "detail": "CHECK ((status = ANY (ARRAY['pending'::text, 'paid'::text, 'refunded'::text, 'cancelled'::text, 'failed'::text])))"
+  },
+  {
+   "kind": "live-check",
+   "id": "pricing_change_log: pricing_change_log_operation_check",
+   "where": "database:main",
+   "detail": "CHECK ((operation = ANY (ARRAY['INSERT'::text, 'UPDATE'::text, 'DELETE'::text])))"
+  },
+  {
+   "kind": "live-check",
+   "id": "quotation_acceptances: quotation_acceptances_response_check",
+   "where": "database:main",
+   "detail": "CHECK ((response = ANY (ARRAY['accepted'::text, 'declined'::text])))"
+  },
+  {
+   "kind": "live-check",
+   "id": "quotations: quotations_status_check",
+   "where": "database:main",
+   "detail": "CHECK ((status = ANY (ARRAY['draft'::text, 'sent'::text, 'viewed'::text, 'accepted'::text, 'declined'::text, 'expired'::text, 'superseded'::text])))"
+  },
+  {
+   "kind": "live-check",
+   "id": "report_templates: report_templates_survey_type_check",
+   "where": "database:main",
+   "detail": "CHECK ((survey_type = ANY (ARRAY['damp'::text, 'condensation'::text, 'timber'::text, 'woodworm'::text])))"
+  },
+  {
+   "kind": "live-check",
+   "id": "survey_bookings: survey_bookings_status_check",
+   "where": "database:main",
+   "detail": "CHECK ((status = ANY (ARRAY['provisional'::text, 'scheduled'::text, 'completed'::text, 'cancelled'::text, 'no_show'::text])))"
+  },
+  {
+   "kind": "live-check",
+   "id": "survey_bookings: survey_bookings_time_order",
+   "where": "database:main",
+   "detail": "CHECK ((end_time > start_time))"
+  },
+  {
+   "kind": "live-check",
+   "id": "survey_documents: survey_documents_status_check",
+   "where": "database:main",
+   "detail": "CHECK ((status = ANY (ARRAY['running'::text, 'ready'::text, 'failed'::text])))"
+  },
+  {
+   "kind": "live-check",
+   "id": "survey_reports: survey_reports_status_check",
+   "where": "database:main",
+   "detail": "CHECK ((status = ANY (ARRAY['draft'::text, 'generated'::text, 'reviewed'::text, 'finalised'::text, 'published'::text])))"
+  },
+  {
+   "kind": "live-check",
+   "id": "survey_timber_rooms: survey_timber_rooms_room_number_check",
+   "where": "database:main",
+   "detail": "CHECK (((room_number >= 1) AND (room_number <= 9)))"
+  },
+  {
+   "kind": "live-check",
+   "id": "surveyor_availability: surveyor_availability_day_of_week_check",
+   "where": "database:main",
+   "detail": "CHECK (((day_of_week >= 0) AND (day_of_week <= 6)))"
+  },
+  {
+   "kind": "live-check",
+   "id": "surveyor_availability: surveyor_availability_time_order",
+   "where": "database:main",
+   "detail": "CHECK ((end_time > start_time))"
+  },
+  {
+   "kind": "live-link",
+   "id": "availability_blocks: availability_blocks_created_by_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (created_by) REFERENCES user_profiles(id)"
+  },
+  {
+   "kind": "live-link",
+   "id": "availability_blocks: availability_blocks_surveyor_id_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (surveyor_id) REFERENCES user_profiles(id) ON DELETE CASCADE"
+  },
+  {
+   "kind": "live-link",
+   "id": "communication_log: communication_log_booking_id_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (booking_id) REFERENCES survey_bookings(id) ON DELETE SET NULL"
+  },
+  {
+   "kind": "live-link",
+   "id": "communication_log: communication_log_customer_id_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (customer_id) REFERENCES customers(id) ON DELETE SET NULL"
+  },
+  {
+   "kind": "live-link",
+   "id": "communication_log: communication_log_enquiry_id_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (enquiry_id) REFERENCES enquiries(id) ON DELETE SET NULL"
+  },
+  {
+   "kind": "live-link",
+   "id": "communication_log: communication_log_quotation_id_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (quotation_id) REFERENCES quotations(id) ON DELETE SET NULL"
+  },
+  {
+   "kind": "live-link",
+   "id": "communication_log: communication_log_sent_by_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (sent_by) REFERENCES user_profiles(id) ON DELETE SET NULL"
+  },
+  {
+   "kind": "live-link",
+   "id": "communication_log: communication_log_survey_id_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (survey_id) REFERENCES surveys(id) ON DELETE SET NULL"
+  },
+  {
+   "kind": "live-link",
+   "id": "costing_line_templates: costing_line_templates_section_id_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (section_id) REFERENCES costing_sections(id) ON DELETE CASCADE"
+  },
+  {
+   "kind": "live-link",
+   "id": "costing_section_adjustments: costing_section_adjustments_section_id_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (section_id) REFERENCES costing_sections(id)"
+  },
+  {
+   "kind": "live-link",
+   "id": "costing_section_adjustments: costing_section_adjustments_survey_id_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (survey_id) REFERENCES surveys(id) ON DELETE CASCADE"
+  },
+  {
+   "kind": "live-link",
+   "id": "enquiries: enquiries_assigned_to_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (assigned_to) REFERENCES user_profiles(id) ON DELETE SET NULL"
+  },
+  {
+   "kind": "live-link",
+   "id": "enquiries: enquiries_customer_id_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (customer_id) REFERENCES customers(id) ON DELETE SET NULL"
+  },
+  {
+   "kind": "live-link",
+   "id": "enquiry_activity: enquiry_activity_enquiry_id_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (enquiry_id) REFERENCES enquiries(id) ON DELETE CASCADE"
+  },
+  {
+   "kind": "live-link",
+   "id": "enquiry_activity: enquiry_activity_user_id_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (user_id) REFERENCES user_profiles(id) ON DELETE SET NULL"
+  },
+  {
+   "kind": "live-link",
+   "id": "job_task_state: job_task_state_enquiry_id_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (enquiry_id) REFERENCES enquiries(id) ON DELETE CASCADE"
+  },
+  {
+   "kind": "live-link",
+   "id": "job_task_state: job_task_state_updated_by_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (updated_by) REFERENCES user_profiles(id)"
+  },
+  {
+   "kind": "live-link",
+   "id": "notifications: notifications_booking_id_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (booking_id) REFERENCES survey_bookings(id) ON DELETE SET NULL"
+  },
+  {
+   "kind": "live-link",
+   "id": "notifications: notifications_enquiry_id_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (enquiry_id) REFERENCES enquiries(id) ON DELETE SET NULL"
+  },
+  {
+   "kind": "live-link",
+   "id": "notifications: notifications_quotation_id_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (quotation_id) REFERENCES quotations(id) ON DELETE SET NULL"
+  },
+  {
+   "kind": "live-link",
+   "id": "notifications: notifications_report_id_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (report_id) REFERENCES survey_reports(id) ON DELETE SET NULL"
+  },
+  {
+   "kind": "live-link",
+   "id": "notifications: notifications_survey_id_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (survey_id) REFERENCES surveys(id) ON DELETE SET NULL"
+  },
+  {
+   "kind": "live-link",
+   "id": "notifications: notifications_user_id_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (user_id) REFERENCES user_profiles(id) ON DELETE CASCADE"
+  },
+  {
+   "kind": "live-link",
+   "id": "payments: payments_booking_id_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (booking_id) REFERENCES survey_bookings(id) ON DELETE SET NULL"
+  },
+  {
+   "kind": "live-link",
+   "id": "payments: payments_quotation_id_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (quotation_id) REFERENCES quotations(id) ON DELETE SET NULL"
+  },
+  {
+   "kind": "live-link",
+   "id": "payments: payments_recorded_by_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (recorded_by) REFERENCES user_profiles(id)"
+  },
+  {
+   "kind": "live-link",
+   "id": "photos: photos_project_id_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (project_id) REFERENCES surveys(id) ON DELETE CASCADE"
+  },
+  {
+   "kind": "live-link",
+   "id": "photos: photos_room_id_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (room_id) REFERENCES survey_rooms(id) ON DELETE SET NULL"
+  },
+  {
+   "kind": "live-link",
+   "id": "platform_settings: platform_settings_updated_by_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (updated_by) REFERENCES user_profiles(id)"
+  },
+  {
+   "kind": "live-link",
+   "id": "pricing_smoke_baselines: pricing_smoke_baselines_accepted_by_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (accepted_by) REFERENCES user_profiles(id) ON DELETE SET NULL"
+  },
+  {
+   "kind": "live-link",
+   "id": "quotation_acceptances: quotation_acceptances_quotation_id_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (quotation_id) REFERENCES quotations(id) ON DELETE RESTRICT"
+  },
+  {
+   "kind": "live-link",
+   "id": "quotation_sections: quotation_sections_quotation_id_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (quotation_id) REFERENCES quotations(id) ON DELETE CASCADE"
+  },
+  {
+   "kind": "live-link",
+   "id": "quotation_views: quotation_views_quotation_id_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (quotation_id) REFERENCES quotations(id) ON DELETE CASCADE"
+  },
+  {
+   "kind": "live-link",
+   "id": "quotations: quotations_acceptance_id_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (acceptance_id) REFERENCES quotation_acceptances(id)"
+  },
+  {
+   "kind": "live-link",
+   "id": "quotations: quotations_survey_id_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (survey_id) REFERENCES surveys(id) ON DELETE CASCADE"
+  },
+  {
+   "kind": "live-link",
+   "id": "quote_reminders: quote_reminders_created_by_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (created_by) REFERENCES user_profiles(id) ON DELETE SET NULL"
+  },
+  {
+   "kind": "live-link",
+   "id": "quote_reminders: quote_reminders_quotation_id_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (quotation_id) REFERENCES quotations(id) ON DELETE CASCADE"
+  },
+  {
+   "kind": "live-link",
+   "id": "report_views: report_views_report_id_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (report_id) REFERENCES survey_reports(id) ON DELETE CASCADE"
+  },
+  {
+   "kind": "live-link",
+   "id": "survey_bookings: survey_bookings_created_by_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (created_by) REFERENCES user_profiles(id)"
+  },
+  {
+   "kind": "live-link",
+   "id": "survey_bookings: survey_bookings_survey_id_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (survey_id) REFERENCES surveys(id) ON DELETE SET NULL"
+  },
+  {
+   "kind": "live-link",
+   "id": "survey_bookings: survey_bookings_surveyor_id_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (surveyor_id) REFERENCES user_profiles(id) ON DELETE CASCADE"
+  },
+  {
+   "kind": "live-link",
+   "id": "survey_caf1: survey_caf1_survey_id_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (survey_id) REFERENCES surveys(id) ON DELETE CASCADE"
+  },
+  {
+   "kind": "live-link",
+   "id": "survey_condensation_report: survey_condensation_report_survey_id_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (survey_id) REFERENCES surveys(id) ON DELETE CASCADE"
+  },
+  {
+   "kind": "live-link",
+   "id": "survey_condensation_rooms: survey_condensation_rooms_survey_id_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (survey_id) REFERENCES surveys(id) ON DELETE CASCADE"
+  },
+  {
+   "kind": "live-link",
+   "id": "survey_costing_lines: survey_costing_lines_survey_id_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (survey_id) REFERENCES surveys(id) ON DELETE CASCADE"
+  },
+  {
+   "kind": "live-link",
+   "id": "survey_costing_lines: survey_costing_lines_template_id_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (template_id) REFERENCES costing_line_templates(id)"
+  },
+  {
+   "kind": "live-link",
+   "id": "survey_customer_summary: survey_customer_summary_survey_id_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (survey_id) REFERENCES surveys(id) ON DELETE CASCADE"
+  },
+  {
+   "kind": "live-link",
+   "id": "survey_damp_report: survey_damp_report_survey_id_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (survey_id) REFERENCES surveys(id) ON DELETE CASCADE"
+  },
+  {
+   "kind": "live-link",
+   "id": "survey_damp_wall_readings: survey_damp_wall_readings_survey_id_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (survey_id) REFERENCES surveys(id) ON DELETE CASCADE"
+  },
+  {
+   "kind": "live-link",
+   "id": "survey_documents: survey_documents_quotation_id_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (quotation_id) REFERENCES quotations(id) ON DELETE SET NULL"
+  },
+  {
+   "kind": "live-link",
+   "id": "survey_documents: survey_documents_report_id_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (report_id) REFERENCES survey_reports(id) ON DELETE SET NULL"
+  },
+  {
+   "kind": "live-link",
+   "id": "survey_documents: survey_documents_survey_id_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (survey_id) REFERENCES surveys(id) ON DELETE CASCADE"
+  },
+  {
+   "kind": "live-link",
+   "id": "survey_images: survey_images_survey_id_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (survey_id) REFERENCES surveys(id) ON DELETE CASCADE"
+  },
+  {
+   "kind": "live-link",
+   "id": "survey_installer_info: survey_installer_info_survey_id_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (survey_id) REFERENCES surveys(id) ON DELETE CASCADE"
+  },
+  {
+   "kind": "live-link",
+   "id": "survey_overheads: survey_overheads_survey_id_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (survey_id) REFERENCES surveys(id) ON DELETE CASCADE"
+  },
+  {
+   "kind": "live-link",
+   "id": "survey_reports: survey_reports_survey_id_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (survey_id) REFERENCES surveys(id) ON DELETE CASCADE"
+  },
+  {
+   "kind": "live-link",
+   "id": "survey_reports: survey_reports_template_id_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (template_id) REFERENCES report_templates(id)"
+  },
+  {
+   "kind": "live-link",
+   "id": "survey_rooms: survey_rooms_survey_id_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (survey_id) REFERENCES surveys(id) ON DELETE CASCADE"
+  },
+  {
+   "kind": "live-link",
+   "id": "survey_subcontractor_costs: survey_subcontractor_costs_survey_id_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (survey_id) REFERENCES surveys(id) ON DELETE CASCADE"
+  },
+  {
+   "kind": "live-link",
+   "id": "survey_timber_report: survey_timber_report_survey_id_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (survey_id) REFERENCES surveys(id) ON DELETE CASCADE"
+  },
+  {
+   "kind": "live-link",
+   "id": "survey_timber_rooms: survey_timber_rooms_survey_id_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (survey_id) REFERENCES surveys(id) ON DELETE CASCADE"
+  },
+  {
+   "kind": "live-link",
+   "id": "survey_woodworm_report: survey_woodworm_report_survey_id_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (survey_id) REFERENCES surveys(id) ON DELETE CASCADE"
+  },
+  {
+   "kind": "live-link",
+   "id": "surveyor_availability: surveyor_availability_surveyor_id_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (surveyor_id) REFERENCES user_profiles(id) ON DELETE CASCADE"
+  },
+  {
+   "kind": "live-link",
+   "id": "surveys: projects_customer_id_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (customer_id) REFERENCES customers(id) ON DELETE SET NULL"
+  },
+  {
+   "kind": "live-link",
+   "id": "surveys: projects_enquiry_id_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (enquiry_id) REFERENCES enquiries(id) ON DELETE SET NULL"
+  },
+  {
+   "kind": "live-link",
+   "id": "surveys: surveys_surveyor_id_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (surveyor_id) REFERENCES user_profiles(id) ON DELETE SET NULL"
+  },
+  {
+   "kind": "live-link",
+   "id": "user_profiles: user_profiles_user_id_fkey",
+   "where": "database:main",
+   "detail": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+  },
+  {
+   "kind": "live-store",
+   "id": "company-assets",
+   "where": "database:main",
+   "detail": "file store, open to anyone with the link, 7 files"
+  },
+  {
+   "kind": "live-store",
+   "id": "survey-photos",
+   "where": "database:main",
+   "detail": "file store, open to anyone with the link, 152 files"
+  },
+  {
+   "kind": "live-accounts",
+   "id": "sign-in accounts",
+   "where": "database:main",
+   "detail": "11 accounts, 3 signed in within 90 days, latest sign-in 2026-12-30"
+  },
+  {
+   "kind": "live-message",
+   "id": "communication_log: email / booking_confirmation / sent",
+   "where": "database:main",
+   "detail": "19 in all, 0 in the last 90 days, latest 2026-04-13"
+  },
+  {
+   "kind": "live-message",
+   "id": "communication_log: email / quotation / sent",
+   "where": "database:main",
+   "detail": "16 in all, 0 in the last 90 days, latest 2026-07-20"
+  },
+  {
+   "kind": "live-message",
+   "id": "communication_log: email / report / sent",
+   "where": "database:main",
+   "detail": "11 in all, 0 in the last 90 days, latest 2026-07-20"
+  },
+  {
+   "kind": "live-message",
+   "id": "communication_log: email / booking_cancellation / sent",
+   "where": "database:main",
+   "detail": "1 in all, 0 in the last 90 days, latest 2026-03-02"
+  },
+  {
+   "kind": "live-message",
+   "id": "communication_log: email / test / sent",
+   "where": "database:main",
+   "detail": "1 in all, 0 in the last 90 days, latest 2026-03-02"
+  },
+  {
+   "kind": "live-message",
+   "id": "communication_log: email / report_and_quotation / sent",
+   "where": "database:main",
+   "detail": "1 in all, 0 in the last 90 days, latest 2026-07-05"
+  },
+  {
+   "kind": "live-message",
+   "id": "notifications: survey_completed",
+   "where": "database:main",
+   "detail": "485 in all, 5 in the last 90 days, latest 2026-10-06"
+  },
+  {
+   "kind": "live-message",
+   "id": "notifications: quotation_generated",
+   "where": "database:main",
+   "detail": "229 in all, 0 in the last 90 days, latest 2026-07-20"
+  },
+  {
+   "kind": "live-message",
+   "id": "notifications: report_published",
+   "where": "database:main",
+   "detail": "137 in all, 0 in the last 90 days, latest 2026-07-20"
+  },
+  {
+   "kind": "live-message",
+   "id": "notifications: report_viewed",
+   "where": "database:main",
+   "detail": "98 in all, 0 in the last 90 days, latest 2026-07-20"
+  },
+  {
+   "kind": "live-message",
+   "id": "notifications: survey_created",
+   "where": "database:main",
+   "detail": "76 in all, 0 in the last 90 days, latest 2026-04-13"
+  },
+  {
+   "kind": "live-message",
+   "id": "notifications: quotation_sent",
+   "where": "database:main",
+   "detail": "68 in all, 0 in the last 90 days, latest 2026-07-20"
+  },
+  {
+   "kind": "live-message",
+   "id": "notifications: quotation_viewed",
+   "where": "database:main",
+   "detail": "49 in all, 0 in the last 90 days, latest 2026-07-20"
+  },
+  {
+   "kind": "live-message",
+   "id": "notifications: report_sent",
+   "where": "database:main",
+   "detail": "47 in all, 0 in the last 90 days, latest 2026-07-20"
+  },
+  {
+   "kind": "live-message",
+   "id": "notifications: quotation_accepted",
+   "where": "database:main",
+   "detail": "17 in all, 0 in the last 90 days, latest 2026-07-05"
+  },
+  {
+   "kind": "live-message",
+   "id": "notifications: enquiry_created",
+   "where": "database:main",
+   "detail": "12 in all, 0 in the last 90 days, latest 2026-07-03"
+  },
+  {
+   "kind": "live-message",
+   "id": "notifications: booking_created",
+   "where": "database:main",
+   "detail": "9 in all, 0 in the last 90 days, latest 2026-07-08"
+  },
+  {
+   "kind": "live-message",
+   "id": "notifications: booking_cancelled",
+   "where": "database:main",
+   "detail": "3 in all, 2 in the last 90 days, latest 2026-12-30"
+  },
+  {
+   "kind": "live-running",
+   "id": "web",
+   "where": "host",
+   "detail": "running since 2027-01-02, running commit cd57feb6ef24",
+   "commit": "cd57feb6ef24",
+   "container": "es4ws4gosc4g84gkosk4c008"
+  },
+  {
+   "kind": "live-setting",
+   "id": "COOLIFY_APP_NAME",
+   "where": "container:web",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "COOLIFY_BRANCH",
+   "where": "container:web",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "COOLIFY_CONTAINER_NAME",
+   "where": "container:web",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "COOLIFY_ENVIRONMENT_NAME",
+   "where": "container:web",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "COOLIFY_FQDN",
+   "where": "container:web",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "COOLIFY_PROJECT_NAME",
+   "where": "container:web",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "COOLIFY_RESOURCE_UUID",
+   "where": "container:web",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "COOLIFY_SERVER_IP",
+   "where": "container:web",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "COOLIFY_URL",
+   "where": "container:web",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "CRON_SECRET",
+   "where": "container:web",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "DC81_USAGE_INGEST_KEY",
+   "where": "container:web",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "DC81_USAGE_INGEST_URL",
+   "where": "container:web",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "DC81_USAGE_PROJECT",
+   "where": "container:web",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "DEEPGRAM_API_KEY",
+   "where": "container:web",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "HOST",
+   "where": "container:web",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "NEXT_PUBLIC_APP_URL",
+   "where": "container:web",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "NEXT_PUBLIC_SUPABASE_ANON_KEY",
+   "where": "container:web",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "NEXT_PUBLIC_SUPABASE_URL",
+   "where": "container:web",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "NEXT_TELEMETRY_DISABLED",
+   "where": "container:web",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "NODE_ENV",
+   "where": "container:web",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "OPENROUTER_API_KEY",
+   "where": "container:web",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "PORT",
+   "where": "container:web",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "SOURCE_COMMIT",
+   "where": "container:web",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "SUPABASE_SERVICE_ROLE_KEY",
+   "where": "container:web",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "RESEND_API_KEY",
+   "where": "container:web",
+   "detail": "NOT SET"
+  },
+  {
+   "kind": "live-setting",
+   "id": "NEXT_PUBLIC_SITE_URL",
+   "where": "container:web",
+   "detail": "NOT SET"
+  },
+  {
+   "kind": "live-running",
+   "id": "sign-in service",
+   "where": "host",
+   "detail": "running since 2026-12-23, the commit it runs is not stated",
+   "commit": "",
+   "container": "supabase-auth-y04kk0wwoswogw0oowcs04gw"
+  },
+  {
+   "kind": "live-setting",
+   "id": "ADDITIONAL_REDIRECT_URLS",
+   "where": "container:sign-in service",
+   "detail": "present but empty"
+  },
+  {
+   "kind": "live-setting",
+   "id": "API_EXTERNAL_URL",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "API_JWT_SECRET",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "AUTH_JWT_SECRET",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "AWS_ACCESS_KEY_ID",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "AWS_SECRET_ACCESS_KEY",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "COOLIFY_CONTAINER_NAME",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "COOLIFY_RESOURCE_UUID",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "DASHBOARD_PASSWORD",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "DASHBOARD_USERNAME",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "DB_PASSWORD",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "DISABLE_SIGNUP",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "ENABLE_ANONYMOUS_USERS",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "ENABLE_EMAIL_AUTOCONFIRM",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "ENABLE_EMAIL_SIGNUP",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "ENABLE_PHONE_AUTOCONFIRM",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "ENABLE_PHONE_SIGNUP",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "FUNCTIONS_VERIFY_JWT",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "GOTRUE_API_HOST",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "GOTRUE_API_PORT",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "GOTRUE_DB_DATABASE_URL",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "GOTRUE_DB_DRIVER",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "GOTRUE_DB_MIGRATIONS_PATH",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "GOTRUE_DISABLE_SIGNUP",
+   "where": "container:sign-in service",
+   "detail": "set to false"
+  },
+  {
+   "kind": "live-setting",
+   "id": "GOTRUE_EXTERNAL_ANONYMOUS_USERS_ENABLED",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "GOTRUE_EXTERNAL_EMAIL_ENABLED",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "GOTRUE_EXTERNAL_PHONE_ENABLED",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "GOTRUE_JWT_ADMIN_ROLES",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "GOTRUE_JWT_AUD",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "GOTRUE_JWT_DEFAULT_GROUP_NAME",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "GOTRUE_JWT_EXP",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "GOTRUE_JWT_SECRET",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "GOTRUE_MAILER_AUTOCONFIRM",
+   "where": "container:sign-in service",
+   "detail": "set to false"
+  },
+  {
+   "kind": "live-setting",
+   "id": "GOTRUE_MAILER_SUBJECTS_CONFIRMATION",
+   "where": "container:sign-in service",
+   "detail": "present but empty"
+  },
+  {
+   "kind": "live-setting",
+   "id": "GOTRUE_MAILER_SUBJECTS_EMAIL_CHANGE",
+   "where": "container:sign-in service",
+   "detail": "present but empty"
+  },
+  {
+   "kind": "live-setting",
+   "id": "GOTRUE_MAILER_SUBJECTS_INVITE",
+   "where": "container:sign-in service",
+   "detail": "present but empty"
+  },
+  {
+   "kind": "live-setting",
+   "id": "GOTRUE_MAILER_SUBJECTS_MAGIC_LINK",
+   "where": "container:sign-in service",
+   "detail": "present but empty"
+  },
+  {
+   "kind": "live-setting",
+   "id": "GOTRUE_MAILER_SUBJECTS_RECOVERY",
+   "where": "container:sign-in service",
+   "detail": "present but empty"
+  },
+  {
+   "kind": "live-setting",
+   "id": "GOTRUE_MAILER_TEMPLATES_CONFIRMATION",
+   "where": "container:sign-in service",
+   "detail": "present but empty"
+  },
+  {
+   "kind": "live-setting",
+   "id": "GOTRUE_MAILER_TEMPLATES_EMAIL_CHANGE",
+   "where": "container:sign-in service",
+   "detail": "present but empty"
+  },
+  {
+   "kind": "live-setting",
+   "id": "GOTRUE_MAILER_TEMPLATES_INVITE",
+   "where": "container:sign-in service",
+   "detail": "present but empty"
+  },
+  {
+   "kind": "live-setting",
+   "id": "GOTRUE_MAILER_TEMPLATES_MAGIC_LINK",
+   "where": "container:sign-in service",
+   "detail": "present but empty"
+  },
+  {
+   "kind": "live-setting",
+   "id": "GOTRUE_MAILER_TEMPLATES_RECOVERY",
+   "where": "container:sign-in service",
+   "detail": "present but empty"
+  },
+  {
+   "kind": "live-setting",
+   "id": "GOTRUE_MAILER_URLPATHS_CONFIRMATION",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "GOTRUE_MAILER_URLPATHS_EMAIL_CHANGE",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "GOTRUE_MAILER_URLPATHS_INVITE",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "GOTRUE_MAILER_URLPATHS_RECOVERY",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "GOTRUE_SITE_URL",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "GOTRUE_SMS_AUTOCONFIRM",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "GOTRUE_SMTP_ADMIN_EMAIL",
+   "where": "container:sign-in service",
+   "detail": "present but empty"
+  },
+  {
+   "kind": "live-setting",
+   "id": "GOTRUE_SMTP_HOST",
+   "where": "container:sign-in service",
+   "detail": "present but empty"
+  },
+  {
+   "kind": "live-setting",
+   "id": "GOTRUE_SMTP_PASS",
+   "where": "container:sign-in service",
+   "detail": "present but empty"
+  },
+  {
+   "kind": "live-setting",
+   "id": "GOTRUE_SMTP_PORT",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "GOTRUE_SMTP_SENDER_NAME",
+   "where": "container:sign-in service",
+   "detail": "present but empty"
+  },
+  {
+   "kind": "live-setting",
+   "id": "GOTRUE_SMTP_USER",
+   "where": "container:sign-in service",
+   "detail": "present but empty"
+  },
+  {
+   "kind": "live-setting",
+   "id": "GOTRUE_URI_ALLOW_LIST",
+   "where": "container:sign-in service",
+   "detail": "present but empty"
+  },
+  {
+   "kind": "live-setting",
+   "id": "IMGPROXY_ENABLE_WEBP_DETECTION",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "JWT_EXPIRY",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "JWT_SECRET",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "KONG_STORAGE_CONNECT_TIMEOUT",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "KONG_STORAGE_READ_TIMEOUT",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "KONG_STORAGE_REQUEST_BUFFERING",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "KONG_STORAGE_RESPONSE_BUFFERING",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "KONG_STORAGE_WRITE_TIMEOUT",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "LOGFLARE_API_KEY",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "MAILER_SUBJECTS_CONFIRMATION",
+   "where": "container:sign-in service",
+   "detail": "present but empty"
+  },
+  {
+   "kind": "live-setting",
+   "id": "MAILER_SUBJECTS_EMAIL_CHANGE",
+   "where": "container:sign-in service",
+   "detail": "present but empty"
+  },
+  {
+   "kind": "live-setting",
+   "id": "MAILER_SUBJECTS_INVITE",
+   "where": "container:sign-in service",
+   "detail": "present but empty"
+  },
+  {
+   "kind": "live-setting",
+   "id": "MAILER_SUBJECTS_MAGIC_LINK",
+   "where": "container:sign-in service",
+   "detail": "present but empty"
+  },
+  {
+   "kind": "live-setting",
+   "id": "MAILER_SUBJECTS_RECOVERY",
+   "where": "container:sign-in service",
+   "detail": "present but empty"
+  },
+  {
+   "kind": "live-setting",
+   "id": "MAILER_TEMPLATES_CONFIRMATION",
+   "where": "container:sign-in service",
+   "detail": "present but empty"
+  },
+  {
+   "kind": "live-setting",
+   "id": "MAILER_TEMPLATES_EMAIL_CHANGE",
+   "where": "container:sign-in service",
+   "detail": "present but empty"
+  },
+  {
+   "kind": "live-setting",
+   "id": "MAILER_TEMPLATES_INVITE",
+   "where": "container:sign-in service",
+   "detail": "present but empty"
+  },
+  {
+   "kind": "live-setting",
+   "id": "MAILER_TEMPLATES_MAGIC_LINK",
+   "where": "container:sign-in service",
+   "detail": "present but empty"
+  },
+  {
+   "kind": "live-setting",
+   "id": "MAILER_TEMPLATES_RECOVERY",
+   "where": "container:sign-in service",
+   "detail": "present but empty"
+  },
+  {
+   "kind": "live-setting",
+   "id": "MAILER_URLPATHS_CONFIRMATION",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "MAILER_URLPATHS_EMAIL_CHANGE",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "MAILER_URLPATHS_INVITE",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "MAILER_URLPATHS_RECOVERY",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "METRICS_JWT_SECRET",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "MINIO_ROOT_PASSWORD",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "MINIO_ROOT_USER",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "NEXT_PUBLIC_SUPABASE_ANON_KEY",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "NEXT_PUBLIC_SUPABASE_URL",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "OPENAI_API_KEY",
+   "where": "container:sign-in service",
+   "detail": "present but empty"
+  },
+  {
+   "kind": "live-setting",
+   "id": "PGPASSWORD",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "PGRST_APP_SETTINGS_JWT_SECRET",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "PGRST_DB_SCHEMAS",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "PGRST_JWT_SECRET",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "PG_META_DB_PASSWORD",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "POOLER_DEFAULT_POOL_SIZE",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "POOLER_MAX_CLIENT_CONN",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "POSTGRES_DB",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "POSTGRES_HOST",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "POSTGRES_HOSTNAME",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "POSTGRES_PASSWORD",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "POSTGRES_PORT",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "SECRET_KEY_BASE",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "SECRET_PASSWORD_REALTIME",
+   "where": "container:sign-in service",
+   "detail": "present but empty"
+  },
+  {
+   "kind": "live-setting",
+   "id": "SERVICE_FQDN_SUPABASEKONG",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "SERVICE_FQDN_SUPABASEKONG_8000",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "SERVICE_NAME_IMGPROXY",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "SERVICE_NAME_MINIO_CREATEBUCKET",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "SERVICE_NAME_REALTIME_DEV",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "SERVICE_NAME_SUPABASE_ANALYTICS",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "SERVICE_NAME_SUPABASE_AUTH",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "SERVICE_NAME_SUPABASE_DB",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "SERVICE_NAME_SUPABASE_EDGE_FUNCTIONS",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "SERVICE_NAME_SUPABASE_KONG",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "SERVICE_NAME_SUPABASE_META",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "SERVICE_NAME_SUPABASE_MINIO",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "SERVICE_NAME_SUPABASE_REST",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "SERVICE_NAME_SUPABASE_STORAGE",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "SERVICE_NAME_SUPABASE_STUDIO",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "SERVICE_NAME_SUPABASE_SUPAVISOR",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "SERVICE_NAME_SUPABASE_VECTOR",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "SERVICE_PASSWORD_ADMIN",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "SERVICE_PASSWORD_JWT",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "SERVICE_PASSWORD_LOGFLARE",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "SERVICE_PASSWORD_MINIO",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "SERVICE_PASSWORD_POSTGRES",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "SERVICE_PASSWORD_SUPAVISORSECRET",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "SERVICE_PASSWORD_VAULTENC",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "SERVICE_SUPABASEANON_KEY",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "SERVICE_SUPABASESERVICE_KEY",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "SERVICE_URL_SUPABASEKONG",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "SERVICE_URL_SUPABASEKONG_8000",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "SERVICE_USER_ADMIN",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "SERVICE_USER_MINIO",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "SMTP_ADMIN_EMAIL",
+   "where": "container:sign-in service",
+   "detail": "present but empty"
+  },
+  {
+   "kind": "live-setting",
+   "id": "SMTP_HOST",
+   "where": "container:sign-in service",
+   "detail": "present but empty"
+  },
+  {
+   "kind": "live-setting",
+   "id": "SMTP_PASS",
+   "where": "container:sign-in service",
+   "detail": "present but empty"
+  },
+  {
+   "kind": "live-setting",
+   "id": "SMTP_PORT",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "SMTP_SENDER_NAME",
+   "where": "container:sign-in service",
+   "detail": "present but empty"
+  },
+  {
+   "kind": "live-setting",
+   "id": "SMTP_USER",
+   "where": "container:sign-in service",
+   "detail": "present but empty"
+  },
+  {
+   "kind": "live-setting",
+   "id": "STUDIO_DEFAULT_ORGANIZATION",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "STUDIO_DEFAULT_PROJECT",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "SUPABASE_ANON_KEY",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "SUPABASE_PUBLIC_API",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "SUPABASE_PUBLIC_URL",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "SUPABASE_SERVICE_KEY",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "SUPABASE_SERVICE_ROLE_KEY",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "SUPABASE_URL",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "VAULT_ENC_KEY",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-site",
+   "id": "https://ttdp.dc81.io",
+   "where": "web",
+   "detail": "answers 200"
+  },
+  {
+   "kind": "live-site",
+   "id": "https://api.ttdp.dc81.io",
+   "where": "web",
+   "detail": "answers 401"
+  }
+ ]
+}

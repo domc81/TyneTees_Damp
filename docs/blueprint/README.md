@@ -12,7 +12,7 @@ Standard: `/home/dominic/app-dc81/docs/BLUEPRINT_STANDARD.md`
 
 ## Where this stands
 
-Rewritten 1 January 2027 (night), after the capture register was extended to the web platform at the owner's instruction, before any more screens are drawn. Decisions stand at D63 (2 January 2027: sketch plan B; what stays and goes of the office's unlisted abilities; Mark paid reference; installer information all stays; Extend quote). A fresh session can carry on from this section alone; the files it names hold the detail.
+Last updated 2 January 2027 for standard v1.10 (live read, RULES.md, shared register scripts; see the v1.10 section below, which overrides anything older on this page). Before that: rewritten 1 January 2027 (night), after the capture register was extended to the web platform at the owner's instruction, before any more screens are drawn. Decisions stand at D63 (2 January 2027: sketch plan B; what stays and goes of the office's unlisted abilities; Mark paid reference; installer information all stays; Extend quote). A fresh session can carry on from this section alone; the files it names hold the detail.
 
 ### The job
 
@@ -20,7 +20,7 @@ The owner asked: "Map this project to the blueprint standard. As-is and findings
 
 ### Read first, every session
 
-1. `/home/dominic/app-dc81/docs/BLUEPRINT_STANDARD.md`. The owner edits it while this project runs through it (v1.8 on 2 January 2027). Check `git -C /home/dominic/app-dc81 log -1 -- docs/BLUEPRINT_STANDARD.md`; if it has moved, read its changelog and reshape these files before anything else.
+1. `/home/dominic/app-dc81/docs/BLUEPRINT_STANDARD.md`. The owner edits it while this project runs through it (v1.10 on 2 January 2027). Check `git -C /home/dominic/app-dc81 log -1 -- docs/BLUEPRINT_STANDARD.md`; if it has moved, read its changelog and reshape these files before anything else.
 2. `DECISIONS.md`, D48 to D55: how the owner wants screens reviewed, and everything decided while drawing.
 3. Run `python3 /home/dominic/app-dc81/scripts/blueprint-check.py validate /home/dominic/TyneTees_Damp`. It passes at the commit that wrote this section; it must pass before every commit.
 
@@ -55,9 +55,52 @@ The owner asked: "Map this project to the blueprint standard. As-is and findings
 2. Extend quote: answered, yes (D63).
 3. **"Approved" for J6** steps 1 to 4, and for the J1 pictures listed above.
 
-4. **Where the surveyor fills in the access, health and safety and additional information** (D59): in the app, as an optional part of the survey (recommended, since surveyors capture in the app only), or on a web page as today. Everything else D57 left open is answered (D58 to D62).
+4. **The three security faults** (v1.10 section below): his written go, or not, to fix each before adoption.
+5. **The 12 lines on canvas page p27** ("For your decision"), answered by number; then the other 3; and "agreed" or changes on the 8 smaller ones.
+6. **Where the surveyor fills in the access, health and safety and additional information** (D59): in the app, as an optional part of the survey (recommended, since surveyors capture in the app only), or on a web page as today. Everything else D57 left open is answered (D58 to D62).
 
-### The register now holds actions, and the lists are built from it (2 January 2027, standard v1.8, then v1.8.1)
+### Standard v1.10 (2 January 2027): live read, rules, shared scripts
+
+The owner's instruction, in seven steps, all done except the owner's answers:
+
+- **Scan** re-run (`inventory.json`): it now reads every API (62), message (35) and model call (6), and the role checks, state lists and input checks.
+- **Live read:** `live-sources.json` names where the running platform is; `blueprint-live.py --write` wrote `live.json` (50 tables, 175 access rules, 21 triggers, 11 fixed lists, 26 checks, 18 kinds of logged message, 2 file stores, 2 running services, 2 sites; never a row's contents or a setting's value). Every live table, timed job and file store is cited in `DATA.md`, `INTERFACES.md` or `RULES.md`. It could not read root's schedule, outside services' settings, page views or devices.
+- **INTERFACES.md** has three script-written blocks (every API, Messages, Agents) from `api.mjs`, `messages.mjs` and `agents.mjs`, each followed by a "Read by hand" note for what the script could not see.
+- **RULES.md** (new, AS-IS): who can do what, states and moves for eight records, every check before saving, 85 numbered rules, and findings. Read, not tested. On the canvas: page p28, a grid of roles against abilities and six state pictures (made by `gen.py`, see Tools).
+- **Surface lists:** `surface-holds.py` is replaced by the shared `blueprint-holds.py` with `holds-map.json`. 97 lines, 837 of 837 register rows placed. 23 lines NOT DECIDED: 15 for the owner (12 shown first on p27), 8 the agent's call unless he objects (shown once on p27). Two were settled by existing decisions (light or dark stays, D6; print the quote stays).
+- **Register:** the web inputs and every press are now read by the shared engine (`app-dc81/scripts/blueprint-register/register.mjs`) from `register-map.json` and `action-means.json` (both in this folder). The project keeps one script, `survey-system/scripts/blueprint/app-rows.ts`, which writes the app's priced rows to `register-merge.json`. 837 rows (663 inputs and figures, 162 presses, 12 NEW); all 836 earlier rows reproduced, plus one press the old script missed (marking a wall as affected by a problem). `web-register.ts`, `action-register.ts`, `app-files.ts` and `surface-holds.py` are deleted.
+- **validate** passes.
+
+**Security faults (reported to the owner 2 January 2027; nothing fixed; each needs his written go).** Read from the live settings and rules, not tested:
+
+1. The sign-in service accepts new sign-ups from anyone (sign-up open, phone sign-up on, phone numbers confirmed automatically), and most tables allow any signed-in account to read, change and delete. No account holds a phone number today; 1 of 11 accounts has no staff profile.
+2. Any member of staff can change their own role to admin (the rule on staff profiles lets a person change every column of their own row).
+3. Switching a person off signs them out of the screens only; their sign-in still works on the data, and most role checks ignore the "active" flag.
+
+Also open, lower: a surveyor's limits on the web are in the screens only; five routes need only a sign-in and email a customer, raise staff notices or spend money with the writing and speech services (`/api/bookings/notify`, `/api/notifications/trigger`, `/api/generate-report`, `/api/polish-observation`, `/api/transcribe`); any signed-in person can download any quote PDF and change company details; survey photos open to anyone holding the address. Detail: `RULES.md`, "Who can do what", findings 1 to 16.
+
+**Differences between the repository and the running platform (every DIFF line of the live read; findings, nothing changed):**
+
+1. Seventeen live tables hold nothing: `client_errors`, `job_task_state`, `photos`, `quote_reminders`, `survey_caf1`, `survey_condensation_report`, `survey_condensation_rooms`, `survey_costing_lines`, `survey_customer_summary`, `survey_damp_report`, `survey_damp_wall_readings`, `survey_documents`, `survey_images`, `survey_overheads`, `survey_timber_report`, `survey_timber_rooms`, `survey_woodworm_report`. Thirteen are the unused tables from the first design. Four belong to features built in December: snooze on Today, quote reminders, automatic drafting and the customer-page error report have never run on the live platform. Drafting is switched on, yet no survey has been submitted since it was built.
+2. Settings the code reads that no running container carries: `MOBILE_API_BASE` (a test script only), `NEXT_PUBLIC_SITE_URL` (links in emails fall back to a fixed address in six files) and `RESEND_API_KEY` (the email key is held in `platform_settings` instead and set from Email and notifications).
+3. Named settings that are not set: `GOTRUE_SMTP_HOST` and `GOTRUE_SMTP_USER` (so the forgot-password email is never sent), `NEXT_PUBLIC_SITE_URL`, `RESEND_API_KEY`.
+4. Three timed jobs that no schedule the live read can see calls: booking reminders, quote chasers, release unpaid bookings. Read by hand from Coolify: all three are scheduled tasks there, enabled, daily at 16:00, 10:00 and 09:00.
+
+**Other things the live read and the readers showed:**
+
+- No email has gone to a customer since 20 July 2026 (49 in the log in all). Booking confirmations stopped on 13 April 2026: today the only caller of the booking email is the calendar's cancel button.
+- Three emails are written and never sent (survey completed, thank you for accepting, on my way); one is called and never arrives (payment received, reported earlier).
+- Nothing ever marks a quote expired: all 11 sent or viewed quotes are past their date. Nothing marks a booking completed when its survey is submitted: 24 still read Scheduled. Three of four accepted quotes sit on jobs still at Surveyed.
+- The executive-summary prompt exists in two copies in `report-generator.ts`.
+- Three routes the API reader marks "no recognised caller check" were read by hand: two compare the customer's link token, one is open by design and rate limited. Thirteen routes had parts the reader did not follow; each is accounted for in `INTERFACES.md`.
+
+**Candidate edits to the shared scripts, for the owner (not made; they live in app-dc81):** the register engine does not list a `places` file as read, so validate reports it unread; it does not follow a list of choices passed to a project's own control; the live read does not read Coolify's scheduled tasks; the API reader does not recognise a link token compared in code as a caller check, and misreads two role checks (`/api/settings/notifications`, `/api/mobile/jobs`).
+
+**Owed on the canvas (skill, v1.10):** every customer-facing message shown as it reads. The booking, reminder, payment and quote-reminder emails are on their journey pages; the rest go on as each journey is walked.
+
+**When he answers the 12:** one `DECISIONS.md` entry for the batch in his words (from D64), set each verdict in `holds-map.json`, run `blueprint-holds.py --write`, sweep SCREENS and JOURNEYS for whatever a "goes" removes, re-render p11 and p27 (`render2.py`), then show the next batch.
+
+### History: the register gains actions (2 January 2027, standard v1.8, then v1.8.1; the scripts named here were replaced under v1.10)
 
 The owner's instruction after v1.8: re-run the scan, account for the unnamed input files, add every press that changes, sends or chooses to the register, and rebuild "What each surface holds" from the register and the inventory.
 
@@ -141,10 +184,10 @@ J7 Win the job and hand it over (Handover pack W12, Operations W14, Contractor F
 
 ### Tools and where things are
 
-- **Hub canvas (what the owner opens):** https://claude.ai/artifact/7SSq3assU45FtjYcDRnUgs, a Claude Whiteboard, slug `342457ef-8a94-47d1-aef2-f038efdbe21c`. Pages are in its document `board/pages` (p1 to p27; J1 is p23, "Questions for others" p24, J4 p25, J6 p26, capture register p22, target Surfaces p11). Elements are documents `elements/e<n>`; the next free number is e1039. Pictures are PNGs uploaded as assets and placed as image elements; existing documents need their current version to be changed.
+- **Hub canvas (what the owner opens):** https://claude.ai/artifact/7SSq3assU45FtjYcDRnUgs, a Claude Whiteboard, slug `342457ef-8a94-47d1-aef2-f038efdbe21c`. Pages are in its document `board/pages` (p1 to p28; rules p28; decisions p27; J1 is p23, "Questions for others" p24, J4 p25, J6 p26, capture register p22, target Surfaces p11). Elements are documents `elements/e<n>`; the next free number is e1039. Pictures are PNGs uploaded as assets and placed as image elements; existing documents need their current version to be changed.
 - **Mock-up canvas (editable sources):** https://claude.ai/artifact/7qbX3Au9QPxzePFgiuGoDf, a Claude Design canvas, slug `375fce29-ac87-42a9-8a53-3bebecb1404e`. Each board is a `project/<Name>.dc.html` file listed in `project/canvas.json`; the `SCREENS.md` Mock-up column links to them. The Python scripts that generated them lived in a session scratchpad and may be gone: read a board's file from the canvas to start from it.
 - **Making a picture:** write the board's HTML in the approved look (`LOOK.md`, `tokens.json`), render it to PNG with Playwright over the shared Steel browser (static HTML only, never the live app), look at the PNG, then add the board to the mock-up canvas and the PNG to the hub.
-- **Capture register:** `cd survey-system && npx tsx scripts/blueprint/capture-register.ts` rewrites the register in `DATA.md` and `capture-register.json` (836 rows since 2 January 2027, see above; before that 669: 364 from the app, 295 from the web, 10 NEW; 6 NOT TESTED). The web half is `scripts/blueprint/web-register.ts`, which can be run on its own to print what it reads. It stops if a web file holding an input is neither read nor listed with a reason, if the scan lists a web input site it does not know, or if a control's words cannot be read. Inputs decided but not built go in `NEW_FROM_DECISIONS` in that script.
+- **Capture register (v1.10):** `cd survey-system && npx tsx scripts/blueprint/app-rows.ts`, then from the repository root `node /home/dominic/app-dc81/scripts/blueprint-register/register.mjs . --merge docs/blueprint/register-merge.json --write`. Surface lists: `python3 /home/dominic/app-dc81/scripts/blueprint-holds.py . --write`. API, messages, agents: `node /home/dominic/app-dc81/scripts/blueprint-register/{api,messages,agents}.mjs . --write`. Live read: `python3 /home/dominic/app-dc81/scripts/blueprint-live.py . --write`. Canvas table pictures: `render2.py`; rules pictures: `gen.py` (both in the session scratchpad, rewrite if lost: static HTML to PNG). Next free canvas element: e1054. Older note: `capture-register.ts` rewrote the register in `DATA.md` and `capture-register.json` (836 rows since 2 January 2027, see above; before that 669: 364 from the app, 295 from the web, 10 NEW; 6 NOT TESTED). The web half is `scripts/blueprint/web-register.ts`, which can be run on its own to print what it reads. It stops if a web file holding an input is neither read nor listed with a reason, if the scan lists a web input site it does not know, or if a control's words cannot be read. Inputs decided but not built go in `NEW_FROM_DECISIONS` in that script.
 - **Inventory:** `python3 /home/dominic/app-dc81/scripts/blueprint-scan.py /home/dominic/TyneTees_Damp --write`.
 - **Parity, if a test job is touched:** the three commands in `AGENTS.md`; 15 of 15 must pass, and again with `--via-capture`.
 - Commit to `main` only, with conventional messages; record each owner answer in `DECISIONS.md` in his words, in the same turn as every file it changes.
@@ -157,6 +200,7 @@ J7 Win the job and hand it over (Handover pack W12, Operations W14, Contractor F
 | SCREENS.md | APPROVED 2027-01-01 (the list of 63, plus M05b added by D56, draft; each row's picture has its own status) |
 | LOOK.md | APPROVED 2027-01-01 |
 | DATA.md | AS-IS 2026-12-31 |
+| RULES.md | AS-IS 2027-01-02 |
 | INTERFACES.md | AS-IS 2026-12-31 |
 | OWNERS.md | AS-IS 2026-12-31 |
 | DECISIONS.md | AS-IS 2026-12-31 |

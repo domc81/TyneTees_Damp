@@ -1216,5 +1216,33 @@
   "proved": true,
   "check": "is_active: !loc.is_active",
   "evidence": "components/settings/CompanyLocationsSection.tsx:57-75,210-213; app/api/settings/company/locations/route.ts:102-120"
+ },
+ "M05 Room|Type it instead|pressed|mobile/components/meter/MeterCamera.tsx": {
+  "means": "closes the meter camera and opens the number pad so the reading can be typed; nothing is saved until a number is entered",
+  "is": "view",
+  "proved": true,
+  "check": "label=\"Type it instead\"",
+  "evidence": "mobile/components/meter/MeterCamera.tsx:136, 196, 435, 439"
+ },
+ "M05 Room|Change it|pressed|mobile/components/meter/MeterCamera.tsx": {
+  "means": "opens the number pad with the figure the camera read already in it, to be corrected; nothing is saved until it is confirmed",
+  "is": "view",
+  "proved": true,
+  "check": "onType(outcome.value)",
+  "evidence": "mobile/components/meter/MeterCamera.tsx:427"
+ },
+ "M05 Room|Open (its name)|pressed|mobile/components/room/Dimensions.tsx": {
+  "means": "opens that wall's sheet",
+  "is": "view",
+  "proved": true,
+  "check": "plan-extra-${wall.id}",
+  "evidence": "mobile/components/room/Dimensions.tsx:102"
+ },
+ "M05 Room|[one button each: Damp / Condensation / Timber / Woodworm]|pressed, a choice|mobile/components/room/WallSheet.tsx": {
+  "means": "marks or unmarks this wall as affected by that problem (damp, condensation, timber or woodworm), saved with the room on the phone",
+  "is": "choice",
+  "proved": true,
+  "check": "setWallIssues(r, id,",
+  "evidence": "mobile/components/room/WallSheet.tsx:146-157"
  }
 }
