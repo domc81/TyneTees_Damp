@@ -1,6 +1,6 @@
 {
- "generated": "2027-01-01 22:50 UTC by blueprint-scan.py",
- "commit": "a5a6cbc",
+ "generated": "2027-01-01 23:51 UTC by blueprint-scan.py",
+ "commit": "52407fe",
  "packages": {
   "mobile": [
    "expo"
@@ -17,9 +17,10 @@
   "Anything a recognised pattern does not match: a stack this scanner does not know needs a project scanner (--merge)."
  ],
  "summary": {
+  "action-site": 150,
   "door": 119,
   "env": 14,
-  "input-site": 52,
+  "input-site": 68,
   "job": 3,
   "record": 50,
   "repeat": 10,
@@ -134,43 +135,43 @@
   }
  ],
  "files": {
-  "tracked": 964,
-  "read": 635,
+  "tracked": 965,
+  "read": 636,
   "unclassified_by_dir": {
    "survey-system/src/lib": 97,
-   "survey-system/src/components": 91,
+   "survey-system/src/components": 53,
    "survey-system/supabase/migrations": 45,
-   "mobile/components/ui": 38,
    "mobile/__tests__": 26,
-   "mobile/lib": 21,
-   "survey-system/src/app": 21,
-   "mobile/components/capture": 13,
-   "mobile/components/room": 10,
-   "survey-system/scripts/office": 10,
-   "mobile/components/survey": 9,
+   "mobile/components/ui": 23,
+   "mobile/lib": 20,
+   "survey-system/src/app": 19,
+   "survey-system/scripts/office": 11,
    "survey-system/scripts/core": 9,
-   "mobile/components/check": 8,
-   "mobile/components/talk": 8,
+   "mobile/components/capture": 8,
    "survey-system/scripts/mobile": 7,
    "mobile": 6,
-   "mobile/components/stages": 6,
    "mobile/theme": 6,
    "mobile/__tests__/helpers": 5,
+   "mobile/components/room": 5,
    "survey-system/src/types": 5,
-   "mobile/components/works": 4,
+   "mobile/components/survey": 4,
    "survey-system": 4,
-   "mobile/components": 3,
-   "mobile/components/meter": 3,
+   "mobile/components/check": 3,
+   "mobile/components/talk": 3,
    "survey-system/src/context": 3,
    "survey-system/src/hooks": 3,
+   "mobile/components": 2,
+   "mobile/components/meter": 2,
    "parity/audit": 2,
    "parity/oracle": 2,
+   "survey-system/scripts/blueprint": 2,
    "survey-system/supabase": 2,
    "mobile/app": 1,
+   "mobile/components/stages": 1,
+   "mobile/components/works": 1,
    "parity": 1,
    "parity/scenarios": 1,
    "supabase/migrations": 1,
-   "survey-system/scripts/blueprint": 1,
    "survey-system/scripts/parity": 1,
    "survey-system/scripts/smoke": 1,
    "survey-system/src": 1,
@@ -236,14 +237,6 @@
    "detail": "/"
   },
   {
-   "kind": "input-site",
-   "id": "mobile/app/sign-in.tsx",
-   "where": "mobile",
-   "path": "mobile/app/sign-in.tsx",
-   "line": 0,
-   "detail": "3 input controls"
-  },
-  {
    "kind": "screen",
    "id": "/survey/[id]/[stage]",
    "where": "mobile",
@@ -306,14 +299,6 @@
    "path": "mobile/app/survey/[id]/photo/[photoId].tsx",
    "line": 0,
    "detail": "/survey/[id]"
-  },
-  {
-   "kind": "input-site",
-   "id": "mobile/app/survey/[id]/photo/[photoId].tsx",
-   "where": "mobile",
-   "path": "mobile/app/survey/[id]/photo/[photoId].tsx",
-   "line": 0,
-   "detail": "1 input controls"
   },
   {
    "kind": "screen",
@@ -444,44 +429,12 @@
    "detail": "/survey/[id]"
   },
   {
-   "kind": "input-site",
-   "id": "mobile/app/surveys.tsx",
-   "where": "mobile",
-   "path": "mobile/app/surveys.tsx",
-   "line": 0,
-   "detail": "1 input controls"
-  },
-  {
    "kind": "door",
    "id": "mobile/components/Avatar.tsx \u2192 /account",
    "where": "mobile",
    "path": "mobile/components/Avatar.tsx",
    "line": 0,
    "detail": "/account"
-  },
-  {
-   "kind": "input-site",
-   "id": "mobile/components/TextField.tsx",
-   "where": "mobile",
-   "path": "mobile/components/TextField.tsx",
-   "line": 0,
-   "detail": "2 input controls"
-  },
-  {
-   "kind": "input-site",
-   "id": "mobile/components/capture/CustomDefectSheet.tsx",
-   "where": "mobile",
-   "path": "mobile/components/capture/CustomDefectSheet.tsx",
-   "line": 0,
-   "detail": "2 input controls"
-  },
-  {
-   "kind": "input-site",
-   "id": "mobile/components/capture/NotesField.tsx",
-   "where": "mobile",
-   "path": "mobile/components/capture/NotesField.tsx",
-   "line": 0,
-   "detail": "1 input controls"
   },
   {
    "kind": "door",
@@ -522,22 +475,6 @@
    "path": "mobile/components/check/target.ts",
    "line": 0,
    "detail": "/survey/[id]/works/[roomId]"
-  },
-  {
-   "kind": "input-site",
-   "id": "mobile/components/room/RoomSheets.tsx",
-   "where": "mobile",
-   "path": "mobile/components/room/RoomSheets.tsx",
-   "line": 0,
-   "detail": "2 input controls"
-  },
-  {
-   "kind": "input-site",
-   "id": "mobile/components/room/WallSheet.tsx",
-   "where": "mobile",
-   "path": "mobile/components/room/WallSheet.tsx",
-   "line": 0,
-   "detail": "1 input controls"
   },
   {
    "kind": "door",
@@ -652,14 +589,6 @@
    "detail": "/jobs/yes"
   },
   {
-   "kind": "input-site",
-   "id": "survey-system/scripts/office/vocabulary.ts",
-   "where": "survey-system",
-   "path": "survey-system/scripts/office/vocabulary.ts",
-   "line": 0,
-   "detail": "1 input controls"
-  },
-  {
    "kind": "screen",
    "id": "/admin/availability",
    "where": "survey-system",
@@ -692,14 +621,6 @@
    "detail": "/admin/team"
   },
   {
-   "kind": "input-site",
-   "id": "survey-system/src/app/admin/availability/page.tsx",
-   "where": "survey-system",
-   "path": "survey-system/src/app/admin/availability/page.tsx",
-   "line": 0,
-   "detail": "9 input controls"
-  },
-  {
    "kind": "screen",
    "id": "/admin/costing",
    "where": "survey-system",
@@ -724,14 +645,6 @@
    "detail": "/admin/rates"
   },
   {
-   "kind": "input-site",
-   "id": "survey-system/src/app/admin/costing/page.tsx",
-   "where": "survey-system",
-   "path": "survey-system/src/app/admin/costing/page.tsx",
-   "line": 0,
-   "detail": "3 input controls"
-  },
-  {
    "kind": "screen",
    "id": "/admin/materials",
    "where": "survey-system",
@@ -746,14 +659,6 @@
    "path": "survey-system/src/app/admin/materials/page.tsx",
    "line": 0,
    "detail": "/admin"
-  },
-  {
-   "kind": "input-site",
-   "id": "survey-system/src/app/admin/materials/page.tsx",
-   "where": "survey-system",
-   "path": "survey-system/src/app/admin/materials/page.tsx",
-   "line": 0,
-   "detail": "11 input controls"
   },
   {
    "kind": "screen",
@@ -866,14 +771,6 @@
    "path": "survey-system/src/app/admin/team/page.tsx",
    "line": 0,
    "detail": "/admin/availability?surveyor="
-  },
-  {
-   "kind": "input-site",
-   "id": "survey-system/src/app/admin/team/page.tsx",
-   "where": "survey-system",
-   "path": "survey-system/src/app/admin/team/page.tsx",
-   "line": 0,
-   "detail": "14 input controls"
   },
   {
    "kind": "screen",
@@ -1364,14 +1261,6 @@
    "detail": "/surveys/"
   },
   {
-   "kind": "input-site",
-   "id": "survey-system/src/app/calendar/page.tsx",
-   "where": "survey-system",
-   "path": "survey-system/src/app/calendar/page.tsx",
-   "line": 0,
-   "detail": "2 input controls"
-  },
-  {
    "kind": "screen",
    "id": "/change-password",
    "where": "survey-system",
@@ -1396,14 +1285,6 @@
    "detail": "/login"
   },
   {
-   "kind": "input-site",
-   "id": "survey-system/src/app/change-password/page.tsx",
-   "where": "survey-system",
-   "path": "survey-system/src/app/change-password/page.tsx",
-   "line": 0,
-   "detail": "2 input controls"
-  },
-  {
    "kind": "screen",
    "id": "/enquiries",
    "where": "survey-system",
@@ -1418,14 +1299,6 @@
    "path": "survey-system/src/app/enquiries/page.tsx",
    "line": 0,
    "detail": "/jobs/"
-  },
-  {
-   "kind": "input-site",
-   "id": "survey-system/src/app/enquiries/page.tsx",
-   "where": "survey-system",
-   "path": "survey-system/src/app/enquiries/page.tsx",
-   "line": 0,
-   "detail": "9 input controls"
   },
   {
    "kind": "door",
@@ -1450,14 +1323,6 @@
    "path": "survey-system/src/app/forgot-password/page.tsx",
    "line": 0,
    "detail": "/login"
-  },
-  {
-   "kind": "input-site",
-   "id": "survey-system/src/app/forgot-password/page.tsx",
-   "where": "survey-system",
-   "path": "survey-system/src/app/forgot-password/page.tsx",
-   "line": 0,
-   "detail": "1 input controls"
   },
   {
    "kind": "screen",
@@ -1508,28 +1373,12 @@
    "detail": "/forgot-password"
   },
   {
-   "kind": "input-site",
-   "id": "survey-system/src/app/login/page.tsx",
-   "where": "survey-system",
-   "path": "survey-system/src/app/login/page.tsx",
-   "line": 0,
-   "detail": "2 input controls"
-  },
-  {
    "kind": "screen",
    "id": "/materials",
    "where": "survey-system",
    "path": "survey-system/src/app/materials/page.tsx",
    "line": 1,
    "detail": "Next.js page"
-  },
-  {
-   "kind": "input-site",
-   "id": "survey-system/src/app/materials/page.tsx",
-   "where": "survey-system",
-   "path": "survey-system/src/app/materials/page.tsx",
-   "line": 0,
-   "detail": "2 input controls"
   },
   {
    "kind": "door",
@@ -1572,14 +1421,6 @@
    "detail": "/api/q/"
   },
   {
-   "kind": "input-site",
-   "id": "survey-system/src/app/q/[token]/client.tsx",
-   "where": "survey-system",
-   "path": "survey-system/src/app/q/[token]/client.tsx",
-   "line": 0,
-   "detail": "7 input controls"
-  },
-  {
    "kind": "screen",
    "id": "/q/[token]",
    "where": "survey-system",
@@ -1612,14 +1453,6 @@
    "detail": "/settings"
   },
   {
-   "kind": "input-site",
-   "id": "survey-system/src/app/settings/company/page.tsx",
-   "where": "survey-system",
-   "path": "survey-system/src/app/settings/company/page.tsx",
-   "line": 0,
-   "detail": "21 input controls"
-  },
-  {
    "kind": "screen",
    "id": "/settings/notifications",
    "where": "survey-system",
@@ -1642,14 +1475,6 @@
    "path": "survey-system/src/app/settings/notifications/page.tsx",
    "line": 0,
    "detail": "/settings/company"
-  },
-  {
-   "kind": "input-site",
-   "id": "survey-system/src/app/settings/notifications/page.tsx",
-   "where": "survey-system",
-   "path": "survey-system/src/app/settings/notifications/page.tsx",
-   "line": 0,
-   "detail": "7 input controls"
   },
   {
    "kind": "screen",
@@ -1676,14 +1501,6 @@
    "detail": "/survey/"
   },
   {
-   "kind": "input-site",
-   "id": "survey-system/src/app/survey/[projectId]/costing/page.tsx",
-   "where": "survey-system",
-   "path": "survey-system/src/app/survey/[projectId]/costing/page.tsx",
-   "line": 0,
-   "detail": "1 input controls"
-  },
-  {
    "kind": "screen",
    "id": "/survey/[projectId]/handover",
    "where": "survey-system",
@@ -1708,14 +1525,6 @@
    "detail": "Next.js page"
   },
   {
-   "kind": "input-site",
-   "id": "survey-system/src/app/survey/[projectId]/installer-info/page.tsx",
-   "where": "survey-system",
-   "path": "survey-system/src/app/survey/[projectId]/installer-info/page.tsx",
-   "line": 0,
-   "detail": "5 input controls"
-  },
-  {
    "kind": "screen",
    "id": "/survey/[projectId]/operations",
    "where": "survey-system",
@@ -1724,28 +1533,12 @@
    "detail": "Next.js page"
   },
   {
-   "kind": "input-site",
-   "id": "survey-system/src/app/survey/[projectId]/operations/page.tsx",
-   "where": "survey-system",
-   "path": "survey-system/src/app/survey/[projectId]/operations/page.tsx",
-   "line": 0,
-   "detail": "2 input controls"
-  },
-  {
    "kind": "screen",
    "id": "/survey/[projectId]/quotation/[quotationId]",
    "where": "survey-system",
    "path": "survey-system/src/app/survey/[projectId]/quotation/[quotationId]/page.tsx",
    "line": 1,
    "detail": "Next.js page"
-  },
-  {
-   "kind": "input-site",
-   "id": "survey-system/src/app/survey/[projectId]/quotation/[quotationId]/page.tsx",
-   "where": "survey-system",
-   "path": "survey-system/src/app/survey/[projectId]/quotation/[quotationId]/page.tsx",
-   "line": 0,
-   "detail": "3 input controls"
   },
   {
    "kind": "screen",
@@ -1762,14 +1555,6 @@
    "path": "survey-system/src/app/survey/[projectId]/report/page.tsx",
    "line": 0,
    "detail": "/report/"
-  },
-  {
-   "kind": "input-site",
-   "id": "survey-system/src/app/survey/[projectId]/report/page.tsx",
-   "where": "survey-system",
-   "path": "survey-system/src/app/survey/[projectId]/report/page.tsx",
-   "line": 0,
-   "detail": "4 input controls"
   },
   {
    "kind": "screen",
@@ -1820,14 +1605,6 @@
    "detail": "/survey/"
   },
   {
-   "kind": "input-site",
-   "id": "survey-system/src/app/surveys/[surveyId]/page.tsx",
-   "where": "survey-system",
-   "path": "survey-system/src/app/surveys/[surveyId]/page.tsx",
-   "line": 0,
-   "detail": "1 input controls"
-  },
-  {
    "kind": "screen",
    "id": "/surveys",
    "where": "survey-system",
@@ -1842,14 +1619,6 @@
    "path": "survey-system/src/app/surveys/page.tsx",
    "line": 0,
    "detail": "/enquiries?new=1"
-  },
-  {
-   "kind": "input-site",
-   "id": "survey-system/src/app/surveys/page.tsx",
-   "where": "survey-system",
-   "path": "survey-system/src/app/surveys/page.tsx",
-   "line": 0,
-   "detail": "3 input controls"
   },
   {
    "kind": "screen",
@@ -1996,22 +1765,6 @@
    "detail": "/login"
   },
   {
-   "kind": "input-site",
-   "id": "survey-system/src/app/update-password/page.tsx",
-   "where": "survey-system",
-   "path": "survey-system/src/app/update-password/page.tsx",
-   "line": 0,
-   "detail": "2 input controls"
-  },
-  {
-   "kind": "input-site",
-   "id": "survey-system/src/components/CfReferencePrompt.tsx",
-   "where": "survey-system",
-   "path": "survey-system/src/components/CfReferencePrompt.tsx",
-   "line": 0,
-   "detail": "1 input controls"
-  },
-  {
    "kind": "door",
    "id": "survey-system/src/components/EnquiryDrawer.tsx \u2192 /survey/",
    "where": "survey-system",
@@ -2026,14 +1779,6 @@
    "path": "survey-system/src/components/EnquiryDrawer.tsx",
    "line": 0,
    "detail": "/surveys/"
-  },
-  {
-   "kind": "input-site",
-   "id": "survey-system/src/components/EnquiryDrawer.tsx",
-   "where": "survey-system",
-   "path": "survey-system/src/components/EnquiryDrawer.tsx",
-   "line": 0,
-   "detail": "35 input controls"
   },
   {
    "kind": "door",
@@ -2076,22 +1821,6 @@
    "detail": "/"
   },
   {
-   "kind": "input-site",
-   "id": "survey-system/src/components/admin/NumberField.tsx",
-   "where": "survey-system",
-   "path": "survey-system/src/components/admin/NumberField.tsx",
-   "line": 0,
-   "detail": "1 input controls"
-  },
-  {
-   "kind": "input-site",
-   "id": "survey-system/src/components/calendar/SurveyorSelect.tsx",
-   "where": "survey-system",
-   "path": "survey-system/src/components/calendar/SurveyorSelect.tsx",
-   "line": 0,
-   "detail": "1 input controls"
-  },
-  {
    "kind": "door",
    "id": "survey-system/src/components/dashboard/DashboardHome.tsx \u2192 /enquiries",
    "where": "survey-system",
@@ -2132,14 +1861,6 @@
    "detail": "/surveys/"
   },
   {
-   "kind": "input-site",
-   "id": "survey-system/src/components/installer-info/InstallerPhotoUpload.tsx",
-   "where": "survey-system",
-   "path": "survey-system/src/components/installer-info/InstallerPhotoUpload.tsx",
-   "line": 0,
-   "detail": "2 input controls"
-  },
-  {
    "kind": "door",
    "id": "survey-system/src/components/job/JobScreen.tsx \u2192 /",
    "where": "survey-system",
@@ -2170,14 +1891,6 @@
    "path": "survey-system/src/components/layout.tsx",
    "line": 0,
    "detail": "/login"
-  },
-  {
-   "kind": "input-site",
-   "id": "survey-system/src/components/prices/MaterialList.tsx",
-   "where": "survey-system",
-   "path": "survey-system/src/components/prices/MaterialList.tsx",
-   "line": 0,
-   "detail": "1 input controls"
   },
   {
    "kind": "door",
@@ -2212,14 +1925,6 @@
    "detail": "/survey/"
   },
   {
-   "kind": "input-site",
-   "id": "survey-system/src/components/review/PriceDrivers.tsx",
-   "where": "survey-system",
-   "path": "survey-system/src/components/review/PriceDrivers.tsx",
-   "line": 0,
-   "detail": "2 input controls"
-  },
-  {
    "kind": "door",
    "id": "survey-system/src/components/review/ReviewScreen.tsx \u2192 /",
    "where": "survey-system",
@@ -2252,36 +1957,12 @@
    "detail": "/survey/"
   },
   {
-   "kind": "input-site",
-   "id": "survey-system/src/components/search/SearchPanel.tsx",
-   "where": "survey-system",
-   "path": "survey-system/src/components/search/SearchPanel.tsx",
-   "line": 0,
-   "detail": "1 input controls"
-  },
-  {
-   "kind": "input-site",
-   "id": "survey-system/src/components/settings/CompanyLocationsSection.tsx",
-   "where": "survey-system",
-   "path": "survey-system/src/components/settings/CompanyLocationsSection.tsx",
-   "line": 0,
-   "detail": "8 input controls"
-  },
-  {
    "kind": "door",
    "id": "survey-system/src/components/setup/SetupList.tsx \u2192 /admin",
    "where": "survey-system",
    "path": "survey-system/src/components/setup/SetupList.tsx",
    "line": 0,
    "detail": "/admin"
-  },
-  {
-   "kind": "input-site",
-   "id": "survey-system/src/components/today/MarkPaidDialog.tsx",
-   "where": "survey-system",
-   "path": "survey-system/src/components/today/MarkPaidDialog.tsx",
-   "line": 0,
-   "detail": "1 input controls"
   },
   {
    "kind": "door",
@@ -2298,102 +1979,6 @@
    "path": "survey-system/src/components/training/TrainingArticle.tsx",
    "line": 0,
    "detail": "/training"
-  },
-  {
-   "kind": "input-site",
-   "id": "survey-system/src/components/ui/confirm-dialog.tsx",
-   "where": "survey-system",
-   "path": "survey-system/src/components/ui/confirm-dialog.tsx",
-   "line": 0,
-   "detail": "1 input controls"
-  },
-  {
-   "kind": "input-site",
-   "id": "survey-system/src/components/ui/input.tsx",
-   "where": "survey-system",
-   "path": "survey-system/src/components/ui/input.tsx",
-   "line": 0,
-   "detail": "1 input controls"
-  },
-  {
-   "kind": "input-site",
-   "id": "survey-system/src/components/wizard/AdditionalWorksStep.tsx",
-   "where": "survey-system",
-   "path": "survey-system/src/components/wizard/AdditionalWorksStep.tsx",
-   "line": 0,
-   "detail": "26 input controls"
-  },
-  {
-   "kind": "input-site",
-   "id": "survey-system/src/components/wizard/CondensationFields.tsx",
-   "where": "survey-system",
-   "path": "survey-system/src/components/wizard/CondensationFields.tsx",
-   "line": 0,
-   "detail": "10 input controls"
-  },
-  {
-   "kind": "input-site",
-   "id": "survey-system/src/components/wizard/DampFields.tsx",
-   "where": "survey-system",
-   "path": "survey-system/src/components/wizard/DampFields.tsx",
-   "line": 0,
-   "detail": "45 input controls"
-  },
-  {
-   "kind": "input-site",
-   "id": "survey-system/src/components/wizard/ExternalInspectionStep.tsx",
-   "where": "survey-system",
-   "path": "survey-system/src/components/wizard/ExternalInspectionStep.tsx",
-   "line": 0,
-   "detail": "7 input controls"
-  },
-  {
-   "kind": "input-site",
-   "id": "survey-system/src/components/wizard/PhotoCapture.tsx",
-   "where": "survey-system",
-   "path": "survey-system/src/components/wizard/PhotoCapture.tsx",
-   "line": 0,
-   "detail": "6 input controls"
-  },
-  {
-   "kind": "input-site",
-   "id": "survey-system/src/components/wizard/ReviewStep.tsx",
-   "where": "survey-system",
-   "path": "survey-system/src/components/wizard/ReviewStep.tsx",
-   "line": 0,
-   "detail": "2 input controls"
-  },
-  {
-   "kind": "input-site",
-   "id": "survey-system/src/components/wizard/RoomInspectionStep.tsx",
-   "where": "survey-system",
-   "path": "survey-system/src/components/wizard/RoomInspectionStep.tsx",
-   "line": 0,
-   "detail": "4 input controls"
-  },
-  {
-   "kind": "input-site",
-   "id": "survey-system/src/components/wizard/SiteDetailsStep.tsx",
-   "where": "survey-system",
-   "path": "survey-system/src/components/wizard/SiteDetailsStep.tsx",
-   "line": 0,
-   "detail": "7 input controls"
-  },
-  {
-   "kind": "input-site",
-   "id": "survey-system/src/components/wizard/TimberFields.tsx",
-   "where": "survey-system",
-   "path": "survey-system/src/components/wizard/TimberFields.tsx",
-   "line": 0,
-   "detail": "45 input controls"
-  },
-  {
-   "kind": "input-site",
-   "id": "survey-system/src/components/wizard/WoodwormFields.tsx",
-   "where": "survey-system",
-   "path": "survey-system/src/components/wizard/WoodwormFields.tsx",
-   "line": 0,
-   "detail": "34 input controls"
   },
   {
    "kind": "record",
@@ -2794,6 +2379,1750 @@
    "path": "survey-system/supabase/migrations/20261230000002_quote_reminders.sql",
    "line": 3,
    "detail": "SQL table"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/app/account.tsx",
+   "where": "mobile",
+   "path": "mobile/app/account.tsx",
+   "line": 0,
+   "detail": "5 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/app/index.tsx",
+   "where": "mobile",
+   "path": "mobile/app/index.tsx",
+   "line": 0,
+   "detail": "3 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/app/lock.tsx",
+   "where": "mobile",
+   "path": "mobile/app/lock.tsx",
+   "line": 0,
+   "detail": "1 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "mobile/app/sign-in.tsx",
+   "where": "mobile",
+   "path": "mobile/app/sign-in.tsx",
+   "line": 0,
+   "detail": "5 input controls: 3 direct, 2 through the project's own controls (TextField)"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/app/sign-in.tsx",
+   "where": "mobile",
+   "path": "mobile/app/sign-in.tsx",
+   "line": 0,
+   "detail": "4 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/app/survey/[id]/index.tsx",
+   "where": "mobile",
+   "path": "mobile/app/survey/[id]/index.tsx",
+   "line": 0,
+   "detail": "4 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "mobile/app/survey/[id]/photo/[photoId].tsx",
+   "where": "mobile",
+   "path": "mobile/app/survey/[id]/photo/[photoId].tsx",
+   "line": 0,
+   "detail": "2 input controls: 1 direct, 1 through the project's own controls (TextField)"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/app/survey/[id]/photo/[photoId].tsx",
+   "where": "mobile",
+   "path": "mobile/app/survey/[id]/photo/[photoId].tsx",
+   "line": 0,
+   "detail": "15 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "mobile/app/survey/[id]/room/[roomId].tsx",
+   "where": "mobile",
+   "path": "mobile/app/survey/[id]/room/[roomId].tsx",
+   "line": 0,
+   "detail": "1 input controls: 0 direct, 1 through the project's own controls (NumberField)"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/app/survey/[id]/room/[roomId].tsx",
+   "where": "mobile",
+   "path": "mobile/app/survey/[id]/room/[roomId].tsx",
+   "line": 0,
+   "detail": "8 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/app/survey/[id]/sent.tsx",
+   "where": "mobile",
+   "path": "mobile/app/survey/[id]/sent.tsx",
+   "line": 0,
+   "detail": "2 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/app/survey/[id]/works/[roomId].tsx",
+   "where": "mobile",
+   "path": "mobile/app/survey/[id]/works/[roomId].tsx",
+   "line": 0,
+   "detail": "4 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "mobile/app/surveys.tsx",
+   "where": "mobile",
+   "path": "mobile/app/surveys.tsx",
+   "line": 0,
+   "detail": "2 input controls: 1 direct, 1 through the project's own controls (TextField)"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/app/surveys.tsx",
+   "where": "mobile",
+   "path": "mobile/app/surveys.tsx",
+   "line": 0,
+   "detail": "1 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/components/Avatar.tsx",
+   "where": "mobile",
+   "path": "mobile/components/Avatar.tsx",
+   "line": 0,
+   "detail": "1 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "mobile/components/TextField.tsx",
+   "where": "mobile",
+   "path": "mobile/components/TextField.tsx",
+   "line": 0,
+   "detail": "2 input controls: 2 direct; this file is itself a shared control"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/components/TextField.tsx",
+   "where": "mobile",
+   "path": "mobile/components/TextField.tsx",
+   "line": 0,
+   "detail": "2 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/components/capture/ChoiceChip.tsx",
+   "where": "mobile",
+   "path": "mobile/components/capture/ChoiceChip.tsx",
+   "line": 0,
+   "detail": "1 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "mobile/components/capture/CustomDefectSheet.tsx",
+   "where": "mobile",
+   "path": "mobile/components/capture/CustomDefectSheet.tsx",
+   "line": 0,
+   "detail": "4 input controls: 2 direct, 2 through the project's own controls (TextField)"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/components/capture/CustomDefectSheet.tsx",
+   "where": "mobile",
+   "path": "mobile/components/capture/CustomDefectSheet.tsx",
+   "line": 0,
+   "detail": "5 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "mobile/components/capture/NotesField.tsx",
+   "where": "mobile",
+   "path": "mobile/components/capture/NotesField.tsx",
+   "line": 0,
+   "detail": "1 input controls: 1 direct"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/components/capture/NotesField.tsx",
+   "where": "mobile",
+   "path": "mobile/components/capture/NotesField.tsx",
+   "line": 0,
+   "detail": "8 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/components/capture/NumberField.tsx",
+   "where": "mobile",
+   "path": "mobile/components/capture/NumberField.tsx",
+   "line": 0,
+   "detail": "1 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/components/capture/PhotoStrip.tsx",
+   "where": "mobile",
+   "path": "mobile/components/capture/PhotoStrip.tsx",
+   "line": 0,
+   "detail": "1 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/components/capture/PhotoThumb.tsx",
+   "where": "mobile",
+   "path": "mobile/components/capture/PhotoThumb.tsx",
+   "line": 0,
+   "detail": "1 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/components/capture/usePhotoAdd.tsx",
+   "where": "mobile",
+   "path": "mobile/components/capture/usePhotoAdd.tsx",
+   "line": 0,
+   "detail": "4 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/components/check/CheckRows.tsx",
+   "where": "mobile",
+   "path": "mobile/components/check/CheckRows.tsx",
+   "line": 0,
+   "detail": "1 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/components/check/Extras.tsx",
+   "where": "mobile",
+   "path": "mobile/components/check/Extras.tsx",
+   "line": 0,
+   "detail": "2 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/components/check/Moment.tsx",
+   "where": "mobile",
+   "path": "mobile/components/check/Moment.tsx",
+   "line": 0,
+   "detail": "2 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/components/check/Review.tsx",
+   "where": "mobile",
+   "path": "mobile/components/check/Review.tsx",
+   "line": 0,
+   "detail": "1 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/components/check/SecondLook.tsx",
+   "where": "mobile",
+   "path": "mobile/components/check/SecondLook.tsx",
+   "line": 0,
+   "detail": "2 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/components/meter/MeterCamera.tsx",
+   "where": "mobile",
+   "path": "mobile/components/meter/MeterCamera.tsx",
+   "line": 0,
+   "detail": "13 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/components/room/Dimensions.tsx",
+   "where": "mobile",
+   "path": "mobile/components/room/Dimensions.tsx",
+   "line": 0,
+   "detail": "4 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/components/room/Elevation.tsx",
+   "where": "mobile",
+   "path": "mobile/components/room/Elevation.tsx",
+   "line": 0,
+   "detail": "2 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/components/room/IssueTile.tsx",
+   "where": "mobile",
+   "path": "mobile/components/room/IssueTile.tsx",
+   "line": 0,
+   "detail": "1 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "mobile/components/room/Issues.tsx",
+   "where": "mobile",
+   "path": "mobile/components/room/Issues.tsx",
+   "line": 0,
+   "detail": "1 input controls: 0 direct, 1 through the project's own controls (NumberField)"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/components/room/Issues.tsx",
+   "where": "mobile",
+   "path": "mobile/components/room/Issues.tsx",
+   "line": 0,
+   "detail": "9 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/components/room/RoomPlan.tsx",
+   "where": "mobile",
+   "path": "mobile/components/room/RoomPlan.tsx",
+   "line": 0,
+   "detail": "2 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "mobile/components/room/RoomSheets.tsx",
+   "where": "mobile",
+   "path": "mobile/components/room/RoomSheets.tsx",
+   "line": 0,
+   "detail": "4 input controls: 2 direct, 2 through the project's own controls (TextField)"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/components/room/RoomSheets.tsx",
+   "where": "mobile",
+   "path": "mobile/components/room/RoomSheets.tsx",
+   "line": 0,
+   "detail": "7 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "mobile/components/room/WallSheet.tsx",
+   "where": "mobile",
+   "path": "mobile/components/room/WallSheet.tsx",
+   "line": 0,
+   "detail": "5 input controls: 1 direct, 4 through the project's own controls (NumberField, TextField)"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/components/room/WallSheet.tsx",
+   "where": "mobile",
+   "path": "mobile/components/room/WallSheet.tsx",
+   "line": 0,
+   "detail": "17 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/components/stages/Check.tsx",
+   "where": "mobile",
+   "path": "mobile/components/stages/Check.tsx",
+   "line": 0,
+   "detail": "3 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/components/stages/Outside.tsx",
+   "where": "mobile",
+   "path": "mobile/components/stages/Outside.tsx",
+   "line": 0,
+   "detail": "10 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "mobile/components/stages/Property.tsx",
+   "where": "mobile",
+   "path": "mobile/components/stages/Property.tsx",
+   "line": 0,
+   "detail": "2 input controls: 0 direct, 2 through the project's own controls (NumberField)"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/components/stages/Property.tsx",
+   "where": "mobile",
+   "path": "mobile/components/stages/Property.tsx",
+   "line": 0,
+   "detail": "9 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/components/stages/Rooms.tsx",
+   "where": "mobile",
+   "path": "mobile/components/stages/Rooms.tsx",
+   "line": 0,
+   "detail": "4 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "mobile/components/stages/Whole.tsx",
+   "where": "mobile",
+   "path": "mobile/components/stages/Whole.tsx",
+   "line": 0,
+   "detail": "1 input controls: 0 direct, 1 through the project's own controls (NumberField)"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/components/stages/Whole.tsx",
+   "where": "mobile",
+   "path": "mobile/components/stages/Whole.tsx",
+   "line": 0,
+   "detail": "4 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/components/survey/AboutJob.tsx",
+   "where": "mobile",
+   "path": "mobile/components/survey/AboutJob.tsx",
+   "line": 0,
+   "detail": "2 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/components/survey/HeroCard.tsx",
+   "where": "mobile",
+   "path": "mobile/components/survey/HeroCard.tsx",
+   "line": 0,
+   "detail": "2 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/components/survey/JobRow.tsx",
+   "where": "mobile",
+   "path": "mobile/components/survey/JobRow.tsx",
+   "line": 0,
+   "detail": "1 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/components/survey/StageList.tsx",
+   "where": "mobile",
+   "path": "mobile/components/survey/StageList.tsx",
+   "line": 0,
+   "detail": "1 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/components/survey/SyncStatus.tsx",
+   "where": "mobile",
+   "path": "mobile/components/survey/SyncStatus.tsx",
+   "line": 0,
+   "detail": "3 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/components/talk/PendingRow.tsx",
+   "where": "mobile",
+   "path": "mobile/components/talk/PendingRow.tsx",
+   "line": 0,
+   "detail": "1 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/components/talk/ProposalCard.tsx",
+   "where": "mobile",
+   "path": "mobile/components/talk/ProposalCard.tsx",
+   "line": 0,
+   "detail": "2 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/components/talk/ProposalSheet.tsx",
+   "where": "mobile",
+   "path": "mobile/components/talk/ProposalSheet.tsx",
+   "line": 0,
+   "detail": "2 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/components/talk/TalkButton.tsx",
+   "where": "mobile",
+   "path": "mobile/components/talk/TalkButton.tsx",
+   "line": 0,
+   "detail": "1 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/components/talk/TalkTray.tsx",
+   "where": "mobile",
+   "path": "mobile/components/talk/TalkTray.tsx",
+   "line": 0,
+   "detail": "6 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/components/ui/Button.tsx",
+   "where": "mobile",
+   "path": "mobile/components/ui/Button.tsx",
+   "line": 0,
+   "detail": "1 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/components/ui/Card.tsx",
+   "where": "mobile",
+   "path": "mobile/components/ui/Card.tsx",
+   "line": 0,
+   "detail": "1 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/components/ui/Chip.tsx",
+   "where": "mobile",
+   "path": "mobile/components/ui/Chip.tsx",
+   "line": 0,
+   "detail": "2 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/components/ui/EmptyState.tsx",
+   "where": "mobile",
+   "path": "mobile/components/ui/EmptyState.tsx",
+   "line": 0,
+   "detail": "1 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/components/ui/IconButton.tsx",
+   "where": "mobile",
+   "path": "mobile/components/ui/IconButton.tsx",
+   "line": 0,
+   "detail": "1 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/components/ui/ListRow.tsx",
+   "where": "mobile",
+   "path": "mobile/components/ui/ListRow.tsx",
+   "line": 0,
+   "detail": "1 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/components/ui/NumberPad.tsx",
+   "where": "mobile",
+   "path": "mobile/components/ui/NumberPad.tsx",
+   "line": 0,
+   "detail": "7 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/components/ui/PressableScale.tsx",
+   "where": "mobile",
+   "path": "mobile/components/ui/PressableScale.tsx",
+   "line": 0,
+   "detail": "1 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/components/ui/SegmentedControl.tsx",
+   "where": "mobile",
+   "path": "mobile/components/ui/SegmentedControl.tsx",
+   "line": 0,
+   "detail": "1 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/components/ui/Sheet.tsx",
+   "where": "mobile",
+   "path": "mobile/components/ui/Sheet.tsx",
+   "line": 0,
+   "detail": "1 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/components/ui/StepCapsule.tsx",
+   "where": "mobile",
+   "path": "mobile/components/ui/StepCapsule.tsx",
+   "line": 0,
+   "detail": "1 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/components/ui/SwitchCard.tsx",
+   "where": "mobile",
+   "path": "mobile/components/ui/SwitchCard.tsx",
+   "line": 0,
+   "detail": "1 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/components/ui/SyncPill.tsx",
+   "where": "mobile",
+   "path": "mobile/components/ui/SyncPill.tsx",
+   "line": 0,
+   "detail": "2 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/components/ui/Toast.tsx",
+   "where": "mobile",
+   "path": "mobile/components/ui/Toast.tsx",
+   "line": 0,
+   "detail": "1 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/components/ui/TrafficLight.tsx",
+   "where": "mobile",
+   "path": "mobile/components/ui/TrafficLight.tsx",
+   "line": 0,
+   "detail": "1 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/components/works/FieldControl.tsx",
+   "where": "mobile",
+   "path": "mobile/components/works/FieldControl.tsx",
+   "line": 0,
+   "detail": "18 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/components/works/WorkBody.tsx",
+   "where": "mobile",
+   "path": "mobile/components/works/WorkBody.tsx",
+   "line": 0,
+   "detail": "5 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/components/works/WorkList.tsx",
+   "where": "mobile",
+   "path": "mobile/components/works/WorkList.tsx",
+   "line": 0,
+   "detail": "2 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "mobile/lib/app.tsx",
+   "where": "mobile",
+   "path": "mobile/lib/app.tsx",
+   "line": 0,
+   "detail": "1 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/app/admin/availability/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/admin/availability/page.tsx",
+   "line": 0,
+   "detail": "9 input controls: 9 direct"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/app/admin/availability/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/admin/availability/page.tsx",
+   "line": 0,
+   "detail": "19 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/app/admin/costing/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/admin/costing/page.tsx",
+   "line": 0,
+   "detail": "10 input controls: 3 direct, 7 through the project's own controls (NumberField)"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/app/admin/costing/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/admin/costing/page.tsx",
+   "line": 0,
+   "detail": "12 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/app/admin/materials/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/admin/materials/page.tsx",
+   "line": 0,
+   "detail": "12 input controls: 11 direct, 1 through the project's own controls (NumberField)"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/app/admin/materials/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/admin/materials/page.tsx",
+   "line": 0,
+   "detail": "22 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/app/admin/prices/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/admin/prices/page.tsx",
+   "line": 0,
+   "detail": "1 input controls: 0 direct, 1 through the project's own controls (PriceBook)"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/app/admin/rates/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/admin/rates/page.tsx",
+   "line": 0,
+   "detail": "15 input controls: 0 direct, 15 through the project's own controls (NumberField)"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/app/admin/rates/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/admin/rates/page.tsx",
+   "line": 0,
+   "detail": "2 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/app/admin/team/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/admin/team/page.tsx",
+   "line": 0,
+   "detail": "14 input controls: 14 direct"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/app/admin/team/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/admin/team/page.tsx",
+   "line": 0,
+   "detail": "24 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/app/calendar/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/calendar/page.tsx",
+   "line": 0,
+   "detail": "2 input controls: 2 direct"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/app/calendar/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/calendar/page.tsx",
+   "line": 0,
+   "detail": "27 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/app/change-password/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/change-password/page.tsx",
+   "line": 0,
+   "detail": "2 input controls: 2 direct"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/app/change-password/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/change-password/page.tsx",
+   "line": 0,
+   "detail": "3 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/app/enquiries/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/enquiries/page.tsx",
+   "line": 0,
+   "detail": "10 input controls: 9 direct, 1 through the project's own controls (CfReferencePrompt)"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/app/enquiries/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/enquiries/page.tsx",
+   "line": 0,
+   "detail": "35 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/app/error.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/error.tsx",
+   "line": 0,
+   "detail": "1 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/app/forgot-password/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/forgot-password/page.tsx",
+   "line": 0,
+   "detail": "1 input controls: 1 direct"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/app/forgot-password/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/forgot-password/page.tsx",
+   "line": 0,
+   "detail": "2 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/app/jobs/[id]/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/jobs/[id]/page.tsx",
+   "line": 0,
+   "detail": "1 input controls: 0 direct, 1 through the project's own controls (JobScreen)"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/app/login/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/login/page.tsx",
+   "line": 0,
+   "detail": "2 input controls: 2 direct"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/app/login/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/login/page.tsx",
+   "line": 0,
+   "detail": "3 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/app/materials/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/materials/page.tsx",
+   "line": 0,
+   "detail": "2 input controls: 2 direct"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/app/materials/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/materials/page.tsx",
+   "line": 0,
+   "detail": "3 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/app/not-found.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/not-found.tsx",
+   "line": 0,
+   "detail": "1 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/app/q/[token]/client.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/q/[token]/client.tsx",
+   "line": 0,
+   "detail": "7 input controls: 7 direct"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/app/q/[token]/client.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/q/[token]/client.tsx",
+   "line": 0,
+   "detail": "16 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/app/settings/company/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/settings/company/page.tsx",
+   "line": 0,
+   "detail": "21 input controls: 21 direct"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/app/settings/company/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/settings/company/page.tsx",
+   "line": 0,
+   "detail": "24 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/app/settings/notifications/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/settings/notifications/page.tsx",
+   "line": 0,
+   "detail": "7 input controls: 7 direct"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/app/settings/notifications/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/settings/notifications/page.tsx",
+   "line": 0,
+   "detail": "13 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/app/survey/[projectId]/costing/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/survey/[projectId]/costing/page.tsx",
+   "line": 0,
+   "detail": "1 input controls: 1 direct"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/app/survey/[projectId]/costing/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/survey/[projectId]/costing/page.tsx",
+   "line": 0,
+   "detail": "13 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/app/survey/[projectId]/handover/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/survey/[projectId]/handover/page.tsx",
+   "line": 0,
+   "detail": "14 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/app/survey/[projectId]/installer-info/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/survey/[projectId]/installer-info/page.tsx",
+   "line": 0,
+   "detail": "5 input controls: 5 direct"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/app/survey/[projectId]/installer-info/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/survey/[projectId]/installer-info/page.tsx",
+   "line": 0,
+   "detail": "13 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/app/survey/[projectId]/operations/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/survey/[projectId]/operations/page.tsx",
+   "line": 0,
+   "detail": "2 input controls: 2 direct"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/app/survey/[projectId]/operations/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/survey/[projectId]/operations/page.tsx",
+   "line": 0,
+   "detail": "3 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/app/survey/[projectId]/quotation/[quotationId]/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/survey/[projectId]/quotation/[quotationId]/page.tsx",
+   "line": 0,
+   "detail": "4 input controls: 3 direct, 1 through the project's own controls (ConfirmDialog)"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/app/survey/[projectId]/quotation/[quotationId]/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/survey/[projectId]/quotation/[quotationId]/page.tsx",
+   "line": 0,
+   "detail": "11 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/app/survey/[projectId]/report/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/survey/[projectId]/report/page.tsx",
+   "line": 0,
+   "detail": "8 input controls: 4 direct, 4 through the project's own controls (ConfirmDialog)"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/app/survey/[projectId]/report/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/survey/[projectId]/report/page.tsx",
+   "line": 0,
+   "detail": "26 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/app/survey/[projectId]/wizard/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/survey/[projectId]/wizard/page.tsx",
+   "line": 0,
+   "detail": "8 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/app/surveys/[surveyId]/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/surveys/[surveyId]/page.tsx",
+   "line": 0,
+   "detail": "1 input controls: 1 direct"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/app/surveys/[surveyId]/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/surveys/[surveyId]/page.tsx",
+   "line": 0,
+   "detail": "7 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/app/surveys/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/surveys/page.tsx",
+   "line": 0,
+   "detail": "3 input controls: 3 direct"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/app/surveys/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/surveys/page.tsx",
+   "line": 0,
+   "detail": "6 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/app/update-password/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/update-password/page.tsx",
+   "line": 0,
+   "detail": "2 input controls: 2 direct"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/app/update-password/page.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/app/update-password/page.tsx",
+   "line": 0,
+   "detail": "3 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/components/CfReferencePrompt.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/CfReferencePrompt.tsx",
+   "line": 0,
+   "detail": "1 input controls: 1 direct; this file is itself a shared control"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/components/CfReferencePrompt.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/CfReferencePrompt.tsx",
+   "line": 0,
+   "detail": "4 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/components/EnquiryDrawer.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/EnquiryDrawer.tsx",
+   "line": 0,
+   "detail": "38 input controls: 35 direct, 3 through the project's own controls (CfReferencePrompt, ConfirmDialog, SurveyorSelect)"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/components/EnquiryDrawer.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/EnquiryDrawer.tsx",
+   "line": 0,
+   "detail": "90 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/components/NotificationBell.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/NotificationBell.tsx",
+   "line": 0,
+   "detail": "3 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/components/PublicErrorFallback.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/PublicErrorFallback.tsx",
+   "line": 0,
+   "detail": "1 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/components/admin/NumberField.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/admin/NumberField.tsx",
+   "line": 0,
+   "detail": "1 input controls: 1 direct; this file is itself a shared control"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/components/admin/NumberField.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/admin/NumberField.tsx",
+   "line": 0,
+   "detail": "1 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/components/admin/PricingChangeLog.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/admin/PricingChangeLog.tsx",
+   "line": 0,
+   "detail": "2 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/components/admin/PricingSaveConfirm.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/admin/PricingSaveConfirm.tsx",
+   "line": 0,
+   "detail": "3 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/components/admin/PricingSmokeCheck.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/admin/PricingSmokeCheck.tsx",
+   "line": 0,
+   "detail": "3 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/components/calendar/SlotPicker.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/calendar/SlotPicker.tsx",
+   "line": 0,
+   "detail": "1 input controls: 0 direct, 1 through the project's own controls (SurveyorSelect)"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/components/calendar/SlotPicker.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/calendar/SlotPicker.tsx",
+   "line": 0,
+   "detail": "4 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/components/calendar/SurveyorSelect.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/calendar/SurveyorSelect.tsx",
+   "line": 0,
+   "detail": "1 input controls: 1 direct; this file is itself a shared control"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/components/calendar/SurveyorSelect.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/calendar/SurveyorSelect.tsx",
+   "line": 0,
+   "detail": "1 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/components/installer-info/InstallerPhotoUpload.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/installer-info/InstallerPhotoUpload.tsx",
+   "line": 0,
+   "detail": "2 input controls: 2 direct"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/components/installer-info/InstallerPhotoUpload.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/installer-info/InstallerPhotoUpload.tsx",
+   "line": 0,
+   "detail": "4 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/components/job/Fold.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/job/Fold.tsx",
+   "line": 0,
+   "detail": "1 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/components/job/JobScreen.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/job/JobScreen.tsx",
+   "line": 0,
+   "detail": "2 input controls: 0 direct, 2 through the project's own controls (ConfirmDialog, MarkPaidDialog); this file is itself a shared control"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/components/job/JobScreen.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/job/JobScreen.tsx",
+   "line": 0,
+   "detail": "2 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/components/job/JobView.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/job/JobView.tsx",
+   "line": 0,
+   "detail": "1 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/components/layout.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/layout.tsx",
+   "line": 0,
+   "detail": "1 input controls: 0 direct, 1 through the project's own controls (ConfirmDialog)"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/components/layout.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/layout.tsx",
+   "line": 0,
+   "detail": "7 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/components/offline/InstallHint.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/offline/InstallHint.tsx",
+   "line": 0,
+   "detail": "1 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/components/offline/OfflineReadyBadge.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/offline/OfflineReadyBadge.tsx",
+   "line": 0,
+   "detail": "1 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/components/offline/SyncStatusPill.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/offline/SyncStatusPill.tsx",
+   "line": 0,
+   "detail": "2 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/components/prices/MaterialList.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/prices/MaterialList.tsx",
+   "line": 0,
+   "detail": "2 input controls: 1 direct, 1 through the project's own controls (PriceInput); this file is itself a shared control"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/components/prices/MaterialList.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/prices/MaterialList.tsx",
+   "line": 0,
+   "detail": "2 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/components/prices/PreviewPanel.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/prices/PreviewPanel.tsx",
+   "line": 0,
+   "detail": "1 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/components/prices/PriceBook.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/prices/PriceBook.tsx",
+   "line": 0,
+   "detail": "1 input controls: 0 direct, 1 through the project's own controls (PriceBookView); this file is itself a shared control"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/components/prices/PriceBook.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/prices/PriceBook.tsx",
+   "line": 0,
+   "detail": "1 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/components/prices/PriceBookView.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/prices/PriceBookView.tsx",
+   "line": 0,
+   "detail": "2 input controls: 0 direct, 2 through the project's own controls (MaterialList, PriceInput); this file is itself a shared control"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/components/prices/PriceBookView.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/prices/PriceBookView.tsx",
+   "line": 0,
+   "detail": "4 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/components/prices/PriceInput.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/prices/PriceInput.tsx",
+   "line": 0,
+   "detail": "1 input controls: 0 direct, 1 through the project's own controls (NumberField); this file is itself a shared control"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/components/report/PhotoLightbox.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/report/PhotoLightbox.tsx",
+   "line": 0,
+   "detail": "3 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/components/review/DecisionBar.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/review/DecisionBar.tsx",
+   "line": 0,
+   "detail": "1 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/components/review/Issues.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/review/Issues.tsx",
+   "line": 0,
+   "detail": "2 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/components/review/PriceDrivers.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/review/PriceDrivers.tsx",
+   "line": 0,
+   "detail": "2 input controls: 2 direct; this file is itself a shared control"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/components/review/PriceDrivers.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/review/PriceDrivers.tsx",
+   "line": 0,
+   "detail": "7 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/components/review/ReviewMenu.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/review/ReviewMenu.tsx",
+   "line": 0,
+   "detail": "3 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/components/review/ReviewScreen.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/review/ReviewScreen.tsx",
+   "line": 0,
+   "detail": "2 input controls: 0 direct, 2 through the project's own controls (ConfirmDialog, PriceDrivers)"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/components/review/ReviewScreen.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/review/ReviewScreen.tsx",
+   "line": 0,
+   "detail": "3 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/components/search/JobSearch.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/search/JobSearch.tsx",
+   "line": 0,
+   "detail": "2 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/components/search/SearchDialog.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/search/SearchDialog.tsx",
+   "line": 0,
+   "detail": "1 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/components/search/SearchPanel.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/search/SearchPanel.tsx",
+   "line": 0,
+   "detail": "1 input controls: 1 direct"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/components/search/SearchPanel.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/search/SearchPanel.tsx",
+   "line": 0,
+   "detail": "4 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/components/settings/CompanyLocationsSection.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/settings/CompanyLocationsSection.tsx",
+   "line": 0,
+   "detail": "8 input controls: 8 direct"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/components/settings/CompanyLocationsSection.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/settings/CompanyLocationsSection.tsx",
+   "line": 0,
+   "detail": "12 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/components/setup/SetupList.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/setup/SetupList.tsx",
+   "line": 0,
+   "detail": "1 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/components/today/MarkPaidDialog.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/today/MarkPaidDialog.tsx",
+   "line": 0,
+   "detail": "1 input controls: 1 direct; this file is itself a shared control"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/components/today/MarkPaidDialog.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/today/MarkPaidDialog.tsx",
+   "line": 0,
+   "detail": "4 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/components/today/OlderSection.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/today/OlderSection.tsx",
+   "line": 0,
+   "detail": "1 input controls: 0 direct, 1 through the project's own controls (ConfirmDialog); this file is itself a shared control"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/components/today/OlderSection.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/today/OlderSection.tsx",
+   "line": 0,
+   "detail": "2 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/components/today/Placeholders.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/today/Placeholders.tsx",
+   "line": 0,
+   "detail": "1 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/components/today/TaskCard.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/today/TaskCard.tsx",
+   "line": 0,
+   "detail": "2 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/components/today/TaskGroup.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/today/TaskGroup.tsx",
+   "line": 0,
+   "detail": "1 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/components/today/TaskMenu.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/today/TaskMenu.tsx",
+   "line": 0,
+   "detail": "6 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/components/today/TodayHome.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/today/TodayHome.tsx",
+   "line": 0,
+   "detail": "3 input controls: 0 direct, 3 through the project's own controls (ConfirmDialog, MarkPaidDialog, OlderSection)"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/components/today/TodayHome.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/today/TodayHome.tsx",
+   "line": 0,
+   "detail": "1 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/components/training/TableOfContents.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/training/TableOfContents.tsx",
+   "line": 0,
+   "detail": "2 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/components/training/TrainingImage.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/training/TrainingImage.tsx",
+   "line": 0,
+   "detail": "3 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/components/ui/confirm-dialog.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/ui/confirm-dialog.tsx",
+   "line": 0,
+   "detail": "1 input controls: 1 direct; this file is itself a shared control"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/components/ui/confirm-dialog.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/ui/confirm-dialog.tsx",
+   "line": 0,
+   "detail": "4 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/components/ui/input.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/ui/input.tsx",
+   "line": 0,
+   "detail": "1 input controls: 1 direct"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/components/ui/input.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/ui/input.tsx",
+   "line": 0,
+   "detail": "1 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/components/ui/use-confirm.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/ui/use-confirm.tsx",
+   "line": 0,
+   "detail": "1 input controls: 0 direct, 1 through the project's own controls (ConfirmDialog)"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/components/wizard/AdditionalWorksStep.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/wizard/AdditionalWorksStep.tsx",
+   "line": 0,
+   "detail": "26 input controls: 26 direct"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/components/wizard/AdditionalWorksStep.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/wizard/AdditionalWorksStep.tsx",
+   "line": 0,
+   "detail": "39 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/components/wizard/AudioRecorder.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/wizard/AudioRecorder.tsx",
+   "line": 0,
+   "detail": "3 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/components/wizard/CondensationFields.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/wizard/CondensationFields.tsx",
+   "line": 0,
+   "detail": "10 input controls: 10 direct"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/components/wizard/CondensationFields.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/wizard/CondensationFields.tsx",
+   "line": 0,
+   "detail": "18 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/components/wizard/DampFields.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/wizard/DampFields.tsx",
+   "line": 0,
+   "detail": "45 input controls: 45 direct"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/components/wizard/DampFields.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/wizard/DampFields.tsx",
+   "line": 0,
+   "detail": "64 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/components/wizard/ExternalInspectionStep.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/wizard/ExternalInspectionStep.tsx",
+   "line": 0,
+   "detail": "7 input controls: 7 direct"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/components/wizard/ExternalInspectionStep.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/wizard/ExternalInspectionStep.tsx",
+   "line": 0,
+   "detail": "17 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/components/wizard/PhotoCapture.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/wizard/PhotoCapture.tsx",
+   "line": 0,
+   "detail": "7 input controls: 6 direct, 1 through the project's own controls (ConfirmDialog)"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/components/wizard/PhotoCapture.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/wizard/PhotoCapture.tsx",
+   "line": 0,
+   "detail": "18 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/components/wizard/ReviewStep.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/wizard/ReviewStep.tsx",
+   "line": 0,
+   "detail": "2 input controls: 2 direct"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/components/wizard/ReviewStep.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/wizard/ReviewStep.tsx",
+   "line": 0,
+   "detail": "6 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/components/wizard/RoomInspectionStep.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/wizard/RoomInspectionStep.tsx",
+   "line": 0,
+   "detail": "4 input controls: 4 direct"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/components/wizard/RoomInspectionStep.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/wizard/RoomInspectionStep.tsx",
+   "line": 0,
+   "detail": "20 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/components/wizard/SiteDetailsStep.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/wizard/SiteDetailsStep.tsx",
+   "line": 0,
+   "detail": "7 input controls: 7 direct"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/components/wizard/SiteDetailsStep.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/wizard/SiteDetailsStep.tsx",
+   "line": 0,
+   "detail": "7 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/components/wizard/SurveyContextHeader.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/wizard/SurveyContextHeader.tsx",
+   "line": 0,
+   "detail": "1 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/components/wizard/TimberFields.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/wizard/TimberFields.tsx",
+   "line": 0,
+   "detail": "45 input controls: 45 direct"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/components/wizard/TimberFields.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/wizard/TimberFields.tsx",
+   "line": 0,
+   "detail": "64 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/components/wizard/UrgencySelector.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/wizard/UrgencySelector.tsx",
+   "line": 0,
+   "detail": "1 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/components/wizard/WizardStepper.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/wizard/WizardStepper.tsx",
+   "line": 0,
+   "detail": "2 handlers for a press, a change or a submit"
+  },
+  {
+   "kind": "input-site",
+   "id": "survey-system/src/components/wizard/WoodwormFields.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/wizard/WoodwormFields.tsx",
+   "line": 0,
+   "detail": "34 input controls: 34 direct"
+  },
+  {
+   "kind": "action-site",
+   "id": "survey-system/src/components/wizard/WoodwormFields.tsx",
+   "where": "survey-system",
+   "path": "survey-system/src/components/wizard/WoodwormFields.tsx",
+   "line": 0,
+   "detail": "42 handlers for a press, a change or a submit"
   },
   {
    "kind": "send",

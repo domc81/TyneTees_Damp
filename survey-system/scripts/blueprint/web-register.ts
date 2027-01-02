@@ -125,6 +125,20 @@ export const WEB_FILES: Record<string, WebFile> = {
 }
 
 // Files that hold a control and are deliberately not read, each with its reason.
+// Files the scan lists because they place one of the project's own controls and
+// hold no form control themselves. Each names the file that is read instead;
+// that file must be in WEB_FILES or WEB_NOT_CAPTURE, or the script stops.
+export const WEB_PLACES: Record<string, { places: string[]; screen: string }> = {
+  'app/admin/prices/page.tsx': { places: ['components/prices/PriceBookView.tsx'], screen: 'W18 Price book' },
+  'components/prices/PriceBook.tsx': { places: ['components/prices/PriceBookView.tsx'], screen: 'W18 Price book' },
+  'app/jobs/[id]/page.tsx': { places: ['components/today/MarkPaidDialog.tsx', 'components/ui/confirm-dialog.tsx'], screen: 'W04 Job page' },
+  'components/job/JobScreen.tsx': { places: ['components/today/MarkPaidDialog.tsx', 'components/ui/confirm-dialog.tsx'], screen: 'W04 Job page' },
+  'components/review/ReviewScreen.tsx': { places: ['components/review/PriceDrivers.tsx', 'components/ui/confirm-dialog.tsx'], screen: 'W05 Review and send' },
+  'components/today/TodayHome.tsx': { places: ['components/today/MarkPaidDialog.tsx', 'components/ui/confirm-dialog.tsx'], screen: 'W01 Today' },
+  'components/today/OlderSection.tsx': { places: ['components/ui/confirm-dialog.tsx'], screen: 'W01 Today' },
+  'components/ui/use-confirm.tsx': { places: ['components/ui/confirm-dialog.tsx'], screen: 'every screen that asks "are you sure?"' },
+}
+
 export const WEB_NOT_CAPTURE: Record<string, string> = {
   'components/ui/input.tsx': 'the control itself',
   'components/calendar/SurveyorSelect.tsx': 'the control itself: the surveyor list; each use of it is read',
@@ -199,7 +213,14 @@ export function checkWebCoverage() {
   if (!fs.existsSync(inv)) throw new Error('docs/blueprint/inventory.json is missing: run blueprint-scan.py --write first')
   const sites: string[] = JSON.parse(fs.readFileSync(inv, 'utf8')).items.filter((i: any) => i.kind === 'input-site').map((i: any) => i.path)
   const PREFIX = 'survey-system/src/'
-  const unread = sites.filter((p) => p.startsWith(PREFIX) && !known.has(p.slice(PREFIX.length)))
+  for (const [f, w] of Object.entries(WEB_PLACES)) {
+    if (!fs.existsSync(path.join(SRC, f))) throw new Error(`WEB_PLACES names a file that no longer exists: ${f}`)
+    const lost = w.places.filter((x) => !known.has(x))
+    if (lost.length) throw new Error(`${f} places ${lost.join(', ')}, which the register does not read`)
+    const text = fs.readFileSync(path.join(SRC, f), 'utf8')
+    if (GUARD.test(text)) throw new Error(`${f} now holds a form control of its own: map it in WEB_FILES`)
+  }
+  const unread = sites.filter((p) => p.startsWith(PREFIX) && !known.has(p.slice(PREFIX.length)) && !WEB_PLACES[p.slice(PREFIX.length)])
   if (unread.length) throw new Error(`The scan lists web input sites the register does not read: ${unread.join(', ')}`)
   return { read: Object.keys(WEB_FILES).length, skipped: Object.keys(WEB_NOT_CAPTURE).length, scanSites: sites.filter((p) => p.startsWith(PREFIX)).length }
 }
@@ -471,7 +492,8 @@ function literalWords(init: ts.Expression, sf: ts.SourceFile, ident = '', seen =
 }
 
 /** A named list written as a literal, in this file or the file it is imported from. */
-function listWords(sf: ts.SourceFile, ident: string, seen = new Set<string>()): string[] | undefined {
+export function listWords(sf: ts.SourceFile, ident: string, seen = new Set<string>()): string[] | undefined {
+  if (!ident) return undefined
   const key = `${sf.fileName}:${ident}`
   if (seen.has(key)) return undefined
   seen.add(key)

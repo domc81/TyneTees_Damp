@@ -31,7 +31,9 @@ import { PHOTO_CATEGORIES } from '../../src/types/survey-photo.types'
 
 // Every list the app screens draw their choices from
 const core: Record<string, any> = { ...coreLists, PHOTO_CATEGORIES }
-import { webRows, buttonChoiceSites, WEB_NOT_CAPTURE } from './web-register'
+import { webRows, WEB_NOT_CAPTURE, WEB_PLACES } from './web-register'
+import { actionRows, ACTION_NOT_READ } from './action-register'
+import { APP_FILES, APP_NOT_READ } from './app-files'
 import { buildRooms, buildWizardData, costSurvey, loadSectionMeta, type Scenario } from '../parity/run-engine'
 
 const REPO = path.resolve(__dirname, '../../..')
@@ -90,14 +92,14 @@ const SCREEN_FILES: { file: string; stage: string; screen: string }[] = [
   { file: 'components/stages/Whole.tsx', stage: '4 Whole property', screen: 'M04d Whole property: travel' },
   { file: 'components/check/Extras.tsx', stage: '5 Check', screen: 'M04e Check: what goes on the report' },
   { file: 'app/survey/[id]/photo/[photoId].tsx', stage: 'Photo', screen: 'M07 Photo' },
+  { file: 'app/surveys.tsx', stage: 'App', screen: 'M02 All surveys' },
+  { file: 'app/account.tsx', stage: 'App', screen: 'M09 Account' },
+  { file: 'app/sign-in.tsx', stage: 'App', screen: 'M10 Sign in' },
 ]
 
 // Files that hold a control but are not survey capture, each with its reason.
 // Any other file with a control that is not in SCREEN_FILES stops the script.
 const NOT_CAPTURE: Record<string, string> = {
-  'app/surveys.tsx': 'search box on the survey list',
-  'app/account.tsx': 'account setting',
-  'app/sign-in.tsx': 'sign in',
   'components/capture/NumberField.tsx': 'the control itself',
   'components/capture/Stepper.tsx': 'the control itself',
   'components/ui/Chip.tsx': 'the control itself',
@@ -567,6 +569,9 @@ async function main() {
   }
   const web = webRows()
   rows.push(...web.rows)
+  const inputCount = rows.length
+  const actions = actionRows(APP_FILES, APP_NOT_READ)
+  rows.push(...actions.rows)
   NEW_FROM_DECISIONS.forEach((r, i) => rows.push({ ...r, order: i + 1, isNew: true }))
 
   // `feeds` is the name BLUEPRINT_STANDARD v1.5 gives the workbook-cell column
@@ -579,8 +584,11 @@ async function main() {
   const WEB_STAGES = new Set(['Office', 'Admin', 'Sign-in', 'Customer'])
   md += `\nHow to read the web screens (IDs starting W, O and H): the script reads every form control in ${web.coverage.read} web files. A screen ID is the target screen the input belongs to; "Where it is today" says which page holds it now. "Field in the code" is what the control is bound to and how that file saves; it is NOT PROVED input by input. Labels in [square brackets] are controls with no label of their own. "Required" is only the mark on the control: checks made when saving are not read.\n`
   md += `\nNot read, each for a stated reason: ${Object.entries(WEB_NOT_CAPTURE).map(([f, why]) => `\`${f}\` (${why})`).join('; ')}.\n`
+  md += `\nFiles the scan lists that hold no form control of their own, and the file read in their place: ${Object.entries(WEB_PLACES).map(([f, w]) => `\`survey-system/src/${f}\` (${w.screen}) places ${w.places.map((x) => `\`${x}\``).join(' and ')}`).join('; ')}.\n`
   md += `\nControls read and left out (${web.dropped.length}): ${web.dropped.map((d) => d.replace('survey-system/src/', '')).join('; ')}.\n`
-  md += `\nWhat the script cannot see: a choice made by pressing one of several buttons (priority, yes or no), dragging a job card, or a signature. Buttons drawn from a list, by file: ${buttonChoiceSites().map((b) => `\`${b.file}\` ${b.count}`).join(', ')}. These are counted here and not yet rows.\n`
+  md += `\nActions (rows whose "How it is entered" starts with "pressed"): the script reads every press in ${actions.filesRead} files of the web platform and the app and sorts each one. ${actions.rows.length} rows are presses that change a record, send something or make a choice; the last column but one names what the press calls in the code. ${actions.doors.length} presses only go to another screen: those are doors and are in SCREENS.md, not here. ${actions.views} only show, hide, open, close, sort or page something and are not rows. ${actions.named} more are drawn once for each item of a list and carry that item's name: the item is an input row already (a work's switch, a defect tile, a wall). A press that first asks "are you sure?" is one row, on the button the person pressed. Where the press is handed to another file the row says NOT PROVED.\n`
+  md += `\nFiles that handle a press and are not read, each for a stated reason: ${Object.entries({ ...ACTION_NOT_READ, ...Object.fromEntries(Object.entries(APP_NOT_READ).map(([f, why]) => [`app:${f}`, why])) }).map(([f, why]) => `\`${f.replace('web:', 'survey-system/src/').replace('app:', 'mobile/')}\` (${why})`).join('; ')}.\n`
+  md += `\nWhat the script still cannot see: dragging a job card to another column on the board, dragging a booking on the calendar, and the customer's signature drawn on the quote. Each is one thing a person does today with no press behind it.\n`
   for (const screen of screens) {
     const list = rows.filter((r) => r.screen === screen)
     const isWeb = WEB_STAGES.has(list[0].stage)
@@ -594,6 +602,7 @@ async function main() {
   const next = data.includes(START) ? data.slice(0, data.indexOf(START)) + md + data.slice(data.indexOf(END) + END.length + 1) : `${data.trimEnd()}\n\n${md}`
   fs.writeFileSync(DATA_MD, next)
   console.log(`web: ${web.rows.length} rows from ${web.coverage.read} files; ${web.coverage.skipped} files skipped with a reason; ${web.dropped.length} controls left out with a reason`)
+  console.log(`actions: ${actions.rows.length} rows from ${actions.filesRead} files; ${actions.doors.length} doors; ${actions.views} view-only; ${actions.named} named from data; inputs ${inputCount}`)
   console.log(`rows ${rows.length}; new ${rows.filter((r) => r.isNew).length}; not tested ${rows.filter((r) => r.cell?.startsWith('NOT TESTED')).length}`)
 }
 
