@@ -795,11 +795,11 @@
         },
         {
           "text": "Assign operatives with their pay and travel",
-          "verdict": "stays; comes before the handover pack, locks once the job is handed over, Unlock behind a warning (D75)",
+          "verdict": "stays; comes before the handover pack and is approved there (D77), locks once the job is handed over, Unlock behind a warning (D75)",
           "rows": [
             {
               "screen": "W14 Operations",
-              "match": "^(?:Assigned\\ to|Notes|Recalculate|Unlock\\ \\(on\\ Operations.*)$"
+              "match": "^(?:Assigned\\ to|Notes|Recalculate|Unlock\\ \\(on\\ Operations.*|Approve\\ Operations.*)$"
             }
           ],
           "holds": [

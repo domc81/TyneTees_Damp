@@ -46,7 +46,7 @@ The twelve surfaces and their belongs-here tests were approved by the owner on 3
 
 In the target nothing the office can do today is removed; only the duplicate screens for the same task go (D8). The owner asked for this to be stated outright (31 December 2026).
 
-Built by `blueprint-holds.py` from the capture register (840 rows) and the scans (51 screens, 3 timed jobs, 6 sends, 0 receives). Do not edit by hand: change `holds-map.json` and run the script. Every register row, screen, timed job, send and receive sits under exactly one line, and the script stops if one sits under none.
+Built by `blueprint-holds.py` from the capture register (841 rows) and the scans (51 screens, 3 timed jobs, 6 sends, 0 receives). Do not edit by hand: change `holds-map.json` and run the script. Every register row, screen, timed job, send and receive sits under exactly one line, and the script stops if one sits under none.
 
 ### Native surveyor app
 | What a person can do here | Stays, moves, goes or new | Read from |
@@ -115,7 +115,7 @@ Built by `blueprint-holds.py` from the capture register (840 rows) and the scans
 | Type the Contractor Foreman project reference on a won job | stays, until the delivery module (D68) | 3 rows: O08, W04 |
 | Download the handover pack for Contractor Foreman | stays; the access, health and safety and additional information joins the pack (D59), and Download all gives one zip file (D74) | 8 rows: W09, W12 |
 | Tick "Added to Contractor Foreman" against each handover file | stays (D57) | 4 rows: W12 |
-| Assign operatives with their pay and travel | stays; comes before the handover pack, locks once the job is handed over, Unlock behind a warning (D75) | 4 rows: W14 |
+| Assign operatives with their pay and travel | stays; comes before the handover pack and is approved there (D77), locks once the job is handed over, Unlock behind a warning (D75) | 5 rows: W14 |
 | See the materials to buy, with quantities | stays | none: new |
 | See the access, health and safety and additional information the surveyor recorded, before planning a job | stays, in Operations (D18, D59) | none: new |
 | Fill in the access, health and safety and additional information (72 questions in 8 groups, photos, "Mark as complete") | stays (D59). Where the surveyor fills it in, the app or a web page, is an open question | 75 rows: W14 |
