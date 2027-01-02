@@ -172,8 +172,8 @@
   {
    "surface": "Office web app",
    "text": "Have one section of the report written again by the writing assistant",
-   "verdict": "NOT DECIDED. Suggested: stays",
-   "why": "Each written section has a small button that asks the writing assistant for a fresh version of that section only. The office reads it before anything is sent.",
+   "verdict": "NOT DECIDED. Suggested: stays, on the executive summary only",
+   "why": "Each written section shows a small rewrite button, but read through the code it only rewrites the executive summary; on any other section it does nothing. The office reads it before anything is sent.",
    "rows": 1,
    "screens": [
     "W11"

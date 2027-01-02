@@ -105,7 +105,7 @@ Built by `survey-system/scripts/blueprint/surface-holds.py` from the capture reg
 | Work from the draft quote and draft report written on submit | stays | screen |
 | Write the quote or the report again from the latest survey ("Update quote", "Rebuild report", "Prepare quote and report") | **NOT DECIDED. Suggested: stays** | 8 rows: W05, W09, W11 |
 | Edit the report's wording, photos and sections | stays | 3 rows: W11 |
-| Have one section of the report written again by the writing assistant | **NOT DECIDED. Suggested: stays** | 1 rows: W11 |
+| Have one section of the report written again by the writing assistant | **NOT DECIDED. Suggested: stays, on the executive summary only** | 1 rows: W11 |
 | Upload a sketch plan file to the report, or remove it | goes when the app draws the plan (D56) | 3 rows: W11 |
 | Step a report through Reviewed, Finalised and Published, and unpublish it | **NOT DECIDED. Suggested: goes; Review and send does it in one step** | 5 rows: W11 |
 | Preview both as the customer sees them | stays | none |
