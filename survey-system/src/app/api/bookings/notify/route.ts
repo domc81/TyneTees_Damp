@@ -45,7 +45,7 @@ const SCHEDULE_FIELDS = new Set(['booking_date', 'start_time', 'end_time', 'surv
 // Auth helper — same pattern as /api/notifications/trigger
 // ---------------------------------------------------------------------------
 
-async function getAuthenticatedUser(): Promise<{ profileId: string } | null> {
+async function getAuthenticatedUser(): Promise<{ profileId: string } | 'forbidden' | null> {
   try {
     const supabase = createServerClient()
     const {
@@ -54,13 +54,17 @@ async function getAuthenticatedUser(): Promise<{ profileId: string } | null> {
     } = await supabase.auth.getUser()
     if (error || !user) return null
 
-    const { data: profile } = await supabase
+    const { data: profile, error: profileError } = await supabase
       .from('user_profiles')
       .select('id')
       .eq('user_id', user.id)
-      .single()
+      .eq('is_active', true)
+      .maybeSingle()
+    // A failed read is not a refusal: answer 401 so the offline queue retries
+    if (profileError) return null
+    if (!profile) return 'forbidden'
 
-    return { profileId: profile?.id || user.id }
+    return { profileId: profile.id }
   } catch {
     return null
   }
@@ -120,6 +124,9 @@ export async function POST(request: NextRequest) {
   const authUser = await getAuthenticatedUser()
   if (!authUser) {
     return NextResponse.json({ error: 'Authentication required' }, { status: 401 })
+  }
+  if (authUser === 'forbidden') {
+    return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
   }
 
   // 2. Parse body

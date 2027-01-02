@@ -7,6 +7,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createClient as createServerClient } from '@/lib/supabase-server'
 import { getCompanyProfilePublic } from '@/lib/company-profile'
 import { recordUsage } from '@/lib/usage'
+import { isActiveStaff } from '@/lib/office-db'
 
 interface PolishRequest {
   text: string
@@ -23,6 +24,9 @@ export async function POST(request: NextRequest) {
     const { data: { user }, error: authError } = await supabase.auth.getUser()
     if (authError || !user) {
       return NextResponse.json({ error: 'Unauthorised' }, { status: 401 })
+    }
+    if (!(await isActiveStaff(user.id))) {
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
     }
 
     const apiKey = process.env.OPENROUTER_API_KEY

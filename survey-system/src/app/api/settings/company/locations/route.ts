@@ -1,6 +1,6 @@
 // =============================================================================
 // Company Locations API — /api/settings/company/locations (review pt 9)
-// GET: any authenticated user (settings display). POST/PUT: admin only.
+// GET: any active member of staff (settings display). POST/PUT: admin only.
 // =============================================================================
 
 import { NextRequest, NextResponse } from 'next/server'
@@ -12,6 +12,7 @@ import {
   type CompanyLocationInsert,
   type CompanyLocationUpdate,
 } from '@/lib/company-locations'
+import { isActiveStaff } from '@/lib/office-db'
 
 export const dynamic = 'force-dynamic'
 
@@ -41,6 +42,7 @@ async function verifyAdmin(): Promise<boolean> {
       .from('user_profiles')
       .select('role')
       .eq('user_id', user.id)
+      .eq('is_active', true)
       .single()
     return profile?.role === 'admin'
   } catch {
@@ -58,10 +60,14 @@ function sanitise(body: Record<string, unknown>): Record<string, unknown> {
 }
 
 export async function GET() {
-  if (!(await verifyAuthenticated())) {
+  const userId = await verifyAuthenticated()
+  if (!userId) {
     return NextResponse.json({ error: 'Authentication required' }, { status: 401 })
   }
   try {
+    if (!(await isActiveStaff(userId))) {
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+    }
     return NextResponse.json({ locations: await getAllCompanyLocations() })
   } catch (err) {
     return NextResponse.json(

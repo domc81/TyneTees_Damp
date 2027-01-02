@@ -36,6 +36,7 @@ async function verifyAuthorized(): Promise<{ authorized: boolean; userId?: strin
       .from('user_profiles')
       .select('role')
       .eq('user_id', user.id)
+      .eq('is_active', true)
       .single()
 
     if (!profile || !['admin', 'office'].includes(profile.role)) {

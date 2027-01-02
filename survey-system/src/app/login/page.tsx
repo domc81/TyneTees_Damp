@@ -36,7 +36,9 @@ export default function LoginPage() {
       })
 
       if (authError) {
-        setError(authError.message)
+        // A switched-off account is banned in the sign-in service
+        const banned = authError.code === 'user_banned' || authError.message.includes('banned')
+        setError(banned ? 'Your account has been deactivated. Contact your administrator.' : authError.message)
         setIsLoading(false)
         return
       }

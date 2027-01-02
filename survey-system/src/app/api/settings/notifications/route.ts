@@ -46,6 +46,7 @@ async function verifyAuth(): Promise<{ userId: string; isAdmin: boolean } | null
       .from('user_profiles')
       .select('role')
       .eq('user_id', user.id)
+      .eq('is_active', true)
       .single()
 
     return {

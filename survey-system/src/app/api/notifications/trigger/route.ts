@@ -33,7 +33,7 @@ async function getAuthenticatedUser(): Promise<{
   userId: string
   displayName: string
   profileId: string
-} | null> {
+} | 'forbidden' | null> {
   try {
     const supabase = createServerClient()
     const {
@@ -43,16 +43,20 @@ async function getAuthenticatedUser(): Promise<{
     if (error || !user) return null
 
     // Get display_name from user_profiles
-    const { data: profile } = await supabase
+    const { data: profile, error: profileError } = await supabase
       .from('user_profiles')
       .select('id, display_name')
       .eq('user_id', user.id)
-      .single()
+      .eq('is_active', true)
+      .maybeSingle()
+    // A failed read is not a refusal: answer 401 so the offline queue retries
+    if (profileError) return null
+    if (!profile) return 'forbidden'
 
     return {
       userId: user.id,
-      displayName: profile?.display_name || user.email || 'System',
-      profileId: profile?.id || user.id,
+      displayName: profile.display_name || user.email || 'System',
+      profileId: profile.id,
     }
   } catch {
     return null
@@ -103,6 +107,9 @@ export async function POST(request: NextRequest) {
   const authUser = await getAuthenticatedUser()
   if (!authUser) {
     return NextResponse.json({ error: 'Authentication required' }, { status: 401 })
+  }
+  if (authUser === 'forbidden') {
+    return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
   }
 
   // 2. Parse body

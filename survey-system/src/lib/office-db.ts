@@ -32,6 +32,18 @@ export async function getCaller(
   return { profile: { id: profile.id, role: profile.role } }
 }
 
+/** True only for an account with an active staff profile. A valid sign-in alone is not enough. */
+export async function isActiveStaff(userId: string): Promise<boolean> {
+  const { data, error } = await officeDb()
+    .from('user_profiles')
+    .select('id')
+    .eq('user_id', userId)
+    .eq('is_active', true)
+    .maybeSingle()
+  if (error) throw new Error(`user_profiles: ${error.message}`)
+  return !!data
+}
+
 const PAGE = 1000
 const CHUNK = 150
 

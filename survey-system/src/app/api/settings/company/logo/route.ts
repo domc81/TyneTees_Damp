@@ -22,6 +22,7 @@ async function verifyAdmin(): Promise<{ authorized: boolean; userId?: string }> 
       .from('user_profiles')
       .select('role')
       .eq('user_id', user.id)
+      .eq('is_active', true)
       .single()
 
     if (!profile || profile.role !== 'admin') return { authorized: false }

@@ -46,6 +46,7 @@ async function verifyAdminOrOffice(): Promise<{
       .from('user_profiles')
       .select('id, role')
       .eq('user_id', user.id)
+      .eq('is_active', true)
       .single()
 
     if (!profile || !['admin', 'office'].includes(profile.role)) {

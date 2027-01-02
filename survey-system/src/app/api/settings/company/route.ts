@@ -1,11 +1,12 @@
 // =============================================================================
 // Company Profile API — GET & PATCH /api/settings/company
-// GET: any authenticated user. PATCH: admin only.
+// GET: any active member of staff. PATCH: admin only.
 // =============================================================================
 
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient as createServerClient } from '@/lib/supabase-server'
 import { getCompanyProfilePublic, updateCompanyProfile } from '@/lib/company-profile'
+import { isActiveStaff } from '@/lib/office-db'
 import type { CompanyProfileUpdate } from '@/types/database.types'
 
 export const dynamic = 'force-dynamic'
@@ -60,6 +61,7 @@ async function verifyAdmin(): Promise<{ authorized: boolean; userId?: string }> 
       .from('user_profiles')
       .select('role')
       .eq('user_id', user.id)
+      .eq('is_active', true)
       .single()
 
     if (!profile || profile.role !== 'admin') return { authorized: false }
@@ -83,6 +85,10 @@ export async function GET(_request: NextRequest) {
   }
 
   try {
+    if (!(await isActiveStaff(userId))) {
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+    }
+
     // Use service-role client for the read — auth already verified above.
     // This avoids double cookie-based auth and RLS issues.
     const profile = await getCompanyProfilePublic()

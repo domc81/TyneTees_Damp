@@ -17,6 +17,7 @@ import { cookies } from 'next/headers'
 import { QuotationPDFDocument } from '@/lib/quotation-pdf-renderer'
 import type { QuotationForPDF, QuotationSectionForPDF } from '@/lib/quotation-pdf-renderer'
 import React from 'react'
+import { isActiveStaff } from '@/lib/office-db'
 
 function createServiceClient() {
   return createClient(
@@ -52,6 +53,9 @@ export async function GET(
 
   if (authError || !user) {
     return NextResponse.json({ error: 'Unauthorised' }, { status: 401 })
+  }
+  if (!(await isActiveStaff(user.id))) {
+    return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
   }
 
   // ── Data fetch & PDF generation ─────────────────────────────────────────────

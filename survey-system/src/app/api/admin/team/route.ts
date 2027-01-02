@@ -33,6 +33,7 @@ async function verifyAdmin(): Promise<{ authorized: boolean; userId?: string }> 
       .from('user_profiles')
       .select('role')
       .eq('user_id', user.id)
+      .eq('is_active', true)
       .single()
 
     if (!profile || profile.role !== 'admin') return { authorized: false }
@@ -163,7 +164,7 @@ export async function POST(request: NextRequest) {
  */
 export async function PATCH(request: NextRequest) {
   try {
-    const { authorized } = await verifyAdmin()
+    const { authorized, userId } = await verifyAdmin()
     if (!authorized) {
       return NextResponse.json({ error: 'Unauthorized — admin access required' }, { status: 403 })
     }
@@ -182,7 +183,28 @@ export async function PATCH(request: NextRequest) {
       )
     }
 
+    if (isActive !== undefined && typeof isActive !== 'boolean') {
+      return NextResponse.json({ error: 'isActive must be true or false' }, { status: 400 })
+    }
+
     const adminClient = getAdminClient()
+
+    if (isActive === false) {
+      const { data: target, error: targetError } = await adminClient
+        .from('user_profiles')
+        .select('user_id')
+        .eq('id', profileId)
+        .maybeSingle()
+      if (targetError) {
+        return NextResponse.json(
+          { error: `Failed to update profile: ${targetError.message}` },
+          { status: 500 }
+        )
+      }
+      if (target?.user_id === userId) {
+        return NextResponse.json({ error: 'You cannot deactivate your own account.' }, { status: 400 })
+      }
+    }
 
     // Build update payload with only provided fields
     const updates: Record<string, unknown> = {}
@@ -231,6 +253,26 @@ export async function PATCH(request: NextRequest) {
         { error: `Failed to update profile: ${error.message}` },
         { status: 500 }
       )
+    }
+
+    // Switching a person off must block the sign-in itself, not only the screens.
+    // Switching them back on lifts the block.
+    if (isActive !== undefined) {
+      const { error: banError } = await adminClient.auth.admin.updateUserById(profile.user_id, {
+        ban_duration: isActive ? 'none' : '876000h',
+      })
+      if (banError) {
+        console.error('Team sign-in block error:', banError)
+        return NextResponse.json(
+          {
+            profile,
+            error: isActive
+              ? 'The profile was switched on, but the sign-in could not be unblocked. Please try again.'
+              : 'The profile was switched off, but the sign-in could not be blocked. Please try again.',
+          },
+          { status: 500 }
+        )
+      }
     }
 
     return NextResponse.json({ profile, message: 'Profile updated successfully' })

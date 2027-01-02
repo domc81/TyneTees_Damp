@@ -7,6 +7,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createClient as createServerClient } from '@/lib/supabase-server'
 import { generateNarrative } from '@/lib/report-narrative'
 import type { NarrativeRequest } from '@/lib/report-generator'
+import { isActiveStaff } from '@/lib/office-db'
 
 interface GenerateReportRequest {
   surveyId: string
@@ -24,6 +25,9 @@ export async function POST(request: NextRequest) {
     const { data: { user }, error: authError } = await supabase.auth.getUser()
     if (authError || !user) {
       return NextResponse.json({ error: 'Unauthorised' }, { status: 401 })
+    }
+    if (!(await isActiveStaff(user.id))) {
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
     }
 
     const body: GenerateReportRequest = await request.json()

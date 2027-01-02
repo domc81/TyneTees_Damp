@@ -31,6 +31,7 @@ export async function POST(_request: NextRequest) {
       .from('user_profiles')
       .select('id, role')
       .eq('user_id', user.id)
+      .eq('is_active', true)
       .single()
 
     if (profile?.role !== 'admin') {

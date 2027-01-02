@@ -6,6 +6,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient as createServerClient } from '@/lib/supabase-server'
 import { transcribeRequest, WEB_AUDIO_TYPES } from '@/lib/transcription'
+import { isActiveStaff } from '@/lib/office-db'
 
 /**
  * POST /api/transcribe
@@ -18,6 +19,9 @@ export async function POST(request: NextRequest) {
     const { data: { user }, error: authError } = await supabase.auth.getUser()
     if (authError || !user) {
       return NextResponse.json({ error: 'Unauthorised' }, { status: 401 })
+    }
+    if (!(await isActiveStaff(user.id))) {
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
     }
 
     return await transcribeRequest(request, {
