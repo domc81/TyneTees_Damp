@@ -13,7 +13,7 @@
   "live-accounts": 1,
   "live-message": 18,
   "live-running": 2,
-  "live-setting": 170,
+  "live-setting": 174,
   "live-job": 3,
   "live-site": 2
  },
@@ -56,6 +56,10 @@
     "NEXT_PUBLIC_SITE_URL (container:web)",
     "RESEND_API_KEY (container:web)"
    ]
+  },
+  {
+   "what": "'web' runs commit 6d7be9ca74c8; the repository was scanned at df2eac1",
+   "items": []
   }
  ],
  "security": [
@@ -68,8 +72,8 @@
    ]
   },
   {
-   "code": "SEC-ANY-ACCOUNT-WRITE",
-   "what": "Tables any signed-in account can add to, change or delete, whatever its role (a rule allows it with no condition)",
+   "code": "SEC-ROLE-BLIND-WRITE",
+   "what": "Tables every account that passes one further rule can add to, change or delete, whatever its role. The further rule is: ( SELECT is_active_staff() AS is_active_staff)",
    "items": [
     "company_profile",
     "costing_section_adjustments",
@@ -107,14 +111,6 @@
    ]
   },
   {
-   "code": "SEC-SIGN-UP",
-   "what": "How accounts are created, as set on the sign-in service",
-   "items": [
-    "sign-up is open: anyone who reaches the sign-in service can create an account (GOTRUE_DISABLE_SIGNUP is not true)",
-    "a phone number signs up with no text message to prove it (phone sign-up on, auto-confirm on)"
-   ]
-  },
-  {
    "code": "SEC-OPEN-STORE",
    "what": "File stores whose files open for anyone holding the link",
    "items": [
@@ -136,7 +132,7 @@
    "kind": "live-table",
    "id": "availability_blocks",
    "where": "database:main",
-   "detail": "holds rows; last written 2026-03-02; since 2026-12-23: 0 added, 0 changed, 1 removed; access rules on",
+   "detail": "holds rows; last written 2026-03-02; since 2027-01-02: 0 added, 0 changed, 1 removed; access rules on",
    "schema": "public",
    "empty": false,
    "rows_est": 0,
@@ -189,7 +185,7 @@
    "kind": "live-table",
    "id": "client_errors",
    "where": "database:main",
-   "detail": "empty; no date column to tell when it was last written; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "detail": "empty; no date column to tell when it was last written; since 2027-01-02: 0 added, 0 changed, 0 removed; access rules on",
    "schema": "public",
    "empty": true,
    "rows_est": 0,
@@ -232,7 +228,7 @@
    "kind": "live-table",
    "id": "communication_log",
    "where": "database:main",
-   "detail": "holds rows; last written 2026-07-20; since 2026-12-23: 4 added, 10 changed, 4 removed; access rules on",
+   "detail": "holds rows; last written 2026-07-20; since 2027-01-02: 4 added, 10 changed, 4 removed; access rules on",
    "schema": "public",
    "empty": false,
    "rows_est": 0,
@@ -340,7 +336,7 @@
    "kind": "live-table",
    "id": "company_locations",
    "where": "database:main",
-   "detail": "holds rows; last written 2026-07-12; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "detail": "holds rows; last written 2026-07-12; since 2027-01-02: 0 added, 0 changed, 0 removed; access rules on",
    "schema": "public",
    "empty": false,
    "rows_est": 0,
@@ -418,7 +414,7 @@
    "kind": "live-table",
    "id": "company_profile",
    "where": "database:main",
-   "detail": "holds rows; last written 2026-07-12; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "detail": "holds rows; last written 2026-07-12; since 2027-01-02: 0 added, 0 changed, 0 removed; access rules on",
    "schema": "public",
    "empty": false,
    "rows_est": 0,
@@ -556,7 +552,7 @@
    "kind": "live-table",
    "id": "costing_line_templates",
    "where": "database:main",
-   "detail": "holds rows; no date column to tell when it was last written; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "detail": "holds rows; no date column to tell when it was last written; since 2027-01-02: 0 added, 0 changed, 0 removed; access rules on",
    "schema": "public",
    "empty": false,
    "rows_est": 0,
@@ -649,7 +645,7 @@
    "kind": "live-table",
    "id": "costing_section_adjustments",
    "where": "database:main",
-   "detail": "holds rows; no date column to tell when it was last written; since 2026-12-23: 2 added, 2 changed, 2 removed; access rules on",
+   "detail": "holds rows; no date column to tell when it was last written; since 2027-01-02: 2 added, 2 changed, 2 removed; access rules on",
    "schema": "public",
    "empty": false,
    "rows_est": 0,
@@ -687,7 +683,7 @@
    "kind": "live-table",
    "id": "costing_sections",
    "where": "database:main",
-   "detail": "holds rows; no date column to tell when it was last written; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "detail": "holds rows; no date column to tell when it was last written; since 2027-01-02: 0 added, 0 changed, 0 removed; access rules on",
    "schema": "public",
    "empty": false,
    "rows_est": 0,
@@ -735,7 +731,7 @@
    "kind": "live-table",
    "id": "customers",
    "where": "database:main",
-   "detail": "about 1 rows; last written 2026-12-30; since 2026-12-23: 1 added, 1 changed, 1 removed; access rules on",
+   "detail": "about 1 rows; last written 2026-12-30; since 2027-01-02: 1 added, 1 changed, 1 removed; access rules on",
    "schema": "public",
    "empty": false,
    "rows_est": 1,
@@ -823,7 +819,7 @@
    "kind": "live-table",
    "id": "enquiries",
    "where": "database:main",
-   "detail": "about 39 rows; last written 2026-12-30; since 2026-12-23: 7 added, 226 changed, 7 removed; access rules on",
+   "detail": "about 39 rows; last written 2026-12-30; since 2027-01-02: 7 added, 226 changed, 7 removed; access rules on",
    "schema": "public",
    "empty": false,
    "rows_est": 39,
@@ -996,7 +992,7 @@
    "kind": "live-table",
    "id": "enquiry_activity",
    "where": "database:main",
-   "detail": "about 119 rows; last written 2026-12-29; since 2026-12-23: 92 added, 6 changed, 92 removed; access rules on",
+   "detail": "about 119 rows; last written 2026-12-29; since 2027-01-02: 92 added, 6 changed, 92 removed; access rules on",
    "schema": "public",
    "empty": false,
    "rows_est": 119,
@@ -1049,7 +1045,7 @@
    "kind": "live-table",
    "id": "job_task_state",
    "where": "database:main",
-   "detail": "empty; no date column to tell when it was last written; since 2026-12-23: 3 added, 9 changed, 3 removed; access rules on",
+   "detail": "empty; no date column to tell when it was last written; since 2027-01-02: 3 added, 9 changed, 3 removed; access rules on",
    "schema": "public",
    "empty": true,
    "rows_est": 0,
@@ -1087,7 +1083,7 @@
    "kind": "live-table",
    "id": "materials_catalog",
    "where": "database:main",
-   "detail": "holds rows; last written 2026-07-11; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "detail": "holds rows; last written 2026-07-11; since 2027-01-02: 0 added, 0 changed, 0 removed; access rules on",
    "schema": "public",
    "empty": false,
    "rows_est": 0,
@@ -1175,7 +1171,7 @@
    "kind": "live-table",
    "id": "notification_preferences",
    "where": "database:main",
-   "detail": "holds rows; last written 2026-03-02; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "detail": "holds rows; last written 2026-03-02; since 2027-01-02: 0 added, 0 changed, 0 removed; access rules on",
    "schema": "public",
    "empty": false,
    "rows_est": 0,
@@ -1228,7 +1224,7 @@
    "kind": "live-table",
    "id": "notifications",
    "where": "database:main",
-   "detail": "about 1230 rows; last written 2026-12-30; since 2026-12-23: 267 added, 45 changed, 555 removed; access rules on",
+   "detail": "about 1230 rows; last written 2026-12-30; since 2027-01-02: 267 added, 45 changed, 555 removed; access rules on",
    "schema": "public",
    "empty": false,
    "rows_est": 1230,
@@ -1306,7 +1302,7 @@
    "kind": "live-table",
    "id": "on_hold_message_templates",
    "where": "database:main",
-   "detail": "holds rows; last written 2026-03-03; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "detail": "holds rows; last written 2026-03-03; since 2027-01-02: 0 added, 0 changed, 0 removed; access rules on",
    "schema": "public",
    "empty": false,
    "rows_est": 0,
@@ -1359,7 +1355,7 @@
    "kind": "live-table",
    "id": "payments",
    "where": "database:main",
-   "detail": "holds rows; last written 2026-12-30; since 2026-12-23: 11 added, 2 changed, 11 removed; access rules on",
+   "detail": "holds rows; last written 2026-12-30; since 2027-01-02: 11 added, 2 changed, 11 removed; access rules on",
    "schema": "public",
    "empty": false,
    "rows_est": 0,
@@ -1467,7 +1463,7 @@
    "kind": "live-table",
    "id": "photos",
    "where": "database:main",
-   "detail": "empty; never written; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "detail": "empty; never written; since 2027-01-02: 0 added, 0 changed, 0 removed; access rules on",
    "schema": "public",
    "empty": true,
    "rows_est": 0,
@@ -1555,7 +1551,7 @@
    "kind": "live-table",
    "id": "platform_settings",
    "where": "database:main",
-   "detail": "about 3 rows; last written 2026-12-30; since 2026-12-23: 3 added, 11 changed, 0 removed; access rules on",
+   "detail": "about 3 rows; last written 2026-12-30; since 2027-01-02: 3 added, 11 changed, 0 removed; access rules on",
    "schema": "public",
    "empty": false,
    "rows_est": 3,
@@ -1608,7 +1604,7 @@
    "kind": "live-table",
    "id": "pricing_change_log",
    "where": "database:main",
-   "detail": "holds rows; no date column to tell when it was last written; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "detail": "holds rows; no date column to tell when it was last written; since 2027-01-02: 0 added, 0 changed, 0 removed; access rules on",
    "schema": "public",
    "empty": false,
    "rows_est": 0,
@@ -1676,7 +1672,7 @@
    "kind": "live-table",
    "id": "pricing_config",
    "where": "database:main",
-   "detail": "holds rows; last written 2026-07-11; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "detail": "holds rows; last written 2026-07-11; since 2027-01-02: 0 added, 0 changed, 0 removed; access rules on",
    "schema": "public",
    "empty": false,
    "rows_est": 0,
@@ -1719,7 +1715,7 @@
    "kind": "live-table",
    "id": "pricing_smoke_baselines",
    "where": "database:main",
-   "detail": "holds rows; no date column to tell when it was last written; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "detail": "holds rows; no date column to tell when it was last written; since 2027-01-02: 0 added, 0 changed, 0 removed; access rules on",
    "schema": "public",
    "empty": false,
    "rows_est": 0,
@@ -1762,7 +1758,7 @@
    "kind": "live-table",
    "id": "quotation_acceptances",
    "where": "database:main",
-   "detail": "holds rows; last written 2026-07-05; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "detail": "holds rows; last written 2026-07-05; since 2027-01-02: 0 added, 0 changed, 0 removed; access rules on",
    "schema": "public",
    "empty": false,
    "rows_est": 0,
@@ -1865,7 +1861,7 @@
    "kind": "live-table",
    "id": "quotation_sections",
    "where": "database:main",
-   "detail": "about 247 rows; last written 2026-07-20; since 2026-12-23: 175 added, 0 changed, 175 removed; access rules on",
+   "detail": "about 247 rows; last written 2026-07-20; since 2027-01-02: 175 added, 0 changed, 175 removed; access rules on",
    "schema": "public",
    "empty": false,
    "rows_est": 247,
@@ -1938,7 +1934,7 @@
    "kind": "live-table",
    "id": "quotation_views",
    "where": "database:main",
-   "detail": "holds rows; no date column to tell when it was last written; since 2026-12-23: 1 added, 0 changed, 0 removed; access rules on",
+   "detail": "holds rows; no date column to tell when it was last written; since 2027-01-02: 1 added, 0 changed, 0 removed; access rules on",
    "schema": "public",
    "empty": false,
    "rows_est": 0,
@@ -1986,7 +1982,7 @@
    "kind": "live-table",
    "id": "quotations",
    "where": "database:main",
-   "detail": "about 53 rows; last written 2026-07-20; since 2026-12-23: 40 added, 54 changed, 40 removed; access rules on",
+   "detail": "about 53 rows; last written 2026-07-20; since 2027-01-02: 40 added, 54 changed, 40 removed; access rules on",
    "schema": "public",
    "empty": false,
    "rows_est": 53,
@@ -2189,7 +2185,7 @@
    "kind": "live-table",
    "id": "quote_reminders",
    "where": "database:main",
-   "detail": "empty; never written; since 2026-12-23: 1 added, 1 changed, 1 removed; access rules on",
+   "detail": "empty; never written; since 2027-01-02: 1 added, 1 changed, 1 removed; access rules on",
    "schema": "public",
    "empty": true,
    "rows_est": 0,
@@ -2232,7 +2228,7 @@
    "kind": "live-table",
    "id": "report_templates",
    "where": "database:main",
-   "detail": "holds rows; last written 2026-02-20; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "detail": "holds rows; last written 2026-02-20; since 2027-01-02: 0 added, 0 changed, 0 removed; access rules on",
    "schema": "public",
    "empty": false,
    "rows_est": 0,
@@ -2290,7 +2286,7 @@
    "kind": "live-table",
    "id": "report_views",
    "where": "database:main",
-   "detail": "holds rows; no date column to tell when it was last written; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "detail": "holds rows; no date column to tell when it was last written; since 2027-01-02: 0 added, 0 changed, 0 removed; access rules on",
    "schema": "public",
    "empty": false,
    "rows_est": 0,
@@ -2338,7 +2334,7 @@
    "kind": "live-table",
    "id": "survey_bookings",
    "where": "database:main",
-   "detail": "about 40 rows; last written 2026-12-30; since 2026-12-23: 7 added, 46 changed, 18 removed; access rules on",
+   "detail": "about 40 rows; last written 2026-12-30; since 2027-01-02: 7 added, 46 changed, 18 removed; access rules on",
    "schema": "public",
    "empty": false,
    "rows_est": 40,
@@ -2426,7 +2422,7 @@
    "kind": "live-table",
    "id": "survey_caf1",
    "where": "database:main",
-   "detail": "empty; never written; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "detail": "empty; never written; since 2027-01-02: 0 added, 0 changed, 0 removed; access rules on",
    "schema": "public",
    "empty": true,
    "rows_est": 0,
@@ -2519,7 +2515,7 @@
    "kind": "live-table",
    "id": "survey_condensation_report",
    "where": "database:main",
-   "detail": "empty; never written; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "detail": "empty; never written; since 2027-01-02: 0 added, 0 changed, 0 removed; access rules on",
    "schema": "public",
    "empty": true,
    "rows_est": 0,
@@ -2587,7 +2583,7 @@
    "kind": "live-table",
    "id": "survey_condensation_rooms",
    "where": "database:main",
-   "detail": "empty; never written; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "detail": "empty; never written; since 2027-01-02: 0 added, 0 changed, 0 removed; access rules on",
    "schema": "public",
    "empty": true,
    "rows_est": 0,
@@ -2650,7 +2646,7 @@
    "kind": "live-table",
    "id": "survey_costing_lines",
    "where": "database:main",
-   "detail": "empty; never written; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "detail": "empty; never written; since 2027-01-02: 0 added, 0 changed, 0 removed; access rules on",
    "schema": "public",
    "empty": true,
    "rows_est": 0,
@@ -2753,7 +2749,7 @@
    "kind": "live-table",
    "id": "survey_customer_summary",
    "where": "database:main",
-   "detail": "empty; no date column to tell when it was last written; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "detail": "empty; no date column to tell when it was last written; since 2027-01-02: 0 added, 0 changed, 0 removed; access rules on",
    "schema": "public",
    "empty": true,
    "rows_est": 0,
@@ -2811,7 +2807,7 @@
    "kind": "live-table",
    "id": "survey_damp_report",
    "where": "database:main",
-   "detail": "empty; never written; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "detail": "empty; never written; since 2027-01-02: 0 added, 0 changed, 0 removed; access rules on",
    "schema": "public",
    "empty": true,
    "rows_est": 0,
@@ -2914,7 +2910,7 @@
    "kind": "live-table",
    "id": "survey_damp_wall_readings",
    "where": "database:main",
-   "detail": "empty; never written; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "detail": "empty; never written; since 2027-01-02: 0 added, 0 changed, 0 removed; access rules on",
    "schema": "public",
    "empty": true,
    "rows_est": 0,
@@ -2977,7 +2973,7 @@
    "kind": "live-table",
    "id": "survey_documents",
    "where": "database:main",
-   "detail": "empty; no date column to tell when it was last written; since 2026-12-23: 17 added, 23 changed, 13 removed; access rules on",
+   "detail": "empty; no date column to tell when it was last written; since 2027-01-02: 17 added, 23 changed, 13 removed; access rules on",
    "schema": "public",
    "empty": true,
    "rows_est": 0,
@@ -3035,7 +3031,7 @@
    "kind": "live-table",
    "id": "survey_images",
    "where": "database:main",
-   "detail": "empty; never written; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "detail": "empty; never written; since 2027-01-02: 0 added, 0 changed, 0 removed; access rules on",
    "schema": "public",
    "empty": true,
    "rows_est": 0,
@@ -3083,7 +3079,7 @@
    "kind": "live-table",
    "id": "survey_installer_info",
    "where": "database:main",
-   "detail": "holds rows; last written 2026-07-12; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "detail": "holds rows; last written 2026-07-12; since 2027-01-02: 0 added, 0 changed, 0 removed; access rules on",
    "schema": "public",
    "empty": false,
    "rows_est": 0,
@@ -3136,7 +3132,7 @@
    "kind": "live-table",
    "id": "survey_overheads",
    "where": "database:main",
-   "detail": "empty; never written; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "detail": "empty; never written; since 2027-01-02: 0 added, 0 changed, 0 removed; access rules on",
    "schema": "public",
    "empty": true,
    "rows_est": 0,
@@ -3194,7 +3190,7 @@
    "kind": "live-table",
    "id": "survey_reports",
    "where": "database:main",
-   "detail": "about 25 rows; last written 2026-07-20; since 2026-12-23: 18 added, 43 changed, 18 removed; access rules on",
+   "detail": "about 25 rows; last written 2026-07-20; since 2027-01-02: 18 added, 43 changed, 18 removed; access rules on",
    "schema": "public",
    "empty": false,
    "rows_est": 25,
@@ -3292,7 +3288,7 @@
    "kind": "live-table",
    "id": "survey_rooms",
    "where": "database:main",
-   "detail": "about 49 rows; last written 2026-12-30; since 2026-12-23: 196 added, 734 changed, 195 removed; access rules on",
+   "detail": "about 49 rows; last written 2026-12-30; since 2027-01-02: 196 added, 734 changed, 195 removed; access rules on",
    "schema": "public",
    "empty": false,
    "rows_est": 49,
@@ -3395,7 +3391,7 @@
    "kind": "live-table",
    "id": "survey_subcontractor_costs",
    "where": "database:main",
-   "detail": "holds rows; last written 2026-07-12; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "detail": "holds rows; last written 2026-07-12; since 2027-01-02: 0 added, 0 changed, 0 removed; access rules on",
    "schema": "public",
    "empty": false,
    "rows_est": 0,
@@ -3468,7 +3464,7 @@
    "kind": "live-table",
    "id": "survey_timber_report",
    "where": "database:main",
-   "detail": "empty; never written; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "detail": "empty; never written; since 2027-01-02: 0 added, 0 changed, 0 removed; access rules on",
    "schema": "public",
    "empty": true,
    "rows_est": 0,
@@ -3506,7 +3502,7 @@
    "kind": "live-table",
    "id": "survey_timber_rooms",
    "where": "database:main",
-   "detail": "empty; never written; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "detail": "empty; never written; since 2027-01-02: 0 added, 0 changed, 0 removed; access rules on",
    "schema": "public",
    "empty": true,
    "rows_est": 0,
@@ -3634,7 +3630,7 @@
    "kind": "live-table",
    "id": "survey_woodworm_report",
    "where": "database:main",
-   "detail": "empty; never written; since 2026-12-23: 0 added, 0 changed, 0 removed; access rules on",
+   "detail": "empty; never written; since 2027-01-02: 0 added, 0 changed, 0 removed; access rules on",
    "schema": "public",
    "empty": true,
    "rows_est": 0,
@@ -3702,7 +3698,7 @@
    "kind": "live-table",
    "id": "surveyor_availability",
    "where": "database:main",
-   "detail": "holds rows; last written 2026-07-09; since 2026-12-23: 0 added, 0 changed, 7 removed; access rules on",
+   "detail": "holds rows; last written 2026-07-09; since 2027-01-02: 0 added, 0 changed, 7 removed; access rules on",
    "schema": "public",
    "empty": false,
    "rows_est": 0,
@@ -3755,7 +3751,7 @@
    "kind": "live-table",
    "id": "surveys",
    "where": "database:main",
-   "detail": "about 37 rows; last written 2026-12-30; since 2026-12-23: 7 added, 561 changed, 7 removed; access rules on",
+   "detail": "about 37 rows; last written 2026-12-30; since 2027-01-02: 7 added, 561 changed, 7 removed; access rules on",
    "schema": "public",
    "empty": false,
    "rows_est": 37,
@@ -3933,7 +3929,7 @@
    "kind": "live-table",
    "id": "user_profiles",
    "where": "database:main",
-   "detail": "holds rows; last written 2026-12-30; since 2026-12-23: 1 added, 45 changed, 1 removed; access rules on",
+   "detail": "holds rows; last written 2026-12-30; since 2027-01-02: 1 added, 45 changed, 1 removed; access rules on",
    "schema": "public",
    "empty": false,
    "rows_est": 0,
@@ -4006,12 +4002,13 @@
    "kind": "live-rule",
    "id": "availability_blocks: Active staff only",
    "where": "database:main",
-   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "detail": "ALL for authenticated; NARROWS every other rule, must also hold: ( SELECT is_active_staff() AS is_active_staff)",
    "tablename": "availability_blocks",
    "cmd": "ALL",
    "roles": "authenticated",
    "qual": "( SELECT is_active_staff() AS is_active_staff)",
-   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)",
+   "permissive": "RESTRICTIVE"
   },
   {
    "kind": "live-rule",
@@ -4022,7 +4019,8 @@
    "cmd": "SELECT",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -4033,7 +4031,8 @@
    "cmd": "DELETE",
    "roles": "authenticated",
    "qual": "is_office_or_admin()",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -4044,7 +4043,8 @@
    "cmd": "INSERT",
    "roles": "authenticated",
    "qual": null,
-   "with_check": "is_office_or_admin()"
+   "with_check": "is_office_or_admin()",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -4055,29 +4055,32 @@
    "cmd": "UPDATE",
    "roles": "authenticated",
    "qual": "is_office_or_admin()",
-   "with_check": "is_office_or_admin()"
+   "with_check": "is_office_or_admin()",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
    "id": "client_errors: Active staff only",
    "where": "database:main",
-   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "detail": "ALL for authenticated; NARROWS every other rule, must also hold: ( SELECT is_active_staff() AS is_active_staff)",
    "tablename": "client_errors",
    "cmd": "ALL",
    "roles": "authenticated",
    "qual": "( SELECT is_active_staff() AS is_active_staff)",
-   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)",
+   "permissive": "RESTRICTIVE"
   },
   {
    "kind": "live-rule",
    "id": "communication_log: Active staff only",
    "where": "database:main",
-   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "detail": "ALL for authenticated; NARROWS every other rule, must also hold: ( SELECT is_active_staff() AS is_active_staff)",
    "tablename": "communication_log",
    "cmd": "ALL",
    "roles": "authenticated",
    "qual": "( SELECT is_active_staff() AS is_active_staff)",
-   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)",
+   "permissive": "RESTRICTIVE"
   },
   {
    "kind": "live-rule",
@@ -4088,7 +4091,8 @@
    "cmd": "INSERT",
    "roles": "authenticated",
    "qual": null,
-   "with_check": "is_office_or_admin()"
+   "with_check": "is_office_or_admin()",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -4099,29 +4103,32 @@
    "cmd": "SELECT",
    "roles": "authenticated",
    "qual": "is_office_or_admin()",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
    "id": "company_locations: Active staff only",
    "where": "database:main",
-   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "detail": "ALL for authenticated; NARROWS every other rule, must also hold: ( SELECT is_active_staff() AS is_active_staff)",
    "tablename": "company_locations",
    "cmd": "ALL",
    "roles": "authenticated",
    "qual": "( SELECT is_active_staff() AS is_active_staff)",
-   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)",
+   "permissive": "RESTRICTIVE"
   },
   {
    "kind": "live-rule",
    "id": "company_profile: Active staff only",
    "where": "database:main",
-   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "detail": "ALL for authenticated; NARROWS every other rule, must also hold: ( SELECT is_active_staff() AS is_active_staff)",
    "tablename": "company_profile",
    "cmd": "ALL",
    "roles": "authenticated",
    "qual": "( SELECT is_active_staff() AS is_active_staff)",
-   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)",
+   "permissive": "RESTRICTIVE"
   },
   {
    "kind": "live-rule",
@@ -4132,7 +4139,8 @@
    "cmd": "UPDATE",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -4143,18 +4151,20 @@
    "cmd": "SELECT",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
    "id": "costing_line_templates: Active staff only",
    "where": "database:main",
-   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "detail": "ALL for authenticated; NARROWS every other rule, must also hold: ( SELECT is_active_staff() AS is_active_staff)",
    "tablename": "costing_line_templates",
    "cmd": "ALL",
    "roles": "authenticated",
    "qual": "( SELECT is_active_staff() AS is_active_staff)",
-   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)",
+   "permissive": "RESTRICTIVE"
   },
   {
    "kind": "live-rule",
@@ -4165,7 +4175,8 @@
    "cmd": "SELECT",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -4176,7 +4187,8 @@
    "cmd": "DELETE",
    "roles": "authenticated",
    "qual": "is_pricing_admin()",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -4187,7 +4199,8 @@
    "cmd": "INSERT",
    "roles": "authenticated",
    "qual": null,
-   "with_check": "is_pricing_admin()"
+   "with_check": "is_pricing_admin()",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -4198,7 +4211,8 @@
    "cmd": "UPDATE",
    "roles": "authenticated",
    "qual": "is_pricing_admin()",
-   "with_check": "is_pricing_admin()"
+   "with_check": "is_pricing_admin()",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -4209,18 +4223,20 @@
    "cmd": "ALL",
    "roles": "service_role",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
    "id": "costing_section_adjustments: Active staff only",
    "where": "database:main",
-   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "detail": "ALL for authenticated; NARROWS every other rule, must also hold: ( SELECT is_active_staff() AS is_active_staff)",
    "tablename": "costing_section_adjustments",
    "cmd": "ALL",
    "roles": "authenticated",
    "qual": "( SELECT is_active_staff() AS is_active_staff)",
-   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)",
+   "permissive": "RESTRICTIVE"
   },
   {
    "kind": "live-rule",
@@ -4231,7 +4247,8 @@
    "cmd": "DELETE",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -4242,7 +4259,8 @@
    "cmd": "INSERT",
    "roles": "authenticated",
    "qual": null,
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -4253,7 +4271,8 @@
    "cmd": "SELECT",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -4264,7 +4283,8 @@
    "cmd": "UPDATE",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -4275,18 +4295,20 @@
    "cmd": "ALL",
    "roles": "service_role",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
    "id": "costing_sections: Active staff only",
    "where": "database:main",
-   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "detail": "ALL for authenticated; NARROWS every other rule, must also hold: ( SELECT is_active_staff() AS is_active_staff)",
    "tablename": "costing_sections",
    "cmd": "ALL",
    "roles": "authenticated",
    "qual": "( SELECT is_active_staff() AS is_active_staff)",
-   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)",
+   "permissive": "RESTRICTIVE"
   },
   {
    "kind": "live-rule",
@@ -4297,7 +4319,8 @@
    "cmd": "SELECT",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -4308,7 +4331,8 @@
    "cmd": "DELETE",
    "roles": "authenticated",
    "qual": "is_pricing_admin()",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -4319,7 +4343,8 @@
    "cmd": "INSERT",
    "roles": "authenticated",
    "qual": null,
-   "with_check": "is_pricing_admin()"
+   "with_check": "is_pricing_admin()",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -4330,7 +4355,8 @@
    "cmd": "UPDATE",
    "roles": "authenticated",
    "qual": "is_pricing_admin()",
-   "with_check": "is_pricing_admin()"
+   "with_check": "is_pricing_admin()",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -4341,18 +4367,20 @@
    "cmd": "ALL",
    "roles": "service_role",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
    "id": "customers: Active staff only",
    "where": "database:main",
-   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "detail": "ALL for authenticated; NARROWS every other rule, must also hold: ( SELECT is_active_staff() AS is_active_staff)",
    "tablename": "customers",
    "cmd": "ALL",
    "roles": "authenticated",
    "qual": "( SELECT is_active_staff() AS is_active_staff)",
-   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)",
+   "permissive": "RESTRICTIVE"
   },
   {
    "kind": "live-rule",
@@ -4363,7 +4391,8 @@
    "cmd": "ALL",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -4374,18 +4403,20 @@
    "cmd": "ALL",
    "roles": "service_role",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
    "id": "enquiries: Active staff only",
    "where": "database:main",
-   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "detail": "ALL for authenticated; NARROWS every other rule, must also hold: ( SELECT is_active_staff() AS is_active_staff)",
    "tablename": "enquiries",
    "cmd": "ALL",
    "roles": "authenticated",
    "qual": "( SELECT is_active_staff() AS is_active_staff)",
-   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)",
+   "permissive": "RESTRICTIVE"
   },
   {
    "kind": "live-rule",
@@ -4396,7 +4427,8 @@
    "cmd": "ALL",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -4407,18 +4439,20 @@
    "cmd": "ALL",
    "roles": "service_role",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
    "id": "enquiry_activity: Active staff only",
    "where": "database:main",
-   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "detail": "ALL for authenticated; NARROWS every other rule, must also hold: ( SELECT is_active_staff() AS is_active_staff)",
    "tablename": "enquiry_activity",
    "cmd": "ALL",
    "roles": "authenticated",
    "qual": "( SELECT is_active_staff() AS is_active_staff)",
-   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)",
+   "permissive": "RESTRICTIVE"
   },
   {
    "kind": "live-rule",
@@ -4429,7 +4463,8 @@
    "cmd": "INSERT",
    "roles": "authenticated",
    "qual": null,
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -4440,7 +4475,8 @@
    "cmd": "SELECT",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -4451,29 +4487,32 @@
    "cmd": "ALL",
    "roles": "service_role",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
    "id": "job_task_state: Active staff only",
    "where": "database:main",
-   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "detail": "ALL for authenticated; NARROWS every other rule, must also hold: ( SELECT is_active_staff() AS is_active_staff)",
    "tablename": "job_task_state",
    "cmd": "ALL",
    "roles": "authenticated",
    "qual": "( SELECT is_active_staff() AS is_active_staff)",
-   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)",
+   "permissive": "RESTRICTIVE"
   },
   {
    "kind": "live-rule",
    "id": "materials_catalog: Active staff only",
    "where": "database:main",
-   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "detail": "ALL for authenticated; NARROWS every other rule, must also hold: ( SELECT is_active_staff() AS is_active_staff)",
    "tablename": "materials_catalog",
    "cmd": "ALL",
    "roles": "authenticated",
    "qual": "( SELECT is_active_staff() AS is_active_staff)",
-   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)",
+   "permissive": "RESTRICTIVE"
   },
   {
    "kind": "live-rule",
@@ -4484,7 +4523,8 @@
    "cmd": "SELECT",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -4495,7 +4535,8 @@
    "cmd": "DELETE",
    "roles": "authenticated",
    "qual": "is_pricing_admin()",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -4506,7 +4547,8 @@
    "cmd": "INSERT",
    "roles": "authenticated",
    "qual": null,
-   "with_check": "is_pricing_admin()"
+   "with_check": "is_pricing_admin()",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -4517,7 +4559,8 @@
    "cmd": "UPDATE",
    "roles": "authenticated",
    "qual": "is_pricing_admin()",
-   "with_check": "is_pricing_admin()"
+   "with_check": "is_pricing_admin()",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -4528,18 +4571,20 @@
    "cmd": "ALL",
    "roles": "service_role",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
    "id": "notification_preferences: Active staff only",
    "where": "database:main",
-   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "detail": "ALL for authenticated; NARROWS every other rule, must also hold: ( SELECT is_active_staff() AS is_active_staff)",
    "tablename": "notification_preferences",
    "cmd": "ALL",
    "roles": "authenticated",
    "qual": "( SELECT is_active_staff() AS is_active_staff)",
-   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)",
+   "permissive": "RESTRICTIVE"
   },
   {
    "kind": "live-rule",
@@ -4550,7 +4595,8 @@
    "cmd": "DELETE",
    "roles": "authenticated",
    "qual": "is_admin()",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -4561,7 +4607,8 @@
    "cmd": "INSERT",
    "roles": "authenticated",
    "qual": null,
-   "with_check": "is_admin()"
+   "with_check": "is_admin()",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -4572,7 +4619,8 @@
    "cmd": "UPDATE",
    "roles": "authenticated",
    "qual": "is_admin()",
-   "with_check": "is_admin()"
+   "with_check": "is_admin()",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -4583,18 +4631,20 @@
    "cmd": "SELECT",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
    "id": "notifications: Active staff only",
    "where": "database:main",
-   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "detail": "ALL for authenticated; NARROWS every other rule, must also hold: ( SELECT is_active_staff() AS is_active_staff)",
    "tablename": "notifications",
    "cmd": "ALL",
    "roles": "authenticated",
    "qual": "( SELECT is_active_staff() AS is_active_staff)",
-   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)",
+   "permissive": "RESTRICTIVE"
   },
   {
    "kind": "live-rule",
@@ -4605,7 +4655,8 @@
    "cmd": "INSERT",
    "roles": "authenticated",
    "qual": null,
-   "with_check": "is_office_or_admin()"
+   "with_check": "is_office_or_admin()",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -4616,7 +4667,8 @@
    "cmd": "ALL",
    "roles": "service_role",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -4627,7 +4679,8 @@
    "cmd": "UPDATE",
    "roles": "authenticated",
    "qual": "(EXISTS ( SELECT 1\n   FROM user_profiles\n  WHERE ((user_profiles.id = notifications.user_id) AND (user_profiles.user_id = uid()))))",
-   "with_check": "(EXISTS ( SELECT 1\n   FROM user_profiles\n  WHERE ((user_profiles.id = notifications.user_id) AND (user_profiles.user_id = uid()))))"
+   "with_check": "(EXISTS ( SELECT 1\n   FROM user_profiles\n  WHERE ((user_profiles.id = notifications.user_id) AND (user_profiles.user_id = uid()))))",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -4638,18 +4691,20 @@
    "cmd": "SELECT",
    "roles": "authenticated",
    "qual": "(EXISTS ( SELECT 1\n   FROM user_profiles\n  WHERE ((user_profiles.id = notifications.user_id) AND (user_profiles.user_id = uid()))))",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
    "id": "on_hold_message_templates: Active staff only",
    "where": "database:main",
-   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "detail": "ALL for authenticated; NARROWS every other rule, must also hold: ( SELECT is_active_staff() AS is_active_staff)",
    "tablename": "on_hold_message_templates",
    "cmd": "ALL",
    "roles": "authenticated",
    "qual": "( SELECT is_active_staff() AS is_active_staff)",
-   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)",
+   "permissive": "RESTRICTIVE"
   },
   {
    "kind": "live-rule",
@@ -4660,7 +4715,8 @@
    "cmd": "SELECT",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -4671,7 +4727,8 @@
    "cmd": "DELETE",
    "roles": "authenticated",
    "qual": "is_office_or_admin()",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -4682,7 +4739,8 @@
    "cmd": "INSERT",
    "roles": "authenticated",
    "qual": null,
-   "with_check": "is_office_or_admin()"
+   "with_check": "is_office_or_admin()",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -4693,7 +4751,8 @@
    "cmd": "UPDATE",
    "roles": "authenticated",
    "qual": "is_office_or_admin()",
-   "with_check": "is_office_or_admin()"
+   "with_check": "is_office_or_admin()",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -4704,18 +4763,20 @@
    "cmd": "ALL",
    "roles": "service_role",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
    "id": "payments: Active staff only",
    "where": "database:main",
-   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "detail": "ALL for authenticated; NARROWS every other rule, must also hold: ( SELECT is_active_staff() AS is_active_staff)",
    "tablename": "payments",
    "cmd": "ALL",
    "roles": "authenticated",
    "qual": "( SELECT is_active_staff() AS is_active_staff)",
-   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)",
+   "permissive": "RESTRICTIVE"
   },
   {
    "kind": "live-rule",
@@ -4726,7 +4787,8 @@
    "cmd": "ALL",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -4737,18 +4799,20 @@
    "cmd": "ALL",
    "roles": "service_role",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
    "id": "photos: Active staff only",
    "where": "database:main",
-   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "detail": "ALL for authenticated; NARROWS every other rule, must also hold: ( SELECT is_active_staff() AS is_active_staff)",
    "tablename": "photos",
    "cmd": "ALL",
    "roles": "authenticated",
    "qual": "( SELECT is_active_staff() AS is_active_staff)",
-   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)",
+   "permissive": "RESTRICTIVE"
   },
   {
    "kind": "live-rule",
@@ -4759,7 +4823,8 @@
    "cmd": "ALL",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -4770,29 +4835,32 @@
    "cmd": "ALL",
    "roles": "service_role",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
    "id": "platform_settings: Active staff only",
    "where": "database:main",
-   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "detail": "ALL for authenticated; NARROWS every other rule, must also hold: ( SELECT is_active_staff() AS is_active_staff)",
    "tablename": "platform_settings",
    "cmd": "ALL",
    "roles": "authenticated",
    "qual": "( SELECT is_active_staff() AS is_active_staff)",
-   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)",
+   "permissive": "RESTRICTIVE"
   },
   {
    "kind": "live-rule",
    "id": "pricing_change_log: Active staff only",
    "where": "database:main",
-   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "detail": "ALL for authenticated; NARROWS every other rule, must also hold: ( SELECT is_active_staff() AS is_active_staff)",
    "tablename": "pricing_change_log",
    "cmd": "ALL",
    "roles": "authenticated",
    "qual": "( SELECT is_active_staff() AS is_active_staff)",
-   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)",
+   "permissive": "RESTRICTIVE"
   },
   {
    "kind": "live-rule",
@@ -4803,7 +4871,8 @@
    "cmd": "SELECT",
    "roles": "authenticated",
    "qual": "is_pricing_admin()",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -4814,18 +4883,20 @@
    "cmd": "ALL",
    "roles": "service_role",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
    "id": "pricing_config: Active staff only",
    "where": "database:main",
-   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "detail": "ALL for authenticated; NARROWS every other rule, must also hold: ( SELECT is_active_staff() AS is_active_staff)",
    "tablename": "pricing_config",
    "cmd": "ALL",
    "roles": "authenticated",
    "qual": "( SELECT is_active_staff() AS is_active_staff)",
-   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)",
+   "permissive": "RESTRICTIVE"
   },
   {
    "kind": "live-rule",
@@ -4836,7 +4907,8 @@
    "cmd": "SELECT",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -4847,7 +4919,8 @@
    "cmd": "DELETE",
    "roles": "authenticated",
    "qual": "is_pricing_admin()",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -4858,7 +4931,8 @@
    "cmd": "INSERT",
    "roles": "authenticated",
    "qual": null,
-   "with_check": "is_pricing_admin()"
+   "with_check": "is_pricing_admin()",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -4869,7 +4943,8 @@
    "cmd": "UPDATE",
    "roles": "authenticated",
    "qual": "is_pricing_admin()",
-   "with_check": "is_pricing_admin()"
+   "with_check": "is_pricing_admin()",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -4880,18 +4955,20 @@
    "cmd": "ALL",
    "roles": "service_role",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
    "id": "pricing_smoke_baselines: Active staff only",
    "where": "database:main",
-   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "detail": "ALL for authenticated; NARROWS every other rule, must also hold: ( SELECT is_active_staff() AS is_active_staff)",
    "tablename": "pricing_smoke_baselines",
    "cmd": "ALL",
    "roles": "authenticated",
    "qual": "( SELECT is_active_staff() AS is_active_staff)",
-   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)",
+   "permissive": "RESTRICTIVE"
   },
   {
    "kind": "live-rule",
@@ -4902,7 +4979,8 @@
    "cmd": "DELETE",
    "roles": "authenticated",
    "qual": "is_pricing_admin()",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -4913,7 +4991,8 @@
    "cmd": "INSERT",
    "roles": "authenticated",
    "qual": null,
-   "with_check": "is_pricing_admin()"
+   "with_check": "is_pricing_admin()",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -4924,7 +5003,8 @@
    "cmd": "SELECT",
    "roles": "authenticated",
    "qual": "is_pricing_admin()",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -4935,7 +5015,8 @@
    "cmd": "UPDATE",
    "roles": "authenticated",
    "qual": "is_pricing_admin()",
-   "with_check": "is_pricing_admin()"
+   "with_check": "is_pricing_admin()",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -4946,18 +5027,20 @@
    "cmd": "ALL",
    "roles": "service_role",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
    "id": "quotation_acceptances: Active staff only",
    "where": "database:main",
-   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "detail": "ALL for authenticated; NARROWS every other rule, must also hold: ( SELECT is_active_staff() AS is_active_staff)",
    "tablename": "quotation_acceptances",
    "cmd": "ALL",
    "roles": "authenticated",
    "qual": "( SELECT is_active_staff() AS is_active_staff)",
-   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)",
+   "permissive": "RESTRICTIVE"
   },
   {
    "kind": "live-rule",
@@ -4968,18 +5051,20 @@
    "cmd": "SELECT",
    "roles": "public",
    "qual": "(EXISTS ( SELECT 1\n   FROM user_profiles\n  WHERE ((user_profiles.id = uid()) AND (user_profiles.role = ANY (ARRAY['admin'::user_role, 'office'::user_role])) AND (user_profiles.is_active = true))))",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
    "id": "quotation_sections: Active staff only",
    "where": "database:main",
-   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "detail": "ALL for authenticated; NARROWS every other rule, must also hold: ( SELECT is_active_staff() AS is_active_staff)",
    "tablename": "quotation_sections",
    "cmd": "ALL",
    "roles": "authenticated",
    "qual": "( SELECT is_active_staff() AS is_active_staff)",
-   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)",
+   "permissive": "RESTRICTIVE"
   },
   {
    "kind": "live-rule",
@@ -4990,7 +5075,8 @@
    "cmd": "ALL",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -5001,18 +5087,20 @@
    "cmd": "ALL",
    "roles": "service_role",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
    "id": "quotation_views: Active staff only",
    "where": "database:main",
-   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "detail": "ALL for authenticated; NARROWS every other rule, must also hold: ( SELECT is_active_staff() AS is_active_staff)",
    "tablename": "quotation_views",
    "cmd": "ALL",
    "roles": "authenticated",
    "qual": "( SELECT is_active_staff() AS is_active_staff)",
-   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)",
+   "permissive": "RESTRICTIVE"
   },
   {
    "kind": "live-rule",
@@ -5023,7 +5111,8 @@
    "cmd": "ALL",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -5034,7 +5123,8 @@
    "cmd": "INSERT",
    "roles": "anon",
    "qual": null,
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -5045,18 +5135,20 @@
    "cmd": "ALL",
    "roles": "service_role",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
    "id": "quotations: Active staff only",
    "where": "database:main",
-   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "detail": "ALL for authenticated; NARROWS every other rule, must also hold: ( SELECT is_active_staff() AS is_active_staff)",
    "tablename": "quotations",
    "cmd": "ALL",
    "roles": "authenticated",
    "qual": "( SELECT is_active_staff() AS is_active_staff)",
-   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)",
+   "permissive": "RESTRICTIVE"
   },
   {
    "kind": "live-rule",
@@ -5067,7 +5159,8 @@
    "cmd": "ALL",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -5078,29 +5171,32 @@
    "cmd": "ALL",
    "roles": "service_role",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
    "id": "quote_reminders: Active staff only",
    "where": "database:main",
-   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "detail": "ALL for authenticated; NARROWS every other rule, must also hold: ( SELECT is_active_staff() AS is_active_staff)",
    "tablename": "quote_reminders",
    "cmd": "ALL",
    "roles": "authenticated",
    "qual": "( SELECT is_active_staff() AS is_active_staff)",
-   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)",
+   "permissive": "RESTRICTIVE"
   },
   {
    "kind": "live-rule",
    "id": "report_templates: Active staff only",
    "where": "database:main",
-   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "detail": "ALL for authenticated; NARROWS every other rule, must also hold: ( SELECT is_active_staff() AS is_active_staff)",
    "tablename": "report_templates",
    "cmd": "ALL",
    "roles": "authenticated",
    "qual": "( SELECT is_active_staff() AS is_active_staff)",
-   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)",
+   "permissive": "RESTRICTIVE"
   },
   {
    "kind": "live-rule",
@@ -5111,7 +5207,8 @@
    "cmd": "DELETE",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -5122,7 +5219,8 @@
    "cmd": "INSERT",
    "roles": "authenticated",
    "qual": null,
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -5133,7 +5231,8 @@
    "cmd": "SELECT",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -5144,7 +5243,8 @@
    "cmd": "UPDATE",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -5155,18 +5255,20 @@
    "cmd": "ALL",
    "roles": "service_role",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
    "id": "report_views: Active staff only",
    "where": "database:main",
-   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "detail": "ALL for authenticated; NARROWS every other rule, must also hold: ( SELECT is_active_staff() AS is_active_staff)",
    "tablename": "report_views",
    "cmd": "ALL",
    "roles": "authenticated",
    "qual": "( SELECT is_active_staff() AS is_active_staff)",
-   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)",
+   "permissive": "RESTRICTIVE"
   },
   {
    "kind": "live-rule",
@@ -5177,7 +5279,8 @@
    "cmd": "INSERT",
    "roles": "public",
    "qual": null,
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -5188,18 +5291,20 @@
    "cmd": "SELECT",
    "roles": "public",
    "qual": "(EXISTS ( SELECT 1\n   FROM user_profiles\n  WHERE ((user_profiles.user_id = uid()) AND (user_profiles.role = ANY (ARRAY['admin'::user_role, 'office'::user_role])) AND (user_profiles.is_active = true))))",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
    "id": "survey_bookings: Active staff only",
    "where": "database:main",
-   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "detail": "ALL for authenticated; NARROWS every other rule, must also hold: ( SELECT is_active_staff() AS is_active_staff)",
    "tablename": "survey_bookings",
    "cmd": "ALL",
    "roles": "authenticated",
    "qual": "( SELECT is_active_staff() AS is_active_staff)",
-   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)",
+   "permissive": "RESTRICTIVE"
   },
   {
    "kind": "live-rule",
@@ -5210,7 +5315,8 @@
    "cmd": "SELECT",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -5221,7 +5327,8 @@
    "cmd": "DELETE",
    "roles": "authenticated",
    "qual": "is_office_or_admin()",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -5232,7 +5339,8 @@
    "cmd": "INSERT",
    "roles": "authenticated",
    "qual": null,
-   "with_check": "is_office_or_admin()"
+   "with_check": "is_office_or_admin()",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -5243,7 +5351,8 @@
    "cmd": "UPDATE",
    "roles": "authenticated",
    "qual": "is_office_or_admin()",
-   "with_check": "is_office_or_admin()"
+   "with_check": "is_office_or_admin()",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -5254,18 +5363,20 @@
    "cmd": "UPDATE",
    "roles": "authenticated",
    "qual": "(EXISTS ( SELECT 1\n   FROM user_profiles\n  WHERE ((user_profiles.id = survey_bookings.surveyor_id) AND (user_profiles.user_id = uid()) AND (user_profiles.is_surveyor = true))))",
-   "with_check": "(EXISTS ( SELECT 1\n   FROM user_profiles\n  WHERE ((user_profiles.id = survey_bookings.surveyor_id) AND (user_profiles.user_id = uid()) AND (user_profiles.is_surveyor = true))))"
+   "with_check": "(EXISTS ( SELECT 1\n   FROM user_profiles\n  WHERE ((user_profiles.id = survey_bookings.surveyor_id) AND (user_profiles.user_id = uid()) AND (user_profiles.is_surveyor = true))))",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
    "id": "survey_caf1: Active staff only",
    "where": "database:main",
-   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "detail": "ALL for authenticated; NARROWS every other rule, must also hold: ( SELECT is_active_staff() AS is_active_staff)",
    "tablename": "survey_caf1",
    "cmd": "ALL",
    "roles": "authenticated",
    "qual": "( SELECT is_active_staff() AS is_active_staff)",
-   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)",
+   "permissive": "RESTRICTIVE"
   },
   {
    "kind": "live-rule",
@@ -5276,7 +5387,8 @@
    "cmd": "DELETE",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -5287,7 +5399,8 @@
    "cmd": "INSERT",
    "roles": "authenticated",
    "qual": null,
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -5298,7 +5411,8 @@
    "cmd": "SELECT",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -5309,7 +5423,8 @@
    "cmd": "UPDATE",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -5320,18 +5435,20 @@
    "cmd": "ALL",
    "roles": "service_role",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
    "id": "survey_condensation_report: Active staff only",
    "where": "database:main",
-   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "detail": "ALL for authenticated; NARROWS every other rule, must also hold: ( SELECT is_active_staff() AS is_active_staff)",
    "tablename": "survey_condensation_report",
    "cmd": "ALL",
    "roles": "authenticated",
    "qual": "( SELECT is_active_staff() AS is_active_staff)",
-   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)",
+   "permissive": "RESTRICTIVE"
   },
   {
    "kind": "live-rule",
@@ -5342,7 +5459,8 @@
    "cmd": "DELETE",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -5353,7 +5471,8 @@
    "cmd": "INSERT",
    "roles": "authenticated",
    "qual": null,
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -5364,7 +5483,8 @@
    "cmd": "SELECT",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -5375,7 +5495,8 @@
    "cmd": "UPDATE",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -5386,18 +5507,20 @@
    "cmd": "ALL",
    "roles": "service_role",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
    "id": "survey_condensation_rooms: Active staff only",
    "where": "database:main",
-   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "detail": "ALL for authenticated; NARROWS every other rule, must also hold: ( SELECT is_active_staff() AS is_active_staff)",
    "tablename": "survey_condensation_rooms",
    "cmd": "ALL",
    "roles": "authenticated",
    "qual": "( SELECT is_active_staff() AS is_active_staff)",
-   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)",
+   "permissive": "RESTRICTIVE"
   },
   {
    "kind": "live-rule",
@@ -5408,7 +5531,8 @@
    "cmd": "DELETE",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -5419,7 +5543,8 @@
    "cmd": "INSERT",
    "roles": "authenticated",
    "qual": null,
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -5430,7 +5555,8 @@
    "cmd": "SELECT",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -5441,7 +5567,8 @@
    "cmd": "UPDATE",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -5452,18 +5579,20 @@
    "cmd": "ALL",
    "roles": "service_role",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
    "id": "survey_costing_lines: Active staff only",
    "where": "database:main",
-   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "detail": "ALL for authenticated; NARROWS every other rule, must also hold: ( SELECT is_active_staff() AS is_active_staff)",
    "tablename": "survey_costing_lines",
    "cmd": "ALL",
    "roles": "authenticated",
    "qual": "( SELECT is_active_staff() AS is_active_staff)",
-   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)",
+   "permissive": "RESTRICTIVE"
   },
   {
    "kind": "live-rule",
@@ -5474,7 +5603,8 @@
    "cmd": "DELETE",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -5485,7 +5615,8 @@
    "cmd": "INSERT",
    "roles": "authenticated",
    "qual": null,
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -5496,7 +5627,8 @@
    "cmd": "SELECT",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -5507,7 +5639,8 @@
    "cmd": "UPDATE",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -5518,18 +5651,20 @@
    "cmd": "ALL",
    "roles": "service_role",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
    "id": "survey_customer_summary: Active staff only",
    "where": "database:main",
-   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "detail": "ALL for authenticated; NARROWS every other rule, must also hold: ( SELECT is_active_staff() AS is_active_staff)",
    "tablename": "survey_customer_summary",
    "cmd": "ALL",
    "roles": "authenticated",
    "qual": "( SELECT is_active_staff() AS is_active_staff)",
-   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)",
+   "permissive": "RESTRICTIVE"
   },
   {
    "kind": "live-rule",
@@ -5540,7 +5675,8 @@
    "cmd": "DELETE",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -5551,7 +5687,8 @@
    "cmd": "INSERT",
    "roles": "authenticated",
    "qual": null,
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -5562,7 +5699,8 @@
    "cmd": "SELECT",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -5573,7 +5711,8 @@
    "cmd": "UPDATE",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -5584,18 +5723,20 @@
    "cmd": "ALL",
    "roles": "service_role",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
    "id": "survey_damp_report: Active staff only",
    "where": "database:main",
-   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "detail": "ALL for authenticated; NARROWS every other rule, must also hold: ( SELECT is_active_staff() AS is_active_staff)",
    "tablename": "survey_damp_report",
    "cmd": "ALL",
    "roles": "authenticated",
    "qual": "( SELECT is_active_staff() AS is_active_staff)",
-   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)",
+   "permissive": "RESTRICTIVE"
   },
   {
    "kind": "live-rule",
@@ -5606,7 +5747,8 @@
    "cmd": "DELETE",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -5617,7 +5759,8 @@
    "cmd": "INSERT",
    "roles": "authenticated",
    "qual": null,
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -5628,7 +5771,8 @@
    "cmd": "SELECT",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -5639,7 +5783,8 @@
    "cmd": "UPDATE",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -5650,18 +5795,20 @@
    "cmd": "ALL",
    "roles": "service_role",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
    "id": "survey_damp_wall_readings: Active staff only",
    "where": "database:main",
-   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "detail": "ALL for authenticated; NARROWS every other rule, must also hold: ( SELECT is_active_staff() AS is_active_staff)",
    "tablename": "survey_damp_wall_readings",
    "cmd": "ALL",
    "roles": "authenticated",
    "qual": "( SELECT is_active_staff() AS is_active_staff)",
-   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)",
+   "permissive": "RESTRICTIVE"
   },
   {
    "kind": "live-rule",
@@ -5672,7 +5819,8 @@
    "cmd": "DELETE",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -5683,7 +5831,8 @@
    "cmd": "INSERT",
    "roles": "authenticated",
    "qual": null,
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -5694,7 +5843,8 @@
    "cmd": "SELECT",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -5705,7 +5855,8 @@
    "cmd": "UPDATE",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -5716,29 +5867,32 @@
    "cmd": "ALL",
    "roles": "service_role",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
    "id": "survey_documents: Active staff only",
    "where": "database:main",
-   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "detail": "ALL for authenticated; NARROWS every other rule, must also hold: ( SELECT is_active_staff() AS is_active_staff)",
    "tablename": "survey_documents",
    "cmd": "ALL",
    "roles": "authenticated",
    "qual": "( SELECT is_active_staff() AS is_active_staff)",
-   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)",
+   "permissive": "RESTRICTIVE"
   },
   {
    "kind": "live-rule",
    "id": "survey_images: Active staff only",
    "where": "database:main",
-   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "detail": "ALL for authenticated; NARROWS every other rule, must also hold: ( SELECT is_active_staff() AS is_active_staff)",
    "tablename": "survey_images",
    "cmd": "ALL",
    "roles": "authenticated",
    "qual": "( SELECT is_active_staff() AS is_active_staff)",
-   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)",
+   "permissive": "RESTRICTIVE"
   },
   {
    "kind": "live-rule",
@@ -5749,7 +5903,8 @@
    "cmd": "DELETE",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -5760,7 +5915,8 @@
    "cmd": "INSERT",
    "roles": "authenticated",
    "qual": null,
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -5771,7 +5927,8 @@
    "cmd": "SELECT",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -5782,7 +5939,8 @@
    "cmd": "UPDATE",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -5793,18 +5951,20 @@
    "cmd": "ALL",
    "roles": "service_role",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
    "id": "survey_installer_info: Active staff only",
    "where": "database:main",
-   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "detail": "ALL for authenticated; NARROWS every other rule, must also hold: ( SELECT is_active_staff() AS is_active_staff)",
    "tablename": "survey_installer_info",
    "cmd": "ALL",
    "roles": "authenticated",
    "qual": "( SELECT is_active_staff() AS is_active_staff)",
-   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)",
+   "permissive": "RESTRICTIVE"
   },
   {
    "kind": "live-rule",
@@ -5815,7 +5975,8 @@
    "cmd": "INSERT",
    "roles": "authenticated",
    "qual": null,
-   "with_check": "(get_user_role() = ANY (ARRAY['admin'::user_role, 'surveyor'::user_role]))"
+   "with_check": "(get_user_role() = ANY (ARRAY['admin'::user_role, 'surveyor'::user_role]))",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -5826,7 +5987,8 @@
    "cmd": "UPDATE",
    "roles": "authenticated",
    "qual": "(get_user_role() = ANY (ARRAY['admin'::user_role, 'surveyor'::user_role]))",
-   "with_check": "(get_user_role() = ANY (ARRAY['admin'::user_role, 'surveyor'::user_role]))"
+   "with_check": "(get_user_role() = ANY (ARRAY['admin'::user_role, 'surveyor'::user_role]))",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -5837,7 +5999,8 @@
    "cmd": "SELECT",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -5848,18 +6011,20 @@
    "cmd": "ALL",
    "roles": "service_role",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
    "id": "survey_overheads: Active staff only",
    "where": "database:main",
-   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "detail": "ALL for authenticated; NARROWS every other rule, must also hold: ( SELECT is_active_staff() AS is_active_staff)",
    "tablename": "survey_overheads",
    "cmd": "ALL",
    "roles": "authenticated",
    "qual": "( SELECT is_active_staff() AS is_active_staff)",
-   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)",
+   "permissive": "RESTRICTIVE"
   },
   {
    "kind": "live-rule",
@@ -5870,7 +6035,8 @@
    "cmd": "DELETE",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -5881,7 +6047,8 @@
    "cmd": "INSERT",
    "roles": "authenticated",
    "qual": null,
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -5892,7 +6059,8 @@
    "cmd": "SELECT",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -5903,7 +6071,8 @@
    "cmd": "UPDATE",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -5914,18 +6083,20 @@
    "cmd": "ALL",
    "roles": "service_role",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
    "id": "survey_reports: Active staff only",
    "where": "database:main",
-   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "detail": "ALL for authenticated; NARROWS every other rule, must also hold: ( SELECT is_active_staff() AS is_active_staff)",
    "tablename": "survey_reports",
    "cmd": "ALL",
    "roles": "authenticated",
    "qual": "( SELECT is_active_staff() AS is_active_staff)",
-   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)",
+   "permissive": "RESTRICTIVE"
   },
   {
    "kind": "live-rule",
@@ -5936,7 +6107,8 @@
    "cmd": "DELETE",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -5947,7 +6119,8 @@
    "cmd": "INSERT",
    "roles": "authenticated",
    "qual": null,
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -5958,7 +6131,8 @@
    "cmd": "SELECT",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -5969,7 +6143,8 @@
    "cmd": "UPDATE",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -5980,18 +6155,20 @@
    "cmd": "ALL",
    "roles": "service_role",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
    "id": "survey_rooms: Active staff only",
    "where": "database:main",
-   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "detail": "ALL for authenticated; NARROWS every other rule, must also hold: ( SELECT is_active_staff() AS is_active_staff)",
    "tablename": "survey_rooms",
    "cmd": "ALL",
    "roles": "authenticated",
    "qual": "( SELECT is_active_staff() AS is_active_staff)",
-   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)",
+   "permissive": "RESTRICTIVE"
   },
   {
    "kind": "live-rule",
@@ -6002,7 +6179,8 @@
    "cmd": "ALL",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -6013,18 +6191,20 @@
    "cmd": "ALL",
    "roles": "service_role",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
    "id": "survey_subcontractor_costs: Active staff only",
    "where": "database:main",
-   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "detail": "ALL for authenticated; NARROWS every other rule, must also hold: ( SELECT is_active_staff() AS is_active_staff)",
    "tablename": "survey_subcontractor_costs",
    "cmd": "ALL",
    "roles": "authenticated",
    "qual": "( SELECT is_active_staff() AS is_active_staff)",
-   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)",
+   "permissive": "RESTRICTIVE"
   },
   {
    "kind": "live-rule",
@@ -6035,7 +6215,8 @@
    "cmd": "DELETE",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -6046,7 +6227,8 @@
    "cmd": "INSERT",
    "roles": "authenticated",
    "qual": null,
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -6057,7 +6239,8 @@
    "cmd": "SELECT",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -6068,7 +6251,8 @@
    "cmd": "UPDATE",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -6079,18 +6263,20 @@
    "cmd": "ALL",
    "roles": "service_role",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
    "id": "survey_timber_report: Active staff only",
    "where": "database:main",
-   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "detail": "ALL for authenticated; NARROWS every other rule, must also hold: ( SELECT is_active_staff() AS is_active_staff)",
    "tablename": "survey_timber_report",
    "cmd": "ALL",
    "roles": "authenticated",
    "qual": "( SELECT is_active_staff() AS is_active_staff)",
-   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)",
+   "permissive": "RESTRICTIVE"
   },
   {
    "kind": "live-rule",
@@ -6101,7 +6287,8 @@
    "cmd": "DELETE",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -6112,7 +6299,8 @@
    "cmd": "INSERT",
    "roles": "authenticated",
    "qual": null,
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -6123,7 +6311,8 @@
    "cmd": "SELECT",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -6134,7 +6323,8 @@
    "cmd": "UPDATE",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -6145,18 +6335,20 @@
    "cmd": "ALL",
    "roles": "service_role",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
    "id": "survey_timber_rooms: Active staff only",
    "where": "database:main",
-   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "detail": "ALL for authenticated; NARROWS every other rule, must also hold: ( SELECT is_active_staff() AS is_active_staff)",
    "tablename": "survey_timber_rooms",
    "cmd": "ALL",
    "roles": "authenticated",
    "qual": "( SELECT is_active_staff() AS is_active_staff)",
-   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)",
+   "permissive": "RESTRICTIVE"
   },
   {
    "kind": "live-rule",
@@ -6167,7 +6359,8 @@
    "cmd": "DELETE",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -6178,7 +6371,8 @@
    "cmd": "INSERT",
    "roles": "authenticated",
    "qual": null,
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -6189,7 +6383,8 @@
    "cmd": "SELECT",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -6200,7 +6395,8 @@
    "cmd": "UPDATE",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -6211,18 +6407,20 @@
    "cmd": "ALL",
    "roles": "service_role",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
    "id": "survey_woodworm_report: Active staff only",
    "where": "database:main",
-   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "detail": "ALL for authenticated; NARROWS every other rule, must also hold: ( SELECT is_active_staff() AS is_active_staff)",
    "tablename": "survey_woodworm_report",
    "cmd": "ALL",
    "roles": "authenticated",
    "qual": "( SELECT is_active_staff() AS is_active_staff)",
-   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)",
+   "permissive": "RESTRICTIVE"
   },
   {
    "kind": "live-rule",
@@ -6233,7 +6431,8 @@
    "cmd": "DELETE",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -6244,7 +6443,8 @@
    "cmd": "INSERT",
    "roles": "authenticated",
    "qual": null,
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -6255,7 +6455,8 @@
    "cmd": "SELECT",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -6266,7 +6467,8 @@
    "cmd": "UPDATE",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -6277,18 +6479,20 @@
    "cmd": "ALL",
    "roles": "service_role",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
    "id": "surveyor_availability: Active staff only",
    "where": "database:main",
-   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "detail": "ALL for authenticated; NARROWS every other rule, must also hold: ( SELECT is_active_staff() AS is_active_staff)",
    "tablename": "surveyor_availability",
    "cmd": "ALL",
    "roles": "authenticated",
    "qual": "( SELECT is_active_staff() AS is_active_staff)",
-   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)",
+   "permissive": "RESTRICTIVE"
   },
   {
    "kind": "live-rule",
@@ -6299,7 +6503,8 @@
    "cmd": "DELETE",
    "roles": "authenticated",
    "qual": "is_admin()",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -6310,7 +6515,8 @@
    "cmd": "INSERT",
    "roles": "authenticated",
    "qual": null,
-   "with_check": "is_admin()"
+   "with_check": "is_admin()",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -6321,7 +6527,8 @@
    "cmd": "UPDATE",
    "roles": "authenticated",
    "qual": "is_admin()",
-   "with_check": "is_admin()"
+   "with_check": "is_admin()",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -6332,18 +6539,20 @@
    "cmd": "SELECT",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
    "id": "surveys: Active staff only",
    "where": "database:main",
-   "detail": "ALL for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "detail": "ALL for authenticated; NARROWS every other rule, must also hold: ( SELECT is_active_staff() AS is_active_staff)",
    "tablename": "surveys",
    "cmd": "ALL",
    "roles": "authenticated",
    "qual": "( SELECT is_active_staff() AS is_active_staff)",
-   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)",
+   "permissive": "RESTRICTIVE"
   },
   {
    "kind": "live-rule",
@@ -6354,7 +6563,8 @@
    "cmd": "INSERT",
    "roles": "authenticated",
    "qual": null,
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -6365,7 +6575,8 @@
    "cmd": "UPDATE",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -6376,7 +6587,8 @@
    "cmd": "SELECT",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -6387,7 +6599,8 @@
    "cmd": "ALL",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -6398,51 +6611,56 @@
    "cmd": "ALL",
    "roles": "service_role",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
    "id": "user_profiles: Active staff only: add",
    "where": "database:main",
-   "detail": "INSERT for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "detail": "INSERT for authenticated; NARROWS every other rule, must also hold: ( SELECT is_active_staff() AS is_active_staff)",
    "tablename": "user_profiles",
    "cmd": "INSERT",
    "roles": "authenticated",
    "qual": null,
-   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)",
+   "permissive": "RESTRICTIVE"
   },
   {
    "kind": "live-rule",
    "id": "user_profiles: Active staff only: change",
    "where": "database:main",
-   "detail": "UPDATE for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "detail": "UPDATE for authenticated; NARROWS every other rule, must also hold: ( SELECT is_active_staff() AS is_active_staff)",
    "tablename": "user_profiles",
    "cmd": "UPDATE",
    "roles": "authenticated",
    "qual": "( SELECT is_active_staff() AS is_active_staff)",
-   "with_check": "( SELECT is_active_staff() AS is_active_staff)"
+   "with_check": "( SELECT is_active_staff() AS is_active_staff)",
+   "permissive": "RESTRICTIVE"
   },
   {
    "kind": "live-rule",
    "id": "user_profiles: Active staff only: delete",
    "where": "database:main",
-   "detail": "DELETE for authenticated; allowed when: ( SELECT is_active_staff() AS is_active_staff)",
+   "detail": "DELETE for authenticated; NARROWS every other rule, must also hold: ( SELECT is_active_staff() AS is_active_staff)",
    "tablename": "user_profiles",
    "cmd": "DELETE",
    "roles": "authenticated",
    "qual": "( SELECT is_active_staff() AS is_active_staff)",
-   "with_check": null
+   "with_check": null,
+   "permissive": "RESTRICTIVE"
   },
   {
    "kind": "live-rule",
    "id": "user_profiles: Active staff only: read",
    "where": "database:main",
-   "detail": "SELECT for authenticated; allowed when: (( SELECT is_active_staff() AS is_active_staff) OR (user_id = uid()))",
+   "detail": "SELECT for authenticated; NARROWS every other rule, must also hold: (( SELECT is_active_staff() AS is_active_staff) OR (user_id = uid()))",
    "tablename": "user_profiles",
    "cmd": "SELECT",
    "roles": "authenticated",
    "qual": "(( SELECT is_active_staff() AS is_active_staff) OR (user_id = uid()))",
-   "with_check": null
+   "with_check": null,
+   "permissive": "RESTRICTIVE"
   },
   {
    "kind": "live-rule",
@@ -6453,7 +6671,8 @@
    "cmd": "DELETE",
    "roles": "authenticated",
    "qual": "is_admin()",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -6464,7 +6683,8 @@
    "cmd": "INSERT",
    "roles": "authenticated",
    "qual": null,
-   "with_check": "is_admin()"
+   "with_check": "is_admin()",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -6475,7 +6695,8 @@
    "cmd": "UPDATE",
    "roles": "authenticated",
    "qual": "is_admin()",
-   "with_check": "is_admin()"
+   "with_check": "is_admin()",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -6486,7 +6707,8 @@
    "cmd": "SELECT",
    "roles": "authenticated",
    "qual": "true",
-   "with_check": null
+   "with_check": null,
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -6497,7 +6719,8 @@
    "cmd": "ALL",
    "roles": "service_role",
    "qual": "true",
-   "with_check": "true"
+   "with_check": "true",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-rule",
@@ -6508,7 +6731,8 @@
    "cmd": "UPDATE",
    "roles": "authenticated",
    "qual": "(user_id = uid())",
-   "with_check": "(user_id = uid())"
+   "with_check": "(user_id = uid())",
+   "permissive": "PERMISSIVE"
   },
   {
    "kind": "live-trigger",
@@ -7474,8 +7698,8 @@
    "kind": "live-running",
    "id": "web",
    "where": "host",
-   "detail": "running since 2027-01-02, running commit df2eac1a1862",
-   "commit": "df2eac1a1862",
+   "detail": "running since 2027-01-02, running commit 6d7be9ca74c8",
+   "commit": "6d7be9ca74c8",
    "container": "es4ws4gosc4g84gkosk4c008"
   },
   {
@@ -7638,7 +7862,7 @@
    "kind": "live-running",
    "id": "sign-in service",
    "where": "host",
-   "detail": "running since 2026-12-23, the commit it runs is not stated",
+   "detail": "running since 2027-01-02, the commit it runs is not stated",
    "commit": "",
    "container": "supabase-auth-y04kk0wwoswogw0oowcs04gw"
   },
@@ -7680,13 +7904,37 @@
   },
   {
    "kind": "live-setting",
+   "id": "COOLIFY_APP_NAME",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
    "id": "COOLIFY_CONTAINER_NAME",
    "where": "container:sign-in service",
    "detail": "set"
   },
   {
    "kind": "live-setting",
+   "id": "COOLIFY_ENVIRONMENT_NAME",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "COOLIFY_PROJECT_NAME",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
    "id": "COOLIFY_RESOURCE_UUID",
+   "where": "container:sign-in service",
+   "detail": "set"
+  },
+  {
+   "kind": "live-setting",
+   "id": "COOLIFY_SERVER_IP",
    "where": "container:sign-in service",
    "detail": "set"
   },
@@ -7712,7 +7960,7 @@
    "kind": "live-setting",
    "id": "DISABLE_SIGNUP",
    "where": "container:sign-in service",
-   "detail": "set to false"
+   "detail": "set to true"
   },
   {
    "kind": "live-setting",
@@ -7736,13 +7984,13 @@
    "kind": "live-setting",
    "id": "ENABLE_PHONE_AUTOCONFIRM",
    "where": "container:sign-in service",
-   "detail": "set to true"
+   "detail": "set to false"
   },
   {
    "kind": "live-setting",
    "id": "ENABLE_PHONE_SIGNUP",
    "where": "container:sign-in service",
-   "detail": "set to true"
+   "detail": "set to false"
   },
   {
    "kind": "live-setting",
@@ -7784,7 +8032,7 @@
    "kind": "live-setting",
    "id": "GOTRUE_DISABLE_SIGNUP",
    "where": "container:sign-in service",
-   "detail": "set to false"
+   "detail": "set to true"
   },
   {
    "kind": "live-setting",
@@ -7802,7 +8050,7 @@
    "kind": "live-setting",
    "id": "GOTRUE_EXTERNAL_PHONE_ENABLED",
    "where": "container:sign-in service",
-   "detail": "set to true"
+   "detail": "set to false"
   },
   {
    "kind": "live-setting",
@@ -7934,7 +8182,7 @@
    "kind": "live-setting",
    "id": "GOTRUE_SMS_AUTOCONFIRM",
    "where": "container:sign-in service",
-   "detail": "set to true"
+   "detail": "set to false"
   },
   {
    "kind": "live-setting",
@@ -8544,14 +8792,70 @@
   "last_read": "2027-01-02 by blueprint-live.py",
   "commit_then": [
    "",
-   "7cc3101e2865"
+   "df2eac1a1862"
   ],
   "commit_now": [
    "",
-   "df2eac1a1862"
+   "6d7be9ca74c8"
   ],
-  "new_security": [],
-  "gone_security": [],
+  "new_security": [
+   "SEC-ROLE-BLIND-WRITE: company_profile",
+   "SEC-ROLE-BLIND-WRITE: costing_section_adjustments",
+   "SEC-ROLE-BLIND-WRITE: customers",
+   "SEC-ROLE-BLIND-WRITE: enquiries",
+   "SEC-ROLE-BLIND-WRITE: enquiry_activity",
+   "SEC-ROLE-BLIND-WRITE: payments",
+   "SEC-ROLE-BLIND-WRITE: photos",
+   "SEC-ROLE-BLIND-WRITE: quotation_sections",
+   "SEC-ROLE-BLIND-WRITE: quotations",
+   "SEC-ROLE-BLIND-WRITE: report_templates",
+   "SEC-ROLE-BLIND-WRITE: survey_caf1",
+   "SEC-ROLE-BLIND-WRITE: survey_condensation_report",
+   "SEC-ROLE-BLIND-WRITE: survey_condensation_rooms",
+   "SEC-ROLE-BLIND-WRITE: survey_costing_lines",
+   "SEC-ROLE-BLIND-WRITE: survey_customer_summary",
+   "SEC-ROLE-BLIND-WRITE: survey_damp_report",
+   "SEC-ROLE-BLIND-WRITE: survey_damp_wall_readings",
+   "SEC-ROLE-BLIND-WRITE: survey_images",
+   "SEC-ROLE-BLIND-WRITE: survey_overheads",
+   "SEC-ROLE-BLIND-WRITE: survey_reports",
+   "SEC-ROLE-BLIND-WRITE: survey_rooms",
+   "SEC-ROLE-BLIND-WRITE: survey_subcontractor_costs",
+   "SEC-ROLE-BLIND-WRITE: survey_timber_report",
+   "SEC-ROLE-BLIND-WRITE: survey_timber_rooms",
+   "SEC-ROLE-BLIND-WRITE: survey_woodworm_report",
+   "SEC-ROLE-BLIND-WRITE: surveys"
+  ],
+  "gone_security": [
+   "SEC-ANY-ACCOUNT-WRITE: company_profile",
+   "SEC-ANY-ACCOUNT-WRITE: costing_section_adjustments",
+   "SEC-ANY-ACCOUNT-WRITE: customers",
+   "SEC-ANY-ACCOUNT-WRITE: enquiries",
+   "SEC-ANY-ACCOUNT-WRITE: enquiry_activity",
+   "SEC-ANY-ACCOUNT-WRITE: payments",
+   "SEC-ANY-ACCOUNT-WRITE: photos",
+   "SEC-ANY-ACCOUNT-WRITE: quotation_sections",
+   "SEC-ANY-ACCOUNT-WRITE: quotations",
+   "SEC-ANY-ACCOUNT-WRITE: report_templates",
+   "SEC-ANY-ACCOUNT-WRITE: survey_caf1",
+   "SEC-ANY-ACCOUNT-WRITE: survey_condensation_report",
+   "SEC-ANY-ACCOUNT-WRITE: survey_condensation_rooms",
+   "SEC-ANY-ACCOUNT-WRITE: survey_costing_lines",
+   "SEC-ANY-ACCOUNT-WRITE: survey_customer_summary",
+   "SEC-ANY-ACCOUNT-WRITE: survey_damp_report",
+   "SEC-ANY-ACCOUNT-WRITE: survey_damp_wall_readings",
+   "SEC-ANY-ACCOUNT-WRITE: survey_images",
+   "SEC-ANY-ACCOUNT-WRITE: survey_overheads",
+   "SEC-ANY-ACCOUNT-WRITE: survey_reports",
+   "SEC-ANY-ACCOUNT-WRITE: survey_rooms",
+   "SEC-ANY-ACCOUNT-WRITE: survey_subcontractor_costs",
+   "SEC-ANY-ACCOUNT-WRITE: survey_timber_report",
+   "SEC-ANY-ACCOUNT-WRITE: survey_timber_rooms",
+   "SEC-ANY-ACCOUNT-WRITE: survey_woodworm_report",
+   "SEC-ANY-ACCOUNT-WRITE: surveys",
+   "SEC-SIGN-UP: a phone number signs up with no text message to prove it",
+   "SEC-SIGN-UP: sign-up is open: anyone who reaches the sign-in service can create an account"
+  ],
   "new_differences": [],
   "gone_differences": []
  }

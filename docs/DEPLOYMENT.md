@@ -65,7 +65,9 @@ docker exec -i supabase-db-y04kk0wwoswogw0oowcs04gw psql -U supabase_admin -d po
 
 The TTDP Supabase service in Coolify (`y04kk0wwoswogw0oowcs04gw`) must carry `DISABLE_SIGNUP=true`, `ENABLE_PHONE_SIGNUP=false` and `ENABLE_PHONE_AUTOCONFIRM=false`. Staff accounts are created only by `/api/admin/team` through the admin API. Do not set `ENABLE_EMAIL_SIGNUP=false` (it turns email sign-in off).
 
-These were saved through the Coolify API on 2027-01-02 but **the running sign-in container still has sign-up open**: Coolify's service restart failed while pulling `minio/mc` and changed nothing. The settings take effect at the next successful restart of that service, which restarts the production database stack and pulls its images; do it at a quiet time, with a fresh backup. Verify afterwards: `GET https://api.ttdp.dc81.io/auth/v1/settings` with the anon key as `apikey` must return `"disable_signup": true` and `"phone": false`. Until then the database rule "Active staff only" (migration `20270102000001`) and the routes' active-staff test (commit `df2eac1`) give a self-made account nothing.
+In effect since the restart of 2027-01-02 (`GET https://api.ttdp.dc81.io/auth/v1/settings` with the anon key as `apikey` returns `"disable_signup": true`, `"phone": false`). Check it again after any change to that service.
+
+**The `minio-createbucket` step uses the stack's own storage image** (`ghcr.io/coollabsio/minio:RELEASE.2025-10-15T17-29-55Z`), not `minio/mc`: Docker Hub stopped serving `minio/mc`, and with it named Coolify could not restart the service at all (the restart fails at the pull and leaves the old containers running). Any other stack on this server built from the same template will fail to restart the same way until its line is changed.
 
 ## Rollback procedure
 
