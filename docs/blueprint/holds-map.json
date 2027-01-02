@@ -1,1300 +1,1300 @@
 {
- "intro": "In the target nothing the office can do today is removed; only the duplicate screens for the same task go (D8). The owner asked for this to be stated outright (31 December 2026).",
- "surfaces": [
-  {
-   "surface": "Native surveyor app",
-   "lines": [
+  "intro": "In the target nothing the office can do today is removed; only the duplicate screens for the same task go (D8). The owner asked for this to be stated outright (31 December 2026).",
+  "surfaces": [
     {
-     "text": "See today's surveys and every survey assigned to me",
-     "verdict": "stays",
-     "holds": [
-      "mobile/app/index.tsx",
-      "mobile/app/surveys.tsx",
-      "mobile/app/survey/[id]/index.tsx"
-     ]
+      "surface": "Native surveyor app",
+      "lines": [
+        {
+          "text": "See today's surveys and every survey assigned to me",
+          "verdict": "stays",
+          "holds": [
+            "mobile/app/index.tsx",
+            "mobile/app/surveys.tsx",
+            "mobile/app/survey/[id]/index.tsx"
+          ]
+        },
+        {
+          "text": "Search my surveys by name, address or number",
+          "verdict": "stays (D68)",
+          "rows": [
+            {
+              "screen": "M02",
+              "match": ""
+            }
+          ],
+          "suggest": "stays",
+          "touches": [
+            "none"
+          ],
+          "why": "A search box on the list of all my surveys. Used by the surveyor to find one job among several days of work. Dropping it costs nothing to build and means scrolling the list.",
+          "records": [
+            "surveys"
+          ]
+        },
+        {
+          "text": "See my surveys for up to 7 days ahead, to plan the week",
+          "verdict": "new (D53)"
+        },
+        {
+          "text": "Record the property, the outside, each room, the works for each room and for the whole property",
+          "verdict": "stays",
+          "rows": [
+            {
+              "screen": "M04a",
+              "match": ""
+            },
+            {
+              "screen": "M04d",
+              "match": ""
+            },
+            {
+              "screen": "M06",
+              "match": ""
+            },
+            {
+              "screen": "M04b Outside",
+              "match": "^(?:Blockage/vegetation\\ to\\ rainwater\\ goods|Cracking|Cracks/movement\\ to\\ lintels|Cracks/movement\\ to\\ walls|Defective\\ flashings\\ to\\ chimney\\ stack|Defective\\ perimeter\\ joint|Defective\\ pointing\\ to\\ chimney\\ stack|Defective\\ pointing\\ to\\ external\\ walls|Defective\\ pointing\\ to\\ hips|Defective\\ pointing\\ to\\ ridge\\ tiles|Defective\\ pointing\\ to\\ verge|Defective\\ rainwater\\ goods|High\\ external\\ ground\\ levels|How\\ is\\ the\\ outside\\ overall\\?|Loose\\ roof\\ slates|Missing\\ roof\\ slates|Notes|Nothing\\ to\\ report|Perished\\ external\\ brickwork|Perished\\ external\\ paintwork|Slipped\\ roof\\ slates|Wall\\ ties|Wet\\ rot\\ noted\\ to\\ external\\ joinery\\ timbers|\\[photos,\\ under\\ each\\ \"Something\\ else\"\\ defect\\]|\\[photos,\\ under\\ each\\ defect\\ chosen\\])$"
+            },
+            {
+              "screen": "M04b Outside: something else",
+              "match": "^(?:How\\ soon\\?|Notes|Photos|What\\ is\\ it\\?|What\\ should\\ be\\ done\\?|Where\\?)$"
+            },
+            {
+              "screen": "M05 Room: page",
+              "match": "^(?:Humidity|Notes|Room\\ photos)$"
+            },
+            {
+              "screen": "M05 Room: sizes",
+              "match": "^(?:Height|Length|Width)$"
+            },
+            {
+              "screen": "M05 Room: issues",
+              "match": "^(?:Condensation|Damp|Photos\\ of\\ the\\ problem|Timber|Woodworm)$"
+            },
+            {
+              "screen": "M05 Room: sheets",
+              "match": "^(?:Name|Or\\ type\\ a\\ name|Which\\ floor\\?|Which\\ room\\?)$"
+            },
+            {
+              "screen": "M05 Room: one wall",
+              "match": "^(?:Condensation|Damp|Height|Length|Mark\\ this\\ wall\\ as\\ damp\\?|Meter\\ readings|Radiators|Reading\\ at\\ \\(the\\ height\\ chosen\\)\\ m|Skirting\\ length|Sockets|Timber|Wall\\ name|Wallpaper\\ on\\ this\\ wall|Woodworm|\\[height\\ of\\ the\\ reading\\ up\\ the\\ wall\\])$"
+            },
+            {
+              "screen": "M05 Room: Damp findings",
+              "match": "^(?:How\\ urgent\\ is\\ the\\ damp\\?)$"
+            },
+            {
+              "screen": "M05 Room: Condensation findings",
+              "match": "^(?:Black\\ mould\\ present\\?|Condensation\\ visible\\ on\\ internal\\ surfaces\\?|How\\ bad\\ is\\ the\\ mould\\?|How\\ urgent\\ is\\ the\\ condensation\\?|Humidity\\ reading|Is\\ ventilation\\ adequate\\?)$"
+            },
+            {
+              "screen": "M05 Room: Timber decay findings",
+              "match": "^(?:Floor\\ access|Floor\\ condition|Floor\\ type|Fungal\\ decay\\ observed|How\\ urgent\\ is\\ the\\ timber\\ decay\\?|Joist\\ condition|Sub\\-floor\\ ventilation|Was\\ the\\ sub\\-floor\\ inspected\\?)$"
+            },
+            {
+              "screen": "M05 Room: Woodworm findings",
+              "match": "^(?:Any\\ damage\\ to\\ load\\-bearing\\ timber\\?|How\\ urgent\\ is\\ the\\ woodworm\\?|Infestation\\ status|Severity|Species\\ identified)$"
+            },
+            {
+              "screen": "M05 Room",
+              "match": "^(?:Add\\ this\\ room|Delete\\ this\\ room|Mark\\ this\\ wall\\ as\\ damp\\?|Not\\ a\\ problem\\ here|Remove\\ reading\\ \\(its\\ name\\)|Remove\\ wall|Undo|\\[one\\ button\\ each:\\ Damp\\ /\\ Condensation\\ /\\ Timber\\ /\\ Woodworm\\]|\\[one\\ button\\ for\\ each\\ suggested\\ room\\ name:\\ adds\\ that\\ room\\])$"
+            }
+          ],
+          "holds": [
+            "mobile/app/survey/[id]/[stage].tsx",
+            "mobile/app/survey/[id]/room/[roomId].tsx",
+            "mobile/app/survey/[id]/works/[roomId].tsx"
+          ]
+        },
+        {
+          "text": "Draw a room's plan, with its shape, doors, windows, fireplaces and readings",
+          "verdict": "stays; room shapes and plan features are new (D37 to D40)",
+          "rows": [
+            {
+              "screen": "M05a",
+              "match": ""
+            }
+          ]
+        },
+        {
+          "text": "Place the rooms beside each other on each floor, for the sketch plan in the report",
+          "verdict": "new (D56)",
+          "rows": [
+            {
+              "screen": "M05b",
+              "match": ""
+            }
+          ]
+        },
+        {
+          "text": "Read the damp meter with the camera instead of typing the number, and confirm what it read",
+          "verdict": "stays (D66)",
+          "rows": [
+            {
+              "screen": "M05 Room",
+              "match": "^(?:Take\\ the\\ photograph|Yes,\\ use\\ \\(its\\ name\\)\\(its\\ name\\))$"
+            }
+          ]
+        },
+        {
+          "text": "Talk a stage through out loud, or dictate a note, and accept or refuse what the app heard",
+          "verdict": "stays (D66)",
+          "rows": [
+            {
+              "screen": "M05 Room",
+              "match": "^(?:Cancel\\ recording|Dictate\\ a\\ note|Finish|Remove)$"
+            },
+            {
+              "screen": "M04b Outside",
+              "match": "^(?:Add|Add\\ all|Finish|Finish\\ talking\\ /\\ Talk\\ it\\ through|Not\\ this|Remove)$"
+            }
+          ]
+        },
+        {
+          "text": "Take photos, draw on them and caption them",
+          "verdict": "stays",
+          "rows": [
+            {
+              "screen": "M07",
+              "match": ""
+            }
+          ],
+          "holds": [
+            "mobile/app/survey/[id]/photo/[photoId].tsx"
+          ]
+        },
+        {
+          "text": "Choose what goes on the report: proposal items, limitations and my own comments",
+          "verdict": "stays (D66)",
+          "rows": [
+            {
+              "screen": "M04e Check: what goes on the report",
+              "match": "^(?:Cellar\\ restrictions|Client\\ to\\ arrange\\ others|Comments|Concealed\\ timbers|Extractor\\ /\\ Cvent|Fitted\\ wardrobes|Floor\\ coverings|French\\ drain\\ /\\ lower\\ ground\\ levels|Furniture|High\\-level\\ areas|Improve\\ sub\\-floor\\ ventilation|Inaccessible\\ sub\\-floor\\ void|Injection\\ damp\\ proof\\ course|Install\\ damp\\ proofing\\ system|Kitchen\\ units|Loft\\ restrictions|Mould\\ treatment|PIV\\ unit|Pre\\-purchase\\ /\\ dry\\ areas\\ —\\ no\\ works\\ proposed|Stored\\ items|Strip\\ plaster/render|Tenant\\ occupied|Timber\\ opening\\ up\\ /\\ investigation|Timber\\ repair/treatment|Wall\\ linings\\ /\\ plasterboard|Woodworm\\ treatment)$"
+            }
+          ]
+        },
+        {
+          "text": "Ask for a second look at the survey before sending it",
+          "verdict": "stays (D66)",
+          "rows": [
+            {
+              "screen": "M04e Check and submit",
+              "match": "^(?:Look\\ again\\ /\\ Have\\ a\\ look)$"
+            }
+          ]
+        },
+        {
+          "text": "See the works that will be quoted and what is missing, then submit",
+          "verdict": "stays",
+          "rows": [
+            {
+              "screen": "M04e Check and submit",
+              "match": "^(?:Submit\\ survey)$"
+            }
+          ],
+          "holds": [
+            "mobile/app/survey/[id]/sent.tsx"
+          ]
+        },
+        {
+          "text": "Take back a submitted survey that has not left the phone yet (\"Keep editing\")",
+          "verdict": "stays (D68)",
+          "rows": [
+            {
+              "screen": "M08",
+              "match": ""
+            }
+          ],
+          "suggest": "stays",
+          "touches": [
+            "none"
+          ],
+          "why": "After pressing Submit with no signal, the survey waits on the phone. While it waits, \"Keep editing\" takes it back so the surveyor can change it. Once it has reached the office the app says \"It has already gone, so it cannot be changed\"."
+        },
+        {
+          "text": "Send waiting work now, and see what has not been sent",
+          "verdict": "stays",
+          "rows": [
+            {
+              "screen": "M01",
+              "match": ""
+            },
+            {
+              "screen": "M09 Account",
+              "match": "^(?:Sync\\ now)$"
+            }
+          ]
+        },
+        {
+          "text": "Sign in, unlock with fingerprint or face, sign out",
+          "verdict": "stays",
+          "rows": [
+            {
+              "screen": "M10",
+              "match": ""
+            },
+            {
+              "screen": "M11",
+              "match": ""
+            },
+            {
+              "screen": "M09 Account",
+              "match": "^(?:Sign\\ out|Sign\\ out\\ and\\ delete|Unlock\\ with\\ fingerprint\\ or\\ face)$"
+            }
+          ],
+          "holds": [
+            "mobile/app/account.tsx",
+            "mobile/app/sign-in.tsx",
+            "mobile/app/lock.tsx"
+          ]
+        }
+      ]
     },
     {
-     "text": "Search my surveys by name, address or number",
-     "verdict": "NOT DECIDED",
-     "rows": [
-      {
-       "screen": "M02",
-       "match": ""
-      }
-     ],
-     "suggest": "stays",
-     "touches": [
-      "none"
-     ],
-     "why": "A search box on the list of all my surveys. Used by the surveyor to find one job among several days of work. Dropping it costs nothing to build and means scrolling the list.",
-     "records": [
-      "surveys"
-     ]
+      "surface": "Surveyor web home",
+      "lines": [
+        {
+          "text": "Look back at a survey I did, finding it by search, status or type",
+          "verdict": "new (D3); the search and filters exist today on the surveys list",
+          "rows": [
+            {
+              "screen": "H01 My surveys",
+              "match": "^(?:\\[no\\ label;\\ the\\ empty\\ box\\ reads\\ \"Search\\ projects\\.\\.\\.\"\\]|\\[no\\ label;\\ the\\ first\\ choice\\ reads\\ \"All\\ Status\"\\]|\\[no\\ label;\\ the\\ first\\ choice\\ reads\\ \"All\\ Types\"\\])$"
+            }
+          ],
+          "holds": [
+            "survey-system/src/app/surveys/page.tsx"
+          ]
+        },
+        {
+          "text": "Read the report that went to the customer",
+          "verdict": "new (D3)"
+        },
+        {
+          "text": "Fill in a survey in the web wizard, install it to a home screen, download a survey for no signal, send waiting work",
+          "verdict": "goes (D2, D13)",
+          "rows": [
+            {
+              "screen": "H01 My surveys",
+              "match": "^(?:Download\\ this\\ survey\\ to\\ work\\ on\\ it\\ without\\ signal|Some\\ changes\\ could\\ not\\ be\\ sent\\.\\ Tap\\ to\\ retry\\.|Tap\\ to\\ sync\\ now)$"
+            }
+          ],
+          "holds": [
+            "survey-system/src/app/survey/[projectId]/wizard/page.tsx",
+            "sendSeedUrls"
+          ]
+        }
+      ]
     },
     {
-     "text": "See my surveys for up to 7 days ahead, to plan the week",
-     "verdict": "new (D53)"
+      "surface": "Office web app",
+      "lines": [
+        {
+          "text": "Sign in, reset a forgotten password, set a new password, sign out",
+          "verdict": "stays. The forced change-password page goes (replaced by Set password from an emailed link)",
+          "rows": [
+            {
+              "screen": "W34",
+              "match": ""
+            },
+            {
+              "screen": "W35",
+              "match": ""
+            },
+            {
+              "screen": "W36",
+              "match": ""
+            },
+            {
+              "screen": "O05 Job search",
+              "match": "^(?:Sign\\ out)$"
+            }
+          ],
+          "holds": [
+            "survey-system/src/app/login/page.tsx",
+            "survey-system/src/app/forgot-password/page.tsx",
+            "survey-system/src/app/update-password/page.tsx",
+            "survey-system/src/app/change-password/page.tsx"
+          ]
+        },
+        {
+          "text": "Switch the screen between light and dark",
+          "verdict": "stays (D6: two looks, one shared theme)",
+          "rows": [
+            {
+              "screen": "O05 Job search",
+              "match": "^(?:Light\\ theme\\ /\\ Dark\\ theme)$"
+            }
+          ]
+        },
+        {
+          "text": "Take a call and create the job, using an existing customer where there is one",
+          "verdict": "stays",
+          "rows": [
+            {
+              "screen": "O02",
+              "match": ""
+            }
+          ]
+        },
+        {
+          "text": "Book the survey (surveyor, time, fee or no fee)",
+          "verdict": "stays",
+          "rows": [
+            {
+              "screen": "O03",
+              "match": ""
+            },
+            {
+              "screen": "W04 Job page",
+              "match": "^(?:Booking\\.\\.\\.\\ /\\ Confirm\\ Booking|\\[calendar\\ of\\ the\\ surveyor's\\ free\\ time\\ slots\\])$"
+            }
+          ]
+        },
+        {
+          "text": "See the calendar, one surveyor or all, and move or cancel a booking",
+          "verdict": "stays",
+          "rows": [
+            {
+              "screen": "O04 Booking",
+              "match": "^(?:Cancel\\ Booking|Confirm\\ Reschedule|\\[calendar\\ of\\ the\\ surveyor's\\ free\\ time\\ slots,\\ to\\ move\\ the\\ booking\\])$"
+            }
+          ],
+          "holds": [
+            "survey-system/src/app/calendar/page.tsx"
+          ]
+        },
+        {
+          "text": "Keep a note on a booking",
+          "verdict": "stays (D68)",
+          "rows": [
+            {
+              "screen": "O04 Booking",
+              "match": "^(?:Saving\\.\\.\\.\\ /\\ Save|\\[no\\ label;\\ the\\ empty\\ box\\ reads\\ \"Add\\ notes\\.\\.\\.\"\\])$"
+            }
+          ],
+          "suggest": "stays",
+          "touches": [
+            "none"
+          ],
+          "why": "In the booking window on the calendar the office can type a note (gate code, ring first). The surveyor sees it in the app under \"About this job\". It never reaches the customer.",
+          "records": [
+            "survey_bookings"
+          ]
+        },
+        {
+          "text": "Mark a booked survey as completed, or as a no-show, by hand",
+          "verdict": "stays in part (D66): marking a no-show by hand stays; marking a booking completed by hand goes, the platform sets it when the survey is submitted",
+          "rows": [
+            {
+              "screen": "W15",
+              "match": ""
+            },
+            {
+              "screen": "O04 Booking",
+              "match": "^(?:Completed|Mark\\ Completed|No\\ Show)$"
+            }
+          ],
+          "records": [
+            "survey_bookings"
+          ]
+        },
+        {
+          "text": "Confirm a provisional booking without a payment",
+          "verdict": "goes (D66)",
+          "rows": [
+            {
+              "screen": "O04 Booking",
+              "match": "^(?:Confirm\\ Booking)$"
+            }
+          ],
+          "records": [
+            "survey_bookings",
+            "payments"
+          ]
+        },
+        {
+          "text": "Type a payment reference when marking paid, and see it on the job",
+          "verdict": "stays; showing it is new (D58)",
+          "rows": [
+            {
+              "screen": "O06 Mark paid",
+              "match": "^(?:\\[no\\ label;\\ the\\ empty\\ box\\ reads\\ \"Reference\\ \\(optional\\)\"\\])$"
+            }
+          ]
+        },
+        {
+          "text": "Mark the survey fee paid",
+          "verdict": "stays",
+          "rows": [
+            {
+              "screen": "O06 Mark paid",
+              "match": "^(?:How\\ was\\ it\\ paid\\?|Saving\\.\\.\\.\\ /\\ Confirm\\ Paid|Saving\\.\\.\\.\\ /\\ Mark\\ paid|\\[no\\ label;\\ the\\ first\\ choice\\ reads\\ \"Bank\\ Transfer\"\\])$"
+            },
+            {
+              "screen": "O04 Booking",
+              "match": "^(?:Payment\\ Method|Processing\\.\\.\\.\\ /\\ Confirm\\ Payment)$"
+            }
+          ]
+        },
+        {
+          "text": "See what needs doing next on Today and the pipeline",
+          "verdict": "stays",
+          "holds": [
+            "survey-system/src/app/page.tsx",
+            "survey-system/src/app/enquiries/page.tsx",
+            "survey-system/src/app/jobs/[id]/page.tsx"
+          ]
+        },
+        {
+          "text": "Put a card on Today off until tomorrow, 3 days or next week, or say it is not needed",
+          "verdict": "stays (D68)",
+          "rows": [
+            {
+              "screen": "W01 Today",
+              "match": "^(?:Not\\ needed|\\[one\\ button\\ each:\\ Snooze\\ until\\ tomorrow\\ /\\ Snooze\\ for\\ 3\\ days\\ /\\ Snooze\\ until\\ next\\ week\\])$"
+            }
+          ],
+          "suggest": "stays",
+          "touches": [
+            "none"
+          ],
+          "why": "Each card on Today has a menu: snooze it, or \"Not needed\" to clear it. It changes only what Today shows; the job itself is untouched and an Undo appears. Without it Today only clears when the job moves on.",
+          "records": [
+            "job_task_state"
+          ]
+        },
+        {
+          "text": "Mark older jobs as sent where their quote has already gone out",
+          "verdict": "stays until the older jobs are cleared, then goes (D68)",
+          "rows": [
+            {
+              "screen": "W01 Today",
+              "match": "^(?:Working\\.\\.\\.\\ /\\ Mark\\ it\\ as\\ sent\\ /\\ Mark\\ all\\ \\(its\\ name\\)\\ as\\ sent)$"
+            }
+          ],
+          "suggest": "stays until the older jobs are cleared, then goes",
+          "touches": [
+            "none"
+          ],
+          "why": "Under \"Older\" on Today, the platform lists jobs whose quote has already been sent while the job still sits at an earlier stage. One button marks one, or all of them, as Sent so they stop asking for attention. It exists for jobs from before Review and send.",
+          "records": [
+            "enquiries"
+          ]
+        },
+        {
+          "text": "Move a job to any stage by hand (menu on the card, dragging the card, or the status buttons in the job)",
+          "verdict": "goes (D66), except putting a job on hold and marking it lost, which stay",
+          "rows": [
+            {
+              "screen": "W03 Pipeline",
+              "match": "^(?:Move\\ to\\ \\(its\\ name\\)|\\[no\\ label;\\ the\\ first\\ choice\\ reads\\ \"Move\\ to…\"\\])$"
+            },
+            {
+              "screen": "W04 Job page",
+              "match": "^(?:Status\\ \\[one\\ button\\ each:\\ New\\ /\\ Awaiting\\ payment\\ /\\ Booked\\ /\\ Surveyed\\ /\\ Sent\\ /\\ Won\\ /\\ Handed\\ over\\ /\\ On\\ hold\\ /\\ Lost\\])$"
+            }
+          ],
+          "records": [
+            "enquiries",
+            "enquiry_activity"
+          ]
+        },
+        {
+          "text": "Put a job on hold or mark it lost, with a reason; the customer can be told it is on hold",
+          "verdict": "stays",
+          "rows": [
+            {
+              "screen": "O07",
+              "match": ""
+            }
+          ]
+        },
+        {
+          "text": "Search and filter jobs, customers and surveys, on the pipeline and in job search",
+          "verdict": "stays (D57)",
+          "rows": [
+            {
+              "screen": "W03 Pipeline",
+              "match": "^(?:\\[no\\ label;\\ the\\ empty\\ box\\ reads\\ \"Search\\ by\\ name,\\ address\\ or\\ reference\\.\\.\\.\"\\]|\\[no\\ label;\\ the\\ first\\ choice\\ reads\\ \"All\\ assignees\"\\]|\\[no\\ label;\\ the\\ first\\ choice\\ reads\\ \"All\\ types\"\\])$"
+            },
+            {
+              "screen": "O05 Job search",
+              "match": "^(?:Search\\ jobs|\\[search\\ box\\ in\\ the\\ side\\ bar;\\ opens\\ Job\\ search\\])$"
+            }
+          ]
+        },
+        {
+          "text": "Keep office notes on a job",
+          "verdict": "stays (D57)",
+          "rows": [
+            {
+              "screen": "W04 Job page",
+              "match": "^(?:Notes|Save\\ Note|Save\\ Notes|\\[no\\ label;\\ the\\ empty\\ box\\ reads\\ \"Enter\\ your\\ note\\.\\.\\.\"\\])$"
+            }
+          ]
+        },
+        {
+          "text": "Change a job's customer and address details",
+          "verdict": "stays",
+          "rows": [
+            {
+              "screen": "O18",
+              "match": ""
+            }
+          ]
+        },
+        {
+          "text": "Change a job's survey type, source and reported problem, until the survey has started",
+          "verdict": "stays (D62)",
+          "rows": [
+            {
+              "screen": "W04 Job page",
+              "match": "^(?:Reported\\ Problem|Save|Source|Survey\\ Type)$"
+            }
+          ]
+        },
+        {
+          "text": "Record a date the customer would like the survey",
+          "verdict": "goes (D66): \"The booking is where the date is set so goes\"",
+          "rows": [
+            {
+              "screen": "W04 Job page",
+              "match": "^(?:Proposed\\ Survey\\ Date)$"
+            }
+          ],
+          "records": [
+            "enquiries"
+          ]
+        },
+        {
+          "text": "See the full costing for a survey (every line, quantity, labour, materials, markup)",
+          "verdict": "stays",
+          "holds": [
+            "survey-system/src/app/survey/[projectId]/costing/page.tsx"
+          ]
+        },
+        {
+          "text": "Adjust a section's price or leave it out",
+          "verdict": "stays",
+          "rows": [
+            {
+              "screen": "W05 Review and send",
+              "match": "^(?:Adjustment\\ to\\ \\(its\\ name\\),\\ percent\\ %|Include\\ in\\ the\\ quote|Saving\\(its\\ name\\)\\ /\\ Save)$"
+            },
+            {
+              "screen": "W09 Costing",
+              "match": "^(?:Exclude\\ /\\ Include\\ \\(its\\ name\\)|Section\\ Adjustment\\ %)$"
+            }
+          ]
+        },
+        {
+          "text": "Travel, VAT and totals. Prices always match the workbooks",
+          "verdict": "stays"
+        },
+        {
+          "text": "Work from the draft quote and draft report written on submit",
+          "verdict": "stays",
+          "holds": [
+            "survey-system/src/app/jobs/[id]/review/page.tsx"
+          ]
+        },
+        {
+          "text": "Write the quote or the report again from the latest survey (\"Update quote\", \"Rebuild report\", \"Prepare quote and report\")",
+          "verdict": "stays (D66)",
+          "rows": [
+            {
+              "screen": "W09 Costing",
+              "match": "^(?:Generating\\.\\.\\.\\ /\\ Regenerate\\ Quotation\\ /\\ Generate\\ Quotation)$"
+            },
+            {
+              "screen": "W11 Report editor",
+              "match": "^(?:Rebuild\\ all\\ sections\\ from\\ the\\ latest\\ survey\\ data)$"
+            },
+            {
+              "screen": "W05 Review and send",
+              "match": "^(?:Prepare\\ quote\\ and\\ report|Rebuild\\ report|Update\\ quote)$"
+            }
+          ],
+          "records": [
+            "survey_documents",
+            "quotations",
+            "survey_reports"
+          ]
+        },
+        {
+          "text": "Edit the report's wording, photos and sections",
+          "verdict": "stays",
+          "rows": [
+            {
+              "screen": "W11 Report editor",
+              "match": "^(?:Saving\\.\\.\\.\\ /\\ Save|Show\\ all\\ sections|\\[no\\ label;\\ the\\ empty\\ box\\ reads\\ \"Enter\\ section\\ content\\.\\.\\.\"\\])$"
+            }
+          ],
+          "holds": [
+            "survey-system/src/app/survey/[projectId]/report/page.tsx"
+          ]
+        },
+        {
+          "text": "Have one section of the report written again by the writing assistant",
+          "verdict": "stays (D66), on the executive summary only",
+          "rows": [
+            {
+              "screen": "W11 Report editor",
+              "match": "^(?:\\[the\\ rewrite\\ button\\ on\\ a\\ section:\\ writes\\ that\\ section\\ again\\])$"
+            }
+          ]
+        },
+        {
+          "text": "Upload a sketch plan file to the report, or remove it",
+          "verdict": "goes when the app draws the plan (D56)",
+          "rows": [
+            {
+              "screen": "W11 Report editor",
+              "match": "^(?:Remove\\ sketch|Uploading\\.\\.\\.\\ /\\ Upload\\ another\\ sketch\\ /\\ Upload\\ sketch\\ \\(JPEG,\\ PNG,\\ or\\ PDF\\)|\\[sketch\\ plan\\ file,\\ chosen\\ from\\ the\\ dashed\\ upload\\ box\\])$"
+            }
+          ]
+        },
+        {
+          "text": "Step a report through Reviewed, Finalised and Published, and unpublish it",
+          "verdict": "goes (D66): Review and send does it in one step",
+          "rows": [
+            {
+              "screen": "W11 Report editor",
+              "match": "^(?:Finalise\\ Report|Mark\\ as\\ Reviewed|Publish\\ Report|Publishing\\.\\.\\.\\ /\\ Publish\\ Report|Unpublish)$"
+            }
+          ],
+          "records": [
+            "survey_reports"
+          ]
+        },
+        {
+          "text": "Preview both as the customer sees them",
+          "verdict": "stays"
+        },
+        {
+          "text": "Copy the customer link to a quote or a report, and download the quote as a PDF",
+          "verdict": "stays (D66)",
+          "rows": [
+            {
+              "screen": "W12 Handover pack",
+              "match": "^(?:Copy\\ Link)$"
+            },
+            {
+              "screen": "W05 Review and send",
+              "match": "^(?:Copied!\\ /\\ Copy\\ Link|Generating\\(its\\ name\\)\\ /\\ Download\\ PDF)$"
+            },
+            {
+              "screen": "W11 Report editor",
+              "match": "^(?:Copied!\\ /\\ Copy\\ Link)$"
+            },
+            {
+              "screen": "W04 Job page",
+              "match": "^(?:Copied!\\ /\\ Copy\\ Customer\\ Link)$"
+            }
+          ]
+        },
+        {
+          "text": "Send once and resend on purpose",
+          "verdict": "stays",
+          "rows": [
+            {
+              "screen": "O16",
+              "match": ""
+            },
+            {
+              "screen": "W05 Review and send",
+              "match": "^(?:Sending\\(its\\ name\\)\\ /\\ Confirm|Sending\\(its\\ name\\)\\ /\\ Send\\ to\\ customer)$"
+            },
+            {
+              "screen": "W11 Report editor",
+              "match": "^(?:Sending\\(its\\ name\\)\\ /\\ Confirm)$"
+            },
+            {
+              "screen": "W04 Job page",
+              "match": "^(?:Sending\\.\\.\\.\\ /\\ Approve\\ \\&\\ Send)$"
+            }
+          ]
+        },
+        {
+          "text": "See that the customer opened and answered",
+          "verdict": "stays"
+        },
+        {
+          "text": "Chase or extend an unanswered quote",
+          "verdict": "stays; Extend quote once the date has passed is new (D63)",
+          "rows": [
+            {
+              "screen": "W04 Job page",
+              "match": "^(?:Extend\\ quote\\ \\(on\\ the\\ job\\ page,\\ once\\ the\\ quote\\ has\\ run\\ out\\)|Send\\ reminder)$"
+            },
+            {
+              "screen": "W01 Today",
+              "match": "^(?:Extend\\ quote|Extend\\ quote\\ \\(on\\ a\\ card\\ that\\ reads\\ \"Quote\\ ran\\ out\\ on\\ \\.\\.\\.\"\\)|Send\\ reminder)$"
+            }
+          ]
+        },
+        {
+          "text": "Mark the deposit paid",
+          "verdict": "stays",
+          "rows": [
+            {
+              "screen": "O06 Mark paid",
+              "match": "^(?:Saving\\.\\.\\.\\ /\\ Confirm\\ Deposit\\ Paid|\\[no\\ label;\\ the\\ first\\ choice\\ reads\\ \"Bank\\ Transfer\"\\])$"
+            }
+          ]
+        },
+        {
+          "text": "Type the Contractor Foreman project reference on a won job",
+          "verdict": "stays, until the delivery module (D68)",
+          "rows": [
+            {
+              "screen": "O08",
+              "match": ""
+            },
+            {
+              "screen": "W04 Job page",
+              "match": "^(?:\\[no\\ label;\\ the\\ empty\\ box\\ reads\\ \"Add\\ the\\ Contractor\\ Foreman\\ project\\ ID\"\\])$"
+            }
+          ],
+          "suggest": "stays, until the delivery module",
+          "touches": [
+            "none"
+          ],
+          "why": "When a job is won the office is asked for the project number they created by hand in Contractor Foreman (Save or Skip), and can edit it later. It ties the platform job to the Contractor Foreman job. It is free text and never checked.",
+          "records": [
+            "surveys"
+          ]
+        },
+        {
+          "text": "Download the handover pack for Contractor Foreman",
+          "verdict": "stays",
+          "rows": [
+            {
+              "screen": "W09 Costing",
+              "match": "^(?:Download\\ CSV\\ for\\ Contractor\\ Foreman)$"
+            },
+            {
+              "screen": "W12 Handover pack",
+              "match": "^(?:Copied\\ /\\ Copy|Download|Download\\ CF\\ Estimate|Download\\ CSV|Preparing\\ ZIP\\.\\.\\.\\ /\\ Download\\ Photos\\ ZIP)$"
+            }
+          ],
+          "holds": [
+            "survey-system/src/app/survey/[projectId]/handover/page.tsx"
+          ]
+        },
+        {
+          "text": "Tick \"Added to Contractor Foreman\" against each handover file",
+          "verdict": "stays (D57)",
+          "rows": [
+            {
+              "screen": "W12 Handover pack",
+              "match": "^(?:Added\\ to\\ Contractor\\ Foreman)$"
+            }
+          ]
+        },
+        {
+          "text": "Assign operatives with their pay and travel",
+          "verdict": "stays",
+          "rows": [
+            {
+              "screen": "W14 Operations",
+              "match": "^(?:Assigned\\ to|Notes|Recalculate)$"
+            }
+          ],
+          "holds": [
+            "survey-system/src/app/survey/[projectId]/operations/page.tsx"
+          ]
+        },
+        {
+          "text": "See the materials to buy, with quantities",
+          "verdict": "stays"
+        },
+        {
+          "text": "See the access, health and safety and additional information the surveyor recorded, before planning a job",
+          "verdict": "stays, in Operations (D18, D59)"
+        },
+        {
+          "text": "Fill in the access, health and safety and additional information (72 questions in 8 groups, photos, \"Mark as complete\")",
+          "verdict": "stays (D59). Where the surveyor fills it in, the app or a web page, is an open question",
+          "rows": [
+            {
+              "screen": "W14 Operations",
+              "match": "^(?:Access\\ Method|Access\\ Notes|Access\\ Restriction\\ Details|Additional\\ PPE\\ Requirements|Airbrick\\ Locations|Asbestos\\ Known\\ or\\ Suspected\\?|Asbestos\\ Notes|Asbestos\\ Survey\\ Done\\?|Confined\\ Space\\ Details|Confined\\ Spaces\\?|Conservatory\\ /\\ Extension\\ Obstructing\\?|Core\\ Hole\\ Drilling\\ Needed\\?|Core\\ Hole\\ Size|DB\\ Board\\ Location|DB\\ Board\\ Type|Delete\\ photo|Dig\\ Required\\?|Drainage\\ Tie\\-In\\ Needed\\?|Electrical\\ Supply\\ Available\\ for\\ PIV\\?|Estimated\\ Dig\\ Depth|External\\ Core\\ Hole\\ Drilling\\?|External\\ Vent\\ Positions|External\\ Wall\\ Access|External\\ Works\\ Notes|Extraction\\ Fan\\ Locations|Floor\\ Condition\\ Issues\\?|Floor\\ Condition\\ Notes|Floor\\ Covering\\ Details|Floor\\ Coverings\\ to\\ Protect\\?|Furniture\\ Notes|Furniture\\ Removal\\ Needed\\?|Generator\\ Required\\?|Ground\\ Conditions|Ground\\ Type|Groundworks\\ Notes|Head\\ Height\\ Adequate\\?|Height\\ Work\\ Details|Isolation\\ Notes|Isolation\\ Required\\ Before\\ Works\\?|Items\\ to\\ Move\\ Details|Items\\ to\\ Move\\?|Lead\\ Paint\\ Suspected\\?|Loft\\ Access\\ Type|Loft\\ Boarding|Loft\\ Hatch\\ Location|Loft\\ Insulation\\ Present\\?|Loft\\ Notes|Marked\\ Complete\\ /\\ Mark\\ as\\ Complete|Nearest\\ Socket\\ to\\ Work\\ Areas|Obstructions|Occupant\\ Present\\ During\\ Works\\?|Other\\ Hazards|PIV\\ Unit\\ Location|Parking|Parking\\ Notes|Pet\\ Details|Pets\\ on\\ Site\\?|Power\\ Available\\ on\\ Site\\?|Property\\ Occupied\\?|Scaffold\\ Notes|Scaffold\\ Required\\?|Scaffold\\ Type|Service\\ Markings\\ Done\\?|Skip\\ Access\\ Available\\?|Skip\\ Location\\ Notes|Underground\\ Services\\ Known\\?|Uploading\\.\\.\\.\\ /\\ Add\\ Photo|Ventilation\\ Notes|Vulnerable\\ Occupant\\ Notes|Vulnerable\\ Occupants\\?|Working\\ at\\ Height\\ Required\\?|\\[no\\ label;\\ the\\ empty\\ box\\ reads\\ \"Add\\ caption\\.\\.\\.\"\\]|\\[no\\ label;\\ the\\ empty\\ box\\ reads\\ \"Special\\ instructions\\ for\\ the\\ workmen\\.\\.\\.\"\\]|\\[photo,\\ taken\\ or\\ chosen,\\ under\\ each\\ group\\ of\\ questions\\])$"
+            }
+          ],
+          "holds": [
+            "survey-system/src/app/survey/[projectId]/installer-info/page.tsx"
+          ]
+        },
+        {
+          "text": "Print the work instruction",
+          "verdict": "stays",
+          "rows": [
+            {
+              "screen": "W14 Operations",
+              "match": "^(?:Print\\ work\\ instruction)$"
+            }
+          ]
+        },
+        {
+          "text": "Mark as handed over",
+          "verdict": "stays",
+          "rows": [
+            {
+              "screen": "W12 Handover pack",
+              "match": "^(?:Mark\\ as\\ handed\\ over)$"
+            },
+            {
+              "screen": "W04 Job page",
+              "match": "^(?:Mark\\ as\\ handed\\ over)$"
+            }
+          ]
+        },
+        {
+          "text": "Add a priced line of the office's own to a costing",
+          "verdict": "new (D45)",
+          "rows": [
+            {
+              "screen": "W09 Costing",
+              "match": "^(?:A\\ priced\\ line\\ the\\ office\\ adds\\ before\\ the\\ quote\\ is\\ sent\\ \\(what\\ it\\ is,\\ price\\))$"
+            }
+          ]
+        },
+        {
+          "text": "Set the price of an asbestos test on a job",
+          "verdict": "new (D51)",
+          "rows": [
+            {
+              "screen": "W09 Costing",
+              "match": "^(?:Price\\ for\\ this\\ job\\ \\(the\\ asbestos\\ test,\\ set\\ by\\ the\\ office\\))$"
+            }
+          ]
+        },
+        {
+          "text": "Terms and conditions, attached to quotes and reports",
+          "verdict": "stays (D57); set in Company settings, not on a single quote (D61)"
+        },
+        {
+          "text": "Change one quote's valid-for days, note to the customer or terms",
+          "verdict": "goes (D61)",
+          "rows": [
+            {
+              "screen": "W05 Review and send",
+              "match": "^(?:Notes\\ to\\ customer|Saving\\(its\\ name\\)\\ /\\ Saved!\\ /\\ Save\\ Changes|Terms\\ \\&\\ Conditions|Valid\\ for\\ \\(days\\))$"
+            }
+          ],
+          "holds": [
+            "survey-system/src/app/survey/[projectId]/quotation/[quotationId]/page.tsx"
+          ]
+        },
+        {
+          "text": "Log a call on a job",
+          "verdict": "goes (D57): \"it can go for now\"",
+          "rows": [
+            {
+              "screen": "W04 Job page",
+              "match": "^(?:Save\\ Call|\\[no\\ label;\\ the\\ empty\\ box\\ reads\\ \"Additional\\ details\\ \\(optional\\)\"\\]|\\[no\\ label;\\ the\\ empty\\ box\\ reads\\ \"Call\\ summary\\ \\(required\\)\"\\])$"
+            }
+          ]
+        },
+        {
+          "text": "Record an estimated value on a job",
+          "verdict": "goes (D57)",
+          "rows": [
+            {
+              "screen": "W04 Job page",
+              "match": "^(?:Estimated\\ Value)$"
+            }
+          ]
+        },
+        {
+          "text": "Set a priority on a job",
+          "verdict": "goes (D57)",
+          "rows": [
+            {
+              "screen": "W04 Job page",
+              "match": "^(?:Priority\\ \\[one\\ button\\ each:\\ Low\\ /\\ Medium\\ /\\ High\\ /\\ Urgent\\])$"
+            }
+          ]
+        },
+        {
+          "text": "Set or clear a follow-up date by hand",
+          "verdict": "goes (D57): only of use if the platform sets it itself",
+          "rows": [
+            {
+              "screen": "W04 Job page",
+              "match": "^(?:Follow\\-up\\ Date)$"
+            },
+            {
+              "screen": "W03 Pipeline",
+              "match": "^(?:Clear\\ follow\\-up|\\[follow\\-up\\ date,\\ opened\\ from\\ the\\ clock\\ button\\ on\\ a\\ job\\ card\\])$"
+            }
+          ]
+        },
+        {
+          "text": "Assign a job to a member of staff",
+          "verdict": "goes (D60): the surveyor is picked when the survey is booked",
+          "rows": [
+            {
+              "screen": "W04 Job page",
+              "match": "^(?:Assigned\\ to\\ \\[one\\ button\\ for\\ each\\ member\\ of\\ staff\\])$"
+            }
+          ]
+        },
+        {
+          "text": "Open the old survey page, the old overview and the all-materials page",
+          "verdict": "goes (D8): Today and the job page replace them",
+          "holds": [
+            "survey-system/src/app/surveys/[surveyId]/page.tsx",
+            "survey-system/src/app/overview/page.tsx",
+            "survey-system/src/app/materials/page.tsx"
+          ]
+        },
+        {
+          "text": "Read the training pages",
+          "verdict": "goes (D5)",
+          "holds": [
+            "survey-system/src/app/training/page.tsx",
+            "survey-system/src/app/training/admin/page.tsx",
+            "survey-system/src/app/training/getting-started/page.tsx",
+            "survey-system/src/app/training/office-staff/page.tsx",
+            "survey-system/src/app/training/surveyor/page.tsx"
+          ]
+        },
+        {
+          "text": "Send the customer a link to pay the survey fee",
+          "verdict": "goes (D9)"
+        }
+      ]
     },
     {
-     "text": "Record the property, the outside, each room, the works for each room and for the whole property",
-     "verdict": "stays",
-     "rows": [
-      {
-       "screen": "M04a",
-       "match": ""
-      },
-      {
-       "screen": "M04d",
-       "match": ""
-      },
-      {
-       "screen": "M06",
-       "match": ""
-      },
-      {
-       "screen": "M04b Outside",
-       "match": "^(?:Blockage/vegetation\\ to\\ rainwater\\ goods|Cracking|Cracks/movement\\ to\\ lintels|Cracks/movement\\ to\\ walls|Defective\\ flashings\\ to\\ chimney\\ stack|Defective\\ perimeter\\ joint|Defective\\ pointing\\ to\\ chimney\\ stack|Defective\\ pointing\\ to\\ external\\ walls|Defective\\ pointing\\ to\\ hips|Defective\\ pointing\\ to\\ ridge\\ tiles|Defective\\ pointing\\ to\\ verge|Defective\\ rainwater\\ goods|High\\ external\\ ground\\ levels|How\\ is\\ the\\ outside\\ overall\\?|Loose\\ roof\\ slates|Missing\\ roof\\ slates|Notes|Nothing\\ to\\ report|Perished\\ external\\ brickwork|Perished\\ external\\ paintwork|Slipped\\ roof\\ slates|Wall\\ ties|Wet\\ rot\\ noted\\ to\\ external\\ joinery\\ timbers|\\[photos,\\ under\\ each\\ \"Something\\ else\"\\ defect\\]|\\[photos,\\ under\\ each\\ defect\\ chosen\\])$"
-      },
-      {
-       "screen": "M04b Outside: something else",
-       "match": "^(?:How\\ soon\\?|Notes|Photos|What\\ is\\ it\\?|What\\ should\\ be\\ done\\?|Where\\?)$"
-      },
-      {
-       "screen": "M05 Room: page",
-       "match": "^(?:Humidity|Notes|Room\\ photos)$"
-      },
-      {
-       "screen": "M05 Room: sizes",
-       "match": "^(?:Height|Length|Width)$"
-      },
-      {
-       "screen": "M05 Room: issues",
-       "match": "^(?:Condensation|Damp|Photos\\ of\\ the\\ problem|Timber|Woodworm)$"
-      },
-      {
-       "screen": "M05 Room: sheets",
-       "match": "^(?:Name|Or\\ type\\ a\\ name|Which\\ floor\\?|Which\\ room\\?)$"
-      },
-      {
-       "screen": "M05 Room: one wall",
-       "match": "^(?:Condensation|Damp|Height|Length|Mark\\ this\\ wall\\ as\\ damp\\?|Meter\\ readings|Radiators|Reading\\ at\\ \\(the\\ height\\ chosen\\)\\ m|Skirting\\ length|Sockets|Timber|Wall\\ name|Wallpaper\\ on\\ this\\ wall|Woodworm|\\[height\\ of\\ the\\ reading\\ up\\ the\\ wall\\])$"
-      },
-      {
-       "screen": "M05 Room: Damp findings",
-       "match": "^(?:How\\ urgent\\ is\\ the\\ damp\\?)$"
-      },
-      {
-       "screen": "M05 Room: Condensation findings",
-       "match": "^(?:Black\\ mould\\ present\\?|Condensation\\ visible\\ on\\ internal\\ surfaces\\?|How\\ bad\\ is\\ the\\ mould\\?|How\\ urgent\\ is\\ the\\ condensation\\?|Humidity\\ reading|Is\\ ventilation\\ adequate\\?)$"
-      },
-      {
-       "screen": "M05 Room: Timber decay findings",
-       "match": "^(?:Floor\\ access|Floor\\ condition|Floor\\ type|Fungal\\ decay\\ observed|How\\ urgent\\ is\\ the\\ timber\\ decay\\?|Joist\\ condition|Sub\\-floor\\ ventilation|Was\\ the\\ sub\\-floor\\ inspected\\?)$"
-      },
-      {
-       "screen": "M05 Room: Woodworm findings",
-       "match": "^(?:Any\\ damage\\ to\\ load\\-bearing\\ timber\\?|How\\ urgent\\ is\\ the\\ woodworm\\?|Infestation\\ status|Severity|Species\\ identified)$"
-      },
-      {
-       "screen": "M05 Room",
-       "match": "^(?:Add\\ this\\ room|Delete\\ this\\ room|Mark\\ this\\ wall\\ as\\ damp\\?|Not\\ a\\ problem\\ here|Remove\\ reading\\ \\(its\\ name\\)|Remove\\ wall|Undo|\\[one\\ button\\ each:\\ Damp\\ /\\ Condensation\\ /\\ Timber\\ /\\ Woodworm\\]|\\[one\\ button\\ for\\ each\\ suggested\\ room\\ name:\\ adds\\ that\\ room\\])$"
-      }
-     ],
-     "holds": [
-      "mobile/app/survey/[id]/[stage].tsx",
-      "mobile/app/survey/[id]/room/[roomId].tsx",
-      "mobile/app/survey/[id]/works/[roomId].tsx"
-     ]
+      "surface": "Admin pages",
+      "lines": [
+        {
+          "text": "Change prices, rates and materials, and see the effect on five example jobs",
+          "verdict": "stays, in one Price book (D8)",
+          "rows": [
+            {
+              "screen": "O13",
+              "match": ""
+            },
+            {
+              "screen": "W18 Price book",
+              "match": "^(?:Bag\\ Threshold|Base\\ hourly\\ rate|Category|Checking\\.\\.\\.\\ /\\ Re\\-run\\ check\\ /\\ Run\\ check|Condensation\\ deposit|Condensation\\ deposit\\ percent|Contractor\\ hourly\\ rate|Contractor\\ material\\ uplift\\ percent|Contractor\\ mileage\\ rate|Cost\\ Per\\ Bag\\ \\(£\\)|Coverage\\ /\\ Notes|Coverage\\ \\(m\\&sup2;\\)|Coverage\\ rate\\ —\\ \\(its\\ name\\)|Cream\\ Divisor|Damp\\ deposit|Damp\\ deposit\\ percent|Default\\ adj\\ %|Holes\\ Per\\ Meter|Hourly\\ labour\\ rate|Hours\\ Per\\ Bag|Hours\\ Per\\ Block|Labour\\ Block\\ \\(m²\\)|Labour\\ Hrs\\ /\\ LM|Labour\\ hours\\ per\\ unit\\ —\\ \\(its\\ name\\)|Labour\\ markup|Labour\\ markup\\ percent|Labour\\ markup\\ percent\\ —\\ \\(its\\ name\\)|Material\\ Name|Material\\ markup|Material\\ markup\\ percent|Material\\ markup\\ percent\\ —\\ \\(its\\ name\\)|Min\\ Charge\\ \\(£\\)|Min\\ Labour\\ Hours|Minimum\\ Quantity|Pack\\ Size\\ \\(units\\)|Payment\\ expiry\\ days|Per\\ Bag\\ Over\\ \\(£\\)|Product\\ Key|Productive\\ hours\\ per\\ day|Search\\ materials|Skip\\ hire,\\ 8\\ yard|Skip\\ hire\\ cost|Supplier|Supplier\\ URL|Survey\\ fee|Survey\\ fee\\ amount|Timber\\ deposit|Timber\\ deposit\\ percent|Travel\\ speed\\ mph|Unit|Unit\\ Size|Unit\\ cost|Unit\\ cost\\ —\\ \\(its\\ name\\)|VAT|VAT\\ rate\\ percent|Vehicle\\ cost\\ per\\ mile|Wastage\\ allowance|Wastage\\ factor\\ percent|Wastage\\ percent\\ —\\ \\(its\\ name\\)|Woodworm\\ deposit|Woodworm\\ deposit\\ percent|\\(its\\ name\\),\\ price\\ per\\ \\(its\\ name\\)|\\[no\\ label;\\ the\\ empty\\ box\\ reads\\ \"Search\\ by\\ name,\\ supplier\\ or\\ product\\ key\\.\\.\\.\"\\]|\\[no\\ label;\\ the\\ empty\\ box\\ reads\\ \"Search\\ templates\\.\\.\\.\"\\]|\\[no\\ label;\\ the\\ first\\ choice\\ reads\\ \"All\\ Categories\"\\]|\\[no\\ label;\\ the\\ first\\ choice\\ reads\\ \"All\\ formula\\ types\"\\])$"
+            }
+          ],
+          "holds": [
+            "survey-system/src/app/admin/prices/page.tsx",
+            "survey-system/src/app/admin/rates/page.tsx",
+            "survey-system/src/app/admin/materials/page.tsx",
+            "survey-system/src/app/admin/costing/page.tsx",
+            "survey-system/src/app/admin/page.tsx",
+            "survey-system/src/app/settings/page.tsx"
+          ]
+        },
+        {
+          "text": "Add a material, or take one out of use",
+          "verdict": "stays (D68)",
+          "rows": [
+            {
+              "screen": "W18 Price book",
+              "match": "^(?:Deactivate\\ /\\ Delete|Update\\ Material\\ /\\ Add\\ Material)$"
+            }
+          ],
+          "suggest": "stays",
+          "touches": [
+            "money"
+          ],
+          "why": "On the old materials page the admin can add a new material or deactivate one. A deactivated material stops pricing from the catalogue and the line falls back to its last stored price. The new Price book only changes prices today.",
+          "records": [
+            "materials_catalog"
+          ]
+        },
+        {
+          "text": "Switch a single priced line off, so no survey can price it",
+          "verdict": "stays, admin only (D68)",
+          "rows": [
+            {
+              "screen": "W18 Price book",
+              "match": "^(?:Active\\ \\(the\\ switch\\ at\\ the\\ end\\ of\\ each\\ priced\\ line\\))$"
+            }
+          ],
+          "suggest": "stays, admin only",
+          "touches": [
+            "money"
+          ],
+          "why": "Each of the 220 priced lines has an \"Active\" switch on the old costing-templates page. Off means the work is never priced on any job. It is the only way to retire a line without a developer. It is trigger-audited like every price change.",
+          "records": [
+            "costing_line_templates"
+          ]
+        },
+        {
+          "text": "Accept today's prices for the five example jobs as the new baseline",
+          "verdict": "stays, admin only (D68)",
+          "rows": [
+            {
+              "screen": "W18 Price book",
+              "match": "^(?:Accept\\ as\\ new\\ baselines)$"
+            }
+          ],
+          "suggest": "stays, admin only",
+          "touches": [
+            "none"
+          ],
+          "why": "The price check compares five example jobs with their last accepted prices. After a deliberate price change the admin presses \"Accept as new baselines\" so the check stops flagging it. Without it the check shows a difference for ever.",
+          "records": [
+            "pricing_smoke_baselines"
+          ]
+        },
+        {
+          "text": "Add, change or remove staff and their roles, and copy a new person's sign-in details to give them",
+          "verdict": "stays",
+          "rows": [
+            {
+              "screen": "W22",
+              "match": ""
+            }
+          ],
+          "holds": [
+            "survey-system/src/app/admin/team/page.tsx"
+          ]
+        },
+        {
+          "text": "Set a surveyor's working hours and absences",
+          "verdict": "stays",
+          "rows": [
+            {
+              "screen": "W23",
+              "match": ""
+            }
+          ],
+          "holds": [
+            "survey-system/src/app/admin/availability/page.tsx"
+          ]
+        },
+        {
+          "text": "Change company details, logo, addresses and document wording",
+          "verdict": "stays; quote wording is set here (D61)",
+          "rows": [
+            {
+              "screen": "W27",
+              "match": ""
+            }
+          ],
+          "holds": [
+            "survey-system/src/app/settings/company/page.tsx"
+          ]
+        },
+        {
+          "text": "Change how email is sent, send a test email, and choose which events notify staff",
+          "verdict": "stays",
+          "rows": [
+            {
+              "screen": "W28",
+              "match": ""
+            }
+          ],
+          "holds": [
+            "survey-system/src/app/settings/notifications/page.tsx"
+          ]
+        },
+        {
+          "text": "Follow the setup checklist",
+          "verdict": "goes (D68)",
+          "holds": [
+            "survey-system/src/app/admin/setup/page.tsx"
+          ],
+          "suggest": "goes",
+          "touches": [
+            "none"
+          ],
+          "why": "A page at Admin, Setup that lists what is set up and what is not (company details, logo, office locations, surveyors and more), with a link to each. It holds nothing of its own. The Admin menu reaches the same pages."
+        },
+        {
+          "text": "See the workload table",
+          "verdict": "goes (D17)",
+          "holds": [
+            "survey-system/src/app/admin/workload/page.tsx"
+          ]
+        }
+      ]
     },
     {
-     "text": "Draw a room's plan, with its shape, doors, windows, fireplaces and readings",
-     "verdict": "stays; room shapes and plan features are new (D37 to D40)",
-     "rows": [
-      {
-       "screen": "M05a",
-       "match": ""
-      }
-     ]
+      "surface": "Customer quote page",
+      "lines": [
+        {
+          "text": "Read the price and the payment stages",
+          "verdict": "stays",
+          "holds": [
+            "survey-system/src/app/q/[token]/page.tsx"
+          ]
+        },
+        {
+          "text": "Accept with a signature, or decline with a reason",
+          "verdict": "stays",
+          "rows": [
+            {
+              "screen": "O14 Accept or decline",
+              "match": "^(?:I\\ have\\ read\\ and\\ agree\\ to\\ the\\ terms\\ and\\ conditions|I\\ understand\\ my\\ right\\ to\\ a\\ 14\\-day\\ cooling\\-off\\ period\\ as\\ described\\ above|I\\ understand\\ that\\ special\\-order\\ materials\\ may\\ be\\ non\\-refundable\\ once\\ ordered|Please\\ type\\ your\\ full\\ name\\ to\\ sign\\ this\\ acceptance|Recording\\ your\\ acceptance\\(its\\ name\\)\\ /\\ Accept\\ as\\ \\(its\\ name\\)\\ /\\ Accept\\ Quotation\\ \\&\\ Sign|Submitting\\(its\\ name\\)\\ /\\ Confirm\\ Decline|\\[no\\ label;\\ the\\ empty\\ box\\ reads\\ \"Optional\\ —\\ any\\ additional\\ notes\\ for\\ our\\ team\\.\\.\\.\"\\]|\\[no\\ label;\\ the\\ empty\\ box\\ reads\\ \"Optional\\ —\\ your\\ feedback\\ is\\ appreciated\\.\\.\\.\"\\])$"
+            }
+          ]
+        },
+        {
+          "text": "Ask for the work to start inside the 14-day cooling-off period",
+          "verdict": "stays (D68)",
+          "rows": [
+            {
+              "screen": "O14 Accept or decline",
+              "match": "^(?:I\\ would\\ like\\ the\\ work\\ to\\ start\\ within\\ the\\ cooling\\-off\\ period\\ \\(Optional\\))$"
+            }
+          ],
+          "suggest": "stays",
+          "touches": [
+            "customer",
+            "money"
+          ],
+          "why": "A tick box on the quote page under \"Your Rights\". A customer who signs at home has 14 days to cancel; ticking this asks for work to start sooner and is what allows charging for work done if they then cancel. The answer is stored with the acceptance.",
+          "records": [
+            "quotation_acceptances"
+          ]
+        },
+        {
+          "text": "Print the quote",
+          "verdict": "stays: printing a page, which every product has",
+          "rows": [
+            {
+              "screen": "O14 Accept or decline",
+              "match": "^(?:Print)$"
+            }
+          ]
+        }
+      ]
     },
     {
-     "text": "Place the rooms beside each other on each floor, for the sketch plan in the report",
-     "verdict": "new (D56)",
-     "rows": [
-      {
-       "screen": "M05b",
-       "match": ""
-      }
-     ]
+      "surface": "Customer report page",
+      "lines": [
+        {
+          "text": "Read what was found and what is proposed, and enlarge a photo",
+          "verdict": "stays",
+          "holds": [
+            "survey-system/src/app/report/[reportId]/page.tsx"
+          ]
+        }
+      ]
     },
     {
-     "text": "Read the damp meter with the camera instead of typing the number, and confirm what it read",
-     "verdict": "stays (D66)",
-     "rows": [
-      {
-       "screen": "M05 Room",
-       "match": "^(?:Take\\ the\\ photograph|Yes,\\ use\\ \\(its\\ name\\)\\(its\\ name\\))$"
-      }
-     ]
+      "surface": "Customer payment page",
+      "lines": [
+        {
+          "text": "Pay the survey fee from a link",
+          "verdict": "goes (D9)",
+          "holds": [
+            "survey-system/src/app/pay/[token]/page.tsx"
+          ]
+        }
+      ]
     },
     {
-     "text": "Talk a stage through out loud, or dictate a note, and accept or refuse what the app heard",
-     "verdict": "stays (D66)",
-     "rows": [
-      {
-       "screen": "M05 Room",
-       "match": "^(?:Cancel\\ recording|Dictate\\ a\\ note|Finish|Remove)$"
-      },
-      {
-       "screen": "M04b Outside",
-       "match": "^(?:Add|Add\\ all|Finish|Finish\\ talking\\ /\\ Talk\\ it\\ through|Not\\ this|Remove)$"
-      }
-     ]
+      "surface": "Email to the customer",
+      "lines": [
+        {
+          "text": "Receive the booking, the payment-received confirmation, the day-before reminder, a change or cancellation, an on-hold notice, the report and quote, a quote reminder, and the confirmation of my answer",
+          "verdict": "stays. The booking email never states a fee (D50)",
+          "holds": [
+            "sendBookingConfirmedEmail",
+            "sendCustomerAcceptanceEmail",
+            "sendCustomerDeclineEmail",
+            "sendEmail",
+            "sendReminder"
+          ]
+        },
+        {
+          "text": "Receive a link to pay the survey fee",
+          "verdict": "goes (D9)"
+        }
+      ]
     },
     {
-     "text": "Take photos, draw on them and caption them",
-     "verdict": "stays",
-     "rows": [
-      {
-       "screen": "M07",
-       "match": ""
-      }
-     ],
-     "holds": [
-      "mobile/app/survey/[id]/photo/[photoId].tsx"
-     ]
+      "surface": "Staff notification bell",
+      "lines": [
+        {
+          "text": "See what has happened on a job, open that job, and mark all as read",
+          "verdict": "stays",
+          "rows": [
+            {
+              "screen": "O09",
+              "match": ""
+            }
+          ]
+        }
+      ]
     },
     {
-     "text": "Choose what goes on the report: proposal items, limitations and my own comments",
-     "verdict": "stays (D66)",
-     "rows": [
-      {
-       "screen": "M04e Check: what goes on the report",
-       "match": "^(?:Cellar\\ restrictions|Client\\ to\\ arrange\\ others|Comments|Concealed\\ timbers|Extractor\\ /\\ Cvent|Fitted\\ wardrobes|Floor\\ coverings|French\\ drain\\ /\\ lower\\ ground\\ levels|Furniture|High\\-level\\ areas|Improve\\ sub\\-floor\\ ventilation|Inaccessible\\ sub\\-floor\\ void|Injection\\ damp\\ proof\\ course|Install\\ damp\\ proofing\\ system|Kitchen\\ units|Loft\\ restrictions|Mould\\ treatment|PIV\\ unit|Pre\\-purchase\\ /\\ dry\\ areas\\ —\\ no\\ works\\ proposed|Stored\\ items|Strip\\ plaster/render|Tenant\\ occupied|Timber\\ opening\\ up\\ /\\ investigation|Timber\\ repair/treatment|Wall\\ linings\\ /\\ plasterboard|Woodworm\\ treatment)$"
-      }
-     ]
+      "surface": "Printed work instruction",
+      "lines": [
+        {
+          "text": "Read the scope, site notes, materials and pay for a job, with the access, health and safety and additional information the surveyor recorded",
+          "verdict": "stays; the site notes and that information are new here (D18, D59)"
+        }
+      ]
     },
     {
-     "text": "Ask for a second look at the survey before sending it",
-     "verdict": "stays (D66)",
-     "rows": [
-      {
-       "screen": "M04e Check and submit",
-       "match": "^(?:Look\\ again\\ /\\ Have\\ a\\ look)$"
-      }
-     ]
+      "surface": "Contractor Foreman hand-off",
+      "lines": [
+        {
+          "text": "Take a won job's files into Contractor Foreman",
+          "verdict": "stays, until the delivery module replaces it"
+        }
+      ]
     },
     {
-     "text": "See the works that will be quoted and what is missing, then submit",
-     "verdict": "stays",
-     "rows": [
-      {
-       "screen": "M04e Check and submit",
-       "match": "^(?:Submit\\ survey)$"
-      }
-     ],
-     "holds": [
-      "mobile/app/survey/[id]/sent.tsx"
-     ]
+      "surface": "Native app interface",
+      "lines": [
+        {
+          "text": "Nothing: a person never meets it. The app fetches its surveys and sends a finished one",
+          "verdict": "stays"
+        }
+      ]
     },
     {
-     "text": "Take back a submitted survey that has not left the phone yet (\"Keep editing\")",
-     "verdict": "NOT DECIDED",
-     "rows": [
-      {
-       "screen": "M08",
-       "match": ""
-      }
-     ],
-     "suggest": "stays",
-     "touches": [
-      "none"
-     ],
-     "why": "After pressing Submit with no signal, the survey waits on the phone. While it waits, \"Keep editing\" takes it back so the surveyor can change it. Once it has reached the office the app says \"It has already gone, so it cannot be changed\"."
-    },
-    {
-     "text": "Send waiting work now, and see what has not been sent",
-     "verdict": "stays",
-     "rows": [
-      {
-       "screen": "M01",
-       "match": ""
-      },
-      {
-       "screen": "M09 Account",
-       "match": "^(?:Sync\\ now)$"
-      }
-     ]
-    },
-    {
-     "text": "Sign in, unlock with fingerprint or face, sign out",
-     "verdict": "stays",
-     "rows": [
-      {
-       "screen": "M10",
-       "match": ""
-      },
-      {
-       "screen": "M11",
-       "match": ""
-      },
-      {
-       "screen": "M09 Account",
-       "match": "^(?:Sign\\ out|Sign\\ out\\ and\\ delete|Unlock\\ with\\ fingerprint\\ or\\ face)$"
-      }
-     ],
-     "holds": [
-      "mobile/app/account.tsx",
-      "mobile/app/sign-in.tsx",
-      "mobile/app/lock.tsx"
-     ]
+      "surface": "Timed jobs",
+      "lines": [
+        {
+          "text": "Nothing: a person never meets them. The day-before reminder, quote reminders (off until the owner switches them on) and the release of unpaid provisional bookings",
+          "verdict": "stays; the release of unpaid bookings is to be decided with the payment page gone (sweep, 1 January 2027)",
+          "holds": [
+            "/api/cron/booking-reminders",
+            "/api/cron/quote-chasers",
+            "/api/cron/release-unpaid-bookings",
+            "booking-reminders: wget -q -O- --header=<not shown> --post-data=\"\" http://0.0.0.0:3000/api/cron/booking-reminders",
+            "quote-chasers: wget -q -O- --header=<not shown> --post-data=\"\" http://0.0.0.0:3000/api/cron/quote-chasers",
+            "release-unpaid-bookings: wget -q -O- --header=<not shown> --post-data=\"\" http://0.0.0.0:3000/api/cron/release-unpaid-bookings"
+          ]
+        }
+      ]
     }
-   ]
-  },
-  {
-   "surface": "Surveyor web home",
-   "lines": [
+  ],
+  "not_in_register": [
     {
-     "text": "Look back at a survey I did, finding it by search, status or type",
-     "verdict": "new (D3); the search and filters exist today on the surveys list",
-     "rows": [
-      {
-       "screen": "H01 My surveys",
-       "match": "^(?:\\[no\\ label;\\ the\\ empty\\ box\\ reads\\ \"Search\\ projects\\.\\.\\.\"\\]|\\[no\\ label;\\ the\\ first\\ choice\\ reads\\ \"All\\ Status\"\\]|\\[no\\ label;\\ the\\ first\\ choice\\ reads\\ \"All\\ Types\"\\])$"
-      }
-     ],
-     "holds": [
-      "survey-system/src/app/surveys/page.tsx"
-     ]
+      "surface": "Office web app",
+      "text": "Drag a job card to another column on the pipeline",
+      "why": "see \"Move a job to any stage by hand\""
     },
     {
-     "text": "Read the report that went to the customer",
-     "verdict": "new (D3)"
+      "surface": "Office web app",
+      "text": "Drag a booking to another time on the calendar",
+      "why": "stays: see \"move or cancel a booking\""
     },
     {
-     "text": "Fill in a survey in the web wizard, install it to a home screen, download a survey for no signal, send waiting work",
-     "verdict": "goes (D2, D13)",
-     "rows": [
-      {
-       "screen": "H01 My surveys",
-       "match": "^(?:Download\\ this\\ survey\\ to\\ work\\ on\\ it\\ without\\ signal|Some\\ changes\\ could\\ not\\ be\\ sent\\.\\ Tap\\ to\\ retry\\.|Tap\\ to\\ sync\\ now)$"
-      }
-     ],
-     "holds": [
-      "survey-system/src/app/survey/[projectId]/wizard/page.tsx",
-      "sendSeedUrls"
-     ]
+      "surface": "Customer quote page",
+      "text": "Draw a signature",
+      "why": "stays: see \"Accept with a signature\""
+    },
+    {
+      "surface": "Native surveyor app",
+      "text": "Call the customer, or open directions to the address, from \"About this job\"",
+      "why": "stays: these are doors out of the app (SCREENS.md)"
     }
-   ]
-  },
-  {
-   "surface": "Office web app",
-   "lines": [
-    {
-     "text": "Sign in, reset a forgotten password, set a new password, sign out",
-     "verdict": "stays. The forced change-password page goes (replaced by Set password from an emailed link)",
-     "rows": [
-      {
-       "screen": "W34",
-       "match": ""
-      },
-      {
-       "screen": "W35",
-       "match": ""
-      },
-      {
-       "screen": "W36",
-       "match": ""
-      },
-      {
-       "screen": "O05 Job search",
-       "match": "^(?:Sign\\ out)$"
-      }
-     ],
-     "holds": [
-      "survey-system/src/app/login/page.tsx",
-      "survey-system/src/app/forgot-password/page.tsx",
-      "survey-system/src/app/update-password/page.tsx",
-      "survey-system/src/app/change-password/page.tsx"
-     ]
-    },
-    {
-     "text": "Switch the screen between light and dark",
-     "verdict": "stays (D6: two looks, one shared theme)",
-     "rows": [
-      {
-       "screen": "O05 Job search",
-       "match": "^(?:Light\\ theme\\ /\\ Dark\\ theme)$"
-      }
-     ]
-    },
-    {
-     "text": "Take a call and create the job, using an existing customer where there is one",
-     "verdict": "stays",
-     "rows": [
-      {
-       "screen": "O02",
-       "match": ""
-      }
-     ]
-    },
-    {
-     "text": "Book the survey (surveyor, time, fee or no fee)",
-     "verdict": "stays",
-     "rows": [
-      {
-       "screen": "O03",
-       "match": ""
-      },
-      {
-       "screen": "W04 Job page",
-       "match": "^(?:Booking\\.\\.\\.\\ /\\ Confirm\\ Booking|\\[calendar\\ of\\ the\\ surveyor's\\ free\\ time\\ slots\\])$"
-      }
-     ]
-    },
-    {
-     "text": "See the calendar, one surveyor or all, and move or cancel a booking",
-     "verdict": "stays",
-     "rows": [
-      {
-       "screen": "O04 Booking",
-       "match": "^(?:Cancel\\ Booking|Confirm\\ Reschedule|\\[calendar\\ of\\ the\\ surveyor's\\ free\\ time\\ slots,\\ to\\ move\\ the\\ booking\\])$"
-      }
-     ],
-     "holds": [
-      "survey-system/src/app/calendar/page.tsx"
-     ]
-    },
-    {
-     "text": "Keep a note on a booking",
-     "verdict": "NOT DECIDED",
-     "rows": [
-      {
-       "screen": "O04 Booking",
-       "match": "^(?:Saving\\.\\.\\.\\ /\\ Save|\\[no\\ label;\\ the\\ empty\\ box\\ reads\\ \"Add\\ notes\\.\\.\\.\"\\])$"
-      }
-     ],
-     "suggest": "stays",
-     "touches": [
-      "none"
-     ],
-     "why": "In the booking window on the calendar the office can type a note (gate code, ring first). The surveyor sees it in the app under \"About this job\". It never reaches the customer.",
-     "records": [
-      "survey_bookings"
-     ]
-    },
-    {
-     "text": "Mark a booked survey as completed, or as a no-show, by hand",
-     "verdict": "stays in part (D66): marking a no-show by hand stays; marking a booking completed by hand goes, the platform sets it when the survey is submitted",
-     "rows": [
-      {
-       "screen": "W15",
-       "match": ""
-      },
-      {
-       "screen": "O04 Booking",
-       "match": "^(?:Completed|Mark\\ Completed|No\\ Show)$"
-      }
-     ],
-     "records": [
-      "survey_bookings"
-     ]
-    },
-    {
-     "text": "Confirm a provisional booking without a payment",
-     "verdict": "goes (D66)",
-     "rows": [
-      {
-       "screen": "O04 Booking",
-       "match": "^(?:Confirm\\ Booking)$"
-      }
-     ],
-     "records": [
-      "survey_bookings",
-      "payments"
-     ]
-    },
-    {
-     "text": "Type a payment reference when marking paid, and see it on the job",
-     "verdict": "stays; showing it is new (D58)",
-     "rows": [
-      {
-       "screen": "O06 Mark paid",
-       "match": "^(?:\\[no\\ label;\\ the\\ empty\\ box\\ reads\\ \"Reference\\ \\(optional\\)\"\\])$"
-      }
-     ]
-    },
-    {
-     "text": "Mark the survey fee paid",
-     "verdict": "stays",
-     "rows": [
-      {
-       "screen": "O06 Mark paid",
-       "match": "^(?:How\\ was\\ it\\ paid\\?|Saving\\.\\.\\.\\ /\\ Confirm\\ Paid|Saving\\.\\.\\.\\ /\\ Mark\\ paid|\\[no\\ label;\\ the\\ first\\ choice\\ reads\\ \"Bank\\ Transfer\"\\])$"
-      },
-      {
-       "screen": "O04 Booking",
-       "match": "^(?:Payment\\ Method|Processing\\.\\.\\.\\ /\\ Confirm\\ Payment)$"
-      }
-     ]
-    },
-    {
-     "text": "See what needs doing next on Today and the pipeline",
-     "verdict": "stays",
-     "holds": [
-      "survey-system/src/app/page.tsx",
-      "survey-system/src/app/enquiries/page.tsx",
-      "survey-system/src/app/jobs/[id]/page.tsx"
-     ]
-    },
-    {
-     "text": "Put a card on Today off until tomorrow, 3 days or next week, or say it is not needed",
-     "verdict": "NOT DECIDED",
-     "rows": [
-      {
-       "screen": "W01 Today",
-       "match": "^(?:Not\\ needed|\\[one\\ button\\ each:\\ Snooze\\ until\\ tomorrow\\ /\\ Snooze\\ for\\ 3\\ days\\ /\\ Snooze\\ until\\ next\\ week\\])$"
-      }
-     ],
-     "suggest": "stays",
-     "touches": [
-      "none"
-     ],
-     "why": "Each card on Today has a menu: snooze it, or \"Not needed\" to clear it. It changes only what Today shows; the job itself is untouched and an Undo appears. Without it Today only clears when the job moves on.",
-     "records": [
-      "job_task_state"
-     ]
-    },
-    {
-     "text": "Mark older jobs as sent where their quote has already gone out",
-     "verdict": "NOT DECIDED",
-     "rows": [
-      {
-       "screen": "W01 Today",
-       "match": "^(?:Working\\.\\.\\.\\ /\\ Mark\\ it\\ as\\ sent\\ /\\ Mark\\ all\\ \\(its\\ name\\)\\ as\\ sent)$"
-      }
-     ],
-     "suggest": "stays until the older jobs are cleared, then goes",
-     "touches": [
-      "none"
-     ],
-     "why": "Under \"Older\" on Today, the platform lists jobs whose quote has already been sent while the job still sits at an earlier stage. One button marks one, or all of them, as Sent so they stop asking for attention. It exists for jobs from before Review and send.",
-     "records": [
-      "enquiries"
-     ]
-    },
-    {
-     "text": "Move a job to any stage by hand (menu on the card, dragging the card, or the status buttons in the job)",
-     "verdict": "goes (D66), except putting a job on hold and marking it lost, which stay",
-     "rows": [
-      {
-       "screen": "W03 Pipeline",
-       "match": "^(?:Move\\ to\\ \\(its\\ name\\)|\\[no\\ label;\\ the\\ first\\ choice\\ reads\\ \"Move\\ to…\"\\])$"
-      },
-      {
-       "screen": "W04 Job page",
-       "match": "^(?:Status\\ \\[one\\ button\\ each:\\ New\\ /\\ Awaiting\\ payment\\ /\\ Booked\\ /\\ Surveyed\\ /\\ Sent\\ /\\ Won\\ /\\ Handed\\ over\\ /\\ On\\ hold\\ /\\ Lost\\])$"
-      }
-     ],
-     "records": [
-      "enquiries",
-      "enquiry_activity"
-     ]
-    },
-    {
-     "text": "Put a job on hold or mark it lost, with a reason; the customer can be told it is on hold",
-     "verdict": "stays",
-     "rows": [
-      {
-       "screen": "O07",
-       "match": ""
-      }
-     ]
-    },
-    {
-     "text": "Search and filter jobs, customers and surveys, on the pipeline and in job search",
-     "verdict": "stays (D57)",
-     "rows": [
-      {
-       "screen": "W03 Pipeline",
-       "match": "^(?:\\[no\\ label;\\ the\\ empty\\ box\\ reads\\ \"Search\\ by\\ name,\\ address\\ or\\ reference\\.\\.\\.\"\\]|\\[no\\ label;\\ the\\ first\\ choice\\ reads\\ \"All\\ assignees\"\\]|\\[no\\ label;\\ the\\ first\\ choice\\ reads\\ \"All\\ types\"\\])$"
-      },
-      {
-       "screen": "O05 Job search",
-       "match": "^(?:Search\\ jobs|\\[search\\ box\\ in\\ the\\ side\\ bar;\\ opens\\ Job\\ search\\])$"
-      }
-     ]
-    },
-    {
-     "text": "Keep office notes on a job",
-     "verdict": "stays (D57)",
-     "rows": [
-      {
-       "screen": "W04 Job page",
-       "match": "^(?:Notes|Save\\ Note|Save\\ Notes|\\[no\\ label;\\ the\\ empty\\ box\\ reads\\ \"Enter\\ your\\ note\\.\\.\\.\"\\])$"
-      }
-     ]
-    },
-    {
-     "text": "Change a job's customer and address details",
-     "verdict": "stays",
-     "rows": [
-      {
-       "screen": "O18",
-       "match": ""
-      }
-     ]
-    },
-    {
-     "text": "Change a job's survey type, source and reported problem, until the survey has started",
-     "verdict": "stays (D62)",
-     "rows": [
-      {
-       "screen": "W04 Job page",
-       "match": "^(?:Reported\\ Problem|Save|Source|Survey\\ Type)$"
-      }
-     ]
-    },
-    {
-     "text": "Record a date the customer would like the survey",
-     "verdict": "goes (D66): \"The booking is where the date is set so goes\"",
-     "rows": [
-      {
-       "screen": "W04 Job page",
-       "match": "^(?:Proposed\\ Survey\\ Date)$"
-      }
-     ],
-     "records": [
-      "enquiries"
-     ]
-    },
-    {
-     "text": "See the full costing for a survey (every line, quantity, labour, materials, markup)",
-     "verdict": "stays",
-     "holds": [
-      "survey-system/src/app/survey/[projectId]/costing/page.tsx"
-     ]
-    },
-    {
-     "text": "Adjust a section's price or leave it out",
-     "verdict": "stays",
-     "rows": [
-      {
-       "screen": "W05 Review and send",
-       "match": "^(?:Adjustment\\ to\\ \\(its\\ name\\),\\ percent\\ %|Include\\ in\\ the\\ quote|Saving\\(its\\ name\\)\\ /\\ Save)$"
-      },
-      {
-       "screen": "W09 Costing",
-       "match": "^(?:Exclude\\ /\\ Include\\ \\(its\\ name\\)|Section\\ Adjustment\\ %)$"
-      }
-     ]
-    },
-    {
-     "text": "Travel, VAT and totals. Prices always match the workbooks",
-     "verdict": "stays"
-    },
-    {
-     "text": "Work from the draft quote and draft report written on submit",
-     "verdict": "stays",
-     "holds": [
-      "survey-system/src/app/jobs/[id]/review/page.tsx"
-     ]
-    },
-    {
-     "text": "Write the quote or the report again from the latest survey (\"Update quote\", \"Rebuild report\", \"Prepare quote and report\")",
-     "verdict": "stays (D66)",
-     "rows": [
-      {
-       "screen": "W09 Costing",
-       "match": "^(?:Generating\\.\\.\\.\\ /\\ Regenerate\\ Quotation\\ /\\ Generate\\ Quotation)$"
-      },
-      {
-       "screen": "W11 Report editor",
-       "match": "^(?:Rebuild\\ all\\ sections\\ from\\ the\\ latest\\ survey\\ data)$"
-      },
-      {
-       "screen": "W05 Review and send",
-       "match": "^(?:Prepare\\ quote\\ and\\ report|Rebuild\\ report|Update\\ quote)$"
-      }
-     ],
-     "records": [
-      "survey_documents",
-      "quotations",
-      "survey_reports"
-     ]
-    },
-    {
-     "text": "Edit the report's wording, photos and sections",
-     "verdict": "stays",
-     "rows": [
-      {
-       "screen": "W11 Report editor",
-       "match": "^(?:Saving\\.\\.\\.\\ /\\ Save|Show\\ all\\ sections|\\[no\\ label;\\ the\\ empty\\ box\\ reads\\ \"Enter\\ section\\ content\\.\\.\\.\"\\])$"
-      }
-     ],
-     "holds": [
-      "survey-system/src/app/survey/[projectId]/report/page.tsx"
-     ]
-    },
-    {
-     "text": "Have one section of the report written again by the writing assistant",
-     "verdict": "stays (D66), on the executive summary only",
-     "rows": [
-      {
-       "screen": "W11 Report editor",
-       "match": "^(?:\\[the\\ rewrite\\ button\\ on\\ a\\ section:\\ writes\\ that\\ section\\ again\\])$"
-      }
-     ]
-    },
-    {
-     "text": "Upload a sketch plan file to the report, or remove it",
-     "verdict": "goes when the app draws the plan (D56)",
-     "rows": [
-      {
-       "screen": "W11 Report editor",
-       "match": "^(?:Remove\\ sketch|Uploading\\.\\.\\.\\ /\\ Upload\\ another\\ sketch\\ /\\ Upload\\ sketch\\ \\(JPEG,\\ PNG,\\ or\\ PDF\\)|\\[sketch\\ plan\\ file,\\ chosen\\ from\\ the\\ dashed\\ upload\\ box\\])$"
-      }
-     ]
-    },
-    {
-     "text": "Step a report through Reviewed, Finalised and Published, and unpublish it",
-     "verdict": "goes (D66): Review and send does it in one step",
-     "rows": [
-      {
-       "screen": "W11 Report editor",
-       "match": "^(?:Finalise\\ Report|Mark\\ as\\ Reviewed|Publish\\ Report|Publishing\\.\\.\\.\\ /\\ Publish\\ Report|Unpublish)$"
-      }
-     ],
-     "records": [
-      "survey_reports"
-     ]
-    },
-    {
-     "text": "Preview both as the customer sees them",
-     "verdict": "stays"
-    },
-    {
-     "text": "Copy the customer link to a quote or a report, and download the quote as a PDF",
-     "verdict": "stays (D66)",
-     "rows": [
-      {
-       "screen": "W12 Handover pack",
-       "match": "^(?:Copy\\ Link)$"
-      },
-      {
-       "screen": "W05 Review and send",
-       "match": "^(?:Copied!\\ /\\ Copy\\ Link|Generating\\(its\\ name\\)\\ /\\ Download\\ PDF)$"
-      },
-      {
-       "screen": "W11 Report editor",
-       "match": "^(?:Copied!\\ /\\ Copy\\ Link)$"
-      },
-      {
-       "screen": "W04 Job page",
-       "match": "^(?:Copied!\\ /\\ Copy\\ Customer\\ Link)$"
-      }
-     ]
-    },
-    {
-     "text": "Send once and resend on purpose",
-     "verdict": "stays",
-     "rows": [
-      {
-       "screen": "O16",
-       "match": ""
-      },
-      {
-       "screen": "W05 Review and send",
-       "match": "^(?:Sending\\(its\\ name\\)\\ /\\ Confirm|Sending\\(its\\ name\\)\\ /\\ Send\\ to\\ customer)$"
-      },
-      {
-       "screen": "W11 Report editor",
-       "match": "^(?:Sending\\(its\\ name\\)\\ /\\ Confirm)$"
-      },
-      {
-       "screen": "W04 Job page",
-       "match": "^(?:Sending\\.\\.\\.\\ /\\ Approve\\ \\&\\ Send)$"
-      }
-     ]
-    },
-    {
-     "text": "See that the customer opened and answered",
-     "verdict": "stays"
-    },
-    {
-     "text": "Chase or extend an unanswered quote",
-     "verdict": "stays; Extend quote once the date has passed is new (D63)",
-     "rows": [
-      {
-       "screen": "W04 Job page",
-       "match": "^(?:Extend\\ quote\\ \\(on\\ the\\ job\\ page,\\ once\\ the\\ quote\\ has\\ run\\ out\\)|Send\\ reminder)$"
-      },
-      {
-       "screen": "W01 Today",
-       "match": "^(?:Extend\\ quote|Extend\\ quote\\ \\(on\\ a\\ card\\ that\\ reads\\ \"Quote\\ ran\\ out\\ on\\ \\.\\.\\.\"\\)|Send\\ reminder)$"
-      }
-     ]
-    },
-    {
-     "text": "Mark the deposit paid",
-     "verdict": "stays",
-     "rows": [
-      {
-       "screen": "O06 Mark paid",
-       "match": "^(?:Saving\\.\\.\\.\\ /\\ Confirm\\ Deposit\\ Paid|\\[no\\ label;\\ the\\ first\\ choice\\ reads\\ \"Bank\\ Transfer\"\\])$"
-      }
-     ]
-    },
-    {
-     "text": "Type the Contractor Foreman project reference on a won job",
-     "verdict": "NOT DECIDED",
-     "rows": [
-      {
-       "screen": "O08",
-       "match": ""
-      },
-      {
-       "screen": "W04 Job page",
-       "match": "^(?:\\[no\\ label;\\ the\\ empty\\ box\\ reads\\ \"Add\\ the\\ Contractor\\ Foreman\\ project\\ ID\"\\])$"
-      }
-     ],
-     "suggest": "stays, until the delivery module",
-     "touches": [
-      "none"
-     ],
-     "why": "When a job is won the office is asked for the project number they created by hand in Contractor Foreman (Save or Skip), and can edit it later. It ties the platform job to the Contractor Foreman job. It is free text and never checked.",
-     "records": [
-      "surveys"
-     ]
-    },
-    {
-     "text": "Download the handover pack for Contractor Foreman",
-     "verdict": "stays",
-     "rows": [
-      {
-       "screen": "W09 Costing",
-       "match": "^(?:Download\\ CSV\\ for\\ Contractor\\ Foreman)$"
-      },
-      {
-       "screen": "W12 Handover pack",
-       "match": "^(?:Copied\\ /\\ Copy|Download|Download\\ CF\\ Estimate|Download\\ CSV|Preparing\\ ZIP\\.\\.\\.\\ /\\ Download\\ Photos\\ ZIP)$"
-      }
-     ],
-     "holds": [
-      "survey-system/src/app/survey/[projectId]/handover/page.tsx"
-     ]
-    },
-    {
-     "text": "Tick \"Added to Contractor Foreman\" against each handover file",
-     "verdict": "stays (D57)",
-     "rows": [
-      {
-       "screen": "W12 Handover pack",
-       "match": "^(?:Added\\ to\\ Contractor\\ Foreman)$"
-      }
-     ]
-    },
-    {
-     "text": "Assign operatives with their pay and travel",
-     "verdict": "stays",
-     "rows": [
-      {
-       "screen": "W14 Operations",
-       "match": "^(?:Assigned\\ to|Notes|Recalculate)$"
-      }
-     ],
-     "holds": [
-      "survey-system/src/app/survey/[projectId]/operations/page.tsx"
-     ]
-    },
-    {
-     "text": "See the materials to buy, with quantities",
-     "verdict": "stays"
-    },
-    {
-     "text": "See the access, health and safety and additional information the surveyor recorded, before planning a job",
-     "verdict": "stays, in Operations (D18, D59)"
-    },
-    {
-     "text": "Fill in the access, health and safety and additional information (72 questions in 8 groups, photos, \"Mark as complete\")",
-     "verdict": "stays (D59). Where the surveyor fills it in, the app or a web page, is an open question",
-     "rows": [
-      {
-       "screen": "W14 Operations",
-       "match": "^(?:Access\\ Method|Access\\ Notes|Access\\ Restriction\\ Details|Additional\\ PPE\\ Requirements|Airbrick\\ Locations|Asbestos\\ Known\\ or\\ Suspected\\?|Asbestos\\ Notes|Asbestos\\ Survey\\ Done\\?|Confined\\ Space\\ Details|Confined\\ Spaces\\?|Conservatory\\ /\\ Extension\\ Obstructing\\?|Core\\ Hole\\ Drilling\\ Needed\\?|Core\\ Hole\\ Size|DB\\ Board\\ Location|DB\\ Board\\ Type|Delete\\ photo|Dig\\ Required\\?|Drainage\\ Tie\\-In\\ Needed\\?|Electrical\\ Supply\\ Available\\ for\\ PIV\\?|Estimated\\ Dig\\ Depth|External\\ Core\\ Hole\\ Drilling\\?|External\\ Vent\\ Positions|External\\ Wall\\ Access|External\\ Works\\ Notes|Extraction\\ Fan\\ Locations|Floor\\ Condition\\ Issues\\?|Floor\\ Condition\\ Notes|Floor\\ Covering\\ Details|Floor\\ Coverings\\ to\\ Protect\\?|Furniture\\ Notes|Furniture\\ Removal\\ Needed\\?|Generator\\ Required\\?|Ground\\ Conditions|Ground\\ Type|Groundworks\\ Notes|Head\\ Height\\ Adequate\\?|Height\\ Work\\ Details|Isolation\\ Notes|Isolation\\ Required\\ Before\\ Works\\?|Items\\ to\\ Move\\ Details|Items\\ to\\ Move\\?|Lead\\ Paint\\ Suspected\\?|Loft\\ Access\\ Type|Loft\\ Boarding|Loft\\ Hatch\\ Location|Loft\\ Insulation\\ Present\\?|Loft\\ Notes|Marked\\ Complete\\ /\\ Mark\\ as\\ Complete|Nearest\\ Socket\\ to\\ Work\\ Areas|Obstructions|Occupant\\ Present\\ During\\ Works\\?|Other\\ Hazards|PIV\\ Unit\\ Location|Parking|Parking\\ Notes|Pet\\ Details|Pets\\ on\\ Site\\?|Power\\ Available\\ on\\ Site\\?|Property\\ Occupied\\?|Scaffold\\ Notes|Scaffold\\ Required\\?|Scaffold\\ Type|Service\\ Markings\\ Done\\?|Skip\\ Access\\ Available\\?|Skip\\ Location\\ Notes|Underground\\ Services\\ Known\\?|Uploading\\.\\.\\.\\ /\\ Add\\ Photo|Ventilation\\ Notes|Vulnerable\\ Occupant\\ Notes|Vulnerable\\ Occupants\\?|Working\\ at\\ Height\\ Required\\?|\\[no\\ label;\\ the\\ empty\\ box\\ reads\\ \"Add\\ caption\\.\\.\\.\"\\]|\\[no\\ label;\\ the\\ empty\\ box\\ reads\\ \"Special\\ instructions\\ for\\ the\\ workmen\\.\\.\\.\"\\]|\\[photo,\\ taken\\ or\\ chosen,\\ under\\ each\\ group\\ of\\ questions\\])$"
-      }
-     ],
-     "holds": [
-      "survey-system/src/app/survey/[projectId]/installer-info/page.tsx"
-     ]
-    },
-    {
-     "text": "Print the work instruction",
-     "verdict": "stays",
-     "rows": [
-      {
-       "screen": "W14 Operations",
-       "match": "^(?:Print\\ work\\ instruction)$"
-      }
-     ]
-    },
-    {
-     "text": "Mark as handed over",
-     "verdict": "stays",
-     "rows": [
-      {
-       "screen": "W12 Handover pack",
-       "match": "^(?:Mark\\ as\\ handed\\ over)$"
-      },
-      {
-       "screen": "W04 Job page",
-       "match": "^(?:Mark\\ as\\ handed\\ over)$"
-      }
-     ]
-    },
-    {
-     "text": "Add a priced line of the office's own to a costing",
-     "verdict": "new (D45)",
-     "rows": [
-      {
-       "screen": "W09 Costing",
-       "match": "^(?:A\\ priced\\ line\\ the\\ office\\ adds\\ before\\ the\\ quote\\ is\\ sent\\ \\(what\\ it\\ is,\\ price\\))$"
-      }
-     ]
-    },
-    {
-     "text": "Set the price of an asbestos test on a job",
-     "verdict": "new (D51)",
-     "rows": [
-      {
-       "screen": "W09 Costing",
-       "match": "^(?:Price\\ for\\ this\\ job\\ \\(the\\ asbestos\\ test,\\ set\\ by\\ the\\ office\\))$"
-      }
-     ]
-    },
-    {
-     "text": "Terms and conditions, attached to quotes and reports",
-     "verdict": "stays (D57); set in Company settings, not on a single quote (D61)"
-    },
-    {
-     "text": "Change one quote's valid-for days, note to the customer or terms",
-     "verdict": "goes (D61)",
-     "rows": [
-      {
-       "screen": "W05 Review and send",
-       "match": "^(?:Notes\\ to\\ customer|Saving\\(its\\ name\\)\\ /\\ Saved!\\ /\\ Save\\ Changes|Terms\\ \\&\\ Conditions|Valid\\ for\\ \\(days\\))$"
-      }
-     ],
-     "holds": [
-      "survey-system/src/app/survey/[projectId]/quotation/[quotationId]/page.tsx"
-     ]
-    },
-    {
-     "text": "Log a call on a job",
-     "verdict": "goes (D57): \"it can go for now\"",
-     "rows": [
-      {
-       "screen": "W04 Job page",
-       "match": "^(?:Save\\ Call|\\[no\\ label;\\ the\\ empty\\ box\\ reads\\ \"Additional\\ details\\ \\(optional\\)\"\\]|\\[no\\ label;\\ the\\ empty\\ box\\ reads\\ \"Call\\ summary\\ \\(required\\)\"\\])$"
-      }
-     ]
-    },
-    {
-     "text": "Record an estimated value on a job",
-     "verdict": "goes (D57)",
-     "rows": [
-      {
-       "screen": "W04 Job page",
-       "match": "^(?:Estimated\\ Value)$"
-      }
-     ]
-    },
-    {
-     "text": "Set a priority on a job",
-     "verdict": "goes (D57)",
-     "rows": [
-      {
-       "screen": "W04 Job page",
-       "match": "^(?:Priority\\ \\[one\\ button\\ each:\\ Low\\ /\\ Medium\\ /\\ High\\ /\\ Urgent\\])$"
-      }
-     ]
-    },
-    {
-     "text": "Set or clear a follow-up date by hand",
-     "verdict": "goes (D57): only of use if the platform sets it itself",
-     "rows": [
-      {
-       "screen": "W04 Job page",
-       "match": "^(?:Follow\\-up\\ Date)$"
-      },
-      {
-       "screen": "W03 Pipeline",
-       "match": "^(?:Clear\\ follow\\-up|\\[follow\\-up\\ date,\\ opened\\ from\\ the\\ clock\\ button\\ on\\ a\\ job\\ card\\])$"
-      }
-     ]
-    },
-    {
-     "text": "Assign a job to a member of staff",
-     "verdict": "goes (D60): the surveyor is picked when the survey is booked",
-     "rows": [
-      {
-       "screen": "W04 Job page",
-       "match": "^(?:Assigned\\ to\\ \\[one\\ button\\ for\\ each\\ member\\ of\\ staff\\])$"
-      }
-     ]
-    },
-    {
-     "text": "Open the old survey page, the old overview and the all-materials page",
-     "verdict": "goes (D8): Today and the job page replace them",
-     "holds": [
-      "survey-system/src/app/surveys/[surveyId]/page.tsx",
-      "survey-system/src/app/overview/page.tsx",
-      "survey-system/src/app/materials/page.tsx"
-     ]
-    },
-    {
-     "text": "Read the training pages",
-     "verdict": "goes (D5)",
-     "holds": [
-      "survey-system/src/app/training/page.tsx",
-      "survey-system/src/app/training/admin/page.tsx",
-      "survey-system/src/app/training/getting-started/page.tsx",
-      "survey-system/src/app/training/office-staff/page.tsx",
-      "survey-system/src/app/training/surveyor/page.tsx"
-     ]
-    },
-    {
-     "text": "Send the customer a link to pay the survey fee",
-     "verdict": "goes (D9)"
-    }
-   ]
-  },
-  {
-   "surface": "Admin pages",
-   "lines": [
-    {
-     "text": "Change prices, rates and materials, and see the effect on five example jobs",
-     "verdict": "stays, in one Price book (D8)",
-     "rows": [
-      {
-       "screen": "O13",
-       "match": ""
-      },
-      {
-       "screen": "W18 Price book",
-       "match": "^(?:Bag\\ Threshold|Base\\ hourly\\ rate|Category|Checking\\.\\.\\.\\ /\\ Re\\-run\\ check\\ /\\ Run\\ check|Condensation\\ deposit|Condensation\\ deposit\\ percent|Contractor\\ hourly\\ rate|Contractor\\ material\\ uplift\\ percent|Contractor\\ mileage\\ rate|Cost\\ Per\\ Bag\\ \\(£\\)|Coverage\\ /\\ Notes|Coverage\\ \\(m\\&sup2;\\)|Coverage\\ rate\\ —\\ \\(its\\ name\\)|Cream\\ Divisor|Damp\\ deposit|Damp\\ deposit\\ percent|Default\\ adj\\ %|Holes\\ Per\\ Meter|Hourly\\ labour\\ rate|Hours\\ Per\\ Bag|Hours\\ Per\\ Block|Labour\\ Block\\ \\(m²\\)|Labour\\ Hrs\\ /\\ LM|Labour\\ hours\\ per\\ unit\\ —\\ \\(its\\ name\\)|Labour\\ markup|Labour\\ markup\\ percent|Labour\\ markup\\ percent\\ —\\ \\(its\\ name\\)|Material\\ Name|Material\\ markup|Material\\ markup\\ percent|Material\\ markup\\ percent\\ —\\ \\(its\\ name\\)|Min\\ Charge\\ \\(£\\)|Min\\ Labour\\ Hours|Minimum\\ Quantity|Pack\\ Size\\ \\(units\\)|Payment\\ expiry\\ days|Per\\ Bag\\ Over\\ \\(£\\)|Product\\ Key|Productive\\ hours\\ per\\ day|Search\\ materials|Skip\\ hire,\\ 8\\ yard|Skip\\ hire\\ cost|Supplier|Supplier\\ URL|Survey\\ fee|Survey\\ fee\\ amount|Timber\\ deposit|Timber\\ deposit\\ percent|Travel\\ speed\\ mph|Unit|Unit\\ Size|Unit\\ cost|Unit\\ cost\\ —\\ \\(its\\ name\\)|VAT|VAT\\ rate\\ percent|Vehicle\\ cost\\ per\\ mile|Wastage\\ allowance|Wastage\\ factor\\ percent|Wastage\\ percent\\ —\\ \\(its\\ name\\)|Woodworm\\ deposit|Woodworm\\ deposit\\ percent|\\(its\\ name\\),\\ price\\ per\\ \\(its\\ name\\)|\\[no\\ label;\\ the\\ empty\\ box\\ reads\\ \"Search\\ by\\ name,\\ supplier\\ or\\ product\\ key\\.\\.\\.\"\\]|\\[no\\ label;\\ the\\ empty\\ box\\ reads\\ \"Search\\ templates\\.\\.\\.\"\\]|\\[no\\ label;\\ the\\ first\\ choice\\ reads\\ \"All\\ Categories\"\\]|\\[no\\ label;\\ the\\ first\\ choice\\ reads\\ \"All\\ formula\\ types\"\\])$"
-      }
-     ],
-     "holds": [
-      "survey-system/src/app/admin/prices/page.tsx",
-      "survey-system/src/app/admin/rates/page.tsx",
-      "survey-system/src/app/admin/materials/page.tsx",
-      "survey-system/src/app/admin/costing/page.tsx",
-      "survey-system/src/app/admin/page.tsx",
-      "survey-system/src/app/settings/page.tsx"
-     ]
-    },
-    {
-     "text": "Add a material, or take one out of use",
-     "verdict": "NOT DECIDED",
-     "rows": [
-      {
-       "screen": "W18 Price book",
-       "match": "^(?:Deactivate\\ /\\ Delete|Update\\ Material\\ /\\ Add\\ Material)$"
-      }
-     ],
-     "suggest": "stays",
-     "touches": [
-      "money"
-     ],
-     "why": "On the old materials page the admin can add a new material or deactivate one. A deactivated material stops pricing from the catalogue and the line falls back to its last stored price. The new Price book only changes prices today.",
-     "records": [
-      "materials_catalog"
-     ]
-    },
-    {
-     "text": "Switch a single priced line off, so no survey can price it",
-     "verdict": "NOT DECIDED",
-     "rows": [
-      {
-       "screen": "W18 Price book",
-       "match": "^(?:Active\\ \\(the\\ switch\\ at\\ the\\ end\\ of\\ each\\ priced\\ line\\))$"
-      }
-     ],
-     "suggest": "stays, admin only",
-     "touches": [
-      "money"
-     ],
-     "why": "Each of the 220 priced lines has an \"Active\" switch on the old costing-templates page. Off means the work is never priced on any job. It is the only way to retire a line without a developer. It is trigger-audited like every price change.",
-     "records": [
-      "costing_line_templates"
-     ]
-    },
-    {
-     "text": "Accept today's prices for the five example jobs as the new baseline",
-     "verdict": "NOT DECIDED",
-     "rows": [
-      {
-       "screen": "W18 Price book",
-       "match": "^(?:Accept\\ as\\ new\\ baselines)$"
-      }
-     ],
-     "suggest": "stays, admin only",
-     "touches": [
-      "none"
-     ],
-     "why": "The price check compares five example jobs with their last accepted prices. After a deliberate price change the admin presses \"Accept as new baselines\" so the check stops flagging it. Without it the check shows a difference for ever.",
-     "records": [
-      "pricing_smoke_baselines"
-     ]
-    },
-    {
-     "text": "Add, change or remove staff and their roles, and copy a new person's sign-in details to give them",
-     "verdict": "stays",
-     "rows": [
-      {
-       "screen": "W22",
-       "match": ""
-      }
-     ],
-     "holds": [
-      "survey-system/src/app/admin/team/page.tsx"
-     ]
-    },
-    {
-     "text": "Set a surveyor's working hours and absences",
-     "verdict": "stays",
-     "rows": [
-      {
-       "screen": "W23",
-       "match": ""
-      }
-     ],
-     "holds": [
-      "survey-system/src/app/admin/availability/page.tsx"
-     ]
-    },
-    {
-     "text": "Change company details, logo, addresses and document wording",
-     "verdict": "stays; quote wording is set here (D61)",
-     "rows": [
-      {
-       "screen": "W27",
-       "match": ""
-      }
-     ],
-     "holds": [
-      "survey-system/src/app/settings/company/page.tsx"
-     ]
-    },
-    {
-     "text": "Change how email is sent, send a test email, and choose which events notify staff",
-     "verdict": "stays",
-     "rows": [
-      {
-       "screen": "W28",
-       "match": ""
-      }
-     ],
-     "holds": [
-      "survey-system/src/app/settings/notifications/page.tsx"
-     ]
-    },
-    {
-     "text": "Follow the setup checklist",
-     "verdict": "NOT DECIDED",
-     "holds": [
-      "survey-system/src/app/admin/setup/page.tsx"
-     ],
-     "suggest": "goes",
-     "touches": [
-      "none"
-     ],
-     "why": "A page at Admin, Setup that lists what is set up and what is not (company details, logo, office locations, surveyors and more), with a link to each. It holds nothing of its own. The Admin menu reaches the same pages."
-    },
-    {
-     "text": "See the workload table",
-     "verdict": "goes (D17)",
-     "holds": [
-      "survey-system/src/app/admin/workload/page.tsx"
-     ]
-    }
-   ]
-  },
-  {
-   "surface": "Customer quote page",
-   "lines": [
-    {
-     "text": "Read the price and the payment stages",
-     "verdict": "stays",
-     "holds": [
-      "survey-system/src/app/q/[token]/page.tsx"
-     ]
-    },
-    {
-     "text": "Accept with a signature, or decline with a reason",
-     "verdict": "stays",
-     "rows": [
-      {
-       "screen": "O14 Accept or decline",
-       "match": "^(?:I\\ have\\ read\\ and\\ agree\\ to\\ the\\ terms\\ and\\ conditions|I\\ understand\\ my\\ right\\ to\\ a\\ 14\\-day\\ cooling\\-off\\ period\\ as\\ described\\ above|I\\ understand\\ that\\ special\\-order\\ materials\\ may\\ be\\ non\\-refundable\\ once\\ ordered|Please\\ type\\ your\\ full\\ name\\ to\\ sign\\ this\\ acceptance|Recording\\ your\\ acceptance\\(its\\ name\\)\\ /\\ Accept\\ as\\ \\(its\\ name\\)\\ /\\ Accept\\ Quotation\\ \\&\\ Sign|Submitting\\(its\\ name\\)\\ /\\ Confirm\\ Decline|\\[no\\ label;\\ the\\ empty\\ box\\ reads\\ \"Optional\\ —\\ any\\ additional\\ notes\\ for\\ our\\ team\\.\\.\\.\"\\]|\\[no\\ label;\\ the\\ empty\\ box\\ reads\\ \"Optional\\ —\\ your\\ feedback\\ is\\ appreciated\\.\\.\\.\"\\])$"
-      }
-     ]
-    },
-    {
-     "text": "Ask for the work to start inside the 14-day cooling-off period",
-     "verdict": "NOT DECIDED",
-     "rows": [
-      {
-       "screen": "O14 Accept or decline",
-       "match": "^(?:I\\ would\\ like\\ the\\ work\\ to\\ start\\ within\\ the\\ cooling\\-off\\ period\\ \\(Optional\\))$"
-      }
-     ],
-     "suggest": "stays",
-     "touches": [
-      "customer",
-      "money"
-     ],
-     "why": "A tick box on the quote page under \"Your Rights\". A customer who signs at home has 14 days to cancel; ticking this asks for work to start sooner and is what allows charging for work done if they then cancel. The answer is stored with the acceptance.",
-     "records": [
-      "quotation_acceptances"
-     ]
-    },
-    {
-     "text": "Print the quote",
-     "verdict": "stays: printing a page, which every product has",
-     "rows": [
-      {
-       "screen": "O14 Accept or decline",
-       "match": "^(?:Print)$"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "surface": "Customer report page",
-   "lines": [
-    {
-     "text": "Read what was found and what is proposed, and enlarge a photo",
-     "verdict": "stays",
-     "holds": [
-      "survey-system/src/app/report/[reportId]/page.tsx"
-     ]
-    }
-   ]
-  },
-  {
-   "surface": "Customer payment page",
-   "lines": [
-    {
-     "text": "Pay the survey fee from a link",
-     "verdict": "goes (D9)",
-     "holds": [
-      "survey-system/src/app/pay/[token]/page.tsx"
-     ]
-    }
-   ]
-  },
-  {
-   "surface": "Email to the customer",
-   "lines": [
-    {
-     "text": "Receive the booking, the payment-received confirmation, the day-before reminder, a change or cancellation, an on-hold notice, the report and quote, a quote reminder, and the confirmation of my answer",
-     "verdict": "stays. The booking email never states a fee (D50)",
-     "holds": [
-      "sendBookingConfirmedEmail",
-      "sendCustomerAcceptanceEmail",
-      "sendCustomerDeclineEmail",
-      "sendEmail",
-      "sendReminder"
-     ]
-    },
-    {
-     "text": "Receive a link to pay the survey fee",
-     "verdict": "goes (D9)"
-    }
-   ]
-  },
-  {
-   "surface": "Staff notification bell",
-   "lines": [
-    {
-     "text": "See what has happened on a job, open that job, and mark all as read",
-     "verdict": "stays",
-     "rows": [
-      {
-       "screen": "O09",
-       "match": ""
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "surface": "Printed work instruction",
-   "lines": [
-    {
-     "text": "Read the scope, site notes, materials and pay for a job, with the access, health and safety and additional information the surveyor recorded",
-     "verdict": "stays; the site notes and that information are new here (D18, D59)"
-    }
-   ]
-  },
-  {
-   "surface": "Contractor Foreman hand-off",
-   "lines": [
-    {
-     "text": "Take a won job's files into Contractor Foreman",
-     "verdict": "stays, until the delivery module replaces it"
-    }
-   ]
-  },
-  {
-   "surface": "Native app interface",
-   "lines": [
-    {
-     "text": "Nothing: a person never meets it. The app fetches its surveys and sends a finished one",
-     "verdict": "stays"
-    }
-   ]
-  },
-  {
-   "surface": "Timed jobs",
-   "lines": [
-    {
-     "text": "Nothing: a person never meets them. The day-before reminder, quote reminders (off until the owner switches them on) and the release of unpaid provisional bookings",
-     "verdict": "stays; the release of unpaid bookings is to be decided with the payment page gone (sweep, 1 January 2027)",
-     "holds": [
-      "/api/cron/booking-reminders",
-      "/api/cron/quote-chasers",
-      "/api/cron/release-unpaid-bookings",
-      "booking-reminders: wget -q -O- --header=<not shown> --post-data=\"\" http://0.0.0.0:3000/api/cron/booking-reminders",
-      "quote-chasers: wget -q -O- --header=<not shown> --post-data=\"\" http://0.0.0.0:3000/api/cron/quote-chasers",
-      "release-unpaid-bookings: wget -q -O- --header=<not shown> --post-data=\"\" http://0.0.0.0:3000/api/cron/release-unpaid-bookings"
-     ]
-    }
-   ]
-  }
- ],
- "not_in_register": [
-  {
-   "surface": "Office web app",
-   "text": "Drag a job card to another column on the pipeline",
-   "why": "see \"Move a job to any stage by hand\""
-  },
-  {
-   "surface": "Office web app",
-   "text": "Drag a booking to another time on the calendar",
-   "why": "stays: see \"move or cancel a booking\""
-  },
-  {
-   "surface": "Customer quote page",
-   "text": "Draw a signature",
-   "why": "stays: see \"Accept with a signature\""
-  },
-  {
-   "surface": "Native surveyor app",
-   "text": "Call the customer, or open directions to the address, from \"About this job\"",
-   "why": "stays: these are doors out of the app (SCREENS.md)"
-  }
- ]
+  ]
 }
