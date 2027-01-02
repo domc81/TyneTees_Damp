@@ -46,7 +46,7 @@ The twelve surfaces and their belongs-here tests were approved by the owner on 3
 
 In the target nothing the office can do today is removed; only the duplicate screens for the same task go (D8). The owner asked for this to be stated outright (31 December 2026).
 
-Built by `blueprint-holds.py` from the capture register (837 rows) and the scans (51 screens, 3 timed jobs, 6 sends, 0 receives). Do not edit by hand: change `holds-map.json` and run the script. Every register row, screen, timed job, send and receive sits under exactly one line, and the script stops if one sits under none.
+Built by `blueprint-holds.py` from the capture register (838 rows) and the scans (51 screens, 3 timed jobs, 6 sends, 0 receives). Do not edit by hand: change `holds-map.json` and run the script. Every register row, screen, timed job, send and receive sits under exactly one line, and the script stops if one sits under none.
 
 ### Native surveyor app
 | What a person can do here | Stays, moves, goes or new | Read from |
@@ -113,7 +113,7 @@ Built by `blueprint-holds.py` from the capture register (837 rows) and the scans
 | Chase or extend an unanswered quote | stays; Extend quote once the date has passed is new (D63) | 5 rows: W01, W04 |
 | Mark the deposit paid | stays | 1 rows: O06 |
 | Type the Contractor Foreman project reference on a won job | stays, until the delivery module (D68) | 3 rows: O08, W04 |
-| Download the handover pack for Contractor Foreman | stays | 6 rows: W09, W12 |
+| Download the handover pack for Contractor Foreman | stays; the access, health and safety and additional information joins the pack (D59) | 7 rows: W09, W12 |
 | Tick "Added to Contractor Foreman" against each handover file | stays (D57) | 4 rows: W12 |
 | Assign operatives with their pay and travel | stays | 3 rows: W14 |
 | See the materials to buy, with quantities | stays | none: new |

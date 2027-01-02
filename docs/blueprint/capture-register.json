@@ -4898,6 +4898,19 @@
    "stage": "Office"
   },
   {
+   "screen": "W12 Handover pack",
+   "order": 1,
+   "label": "Download (the access, health and safety and additional information the surveyor recorded, with its photos and the site notes)",
+   "unit": "",
+   "how": "pressed",
+   "required": "no",
+   "feeds": "changes: downloads what the surveyor recorded for the installers as a file for Contractor Foreman, and records on the handover pack when it was downloaded (D59)",
+   "source": "D59",
+   "new": "NEW (D59)",
+   "group": "Access, Health and Safety, and Additional Information",
+   "stage": "Office"
+  },
+  {
    "screen": "W09 Costing",
    "order": 2,
    "label": "A priced line the office adds before the quote is sent (what it is, price)",
@@ -5692,7 +5705,7 @@
   },
   {
    "screen": "W12 Handover pack",
-   "order": 1,
+   "order": 2,
    "label": "Added to Contractor Foreman",
    "unit": "",
    "how": "tick box",
@@ -5705,7 +5718,7 @@
   },
   {
    "screen": "W12 Handover pack",
-   "order": 2,
+   "order": 3,
    "label": "Added to Contractor Foreman",
    "unit": "",
    "how": "tick box",
@@ -5718,7 +5731,7 @@
   },
   {
    "screen": "W12 Handover pack",
-   "order": 3,
+   "order": 4,
    "label": "Added to Contractor Foreman",
    "unit": "",
    "how": "tick box",
@@ -5731,7 +5744,7 @@
   },
   {
    "screen": "W12 Handover pack",
-   "order": 4,
+   "order": 5,
    "label": "Added to Contractor Foreman",
    "unit": "",
    "how": "tick box",
@@ -8571,7 +8584,7 @@
    "how": "typed, email",
    "required": "yes (marked required on the control)",
    "feeds": "`email`. This file saves through: createClient (NOT PROVED per input)",
-   "source": "survey-system/src/app/login/page.tsx:100",
+   "source": "survey-system/src/app/login/page.tsx:102",
    "new": "",
    "group": "Sign in: Welcome Back",
    "stage": "Sign-in"
@@ -8584,7 +8597,7 @@
    "how": "typed, password",
    "required": "yes (marked required on the control)",
    "feeds": "`password`. This file saves through: createClient (NOT PROVED per input)",
-   "source": "survey-system/src/app/login/page.tsx:111",
+   "source": "survey-system/src/app/login/page.tsx:113",
    "new": "",
    "group": "Sign in: Welcome Back",
    "stage": "Sign-in"
@@ -9692,7 +9705,7 @@
    "how": "pressed",
    "required": "no",
    "feeds": "changes: checks the email address and password, refuses entry if the member of staff is switched off or has no staff record, then opens the home screen or the forced set password screen",
-   "source": "survey-system/src/app/login/page.tsx:98",
+   "source": "survey-system/src/app/login/page.tsx:100",
    "new": "",
    "group": "Sign in",
    "stage": "Sign-in"
@@ -9842,7 +9855,7 @@
   },
   {
    "screen": "W12 Handover pack",
-   "order": 5,
+   "order": 6,
    "label": "Download CSV",
    "unit": "",
    "how": "pressed",
@@ -9855,7 +9868,7 @@
   },
   {
    "screen": "W12 Handover pack",
-   "order": 6,
+   "order": 7,
    "label": "Download CF Estimate",
    "unit": "",
    "how": "pressed",
@@ -9868,7 +9881,7 @@
   },
   {
    "screen": "W12 Handover pack",
-   "order": 7,
+   "order": 8,
    "label": "Preparing ZIP... / Download Photos ZIP",
    "unit": "",
    "how": "pressed",
@@ -9881,7 +9894,7 @@
   },
   {
    "screen": "W12 Handover pack",
-   "order": 8,
+   "order": 9,
    "label": "Download",
    "unit": "",
    "how": "pressed",
@@ -9894,7 +9907,7 @@
   },
   {
    "screen": "W12 Handover pack",
-   "order": 9,
+   "order": 10,
    "label": "Copied / Copy",
    "unit": "",
    "how": "pressed",
@@ -9907,7 +9920,7 @@
   },
   {
    "screen": "W12 Handover pack",
-   "order": 10,
+   "order": 11,
    "label": "Copy Link",
    "unit": "",
    "how": "pressed",
@@ -9920,7 +9933,7 @@
   },
   {
    "screen": "W12 Handover pack",
-   "order": 11,
+   "order": 12,
    "label": "Mark as handed over",
    "unit": "",
    "how": "pressed",
@@ -10826,8 +10839,8 @@
   }
  ],
  "summary": {
-  "rows": 837,
-  "merged": 380,
+  "rows": 838,
+  "merged": 381,
   "inputs": 295,
   "actions": 162,
   "actions_without_plain_words": 0,

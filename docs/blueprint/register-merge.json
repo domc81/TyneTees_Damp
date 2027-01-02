@@ -4930,6 +4930,19 @@
   },
   {
    "stage": "Office",
+   "screen": "W12 Handover pack",
+   "group": "Access, Health and Safety, and Additional Information",
+   "label": "Download (the access, health and safety and additional information the surveyor recorded, with its photos and the site notes)",
+   "unit": "",
+   "how": "pressed",
+   "required": "no",
+   "source": "D59",
+   "order": 12,
+   "feeds": "changes: downloads what the surveyor recorded for the installers as a file for Contractor Foreman, and records on the handover pack when it was downloaded (D59)",
+   "new": "NEW (D59)"
+  },
+  {
+   "stage": "Office",
    "screen": "W09 Costing",
    "group": "Office-added line",
    "label": "A priced line the office adds before the quote is sent (what it is, price)",
@@ -4937,7 +4950,7 @@
    "how": "typed by the office",
    "required": "no",
    "source": "D45",
-   "order": 12,
+   "order": 13,
    "feeds": "none: outside the workbooks (D45)",
    "new": "NEW (D45)"
   }

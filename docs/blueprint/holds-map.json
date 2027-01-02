@@ -768,7 +768,7 @@
         },
         {
           "text": "Download the handover pack for Contractor Foreman",
-          "verdict": "stays",
+          "verdict": "stays; the access, health and safety and additional information joins the pack (D59)",
           "rows": [
             {
               "screen": "W09 Costing",
@@ -776,7 +776,7 @@
             },
             {
               "screen": "W12 Handover pack",
-              "match": "^(?:Copied\\ /\\ Copy|Download|Download\\ CF\\ Estimate|Download\\ CSV|Preparing\\ ZIP\\.\\.\\.\\ /\\ Download\\ Photos\\ ZIP)$"
+              "match": "^(?:Copied\\ /\\ Copy|Download|Download\\ CF\\ Estimate|Download\\ CSV|Preparing\\ ZIP\\.\\.\\.\\ /\\ Download\\ Photos\\ ZIP|Download\\ \\(the\\ access.*)$"
             }
           ],
           "holds": [
